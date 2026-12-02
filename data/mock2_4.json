@@ -1,0 +1,1216 @@
+{
+ "note": "주간시험 2 모의고사 4 — 교재 1권 1~7과 범위(문법은 1~7과, 낱말은 4~7과 위주 — 대표님 2026-10-07), 2차 시험 안내 슬라이드의 틀(tools/mock2/common.py 머리글) 그대로. 클로드가 냄(2026-10-06). 듣기는 문항마다 문장 하나(길면 둘), 듣기 4는 질문을 듣고 짧은 답을 고른다. 쓰기 2는 틀린 낱말 자리를 짚는다. 쓰기 3은 모범 답안을 보고 스스로 매긴다. 말하기(D)는 녹음해 듣고 모범 답안을 본 뒤 스스로 매긴다(2026-10-07).",
+ "title": "모의고사 4",
+ "time": 90,
+ "pts": {
+  "A": 30,
+  "B": 30,
+  "C": 20,
+  "D": 20
+ },
+ "q": [
+  {
+   "sec": "A 듣기 · 1 그림 맞다/틀리다",
+   "k": "tf",
+   "img": "b-xe-buyt.webp",
+   "audio": "Xe buýt đến rồi, anh ơi.",
+   "ans": true,
+   "made": true,
+   "word": "xe buýt",
+   "exp": "들은 말: Xe buýt đến rồi, anh ơi.\n버스 왔어요.\n그림: xe buýt(버스) → 맞다"
+  },
+  {
+   "sec": "A 듣기 · 1 그림 맞다/틀리다",
+   "k": "tf",
+   "img": "b-tac-xi.webp",
+   "audio": "Đây là xe buýt số 8.",
+   "ans": false,
+   "made": true,
+   "word": "tắc xi",
+   "exp": "들은 말: Đây là xe buýt số 8.\n이것은 8번 버스예요.\n그림: tắc xi(택시) → 틀리다"
+  },
+  {
+   "sec": "A 듣기 · 1 그림 맞다/틀리다",
+   "k": "tf",
+   "img": "b-may-bay.webp",
+   "audio": "Đây là máy bay.",
+   "ans": true,
+   "made": true,
+   "word": "máy bay",
+   "exp": "들은 말: Đây là máy bay.\n이것은 비행기예요.\n그림: máy bay(비행기) → 맞다"
+  },
+  {
+   "sec": "A 듣기 · 1 그림 맞다/틀리다",
+   "k": "tf",
+   "img": "mock4-l1-4.webp",
+   "audio": "Anh ấy đang đi bộ.",
+   "ans": true,
+   "made": true,
+   "word": "đi bộ",
+   "exp": "들은 말: Anh ấy đang đi bộ.\n그는 걷고 있어요.\n그림: đi bộ(걷다) → 맞다"
+  },
+  {
+   "sec": "A 듣기 · 1 그림 맞다/틀리다",
+   "k": "tf",
+   "img": "b-san-bay.webp",
+   "audio": "Đây là bưu điện.",
+   "ans": false,
+   "made": true,
+   "word": "sân bay",
+   "exp": "들은 말: Đây là bưu điện.\n여기는 우체국이에요.\n그림: sân bay(공항) → 틀리다"
+  },
+  {
+   "sec": "A 듣기 · 2 맞는 그림",
+   "k": "pick",
+   "audio": "Đây là ga.",
+   "opts": [
+    "b-cat-canh.webp",
+    "w-1b8ee8a47f.webp",
+    "w-8b78607617.webp",
+    "b-ga.webp",
+    "b-sieu-thi.webp"
+   ],
+   "ans": 3,
+   "made": true,
+   "words": [
+    "cất cánh",
+    "lớp",
+    "đi học",
+    "ga",
+    "siêu thị"
+   ],
+   "exp": "들은 말: Đây là ga.\n여기는 역이에요.\n답: D ga(기차역)"
+  },
+  {
+   "sec": "A 듣기 · 2 맞는 그림",
+   "k": "pick",
+   "audio": "Máy bay đang cất cánh.",
+   "opts": [
+    "b-cat-canh.webp",
+    "w-1b8ee8a47f.webp",
+    "w-8b78607617.webp",
+    "b-ga.webp",
+    "b-sieu-thi.webp"
+   ],
+   "ans": 0,
+   "made": true,
+   "words": [
+    "cất cánh",
+    "lớp",
+    "đi học",
+    "ga",
+    "siêu thị"
+   ],
+   "exp": "들은 말: Máy bay đang cất cánh.\n비행기가 이륙하고 있어요.\n답: A cất cánh(이륙하다)"
+  },
+  {
+   "sec": "A 듣기 · 2 맞는 그림",
+   "k": "pick",
+   "audio": "Em ấy đang đi đến trường.",
+   "opts": [
+    "b-cat-canh.webp",
+    "w-1b8ee8a47f.webp",
+    "w-8b78607617.webp",
+    "b-ga.webp",
+    "b-sieu-thi.webp"
+   ],
+   "ans": 2,
+   "made": true,
+   "words": [
+    "cất cánh",
+    "lớp",
+    "đi học",
+    "ga",
+    "siêu thị"
+   ],
+   "exp": "들은 말: Em ấy đang đi đến trường.\n그 아이는 학교에 가고 있어요.\n답: C đi học(등교하다, 공부하러 가다)"
+  },
+  {
+   "sec": "A 듣기 · 2 맞는 그림",
+   "k": "pick",
+   "audio": "Mẹ tôi đang mua sắm ở siêu thị.",
+   "opts": [
+    "b-cat-canh.webp",
+    "w-1b8ee8a47f.webp",
+    "w-8b78607617.webp",
+    "b-ga.webp",
+    "b-sieu-thi.webp"
+   ],
+   "ans": 4,
+   "made": true,
+   "words": [
+    "cất cánh",
+    "lớp",
+    "đi học",
+    "ga",
+    "siêu thị"
+   ],
+   "exp": "들은 말: Mẹ tôi đang mua sắm ở siêu thị.\n우리 어머니는 마트에서 장을 보고 있어요.\n답: E siêu thị(마트, 슈퍼마켓)"
+  },
+  {
+   "sec": "A 듣기 · 2 맞는 그림",
+   "k": "pick",
+   "audio": "Các sinh viên đang học trong lớp.",
+   "opts": [
+    "b-cat-canh.webp",
+    "w-1b8ee8a47f.webp",
+    "w-8b78607617.webp",
+    "b-ga.webp",
+    "b-sieu-thi.webp"
+   ],
+   "ans": 1,
+   "made": true,
+   "words": [
+    "cất cánh",
+    "lớp",
+    "đi học",
+    "ga",
+    "siêu thị"
+   ],
+   "exp": "들은 말: Các sinh viên đang học trong lớp.\n학생들이 교실에서 공부하고 있어요.\n답: B lớp(반, 수업)"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Nhà sách ở đâu?",
+   "audio": "Nhà sách FAHASA ở Quận 7 phải không anh?\nKhông, ở đường Nguyễn Huệ, Quận 1.",
+   "opts": [
+    "Quận 7",
+    "đường Nguyễn Huệ",
+    "Quận 2"
+   ],
+   "ans": 1,
+   "made": true,
+   "exp": "들은 대화\n여: Nhà sách FAHASA ở Quận 7 phải không anh? — 파하사 서점은 7군에 있죠?\n남: Không, ở đường Nguyễn Huệ, Quận 1. — 아니요, 1군 응우옌후에 거리에 있어요.\n물음: Nhà sách ở đâu? — 서점은 어디에 있어요?\n답: đường Nguyễn Huệ"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Từ nhà Lan đến công ty mất bao lâu?",
+   "audio": "Từ nhà tôi đến công ty mất khoảng 30 phút.\nNhà tôi gần, chỉ mất 10 phút.",
+   "opts": [
+    "khoảng một tiếng",
+    "khoảng 10 phút",
+    "khoảng 30 phút"
+   ],
+   "ans": 2,
+   "made": true,
+   "exp": "들은 대화\n여: Từ nhà tôi đến công ty mất khoảng 30 phút. — 우리 집에서 회사까지 30분쯤 걸려요.\n남: Nhà tôi gần, chỉ mất 10 phút. — 우리 집은 가까워서 10분밖에 안 걸려요.\n물음: Từ nhà Lan đến công ty mất bao lâu? — 란의 집에서 회사까지 얼마나 걸려요?\n답: khoảng 30 phút"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Họ sẽ gặp nhau lúc mấy giờ?",
+   "audio": "Chúng ta gặp nhau lúc 7 giờ tối ở quán cà phê nhé?\nĐược, 7 giờ tối nhé.",
+   "opts": [
+    "2 giờ chiều",
+    "7 giờ tối",
+    "7 giờ sáng"
+   ],
+   "ans": 1,
+   "made": true,
+   "exp": "들은 대화\n여: Chúng ta gặp nhau lúc 7 giờ tối ở quán cà phê nhé? — 우리 저녁 7시에 카페에서 만날까요?\n남: Được, 7 giờ tối nhé. — 좋아요, 저녁 7시에요.\n물음: Họ sẽ gặp nhau lúc mấy giờ? — 그들은 몇 시에 만날 거예요?\n답: 7 giờ tối"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Anh ấy đi Đà Nẵng bằng gì?",
+   "audio": "Tuần sau anh đi Đà Nẵng bằng xe buýt à?\nKhông, tôi đi bằng máy bay.",
+   "opts": [
+    "tắc xi",
+    "máy bay",
+    "xe buýt"
+   ],
+   "ans": 1,
+   "made": true,
+   "exp": "들은 대화\n여: Tuần sau anh đi Đà Nẵng bằng xe buýt à? — 다음 주에 버스로 다낭에 가요?\n남: Không, tôi đi bằng máy bay. — 아니요, 비행기로 가요.\n물음: Anh ấy đi Đà Nẵng bằng gì? — 그는 무엇으로 다낭에 가요?\n답: máy bay"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Siêu thị mở cửa lúc mấy giờ?",
+   "audio": "Siêu thị mở cửa lúc mấy giờ, anh?\nSiêu thị mở cửa từ 8 giờ sáng đến 10 giờ tối.",
+   "opts": [
+    "8 giờ sáng",
+    "7 giờ tối",
+    "9 giờ sáng"
+   ],
+   "ans": 0,
+   "made": true,
+   "exp": "들은 대화\n여: Siêu thị mở cửa lúc mấy giờ, anh? — 마트는 몇 시에 문을 열어요?\n남: Siêu thị mở cửa từ 8 giờ sáng đến 10 giờ tối. — 마트는 아침 8시부터 밤 10시까지 열어요.\n물음: Siêu thị mở cửa lúc mấy giờ? — 마트는 몇 시에 문을 열어요?\n답: 8 giờ sáng"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Cô ấy đang ở đâu?",
+   "audio": "Bây giờ tôi đang ở bưu điện, tôi gửi thư cho bố mẹ.\nVậy tôi chờ chị ở nhà sách nhé.",
+   "opts": [
+    "bưu điện",
+    "nhà sách",
+    "ngân hàng"
+   ],
+   "ans": 0,
+   "made": true,
+   "exp": "들은 대화\n여: Bây giờ tôi đang ở bưu điện, tôi gửi thư cho bố mẹ. — 지금 저는 우체국에서 부모님께 편지를 부치고 있어요.\n남: Vậy tôi chờ chị ở nhà sách nhé. — 그럼 서점에서 기다릴게요.\n물음: Cô ấy đang ở đâu? — 그녀는 지금 어디에 있어요?\n답: bưu điện"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Nhà của Nam gần hay xa công ty?",
+   "audio": "Nhà anh có xa công ty không, anh Nam?\nKhông, nhà tôi gần lắm, tôi đi bộ đi làm.",
+   "opts": [
+    "xa",
+    "gần",
+    "rất xa"
+   ],
+   "ans": 1,
+   "made": true,
+   "exp": "들은 대화\n여: Nhà anh có xa công ty không, anh Nam? — 남 씨, 집이 회사에서 멀어요?\n남: Không, nhà tôi gần lắm, tôi đi bộ đi làm. — 아니요, 우리 집은 아주 가까워서 걸어서 출근해요.\n물음: Nhà của Nam gần hay xa công ty? — 남의 집은 회사와 가까워요, 멀어요?\n답: gần"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Hôm nay nhà sách giảm giá bao nhiêu?",
+   "audio": "Hôm nay nhà sách giảm giá 10% phải không?\nKhông, hôm nay giảm giá 20%.",
+   "opts": [
+    "20%",
+    "10%",
+    "30%"
+   ],
+   "ans": 0,
+   "made": true,
+   "exp": "들은 대화\n여: Hôm nay nhà sách giảm giá 10% phải không? — 오늘 서점이 10% 할인하죠?\n남: Không, hôm nay giảm giá 20%. — 아니요, 오늘은 20% 할인해요.\n물음: Hôm nay nhà sách giảm giá bao nhiêu? — 오늘 서점은 얼마나 할인해요?\n답: 20%"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Chị ấy đi làm lúc mấy giờ?",
+   "audio": "Tôi đi làm lúc 7 giờ rưỡi sáng, còn anh?\nTôi đi làm lúc 8 giờ rưỡi.",
+   "opts": [
+    "7 giờ",
+    "8 giờ rưỡi",
+    "7 giờ rưỡi"
+   ],
+   "ans": 2,
+   "made": true,
+   "exp": "들은 대화\n여: Tôi đi làm lúc 7 giờ rưỡi sáng, còn anh? — 저는 아침 7시 반에 출근해요, 당신은요?\n남: Tôi đi làm lúc 8 giờ rưỡi. — 저는 8시 반에 출근해요.\n물음: Chị ấy đi làm lúc mấy giờ? — 그녀는 몇 시에 출근해요?\n답: 7 giờ rưỡi"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Cuối tuần họ đi đâu?",
+   "audio": "Cuối tuần chúng ta đi phố đi bộ nhé?\nỪ, ở đó rất đông và vui.",
+   "opts": [
+    "bệnh viện",
+    "siêu thị",
+    "phố đi bộ"
+   ],
+   "ans": 2,
+   "made": true,
+   "exp": "들은 대화\n여: Cuối tuần chúng ta đi phố đi bộ nhé? — 주말에 우리 보행자 거리에 갈까요?\n남: Ừ, ở đó rất đông và vui. — 응, 거기는 사람이 많고 즐거워요.\n물음: Cuối tuần họ đi đâu? — 주말에 그들은 어디에 가요?\n답: phố đi bộ"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Siêu thị ở đâu? B: Ở Quận ____.",
+   "audio": "Ở Quận 7.",
+   "acc": [
+    "7",
+    "bảy"
+   ],
+   "made": true,
+   "exp": "들은 말: Ở Quận 7.\n7군에요.\n답: 7"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Từ đây đến sân bay mất bao lâu? B: Khoảng ____ phút.",
+   "audio": "Khoảng 30 phút.",
+   "acc": [
+    "30",
+    "ba mươi"
+   ],
+   "made": true,
+   "exp": "들은 말: Khoảng 30 phút.\n30분쯤이요.\n답: 30"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Chị đi Hà Nội bằng gì? B: Bằng ____.",
+   "audio": "Bằng máy bay.",
+   "acc": [
+    "máy bay"
+   ],
+   "made": true,
+   "exp": "들은 말: Bằng máy bay.\n비행기로요.\n답: máy bay"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Mấy giờ chúng ta gặp nhau? B: Lúc ____ giờ tối.",
+   "audio": "Lúc 6 giờ tối.",
+   "acc": [
+    "6",
+    "sáu"
+   ],
+   "made": true,
+   "exp": "들은 말: Lúc 6 giờ tối.\n저녁 6시에요.\n답: 6"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Bây giờ anh đang ở đâu? B: Tôi đang ở ____.",
+   "audio": "Tôi đang ở bưu điện.",
+   "acc": [
+    "bưu điện"
+   ],
+   "made": true,
+   "exp": "들은 말: Tôi đang ở bưu điện.\n우체국에 있어요.\n답: bưu điện"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Ngân hàng mở cửa lúc mấy giờ? B: Ngân hàng mở cửa lúc ____ giờ rưỡi.",
+   "audio": "Ngân hàng mở cửa lúc 8 giờ rưỡi.",
+   "acc": [
+    "8",
+    "tám"
+   ],
+   "made": true,
+   "exp": "들은 말: Ngân hàng mở cửa lúc 8 giờ rưỡi.\n은행은 8시 반에 문을 열어요.\n답: 8"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Đi đến đó mất bao lâu? B: Mất khoảng ____ phút.",
+   "audio": "Mất khoảng 20 phút.",
+   "acc": [
+    "20",
+    "hai mươi"
+   ],
+   "made": true,
+   "exp": "들은 말: Mất khoảng 20 phút.\n20분쯤 걸려요.\n답: 20"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Máy bay sắp cất cánh chưa? B: Sắp rồi. Chúng ta đi ____ nhé.",
+   "audio": "Sắp rồi. Chúng ta đi ngay nhé.",
+   "acc": [
+    "ngay"
+   ],
+   "made": true,
+   "exp": "들은 말: Sắp rồi. Chúng ta đi ngay nhé.\n곧이요. 바로 가요.\n답: ngay"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Nhà chị có gần công ty không? B: Không, nhà tôi hơi ____.",
+   "audio": "Không, nhà tôi hơi xa.",
+   "acc": [
+    "xa"
+   ],
+   "made": true,
+   "exp": "들은 말: Không, nhà tôi hơi xa.\n아니요, 집이 조금 멀어요.\n답: xa"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Tối nay chúng ta đi đâu? B: Đi quán ăn gần ____.",
+   "audio": "Đi quán ăn gần công ty.",
+   "acc": [
+    "công ty"
+   ],
+   "made": true,
+   "exp": "들은 말: Đi quán ăn gần công ty.\n회사 근처 식당에 가요.\n답: công ty"
+  },
+  {
+   "sec": "B 읽기 · 1 빈칸",
+   "k": "choice",
+   "prompt": "____ nào anh đi Hà Nội?",
+   "opts": [
+    "ở đâu",
+    "lúc",
+    "từ",
+    "với",
+    "bằng"
+   ],
+   "ans": 1,
+   "exp": "lúc nào anh đi Hà Nội?\n언제 하노이에 가요?"
+  },
+  {
+   "sec": "B 읽기 · 1 빈칸",
+   "k": "choice",
+   "prompt": "Tôi làm việc ____ 8 giờ đến 5 giờ.",
+   "opts": [
+    "ở đâu",
+    "lúc",
+    "từ",
+    "với",
+    "bằng"
+   ],
+   "ans": 2,
+   "exp": "Tôi làm việc từ 8 giờ đến 5 giờ.\n저는 8시부터 5시까지 일해요."
+  },
+  {
+   "sec": "B 읽기 · 1 빈칸",
+   "k": "choice",
+   "prompt": "Tôi đi làm ____ xe buýt.",
+   "opts": [
+    "ở đâu",
+    "lúc",
+    "từ",
+    "với",
+    "bằng"
+   ],
+   "ans": 4,
+   "exp": "Tôi đi làm bằng xe buýt.\n저는 버스로 출근해요."
+  },
+  {
+   "sec": "B 읽기 · 1 빈칸",
+   "k": "choice",
+   "prompt": "Nhà sách FAHASA ____?",
+   "opts": [
+    "ở đâu",
+    "lúc",
+    "từ",
+    "với",
+    "bằng"
+   ],
+   "ans": 0,
+   "exp": "Nhà sách FAHASA ở đâu?\n파하사 서점은 어디에 있어요? (ở đâu: 어디에)"
+  },
+  {
+   "sec": "B 읽기 · 1 빈칸",
+   "k": "choice",
+   "prompt": "Chiều nay tôi đi siêu thị ____ mẹ.",
+   "opts": [
+    "ở đâu",
+    "lúc",
+    "từ",
+    "với",
+    "bằng"
+   ],
+   "ans": 3,
+   "exp": "Chiều nay tôi đi siêu thị với mẹ.\n오늘 오후 저는 엄마와 마트에 가요."
+  },
+  {
+   "sec": "B 읽기 · 2 읽고 고르기",
+   "k": "choice",
+   "text": "Nhà tôi ở Quận 7. Công ty tôi ở Quận 1. Từ nhà đến công ty mất khoảng 40 phút. Tôi thường đi làm bằng xe buýt.",
+   "prompt": "Từ nhà đến công ty mất bao lâu?",
+   "opts": [
+    "khoảng 10 phút",
+    "khoảng 4 tiếng",
+    "khoảng 40 phút"
+   ],
+   "ans": 2,
+   "exp": "물음: Từ nhà đến công ty mất bao lâu? — 집에서 회사까지 얼마나 걸려요?\n글: 우리 집은 7군, 회사는 1군에 있어요. 집에서 회사까지 40분쯤 걸려요. 저는 보통 버스로 출근해요.\n답: khoảng 40 phút"
+  },
+  {
+   "sec": "B 읽기 · 2 읽고 고르기",
+   "k": "choice",
+   "text": "Siêu thị gần nhà tôi mở cửa lúc 7 giờ sáng. Buổi tối ở đó rất đông. Tôi thường đi siêu thị vào buổi sáng.",
+   "prompt": "Tôi thường đi siêu thị lúc nào?",
+   "opts": [
+    "buổi sáng",
+    "buổi tối",
+    "buổi chiều"
+   ],
+   "ans": 0,
+   "exp": "물음: Tôi thường đi siêu thị lúc nào? — 나는 보통 언제 마트에 가나?\n글: 우리 집 근처 마트는 아침 7시에 문을 열어요. 저녁엔 거기 사람이 아주 많아요. 저는 보통 아침에 마트에 가요.\n답: buổi sáng"
+  },
+  {
+   "sec": "B 읽기 · 2 읽고 고르기",
+   "k": "choice",
+   "text": "Cuối tuần này Hoa về quê thăm bà ngoại. Hoa đi xe buýt từ bến xe Miền Đông. Chuyến đi dài khoảng sáu tiếng.",
+   "prompt": "Hoa về quê bằng gì?",
+   "opts": [
+    "xe buýt",
+    "xe đạp",
+    "máy bay"
+   ],
+   "ans": 0,
+   "exp": "물음: Hoa về quê bằng gì? — 호아는 무엇으로 고향에 가요?\n글: 이번 주말에 호아는 외할머니를 뵈러 고향에 가요. 미엔동 터미널에서 버스를 타요. 여행은 여섯 시간쯤 걸려요.\n답: xe buýt"
+  },
+  {
+   "sec": "B 읽기 · 2 읽고 고르기",
+   "k": "choice",
+   "text": "Quán cà phê này ở gần trường đại học. Cà phê ở đây ngon và rẻ. Sinh viên thường đến đây học và nói chuyện.",
+   "prompt": "Ai thường đến quán cà phê này?",
+   "opts": [
+    "bác sĩ",
+    "tài xế",
+    "sinh viên"
+   ],
+   "ans": 2,
+   "exp": "물음: Ai thường đến quán cà phê này? — 누가 이 카페에 자주 와요?\n글: 이 카페는 대학교 근처에 있어요. 여기 커피는 맛있고 싸요. 학생들이 자주 와서 공부하고 이야기해요.\n답: sinh viên"
+  },
+  {
+   "sec": "B 읽기 · 2 읽고 고르기",
+   "k": "choice",
+   "text": "Hôm nay là thứ bảy. Nhà sách giảm giá 30%. Tôi và bạn tôi đi nhà sách mua sách tiếng Việt.",
+   "prompt": "Nhà sách giảm giá mấy phần trăm?",
+   "opts": [
+    "30%",
+    "20%",
+    "10%"
+   ],
+   "ans": 0,
+   "exp": "물음: Nhà sách giảm giá mấy phần trăm? — 서점은 몇 퍼센트 할인해요?\n글: 오늘은 토요일이에요. 서점이 30% 할인해요. 저와 친구는 베트남어 책을 사러 서점에 가요.\n답: 30%"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Anh Tuấn là tài xế xe buýt. Xe buýt của anh ấy đi từ Quận 1 đến sân bay. Một ngày anh ấy làm việc khoảng 10 tiếng.",
+   "prompt": "Xe buýt của anh Tuấn đi sân bay.",
+   "ans": true,
+   "exp": "Xe buýt của anh Tuấn đi sân bay. — 뚜언 씨의 버스는 공항에 가요.\n글: 뚜언 씨는 버스 기사예요. 그의 버스는 1군에서 공항까지 가요. 하루에 그는 10시간쯤 일해요.\n→ 맞다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Anh Tuấn là tài xế xe buýt. Xe buýt của anh ấy đi từ Quận 1 đến sân bay. Một ngày anh ấy làm việc khoảng 10 tiếng.",
+   "prompt": "Anh Tuấn lái xe tắc xi.",
+   "ans": false,
+   "exp": "Anh Tuấn lái xe tắc xi. — 뚜언 씨는 택시를 운전해요.\n글: 뚜언 씨는 버스 기사예요. 그의 버스는 1군에서 공항까지 가요. 하루에 그는 10시간쯤 일해요.\n→ 틀리다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Nhà Mai ở xa công ty nên Mai phải đi làm sớm. Mai đi bằng tắc xi vì xe buýt rất đông.",
+   "prompt": "Mai đi làm bằng tắc xi.",
+   "ans": true,
+   "exp": "Mai đi làm bằng tắc xi. — 마이는 택시로 출근해요.\n글: 마이의 집은 회사에서 멀어서 마이는 일찍 출근해야 해요. 버스가 아주 붐벼서 마이는 택시로 가요.\n→ 맞다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Nhà Mai ở xa công ty nên Mai phải đi làm sớm. Mai đi bằng tắc xi vì xe buýt rất đông.",
+   "prompt": "Nhà Mai gần công ty.",
+   "ans": false,
+   "exp": "Nhà Mai gần công ty. — 마이의 집은 회사와 가깝다.\n글: 마이의 집은 회사에서 멀어서 마이는 일찍 출근해야 해요. 버스가 아주 붐벼서 마이는 택시로 가요.\n→ 틀리다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Ga Sài Gòn ở Quận 3. Mỗi ngày có nhiều người đi Đà Nẵng và Hà Nội từ ga này. Hôm nay ga rất đông.",
+   "prompt": "Ga Sài Gòn ở Quận 1.",
+   "ans": false,
+   "exp": "Ga Sài Gòn ở Quận 1. — 사이공역은 1군에 있어요.\n글: 사이공역은 3군에 있어요. 매일 많은 사람이 이 역에서 다낭과 하노이로 가요. 오늘 역은 아주 붐벼요.\n→ 틀리다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Ga Sài Gòn ở Quận 3. Mỗi ngày có nhiều người đi Đà Nẵng và Hà Nội từ ga này. Hôm nay ga rất đông.",
+   "prompt": "Hôm nay ga Sài Gòn rất đông.",
+   "ans": true,
+   "exp": "Hôm nay ga Sài Gòn rất đông. — 오늘 사이공역은 아주 붐벼요.\n글: 사이공역은 3군에 있어요. 매일 많은 사람이 이 역에서 다낭과 하노이로 가요. 오늘 역은 아주 붐벼요.\n→ 맞다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Bệnh viện ở gần nhà tôi. Từ nhà tôi đi bộ đến đó mất 5 phút. Bố tôi là bác sĩ ở bệnh viện này.",
+   "prompt": "Bố tôi là bác sĩ.",
+   "ans": true,
+   "exp": "Bố tôi là bác sĩ. — 우리 아버지는 의사다.\n글: 병원은 우리 집 근처에 있어요. 우리 집에서 거기까지 걸어서 5분 걸려요. 아버지는 이 병원의 의사예요.\n→ 맞다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Bệnh viện ở gần nhà tôi. Từ nhà tôi đi bộ đến đó mất 5 phút. Bố tôi là bác sĩ ở bệnh viện này.",
+   "prompt": "Bệnh viện ở xa nhà tôi.",
+   "ans": false,
+   "exp": "Bệnh viện ở xa nhà tôi. — 병원은 우리 집에서 멀어요.\n글: 병원은 우리 집 근처에 있어요. 우리 집에서 거기까지 걸어서 5분 걸려요. 아버지는 이 병원의 의사예요.\n→ 틀리다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Hôm qua tôi đến sân bay trễ 20 phút. Máy bay đã cất cánh rồi. Tôi phải chờ máy bay khác.",
+   "prompt": "Tôi phải chờ máy bay khác.",
+   "ans": true,
+   "exp": "Tôi phải chờ máy bay khác. — 저는 다른 비행기를 기다려야 했어요.\n글: 어제 저는 공항에 20분 늦게 도착했어요. 비행기는 이미 이륙했어요. 저는 다른 비행기를 기다려야 했어요.\n→ 맞다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Hôm qua tôi đến sân bay trễ 20 phút. Máy bay đã cất cánh rồi. Tôi phải chờ máy bay khác.",
+   "prompt": "Hôm qua tôi đến sân bay sớm.",
+   "ans": false,
+   "exp": "Hôm qua tôi đến sân bay sớm. — 어제 저는 공항에 일찍 도착했어요.\n글: 어제 저는 공항에 20분 늦게 도착했어요. 비행기는 이미 이륙했어요. 저는 다른 비행기를 기다려야 했어요.\n→ 틀리다"
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Có, gần lắm.",
+   "opts": [
+    "Chị đi làm bằng gì?",
+    "Nhà anh ở đâu?",
+    "Từ đây đến ga mất bao lâu?",
+    "Mấy giờ máy bay cất cánh?",
+    "Xe buýt số mấy đi sân bay?",
+    "Sao anh đến trễ?",
+    "Nhà sách có gần đây không?",
+    "Anh đi Đà Nẵng với ai?",
+    "Chúng ta đi bộ đến đó nhé?",
+    "Tuần sau chị đi đâu?"
+   ],
+   "ans": 6,
+   "abc": true,
+   "exp": "Có, gần lắm. — 네, 아주 가까워요.\n답: G. Nhà sách có gần đây không? — 서점이 이 근처에 있어요?"
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Vì đường rất đông.",
+   "opts": [
+    "Chị đi làm bằng gì?",
+    "Nhà anh ở đâu?",
+    "Từ đây đến ga mất bao lâu?",
+    "Mấy giờ máy bay cất cánh?",
+    "Xe buýt số mấy đi sân bay?",
+    "Sao anh đến trễ?",
+    "Nhà sách có gần đây không?",
+    "Anh đi Đà Nẵng với ai?",
+    "Chúng ta đi bộ đến đó nhé?",
+    "Tuần sau chị đi đâu?"
+   ],
+   "ans": 5,
+   "abc": true,
+   "exp": "Vì đường rất đông. — 길이 아주 막혀서요.\n답: F. Sao anh đến trễ? — 왜 늦게 왔어요?"
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Với bạn cùng lớp.",
+   "opts": [
+    "Chị đi làm bằng gì?",
+    "Nhà anh ở đâu?",
+    "Từ đây đến ga mất bao lâu?",
+    "Mấy giờ máy bay cất cánh?",
+    "Xe buýt số mấy đi sân bay?",
+    "Sao anh đến trễ?",
+    "Nhà sách có gần đây không?",
+    "Anh đi Đà Nẵng với ai?",
+    "Chúng ta đi bộ đến đó nhé?",
+    "Tuần sau chị đi đâu?"
+   ],
+   "ans": 7,
+   "abc": true,
+   "exp": "Với bạn cùng lớp. — 반 친구랑요.\n답: H. Anh đi Đà Nẵng với ai? — 다낭에 누구랑 가요?"
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Ở Quận 7, hơi xa trung tâm.",
+   "opts": [
+    "Chị đi làm bằng gì?",
+    "Nhà anh ở đâu?",
+    "Từ đây đến ga mất bao lâu?",
+    "Mấy giờ máy bay cất cánh?",
+    "Xe buýt số mấy đi sân bay?",
+    "Sao anh đến trễ?",
+    "Nhà sách có gần đây không?",
+    "Anh đi Đà Nẵng với ai?",
+    "Chúng ta đi bộ đến đó nhé?",
+    "Tuần sau chị đi đâu?"
+   ],
+   "ans": 1,
+   "abc": true,
+   "exp": "Ở Quận 7, hơi xa trung tâm. — 7군이요, 시내에서 좀 멀어요.\n답: B. Nhà anh ở đâu? — 집이 어디예요?"
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Số 109.",
+   "opts": [
+    "Chị đi làm bằng gì?",
+    "Nhà anh ở đâu?",
+    "Từ đây đến ga mất bao lâu?",
+    "Mấy giờ máy bay cất cánh?",
+    "Xe buýt số mấy đi sân bay?",
+    "Sao anh đến trễ?",
+    "Nhà sách có gần đây không?",
+    "Anh đi Đà Nẵng với ai?",
+    "Chúng ta đi bộ đến đó nhé?",
+    "Tuần sau chị đi đâu?"
+   ],
+   "ans": 4,
+   "abc": true,
+   "exp": "Số 109. — 109번이요.\n답: E. Xe buýt số mấy đi sân bay? — 몇 번 버스가 공항에 가요?"
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Tôi đi Huế thăm bạn.",
+   "opts": [
+    "Chị đi làm bằng gì?",
+    "Nhà anh ở đâu?",
+    "Từ đây đến ga mất bao lâu?",
+    "Mấy giờ máy bay cất cánh?",
+    "Xe buýt số mấy đi sân bay?",
+    "Sao anh đến trễ?",
+    "Nhà sách có gần đây không?",
+    "Anh đi Đà Nẵng với ai?",
+    "Chúng ta đi bộ đến đó nhé?",
+    "Tuần sau chị đi đâu?"
+   ],
+   "ans": 9,
+   "abc": true,
+   "exp": "Tôi đi Huế thăm bạn. — 친구를 만나러 후에에 가요.\n답: J. Tuần sau chị đi đâu? — 다음 주에 어디 가요?"
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Khoảng 15 phút đi bộ.",
+   "opts": [
+    "Chị đi làm bằng gì?",
+    "Nhà anh ở đâu?",
+    "Từ đây đến ga mất bao lâu?",
+    "Mấy giờ máy bay cất cánh?",
+    "Xe buýt số mấy đi sân bay?",
+    "Sao anh đến trễ?",
+    "Nhà sách có gần đây không?",
+    "Anh đi Đà Nẵng với ai?",
+    "Chúng ta đi bộ đến đó nhé?",
+    "Tuần sau chị đi đâu?"
+   ],
+   "ans": 2,
+   "abc": true,
+   "exp": "Khoảng 15 phút đi bộ. — 걸어서 15분쯤이요.\n답: C. Từ đây đến ga mất bao lâu? — 여기서 역까지 얼마나 걸려요?"
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Lúc 10 giờ rưỡi.",
+   "opts": [
+    "Chị đi làm bằng gì?",
+    "Nhà anh ở đâu?",
+    "Từ đây đến ga mất bao lâu?",
+    "Mấy giờ máy bay cất cánh?",
+    "Xe buýt số mấy đi sân bay?",
+    "Sao anh đến trễ?",
+    "Nhà sách có gần đây không?",
+    "Anh đi Đà Nẵng với ai?",
+    "Chúng ta đi bộ đến đó nhé?",
+    "Tuần sau chị đi đâu?"
+   ],
+   "ans": 3,
+   "abc": true,
+   "exp": "Lúc 10 giờ rưỡi. — 10시 반에요.\n답: D. Mấy giờ máy bay cất cánh? — 비행기는 몇 시에 이륙해요?"
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Bằng tắc xi.",
+   "opts": [
+    "Chị đi làm bằng gì?",
+    "Nhà anh ở đâu?",
+    "Từ đây đến ga mất bao lâu?",
+    "Mấy giờ máy bay cất cánh?",
+    "Xe buýt số mấy đi sân bay?",
+    "Sao anh đến trễ?",
+    "Nhà sách có gần đây không?",
+    "Anh đi Đà Nẵng với ai?",
+    "Chúng ta đi bộ đến đó nhé?",
+    "Tuần sau chị đi đâu?"
+   ],
+   "ans": 0,
+   "abc": true,
+   "exp": "Bằng tắc xi. — 택시로요.\n답: A. Chị đi làm bằng gì? — 무엇으로 출근해요?"
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Ừ, đi bộ cũng được.",
+   "opts": [
+    "Chị đi làm bằng gì?",
+    "Nhà anh ở đâu?",
+    "Từ đây đến ga mất bao lâu?",
+    "Mấy giờ máy bay cất cánh?",
+    "Xe buýt số mấy đi sân bay?",
+    "Sao anh đến trễ?",
+    "Nhà sách có gần đây không?",
+    "Anh đi Đà Nẵng với ai?",
+    "Chúng ta đi bộ đến đó nhé?",
+    "Tuần sau chị đi đâu?"
+   ],
+   "ans": 8,
+   "abc": true,
+   "exp": "Ừ, đi bộ cũng được. — 응, 걸어가도 괜찮아.\n답: I. Chúng ta đi bộ đến đó nhé? — 우리 거기까지 걸어갈까요?"
+  },
+  {
+   "sec": "C 쓰기 · 1 낱말 배열",
+   "k": "puzzle",
+   "vi": "Ga ở gần nhà tôi.",
+   "tiles": [
+    "gần",
+    "ga",
+    "tôi",
+    "ở",
+    "nhà"
+   ],
+   "alts": [
+    "Nhà tôi ở gần ga.",
+    "Nhà ga ở gần tôi.",
+    "Tôi ở gần nhà ga."
+   ],
+   "exp": "Ga ở gần nhà tôi.\n역은 우리 집 근처에 있어요."
+  },
+  {
+   "sec": "C 쓰기 · 1 낱말 배열",
+   "k": "puzzle",
+   "vi": "Máy bay đến lúc 9 giờ tối.",
+   "tiles": [
+    "lúc",
+    "máy bay",
+    "9 giờ",
+    "đến",
+    "tối"
+   ],
+   "alts": [
+    "Lúc 9 giờ tối máy bay đến."
+   ],
+   "exp": "Máy bay đến lúc 9 giờ tối.\n비행기는 밤 9시에 도착해요."
+  },
+  {
+   "sec": "C 쓰기 · 1 낱말 배열",
+   "k": "puzzle",
+   "vi": "Tôi đi bộ đến công ty.",
+   "tiles": [
+    "đi bộ",
+    "tôi",
+    "công ty",
+    "đến"
+   ],
+   "exp": "Tôi đi bộ đến công ty.\n저는 회사까지 걸어가요."
+  },
+  {
+   "sec": "C 쓰기 · 1 낱말 배열",
+   "k": "puzzle",
+   "vi": "Tôi chờ xe buýt khoảng 10 phút.",
+   "tiles": [
+    "khoảng",
+    "tôi",
+    "10 phút",
+    "chờ",
+    "xe buýt"
+   ],
+   "exp": "Tôi chờ xe buýt khoảng 10 phút.\n저는 버스를 10분쯤 기다려요."
+  },
+  {
+   "sec": "C 쓰기 · 1 낱말 배열",
+   "k": "puzzle",
+   "vi": "Sân bay ở xa trung tâm.",
+   "tiles": [
+    "xa",
+    "sân bay",
+    "trung tâm",
+    "ở"
+   ],
+   "alts": [
+    "Trung tâm ở xa sân bay."
+   ],
+   "exp": "Sân bay ở xa trung tâm.\n공항은 시내에서 멀어요."
+  },
+  {
+   "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
+   "k": "type",
+   "prompt": "Chúng ta đi bằng xe buýt.",
+   "acc": [
+    "Đúng",
+    "Đ",
+    "Chúng ta đi bằng xe buýt."
+   ],
+   "fix": "Chúng ta đi bằng xe buýt.",
+   "ko": "우리 버스로 가요.",
+   "dung": true,
+   "exp": "Chúng ta đi bằng xe buýt.\n답: Đúng\nChúng ta đi bằng xe buýt. — 우리 버스로 가요."
+  },
+  {
+   "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
+   "k": "type",
+   "prompt": "Tôi học từ 8 giờ và 11 giờ.",
+   "acc": [
+    "Tôi học từ 8 giờ đến 11 giờ.",
+    "Tôi học từ tám giờ đến 11 giờ.",
+    "Tôi học từ 8 giờ đến mười một giờ.",
+    "Tôi học từ tám giờ đến mười một giờ.",
+    "Từ 8 giờ đến 11 giờ tôi học.",
+    "Từ tám giờ đến 11 giờ tôi học.",
+    "Từ 8 giờ đến mười một giờ tôi học.",
+    "Từ tám giờ đến mười một giờ tôi học.",
+    "Tôi học lúc 8 giờ và 11 giờ.",
+    "Tôi học lúc tám giờ và 11 giờ.",
+    "Tôi học lúc 8 giờ và mười một giờ.",
+    "Tôi học lúc tám giờ và mười một giờ."
+   ],
+   "fix": "Tôi học từ 8 giờ đến 11 giờ.",
+   "ko": "저는 8시부터 11시까지 공부해요.",
+   "dung": true,
+   "exp": "Tôi học từ 8 giờ và 11 giờ.\n답: Tôi học từ 8 giờ đến 11 giờ.\nTôi học từ 8 giờ đến 11 giờ. — 저는 8시부터 11시까지 공부해요."
+  },
+  {
+   "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
+   "k": "type",
+   "prompt": "Tôi thường đi làm sớm.",
+   "acc": [
+    "Đúng",
+    "Đ",
+    "Tôi thường đi làm sớm."
+   ],
+   "fix": "Tôi thường đi làm sớm.",
+   "ko": "저는 보통 일찍 출근해요.",
+   "dung": true,
+   "exp": "Tôi thường đi làm sớm.\n답: Đúng\nTôi thường đi làm sớm. — 저는 보통 일찍 출근해요."
+  },
+  {
+   "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
+   "k": "type",
+   "prompt": "Tôi đi học bằng lúc 8 giờ.",
+   "acc": [
+    "Tôi đi học lúc 8 giờ.",
+    "Tôi đi học lúc tám giờ.",
+    "Lúc 8 giờ tôi đi học.",
+    "Lúc tám giờ tôi đi học."
+   ],
+   "fix": "Tôi đi học lúc 8 giờ.",
+   "ko": "저는 8시에 학교에 가요.",
+   "dung": true,
+   "exp": "Tôi đi học bằng lúc 8 giờ.\n답: Tôi đi học lúc 8 giờ.\nTôi đi học lúc 8 giờ. — 저는 8시에 학교에 가요."
+  },
+  {
+   "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
+   "k": "type",
+   "prompt": "Nhà tôi ở gần đến công ty.",
+   "acc": [
+    "Nhà tôi ở gần công ty.",
+    "Nhà tôi gần công ty."
+   ],
+   "fix": "Nhà tôi ở gần công ty.",
+   "ko": "우리 집은 회사 근처에 있어요.",
+   "dung": true,
+   "exp": "Nhà tôi ở gần đến công ty.\n답: Nhà tôi ở gần công ty.\nNhà tôi ở gần công ty. — 우리 집은 회사 근처에 있어요."
+  },
+  {
+   "sec": "C 쓰기 · 3 그림 보고 5문장",
+   "k": "free",
+   "img": "mock4-w3.webp",
+   "prompt": "그림을 보고 문장 5개를 쓰세요.",
+   "model": [
+    "Đây là đường phố ở Thành phố Hồ Chí Minh.",
+    "Có xe buýt và tắc xi.",
+    "Nhiều người đang đi bộ.",
+    "Ở đây có một bưu điện.",
+    "Đường phố rất đông."
+   ],
+   "model_ko": [
+    "여기는 호찌민시의 거리예요.",
+    "버스와 택시가 있어요.",
+    "많은 사람이 걷고 있어요.",
+    "여기에 우체국이 하나 있어요.",
+    "거리가 아주 붐벼요."
+   ],
+   "n": 5,
+   "pts": 10,
+   "gram": {
+    "say": [
+     "đây là đường phố",
+     "đây là một đường phố",
+     "đây là đường phố ở thành phố hồ chí minh",
+     "đây là một con đường",
+     "đây là con đường",
+     "đây là thành phố",
+     "đây là một thành phố",
+     "đây là thành phố hồ chí minh",
+     "đường phố rất đông",
+     "đường rất đông",
+     "ở đây rất đông",
+     "đường phố đông người",
+     "đường phố rất đông người",
+     "thành phố rất đông",
+     "có xe buýt và tắc xi",
+     "có một xe buýt và một tắc xi",
+     "có một xe buýt",
+     "có một tắc xi",
+     "có xe buýt",
+     "có tắc xi",
+     "có nhiều xe",
+     "có nhiều người",
+     "có nhiều người đi bộ",
+     "có rất nhiều người",
+     "có một bưu điện",
+     "đây là bưu điện",
+     "có bưu điện",
+     "bưu điện ở đây",
+     "bưu điện ở gần đây",
+     "bây giờ là buổi sáng",
+     "có nhiều cây",
+     "trời đẹp",
+     "trời nắng",
+     "hôm nay trời đẹp",
+     "có nhiều nhà",
+     "có xe buýt tắc xi và nhiều người",
+     "xe buýt màu vàng",
+     "tắc xi màu vàng",
+     "xe buýt và tắc xi đang chạy",
+     "nhiều người đang đi bộ",
+     "ở đây có một bưu điện"
+    ],
+    "facts": [
+     [
+      [
+       "nhiều người",
+       "mọi người",
+       "họ",
+       "rất nhiều người",
+       "những người này",
+       "người đi bộ"
+      ],
+      [
+       "đang đi bộ",
+       "đang đi bộ trên đường",
+       "đang đi trên đường",
+       "đang qua đường",
+       "đang đi bộ qua đường",
+       "đang đi bộ trên đường phố",
+       "đang đi",
+       "đang đi làm",
+       "rất vội"
+      ],
+      1
+     ],
+     [
+      [
+       "xe buýt",
+       "một xe buýt",
+       "chiếc xe buýt",
+       "tắc xi",
+       "một tắc xi",
+       "chiếc tắc xi",
+       "xe tắc xi"
+      ],
+      [
+       "đang đến",
+       "đang chạy",
+       "đang đi",
+       "đang dừng",
+       "màu vàng",
+       "đang chạy trên đường"
+      ],
+      0
+     ]
+    ],
+    "pre": [
+     "ở đây",
+     "trên đường",
+     "trên đường phố",
+     "ở thành phố hồ chí minh",
+     "bây giờ",
+     "hôm nay",
+     "ở đường phố",
+     "ở gần bưu điện"
+    ],
+    "post": [
+     "trên đường",
+     "trên đường phố",
+     "ở đây",
+     "ở thành phố hồ chí minh",
+     "ở gần bưu điện",
+     "bây giờ"
+    ]
+   },
+   "exp": "Đây là đường phố ở Thành phố Hồ Chí Minh. — 여기는 호찌민시의 거리예요.\nCó xe buýt và tắc xi. — 버스와 택시가 있어요.\nNhiều người đang đi bộ. — 많은 사람이 걷고 있어요.\nỞ đây có một bưu điện. — 여기에 우체국이 하나 있어요.\nĐường phố rất đông. — 거리가 아주 붐벼요."
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "xe buýt",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "máy bay",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "sân bay",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "ga",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "mở cửa",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "xa",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "gần",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "phút",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "bao lâu",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "đường",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 2 문장 읽기",
+   "k": "say",
+   "vi": "Nhà sách ở bên cạnh bưu điện.",
+   "pts": 2
+  },
+  {
+   "sec": "D 말하기 · 2 문장 읽기",
+   "k": "say",
+   "vi": "Hôm nay đường rất đông.",
+   "pts": 2
+  },
+  {
+   "sec": "D 말하기 · 2 문장 읽기",
+   "k": "say",
+   "vi": "Máy bay sắp đến Hà Nội.",
+   "pts": 2
+  },
+  {
+   "sec": "D 말하기 · 2 문장 읽기",
+   "k": "say",
+   "vi": "Tôi không thích đi xe buýt.",
+   "pts": 2
+  },
+  {
+   "sec": "D 말하기 · 2 문장 읽기",
+   "k": "say",
+   "vi": "Chúng ta đi lúc mấy giờ?",
+   "pts": 2
+  }
+ ]
+}

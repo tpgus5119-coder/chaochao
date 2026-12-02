@@ -1,0 +1,1173 @@
+{
+ "note": "주간시험 3 모의고사 2 — 교재 1권 8~10과 범위(문법은 1~10과, 낱말은 8~10과 위주 — 대표님 2026-10-13 '범위는 일단 8~10'). 실제 1·2차 시험지 꼴(둘은 틀이 같다 — 다른 곳은 읽기 4 방향·쓰기 시간·말하기 낱말 출처뿐, tools/mock3/common3.py 머리글), 듣기 3·4 는 실제 2회차 녹음처럼 1~5 문장·6~10 대화, 듣기 3 은 오답 보기도 들리게(a3_trap.py), 소리는 두 번. 클로드가 냄(2026-10-13).",
+ "title": "모의고사 2",
+ "time": 90,
+ "pts": {
+  "A": 30,
+  "B": 30,
+  "C": 20,
+  "D": 20
+ },
+ "q": [
+  {
+   "sec": "A 듣기 · 1 그림 맞다/틀리다",
+   "k": "tf",
+   "img": "b-khoc.webp",
+   "audio": "Em ấy đang khóc.",
+   "ans": true,
+   "made": true,
+   "word": "khóc",
+   "exp": "들은 말: Em ấy đang khóc.\n그 아이가 울고 있어요.\n그림: khóc(울다) → 맞다"
+  },
+  {
+   "sec": "A 듣기 · 1 그림 맞다/틀리다",
+   "k": "tf",
+   "img": "w-4ffbf6f84e.webp",
+   "audio": "Đây là sách.",
+   "ans": false,
+   "made": true,
+   "word": "đi chợ",
+   "exp": "들은 말: Đây là sách.\n이것은 책이에요.\n그림: đi chợ(시장에 가다, 장보다) → 틀리다"
+  },
+  {
+   "sec": "A 듣기 · 1 그림 맞다/틀리다",
+   "k": "tf",
+   "img": "b-song-mot-minh.webp",
+   "audio": "Anh ấy sống một mình.",
+   "ans": true,
+   "made": true,
+   "word": "sống một mình",
+   "exp": "들은 말: Anh ấy sống một mình.\n그는 혼자 살아요.\n그림: sống một mình(혼자 살다) → 맞다"
+  },
+  {
+   "sec": "A 듣기 · 1 그림 맞다/틀리다",
+   "k": "tf",
+   "img": "b-don-dep.webp",
+   "audio": "Chị ấy đang dọn dẹp nhà.",
+   "ans": true,
+   "made": true,
+   "word": "dọn dẹp",
+   "exp": "들은 말: Chị ấy đang dọn dẹp nhà.\n그녀는 집을 청소하고 있어요.\n그림: dọn dẹp(청소하다, 정리하다) → 맞다"
+  },
+  {
+   "sec": "A 듣기 · 1 그림 맞다/틀리다",
+   "k": "tf",
+   "img": "w-8afe4ee744.webp",
+   "audio": "Các em đang chơi ở biển.",
+   "ans": true,
+   "made": true,
+   "word": "nghỉ hè",
+   "exp": "들은 말: Các em đang chơi ở biển.\n아이들이 바다에서 놀고 있어요.\n그림: nghỉ hè(여름방학) → 맞다"
+  },
+  {
+   "sec": "A 듣기 · 2 맞는 그림",
+   "k": "pick",
+   "audio": "Cô ấy đang đặt vé máy bay trên mạng.",
+   "opts": [
+    "mock3-2-pd.webp",
+    "mock3-2-pb.webp",
+    "mock3-2-pe.webp",
+    "mock3-2-pa.webp",
+    "mock3-2-pc.webp"
+   ],
+   "ans": 3,
+   "made": true,
+   "words": [
+    "khách hàng",
+    "xem phim",
+    "sinh nhật",
+    "vé máy bay",
+    "đi chợ"
+   ],
+   "exp": "들은 말: Cô ấy đang đặt vé máy bay trên mạng.\n그녀는 인터넷으로 비행기 표를 예약하고 있어요.\n답: D vé máy bay(비행기표)"
+  },
+  {
+   "sec": "A 듣기 · 2 맞는 그림",
+   "k": "pick",
+   "audio": "Thứ bảy cô ấy đi xem phim.",
+   "opts": [
+    "mock3-2-pd.webp",
+    "mock3-2-pb.webp",
+    "mock3-2-pe.webp",
+    "mock3-2-pa.webp",
+    "mock3-2-pc.webp"
+   ],
+   "ans": 1,
+   "made": true,
+   "words": [
+    "khách hàng",
+    "xem phim",
+    "sinh nhật",
+    "vé máy bay",
+    "đi chợ"
+   ],
+   "exp": "들은 말: Thứ bảy cô ấy đi xem phim.\n토요일에 그녀는 영화를 보러 가요.\n답: B xem phim(영화를 보다)"
+  },
+  {
+   "sec": "A 듣기 · 2 맞는 그림",
+   "k": "pick",
+   "audio": "Chủ nhật cô ấy đi chợ.",
+   "opts": [
+    "mock3-2-pd.webp",
+    "mock3-2-pb.webp",
+    "mock3-2-pe.webp",
+    "mock3-2-pa.webp",
+    "mock3-2-pc.webp"
+   ],
+   "ans": 4,
+   "made": true,
+   "words": [
+    "khách hàng",
+    "xem phim",
+    "sinh nhật",
+    "vé máy bay",
+    "đi chợ"
+   ],
+   "exp": "들은 말: Chủ nhật cô ấy đi chợ.\n일요일에 그녀는 장을 보러 가요.\n답: E đi chợ(시장에 가다, 장보다)"
+  },
+  {
+   "sec": "A 듣기 · 2 맞는 그림",
+   "k": "pick",
+   "audio": "Cô ấy đang chờ khách hàng ở quán cà phê.",
+   "opts": [
+    "mock3-2-pd.webp",
+    "mock3-2-pb.webp",
+    "mock3-2-pe.webp",
+    "mock3-2-pa.webp",
+    "mock3-2-pc.webp"
+   ],
+   "ans": 0,
+   "made": true,
+   "words": [
+    "khách hàng",
+    "xem phim",
+    "sinh nhật",
+    "vé máy bay",
+    "đi chợ"
+   ],
+   "exp": "들은 말: Cô ấy đang chờ khách hàng ở quán cà phê.\n그녀는 카페에서 고객을 기다리고 있어요.\n답: A khách hàng(고객)"
+  },
+  {
+   "sec": "A 듣기 · 2 맞는 그림",
+   "k": "pick",
+   "audio": "Hôm nay là sinh nhật cô ấy.",
+   "opts": [
+    "mock3-2-pd.webp",
+    "mock3-2-pb.webp",
+    "mock3-2-pe.webp",
+    "mock3-2-pa.webp",
+    "mock3-2-pc.webp"
+   ],
+   "ans": 2,
+   "made": true,
+   "words": [
+    "khách hàng",
+    "xem phim",
+    "sinh nhật",
+    "vé máy bay",
+    "đi chợ"
+   ],
+   "exp": "들은 말: Hôm nay là sinh nhật cô ấy.\n오늘은 그녀의 생일이에요.\n답: C sinh nhật(생일)"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Gia đình anh David có mấy người?",
+   "audio": "Gia đình anh David chỉ có bốn người, không phải năm người.",
+   "opts": [
+    "năm người",
+    "bốn người",
+    "ba người"
+   ],
+   "ans": 1,
+   "made": true,
+   "exp": "들은 말: Gia đình anh David chỉ có bốn người, không phải năm người.\n데이비드 씨 가족은 네 명뿐이에요, 다섯 명이 아니에요.\n물음: Gia đình anh David có mấy người? — 데이비드 씨 가족은 몇 명이에요?\n답: bốn người"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Anh Tony học tiếng Việt bao lâu rồi?",
+   "audio": "Anh Tony ở đây một năm nhưng mới học tiếng Việt sáu tháng.",
+   "opts": [
+    "một năm",
+    "hai tháng",
+    "sáu tháng"
+   ],
+   "ans": 2,
+   "made": true,
+   "exp": "들은 말: Anh Tony ở đây một năm nhưng mới học tiếng Việt sáu tháng.\n토니 씨는 여기 온 지 1년이지만 베트남어는 배운 지 여섯 달밖에 안 됐어요.\n물음: Anh Tony học tiếng Việt bao lâu rồi? — 토니 씨는 베트남어를 얼마나 배웠어요?\n답: sáu tháng"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Tại sao hôm nay tôi không đi làm?",
+   "audio": "Tôi không đi làm vì phải đón mẹ, không phải vì mệt.",
+   "opts": [
+    "vì đi du lịch",
+    "vì phải đón mẹ",
+    "vì mệt"
+   ],
+   "ans": 1,
+   "made": true,
+   "exp": "들은 말: Tôi không đi làm vì phải đón mẹ, không phải vì mệt.\n엄마를 마중해야 해서 출근 안 해요, 피곤해서가 아니에요.\n물음: Tại sao hôm nay tôi không đi làm? — 왜 오늘 나는 출근하지 않아요?\n답: vì phải đón mẹ"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Dạo này chị Lan thế nào?",
+   "audio": "Chị Lan trước đây khá rảnh, dạo này khá bận.",
+   "opts": [
+    "khá bận",
+    "khá rảnh",
+    "khá buồn"
+   ],
+   "ans": 0,
+   "made": true,
+   "exp": "들은 말: Chị Lan trước đây khá rảnh, dạo này khá bận.\n란 씨는 전에는 꽤 한가했는데, 요즘은 꽤 바빠요.\n물음: Dạo này chị Lan thế nào? — 요즘 란 씨는 어때요?\n답: khá bận"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Cuối tuần tôi đi công viên với ai?",
+   "audio": "Cuối tuần tôi không đi với mẹ mà đi công viên với bố.",
+   "opts": [
+    "với bố",
+    "một mình",
+    "với mẹ"
+   ],
+   "ans": 0,
+   "made": true,
+   "exp": "들은 말: Cuối tuần tôi không đi với mẹ mà đi công viên với bố.\n주말에 저는 엄마가 아니라 아빠와 공원에 가요.\n물음: Cuối tuần tôi đi công viên với ai? — 주말에 나는 누구와 공원에 가요?\n답: với bố"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Anh ấy chỉ nói được tiếng gì?",
+   "audio": "Anh nói được tiếng Nhật không?\nKhông, tôi chỉ nói được tiếng Nga.",
+   "voices": "fm",
+   "opts": [
+    "tiếng Nhật",
+    "tiếng Nga",
+    "tiếng Anh"
+   ],
+   "ans": 1,
+   "made": true,
+   "exp": "들은 대화\n여: Anh nói được tiếng Nhật không? — 일본어 할 수 있어요?\n남: Không, tôi chỉ nói được tiếng Nga. — 아니요, 저는 러시아어만 할 수 있어요.\n물음: Anh ấy chỉ nói được tiếng gì? — 그는 무슨 언어만 할 수 있어요?\n답: tiếng Nga"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Chiều thứ bảy chị ấy thế nào?",
+   "audio": "Thứ bảy này chị rảnh chứ?\nSáng tôi có hẹn, chiều tôi rảnh.",
+   "voices": "mf",
+   "opts": [
+    "có hẹn",
+    "rảnh",
+    "đi làm"
+   ],
+   "ans": 1,
+   "made": true,
+   "exp": "들은 대화\n남: Thứ bảy này chị rảnh chứ? — 이번 토요일에 한가하죠?\n여: Sáng tôi có hẹn, chiều tôi rảnh. — 아침엔 약속이 있고, 오후엔 한가해요.\n물음: Chiều thứ bảy chị ấy thế nào? — 토요일 오후에 그녀는 어때요?\n답: rảnh"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Họ đang ở đâu?",
+   "audio": "Cho tôi một vé đi Huế.\nVâng, chị đợi một chút nhé.",
+   "voices": "fm",
+   "opts": [
+    "ở khách sạn",
+    "ở ga tàu",
+    "ở trường học"
+   ],
+   "ans": 1,
+   "made": true,
+   "exp": "들은 대화\n여: Cho tôi một vé đi Huế. — 후에 가는 표 한 장 주세요.\n남: Vâng, chị đợi một chút nhé. — 네, 잠시만 기다려 주세요.\n물음: Họ đang ở đâu? — 그들은 어디에 있어요?\n답: ở ga tàu"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Họ đang ở đâu?",
+   "audio": "Tôi muốn gửi thư này đi Hàn Quốc.\nDạ, ba mươi nghìn đồng ạ.",
+   "voices": "mf",
+   "opts": [
+    "ở ngân hàng",
+    "ở trường",
+    "ở bưu điện"
+   ],
+   "ans": 2,
+   "made": true,
+   "exp": "들은 대화\n남: Tôi muốn gửi thư này đi Hàn Quốc. — 이 편지를 한국에 보내고 싶어요.\n여: Dạ, ba mươi nghìn đồng ạ. — 네, 3만 동입니다.\n물음: Họ đang ở đâu? — 그들은 어디에 있어요?\n답: ở bưu điện"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Hôm nay là sinh nhật anh ấy phải không?",
+   "audio": "Hôm nay sinh nhật anh à?\nKhông, sinh nhật tôi là tuần sau.",
+   "voices": "fm",
+   "opts": [
+    "Không",
+    "Có",
+    "Phải"
+   ],
+   "ans": 0,
+   "made": true,
+   "exp": "들은 대화\n여: Hôm nay sinh nhật anh à? — 오늘 생일이에요?\n남: Không, sinh nhật tôi là tuần sau. — 아니요, 제 생일은 다음 주예요.\n물음: Hôm nay là sinh nhật anh ấy phải không? — 오늘이 그의 생일이에요?\n답: Không"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "Anh Dũng ____ với khách bằng tiếng Nhật.",
+   "audio": "Anh Dũng nói chuyện với khách bằng tiếng Nhật.",
+   "acc": [
+    "nói chuyện"
+   ],
+   "made": true,
+   "exp": "들은 말: Anh Dũng nói chuyện với khách bằng tiếng Nhật.\n중 씨는 손님과 일본어로 이야기해요.\n답: nói chuyện"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "Tối qua anh Hùng và anh Nam đã ____ gần hai tiếng.",
+   "audio": "Tối qua anh Hùng và anh Nam đã tập thể dục gần hai tiếng.",
+   "acc": [
+    "tập thể dục"
+   ],
+   "made": true,
+   "exp": "들은 말: Tối qua anh Hùng và anh Nam đã tập thể dục gần hai tiếng.\n어젯밤 훙 씨와 남 씨는 두 시간 가까이 운동했어요.\n답: tập thể dục"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "Học sinh không đi học vì đang ____.",
+   "audio": "Học sinh không đi học vì đang nghỉ hè.",
+   "acc": [
+    "nghỉ hè"
+   ],
+   "made": true,
+   "exp": "들은 말: Học sinh không đi học vì đang nghỉ hè.\n학생들은 여름방학이라 학교에 안 가요.\n답: nghỉ hè"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "Tháng sau ông bà nội tôi sẽ cùng đi ____ ở Nhật.",
+   "audio": "Tháng sau ông bà nội tôi sẽ cùng đi du lịch ở Nhật.",
+   "acc": [
+    "du lịch"
+   ],
+   "made": true,
+   "exp": "들은 말: Tháng sau ông bà nội tôi sẽ cùng đi du lịch ở Nhật.\n다음 달에 친조부모님은 함께 일본으로 여행을 가세요.\n답: du lịch"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "Tối nay cả nhà cô Hoa đều ____.",
+   "audio": "Tối nay cả nhà cô Hoa đều ở nhà.",
+   "acc": [
+    "ở nhà"
+   ],
+   "made": true,
+   "exp": "들은 말: Tối nay cả nhà cô Hoa đều ở nhà.\n오늘 저녁 호아 선생님 가족은 모두 집에 있어요.\n답: ở nhà"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Họ đăng ký vé trên mạng bao giờ? B: Từ ____ tháng trước.",
+   "audio": "Họ đăng ký vé trên mạng bao giờ?\nTừ sáu tháng trước.",
+   "voices": "mf",
+   "acc": [
+    "sáu",
+    "6"
+   ],
+   "made": true,
+   "exp": "들은 대화\n남: Họ đăng ký vé trên mạng bao giờ? — 그들은 언제 인터넷으로 표를 예약했어요?\n여: Từ sáu tháng trước. — 여섯 달 전에요.\n답: sáu"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Mỗi sáng anh hay đọc gì? B: Tôi hay đọc ____ trên điện thoại.",
+   "audio": "Mỗi sáng anh hay đọc gì?\nTôi hay đọc tin tức trên điện thoại.",
+   "voices": "fm",
+   "acc": [
+    "tin tức"
+   ],
+   "made": true,
+   "exp": "들은 대화\n여: Mỗi sáng anh hay đọc gì? — 아침마다 보통 뭘 읽어요?\n남: Tôi hay đọc tin tức trên điện thoại. — 보통 휴대폰으로 뉴스를 읽어요.\n답: tin tức"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Em đặt khách sạn chưa? B: Em đặt rồi, ba ngày hai ____.",
+   "audio": "Em đặt khách sạn chưa?\nEm đặt rồi, ba ngày hai đêm.",
+   "voices": "mf",
+   "acc": [
+    "đêm"
+   ],
+   "made": true,
+   "exp": "들은 대화\n남: Em đặt khách sạn chưa? — 호텔 예약했니?\n여: Em đặt rồi, ba ngày hai đêm. — 예약했어요, 2박 3일이요.\n답: đêm"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Chị gái chị Hoa đã có gia đình chưa? B: Chưa, cô ấy vẫn còn ____.",
+   "audio": "Chị gái chị Hoa đã có gia đình chưa?\nChưa, cô ấy vẫn còn độc thân.",
+   "voices": "fm",
+   "acc": [
+    "độc thân"
+   ],
+   "made": true,
+   "exp": "들은 대화\n여: Chị gái chị Hoa đã có gia đình chưa? — 호아 씨 언니는 결혼했어요?\n남: Chưa, cô ấy vẫn còn độc thân. — 아니요, 아직 미혼이에요.\n답: độc thân"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Vợ anh ấy làm gì? B: ____ trường tiểu học Hoa Sen.",
+   "audio": "Vợ anh ấy làm gì?\nGiáo viên trường tiểu học Hoa Sen.",
+   "voices": "mf",
+   "acc": [
+    "Giáo viên"
+   ],
+   "made": true,
+   "exp": "들은 대화\n남: Vợ anh ấy làm gì? — 그의 아내는 무슨 일을 해요?\n여: Giáo viên trường tiểu học Hoa Sen. — 호아센 초등학교 선생님이에요.\n답: Giáo viên"
+  },
+  {
+   "sec": "B 읽기 · 1 빈칸",
+   "k": "choice",
+   "prompt": "Chị còn học ở đây ____ nữa?",
+   "opts": [
+    "hơn",
+    "xong",
+    "chứ",
+    "bao lâu",
+    "cùng"
+   ],
+   "ans": 3,
+   "exp": "Chị còn học ở đây bao lâu nữa?\n여기서 얼마나 더 공부해요?"
+  },
+  {
+   "sec": "B 읽기 · 1 빈칸",
+   "k": "choice",
+   "prompt": "Mẹ tôi nấu cơm ____ rồi.",
+   "opts": [
+    "hơn",
+    "xong",
+    "chứ",
+    "bao lâu",
+    "cùng"
+   ],
+   "ans": 1,
+   "exp": "Mẹ tôi nấu cơm xong rồi.\n어머니는 밥을 다 하셨어요."
+  },
+  {
+   "sec": "B 읽기 · 1 빈칸",
+   "k": "choice",
+   "prompt": "Hai chị em tôi ____ đi học.",
+   "opts": [
+    "hơn",
+    "xong",
+    "chứ",
+    "bao lâu",
+    "cùng"
+   ],
+   "ans": 4,
+   "exp": "Hai chị em tôi cùng đi học.\n우리 자매는 함께 학교에 가요."
+  },
+  {
+   "sec": "B 읽기 · 1 빈칸",
+   "k": "choice",
+   "prompt": "A: Chị có đi xem phim với bạn không? B: Có ____.",
+   "opts": [
+    "hơn",
+    "xong",
+    "chứ",
+    "bao lâu",
+    "cùng"
+   ],
+   "ans": 2,
+   "exp": "A: Chị có đi xem phim với bạn không? B: Có chứ.\n친구와 영화 보러 가요? – 물론이죠."
+  },
+  {
+   "sec": "B 읽기 · 1 빈칸",
+   "k": "choice",
+   "prompt": "Anh Hùng ____ tôi 3 tuổi.",
+   "opts": [
+    "hơn",
+    "xong",
+    "chứ",
+    "bao lâu",
+    "cùng"
+   ],
+   "ans": 0,
+   "exp": "Anh Hùng hơn tôi 3 tuổi.\n훙 씨는 저보다 세 살 많아요."
+  },
+  {
+   "sec": "B 읽기 · 2 읽고 고르기",
+   "k": "choice",
+   "text": "Thứ hai tuần sau chị Kate và chị Loan đi Nha Trang ba ngày. Họ đã đặt vé máy bay rồi.",
+   "prompt": "Họ đi du lịch mấy ngày?",
+   "opts": [
+    "ba ngày",
+    "hai ngày",
+    "một tuần"
+   ],
+   "ans": 0,
+   "exp": "물음: Họ đi du lịch mấy ngày? — 그들은 며칠 동안 여행을 가요?\n글: 다음 주 월요일에 케이트 씨와 로안 씨는 나트랑에 사흘 가요. 비행기 표는 벌써 예약했어요.\n답: ba ngày"
+  },
+  {
+   "sec": "B 읽기 · 2 읽고 고르기",
+   "k": "choice",
+   "text": "Andy nhỏ tuổi nhất lớp. Mẹ Andy là người Việt nên em ấy học tiếng Việt để nói với mẹ.",
+   "prompt": "Andy học tiếng Việt để làm gì?",
+   "opts": [
+    "để đi du lịch",
+    "để nói với mẹ",
+    "để làm phiên dịch"
+   ],
+   "ans": 1,
+   "exp": "물음: Andy học tiếng Việt để làm gì? — 앤디는 무엇을 하려고 베트남어를 배워요?\n글: 앤디는 반에서 가장 어려요. 앤디의 어머니는 베트남 사람이라서 어머니와 이야기하려고 베트남어를 배워요.\n답: để nói với mẹ"
+  },
+  {
+   "sec": "B 읽기 · 2 읽고 고르기",
+   "k": "choice",
+   "text": "Thứ hai tuần sau là sinh nhật vợ tôi. Tôi định mua hoa và sách tặng vợ.",
+   "prompt": "Tôi định tặng gì cho vợ?",
+   "opts": [
+    "cà phê",
+    "vé máy bay",
+    "hoa và sách"
+   ],
+   "ans": 2,
+   "exp": "물음: Tôi định tặng gì cho vợ? — 나는 아내에게 무엇을 선물할 생각이에요?\n글: 다음 주 월요일은 아내 생일이에요. 아내에게 꽃과 책을 사 줄 생각이에요.\n답: hoa và sách"
+  },
+  {
+   "sec": "B 읽기 · 2 읽고 고르기",
+   "k": "choice",
+   "text": "Gia đình chị Mai có năm người. Chị ấy là con cả. Em trai út của chị ấy mười tám tuổi.",
+   "prompt": "Em trai út của chị Mai bao nhiêu tuổi?",
+   "opts": [
+    "mười tám tuổi",
+    "hai mươi tám tuổi",
+    "mười sáu tuổi"
+   ],
+   "ans": 0,
+   "exp": "물음: Em trai út của chị Mai bao nhiêu tuổi? — 마이 씨의 막내 남동생은 몇 살이에요?\n글: 마이 씨 가족은 다섯 명이에요. 마이 씨는 맏이예요. 막내 남동생은 열여덟 살이에요.\n답: mười tám tuổi"
+  },
+  {
+   "sec": "B 읽기 · 2 읽고 고르기",
+   "k": "choice",
+   "text": "Sinh nhật bà ngoại tôi là ngày 15 tháng 8. Năm nay cả gia đình cùng về quê chúc mừng bà.",
+   "prompt": "Sinh nhật bà ngoại là ngày nào?",
+   "opts": [
+    "ngày 15 tháng 8",
+    "ngày 8 tháng 5",
+    "ngày 18 tháng 5"
+   ],
+   "ans": 0,
+   "exp": "물음: Sinh nhật bà ngoại là ngày nào? — 외할머니 생신은 언제예요?\n글: 외할머니 생신은 8월 15일이에요. 올해는 온 가족이 함께 고향에 가서 할머니를 축하해요.\n답: ngày 15 tháng 8"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Thứ sáu này chị Lan có hẹn với đồng nghiệp ở quán cà phê gần công viên. Hôm nay đã là thứ năm rồi.",
+   "prompt": "Chị Lan có hẹn ở nhà hàng.",
+   "ans": false,
+   "exp": "Chị Lan có hẹn ở nhà hàng. — 란 씨는 식당에서 약속이 있어요.\n글: 이번 금요일에 란 씨는 공원 근처 카페에서 동료와 약속이 있어요. 오늘은 벌써 목요일이에요.\n→ 틀리다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Thứ sáu này chị Lan có hẹn với đồng nghiệp ở quán cà phê gần công viên. Hôm nay đã là thứ năm rồi.",
+   "prompt": "Ngày mai chị Lan có hẹn.",
+   "ans": true,
+   "exp": "Ngày mai chị Lan có hẹn. — 내일 란 씨는 약속이 있어요.\n글: 이번 금요일에 란 씨는 공원 근처 카페에서 동료와 약속이 있어요. 오늘은 벌써 목요일이에요.\n→ 맞다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Hôm qua chị Linh mới đi công tác Hà Nội về. Chị ấy ở đó một tuần và gặp nhiều khách hàng khó tính.",
+   "prompt": "Chị Linh ở Hà Nội một tuần.",
+   "ans": true,
+   "exp": "Chị Linh ở Hà Nội một tuần. — 링 씨는 하노이에 일주일 있었어요.\n글: 링 씨는 어제 하노이 출장에서 막 돌아왔어요. 거기서 일주일 있었고 까다로운 고객을 많이 만났어요.\n→ 맞다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Hôm qua chị Linh mới đi công tác Hà Nội về. Chị ấy ở đó một tuần và gặp nhiều khách hàng khó tính.",
+   "prompt": "Bây giờ chị Linh đang ở Hà Nội.",
+   "ans": false,
+   "exp": "Bây giờ chị Linh đang ở Hà Nội. — 지금 링 씨는 하노이에 있어요.\n글: 링 씨는 어제 하노이 출장에서 막 돌아왔어요. 거기서 일주일 있었고 까다로운 고객을 많이 만났어요.\n→ 틀리다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Lớp tiếng Việt của chúng tôi có mười hai học viên. Cuối khóa, cô giáo kiểm tra nói và viết. Mọi người đang ôn tập.",
+   "prompt": "Lớp có mười hai học viên.",
+   "ans": true,
+   "exp": "Lớp có mười hai học viên. — 반에 학생이 열두 명 있어요.\n글: 우리 베트남어 반에는 학생이 열두 명 있어요. 기말에 선생님이 말하기와 쓰기를 시험해요. 모두 복습하고 있어요.\n→ 맞다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Lớp tiếng Việt của chúng tôi có mười hai học viên. Cuối khóa, cô giáo kiểm tra nói và viết. Mọi người đang ôn tập.",
+   "prompt": "Cuối khóa chỉ kiểm tra viết.",
+   "ans": false,
+   "exp": "Cuối khóa chỉ kiểm tra viết. — 기말에는 쓰기만 시험해요.\n글: 우리 베트남어 반에는 학생이 열두 명 있어요. 기말에 선생님이 말하기와 쓰기를 시험해요. 모두 복습하고 있어요.\n→ 틀리다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Anh Hải sống một mình ở Hà Nội. Ba mẹ anh ấy sống ở quê. Mỗi tháng anh ấy về quê thăm ba mẹ.",
+   "prompt": "Mỗi tháng anh Hải đều về quê.",
+   "ans": true,
+   "exp": "Mỗi tháng anh Hải đều về quê. — 하이 씨는 달마다 고향에 가요.\n글: 하이 씨는 하노이에서 혼자 살아요. 부모님은 고향에 사세요. 하이 씨는 달마다 고향에 가서 부모님을 뵈어요.\n→ 맞다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Anh Hải sống một mình ở Hà Nội. Ba mẹ anh ấy sống ở quê. Mỗi tháng anh ấy về quê thăm ba mẹ.",
+   "prompt": "Anh Hải sống với ba mẹ.",
+   "ans": false,
+   "exp": "Anh Hải sống với ba mẹ. — 하이 씨는 부모님과 함께 살아요.\n글: 하이 씨는 하노이에서 혼자 살아요. 부모님은 고향에 사세요. 하이 씨는 달마다 고향에 가서 부모님을 뵈어요.\n→ 틀리다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Tuần sau chị Thu đi công tác ở Huế ba ngày. Chị ấy đã đặt vé máy bay và khách sạn rồi.",
+   "prompt": "Chị Thu đã đặt vé máy bay.",
+   "ans": true,
+   "exp": "Chị Thu đã đặt vé máy bay. — 투 씨는 비행기 표를 예약했어요.\n글: 다음 주에 투 씨는 후에로 사흘 동안 출장을 가요. 비행기 표와 호텔은 벌써 예약했어요.\n→ 맞다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Tuần sau chị Thu đi công tác ở Huế ba ngày. Chị ấy đã đặt vé máy bay và khách sạn rồi.",
+   "prompt": "Chị Thu đi công tác một tuần.",
+   "ans": false,
+   "exp": "Chị Thu đi công tác một tuần. — 투 씨는 일주일 동안 출장을 가요.\n글: 다음 주에 투 씨는 후에로 사흘 동안 출장을 가요. 비행기 표와 호텔은 벌써 예약했어요.\n→ 틀리다"
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Em gái anh học ngoại ngữ nào?",
+   "opts": [
+    "Chưa, tôi còn đói.",
+    "Thế à? Bao giờ họ chuyển nhà?",
+    "Được, tôi giữ xe giúp anh.",
+    "Gần hai tiếng rồi.",
+    "Chị đi công tác hả?",
+    "Ngày mười tám, thứ bảy tuần này.",
+    "Em ấy thường xem phim.",
+    "Không, tôi gặp một đồng nghiệp.",
+    "Tiếng Trung, tiếng Hàn.",
+    "Nhà tôi có năm người."
+   ],
+   "ans": 8,
+   "abc": true,
+   "exp": "Em gái anh học ngoại ngữ nào? — 여동생은 어떤 외국어를 공부해요?\n답: I. Tiếng Trung, tiếng Hàn. — 중국어, 한국어요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Chị đã đợi bao lâu rồi?",
+   "opts": [
+    "Chưa, tôi còn đói.",
+    "Thế à? Bao giờ họ chuyển nhà?",
+    "Được, tôi giữ xe giúp anh.",
+    "Gần hai tiếng rồi.",
+    "Chị đi công tác hả?",
+    "Ngày mười tám, thứ bảy tuần này.",
+    "Em ấy thường xem phim.",
+    "Không, tôi gặp một đồng nghiệp.",
+    "Tiếng Trung, tiếng Hàn.",
+    "Nhà tôi có năm người."
+   ],
+   "ans": 3,
+   "abc": true,
+   "exp": "Chị đã đợi bao lâu rồi? — 얼마나 기다렸어요?\n답: D. Gần hai tiếng rồi. — 거의 두 시간이요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Sinh nhật của Hoa là ngày nào?",
+   "opts": [
+    "Chưa, tôi còn đói.",
+    "Thế à? Bao giờ họ chuyển nhà?",
+    "Được, tôi giữ xe giúp anh.",
+    "Gần hai tiếng rồi.",
+    "Chị đi công tác hả?",
+    "Ngày mười tám, thứ bảy tuần này.",
+    "Em ấy thường xem phim.",
+    "Không, tôi gặp một đồng nghiệp.",
+    "Tiếng Trung, tiếng Hàn.",
+    "Nhà tôi có năm người."
+   ],
+   "ans": 5,
+   "abc": true,
+   "exp": "Sinh nhật của Hoa là ngày nào? — 호아 생일은 며칠이에요?\n답: F. Ngày mười tám, thứ bảy tuần này. — 18일, 이번 주 토요일이요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Chị ăn xong chưa?",
+   "opts": [
+    "Chưa, tôi còn đói.",
+    "Thế à? Bao giờ họ chuyển nhà?",
+    "Được, tôi giữ xe giúp anh.",
+    "Gần hai tiếng rồi.",
+    "Chị đi công tác hả?",
+    "Ngày mười tám, thứ bảy tuần này.",
+    "Em ấy thường xem phim.",
+    "Không, tôi gặp một đồng nghiệp.",
+    "Tiếng Trung, tiếng Hàn.",
+    "Nhà tôi có năm người."
+   ],
+   "ans": 0,
+   "abc": true,
+   "exp": "Chị ăn xong chưa? — 다 먹었어요?\n답: A. Chưa, tôi còn đói. — 아직요, 아직 배고파요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Còn Lan, nhà Lan có mấy người?",
+   "opts": [
+    "Chưa, tôi còn đói.",
+    "Thế à? Bao giờ họ chuyển nhà?",
+    "Được, tôi giữ xe giúp anh.",
+    "Gần hai tiếng rồi.",
+    "Chị đi công tác hả?",
+    "Ngày mười tám, thứ bảy tuần này.",
+    "Em ấy thường xem phim.",
+    "Không, tôi gặp một đồng nghiệp.",
+    "Tiếng Trung, tiếng Hàn.",
+    "Nhà tôi có năm người."
+   ],
+   "ans": 9,
+   "abc": true,
+   "exp": "Còn Lan, nhà Lan có mấy người? — 란은, 가족이 몇 명이에요?\n답: J. Nhà tôi có năm người. — 우리 가족은 다섯 명이에요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Tháng sau tôi sẽ đi Singapore.",
+   "opts": [
+    "Chưa, tôi còn đói.",
+    "Thế à? Bao giờ họ chuyển nhà?",
+    "Được, tôi giữ xe giúp anh.",
+    "Gần hai tiếng rồi.",
+    "Chị đi công tác hả?",
+    "Ngày mười tám, thứ bảy tuần này.",
+    "Em ấy thường xem phim.",
+    "Không, tôi gặp một đồng nghiệp.",
+    "Tiếng Trung, tiếng Hàn.",
+    "Nhà tôi có năm người."
+   ],
+   "ans": 4,
+   "abc": true,
+   "exp": "Tháng sau tôi sẽ đi Singapore. — 다음 달에 싱가포르에 가요.\n답: E. Chị đi công tác hả? — 출장 가요?"
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Anh trông xe giúp tôi được không?",
+   "opts": [
+    "Chưa, tôi còn đói.",
+    "Thế à? Bao giờ họ chuyển nhà?",
+    "Được, tôi giữ xe giúp anh.",
+    "Gần hai tiếng rồi.",
+    "Chị đi công tác hả?",
+    "Ngày mười tám, thứ bảy tuần này.",
+    "Em ấy thường xem phim.",
+    "Không, tôi gặp một đồng nghiệp.",
+    "Tiếng Trung, tiếng Hàn.",
+    "Nhà tôi có năm người."
+   ],
+   "ans": 2,
+   "abc": true,
+   "exp": "Anh trông xe giúp tôi được không? — 제 차(오토바이)를 좀 봐 줄 수 있어요?\n답: C. Được, tôi giữ xe giúp anh. — 네, 제가 봐 드릴게요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Vậy, chiều nay chị gặp sếp hả?",
+   "opts": [
+    "Chưa, tôi còn đói.",
+    "Thế à? Bao giờ họ chuyển nhà?",
+    "Được, tôi giữ xe giúp anh.",
+    "Gần hai tiếng rồi.",
+    "Chị đi công tác hả?",
+    "Ngày mười tám, thứ bảy tuần này.",
+    "Em ấy thường xem phim.",
+    "Không, tôi gặp một đồng nghiệp.",
+    "Tiếng Trung, tiếng Hàn.",
+    "Nhà tôi có năm người."
+   ],
+   "ans": 7,
+   "abc": true,
+   "exp": "Vậy, chiều nay chị gặp sếp hả? — 그럼 오늘 오후에 사장님을 만나요?\n답: H. Không, tôi gặp một đồng nghiệp. — 아니요, 동료를 만나요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Em ấy thường làm gì vào cuối tuần?",
+   "opts": [
+    "Chưa, tôi còn đói.",
+    "Thế à? Bao giờ họ chuyển nhà?",
+    "Được, tôi giữ xe giúp anh.",
+    "Gần hai tiếng rồi.",
+    "Chị đi công tác hả?",
+    "Ngày mười tám, thứ bảy tuần này.",
+    "Em ấy thường xem phim.",
+    "Không, tôi gặp một đồng nghiệp.",
+    "Tiếng Trung, tiếng Hàn.",
+    "Nhà tôi có năm người."
+   ],
+   "ans": 6,
+   "abc": true,
+   "exp": "Em ấy thường làm gì vào cuối tuần? — 그 아이는 주말에 보통 뭘 해요?\n답: G. Em ấy thường xem phim. — 보통 영화를 봐요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Vợ chồng chú Hải sắp chuyển nhà.",
+   "opts": [
+    "Chưa, tôi còn đói.",
+    "Thế à? Bao giờ họ chuyển nhà?",
+    "Được, tôi giữ xe giúp anh.",
+    "Gần hai tiếng rồi.",
+    "Chị đi công tác hả?",
+    "Ngày mười tám, thứ bảy tuần này.",
+    "Em ấy thường xem phim.",
+    "Không, tôi gặp một đồng nghiệp.",
+    "Tiếng Trung, tiếng Hàn.",
+    "Nhà tôi có năm người."
+   ],
+   "ans": 1,
+   "abc": true,
+   "exp": "Vợ chồng chú Hải sắp chuyển nhà. — 하이 아저씨 부부가 곧 이사해요.\n답: B. Thế à? Bao giờ họ chuyển nhà? — 그래요? 언제 이사해요?"
+  },
+  {
+   "sec": "C 쓰기 · 1 낱말 배열",
+   "k": "puzzle",
+   "vi": "Anh ấy mới làm kế toán ở ngân hàng này.",
+   "tiles": [
+    "ngân hàng",
+    "Anh ấy",
+    "này",
+    "mới làm",
+    "kế toán ở"
+   ],
+   "exp": "Anh ấy mới làm kế toán ở ngân hàng này.\n그는 이 은행에서 회계 일을 시작한 지 얼마 안 됐어요."
+  },
+  {
+   "sec": "C 쓰기 · 1 낱말 배열",
+   "k": "puzzle",
+   "vi": "Chúng ta ôn từ mới đi!",
+   "tiles": [
+    "từ mới",
+    "Chúng ta",
+    "đi",
+    "ôn"
+   ],
+   "exp": "Chúng ta ôn từ mới đi!\n우리 새 낱말 복습해요!"
+  },
+  {
+   "sec": "C 쓰기 · 1 낱말 배열",
+   "k": "puzzle",
+   "vi": "Các bạn đừng quên bài tập!",
+   "tiles": [
+    "quên",
+    "Các bạn",
+    "bài tập",
+    "đừng"
+   ],
+   "exp": "Các bạn đừng quên bài tập!\n여러분 숙제를 잊지 마세요!"
+  },
+  {
+   "sec": "C 쓰기 · 1 낱말 배열",
+   "k": "puzzle",
+   "vi": "Nhà bạn ấy khá đông người.",
+   "tiles": [
+    "đông",
+    "Nhà",
+    "người",
+    "bạn ấy",
+    "khá"
+   ],
+   "exp": "Nhà bạn ấy khá đông người.\n그 친구 집은 식구가 꽤 많아요."
+  },
+  {
+   "sec": "C 쓰기 · 1 낱말 배열",
+   "k": "puzzle",
+   "vi": "Tôi và chị Lan cao bằng nhau.",
+   "tiles": [
+    "bằng",
+    "Tôi và",
+    "nhau",
+    "chị Lan",
+    "cao"
+   ],
+   "exp": "Tôi và chị Lan cao bằng nhau.\n저와 란 언니는 키가 같아요."
+  },
+  {
+   "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
+   "k": "type",
+   "prompt": "Cô ấy được không đọc chữ Hán.",
+   "acc": [
+    "Cô ấy không đọc được chữ Hán.",
+    "Cô ấy đọc chữ Hán không được."
+   ],
+   "fix": "Cô ấy không đọc được chữ Hán.",
+   "ko": "그녀는 한자를 읽을 수 없어요. (không 은 동사 앞, được 은 동사 뒤)",
+   "dung": true,
+   "exp": "Cô ấy được không đọc chữ Hán.\n답: Cô ấy không đọc được chữ Hán.\nCô ấy không đọc được chữ Hán. — 그녀는 한자를 읽을 수 없어요. (không 은 동사 앞, được 은 동사 뒤)"
+  },
+  {
+   "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
+   "k": "type",
+   "prompt": "Chị xong nấu cơm chưa?",
+   "acc": [
+    "Chị nấu cơm xong chưa?",
+    "Chị nấu xong cơm chưa?"
+   ],
+   "fix": "Chị nấu cơm xong chưa?",
+   "ko": "밥 다 했어요? (xong 은 동사 뒤)",
+   "dung": true,
+   "exp": "Chị xong nấu cơm chưa?\n답: Chị nấu cơm xong chưa?\nChị nấu cơm xong chưa? — 밥 다 했어요? (xong 은 동사 뒤)"
+  },
+  {
+   "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
+   "k": "type",
+   "prompt": "Em tôi nghe và nói được ba thứ tiếng.",
+   "acc": [
+    "Đúng",
+    "Đ",
+    "Em tôi nghe và nói được ba thứ tiếng."
+   ],
+   "fix": "Em tôi nghe và nói được ba thứ tiếng.",
+   "ko": "제 동생은 세 나라 말을 듣고 말할 수 있어요.",
+   "dung": true,
+   "exp": "Em tôi nghe và nói được ba thứ tiếng.\n답: Đúng\nEm tôi nghe và nói được ba thứ tiếng. — 제 동생은 세 나라 말을 듣고 말할 수 있어요."
+  },
+  {
+   "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
+   "k": "type",
+   "prompt": "Chị thứ hai nhỏ chị cả hơn hai tuổi.",
+   "acc": [
+    "Chị thứ hai nhỏ hơn chị cả hai tuổi."
+   ],
+   "fix": "Chị thứ hai nhỏ hơn chị cả hai tuổi.",
+   "ko": "둘째 누나는 큰누나보다 두 살 어려요. (nhỏ hơn + 사람 + 나이)",
+   "dung": true,
+   "exp": "Chị thứ hai nhỏ chị cả hơn hai tuổi.\n답: Chị thứ hai nhỏ hơn chị cả hai tuổi.\nChị thứ hai nhỏ hơn chị cả hai tuổi. — 둘째 누나는 큰누나보다 두 살 어려요. (nhỏ hơn + 사람 + 나이)"
+  },
+  {
+   "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
+   "k": "type",
+   "prompt": "Năm ngoái chị gái tôi làm ở Đà Nẵng.",
+   "acc": [
+    "Đúng",
+    "Đ",
+    "Năm ngoái chị gái tôi làm ở Đà Nẵng."
+   ],
+   "fix": "Năm ngoái chị gái tôi làm ở Đà Nẵng.",
+   "ko": "작년에 제 언니는 다낭에서 일했어요.",
+   "dung": true,
+   "exp": "Năm ngoái chị gái tôi làm ở Đà Nẵng.\n답: Đúng\nNăm ngoái chị gái tôi làm ở Đà Nẵng. — 작년에 제 언니는 다낭에서 일했어요."
+  },
+  {
+   "sec": "C 쓰기 · 3 그림 보고 5문장",
+   "k": "free",
+   "img": "mock3-2-w3.webp",
+   "prompt": "그림을 보고 문장 5개를 쓰세요.",
+   "model": [
+    "Hôm nay là sinh nhật của Lan.",
+    "Chị Hoa đang tặng hoa cho Lan.",
+    "Anh Nam và chị Thu đang chúc mừng sinh nhật Lan.",
+    "Có bốn người.",
+    "Họ rất vui."
+   ],
+   "model_ko": [
+    "오늘은 란의 생일이에요.",
+    "호아 씨가 란에게 꽃을 주고 있어요.",
+    "남 씨와 투 씨가 란의 생일을 축하하고 있어요.",
+    "네 사람이 있어요.",
+    "그들은 아주 즐거워요."
+   ],
+   "n": 5,
+   "pts": 10,
+   "gram": {
+    "say": [
+     "hôm nay là sinh nhật lan",
+     "hôm nay là sinh nhật của lan",
+     "có bốn người",
+     "họ rất vui",
+     "mọi người rất vui",
+     "lan rất vui",
+     "có một cái bánh sinh nhật",
+     "đây là bữa tiệc sinh nhật",
+     "chị hoa đang tặng hoa cho lan",
+     "anh nam và chị thu đang chúc mừng sinh nhật lan"
+    ],
+    "facts": [
+     [
+      [
+       "chị hoa",
+       "chị ấy"
+      ],
+      [
+       "đang tặng hoa cho lan",
+       "tặng hoa cho lan",
+       "đang tặng hoa",
+       "đang chúc mừng sinh nhật lan",
+       "rất vui"
+      ],
+      0
+     ],
+     [
+      [
+       "lan",
+       "em ấy",
+       "cô ấy"
+      ],
+      [
+       "rất vui",
+       "đang cười",
+       "đang đứng",
+       "có nhiều hoa",
+       "đang nhận hoa"
+      ],
+      0
+     ],
+     [
+      [
+       "anh nam",
+       "chị thu",
+       "anh ấy"
+      ],
+      [
+       "đang chúc mừng sinh nhật lan",
+       "đang chúc mừng lan",
+       "rất vui",
+       "đang đứng"
+      ],
+      0
+     ],
+     [
+      [
+       "anh nam và chị thu",
+       "họ",
+       "mọi người",
+       "bốn người"
+      ],
+      [
+       "đang chúc mừng sinh nhật lan",
+       "đang chúc mừng lan",
+       "rất vui",
+       "đang đứng"
+      ],
+      1
+     ]
+    ],
+    "pre": [
+     "hôm nay",
+     "bây giờ"
+    ],
+    "post": [
+     "hôm nay",
+     "bây giờ"
+    ]
+   },
+   "exp": "Hôm nay là sinh nhật của Lan. — 오늘은 란의 생일이에요.\nChị Hoa đang tặng hoa cho Lan. — 호아 씨가 란에게 꽃을 주고 있어요.\nAnh Nam và chị Thu đang chúc mừng sinh nhật Lan. — 남 씨와 투 씨가 란의 생일을 축하하고 있어요.\nCó bốn người. — 네 사람이 있어요.\nHọ rất vui. — 그들은 아주 즐거워요."
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "bao lâu",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "thứ năm",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "bố mẹ",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "một chút",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "tuần sau",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "chị gái",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "sinh nhật",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "khách hàng",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "thứ mấy",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 1 낱말 읽기",
+   "k": "say",
+   "vi": "đi công tác",
+   "pts": 1
+  },
+  {
+   "sec": "D 말하기 · 2 문장 읽기",
+   "k": "say",
+   "vi": "Em tôi nói được hai thứ tiếng.",
+   "pts": 2
+  },
+  {
+   "sec": "D 말하기 · 2 문장 읽기",
+   "k": "say",
+   "vi": "Tôi có hẹn với bác sĩ rồi.",
+   "pts": 2
+  },
+  {
+   "sec": "D 말하기 · 2 문장 읽기",
+   "k": "say",
+   "vi": "Thứ bảy tuần sau đấy!",
+   "pts": 2
+  },
+  {
+   "sec": "D 말하기 · 2 문장 읽기",
+   "k": "say",
+   "vi": "Em gái út chị năm nay mấy tuổi?",
+   "pts": 2
+  },
+  {
+   "sec": "D 말하기 · 2 문장 읽기",
+   "k": "say",
+   "vi": "Nghe tiếng Việt hơi khó.",
+   "pts": 2
+  }
+ ]
+}

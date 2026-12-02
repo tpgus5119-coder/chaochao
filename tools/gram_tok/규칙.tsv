@@ -1,0 +1,286 @@
+# 문법 문형 → 문장에서 알아보는 규칙 (2026-10-06, 대표님 "메인 교재에 녹아 있는 문법도 모두 앱에 · 주간 시험 범위 · 문장 테스트를 문법 학습 순서에 맞게")
+# 칸: 문형 번호(과.번) | 규칙(;로 여럿). 규칙 토막: 낱말(소문자) · 여러 낱말은 +로 잇기 · _ = 사이 아무 말 · (a|b) 고르기 · ? ! = 문장 끝 부호 · ^ = 문장 처음 · $ = 문장 끝 · re: = 정규식 그대로
+# '-' 는 글자·소리처럼 문장으로 못 알아보는 문형(늘 아는 것으로 본다)
+1.0	-
+1.1	-
+1.2	-
+1.3	-
+2.0	(xin+chào|chào|cảm+ơn|cám+ơn|xin+lỗi|tạm+biệt|hẹn+gặp+lại)
+3.0	(anh|chị|em|ông|bà|cô|chú|cháu|thầy|bác)
+3.1	(tôi|em|cháu|mình|tớ)
+3.2	(anh|chị|ông|bà|cô|em|thầy|chú|bác) ấy
+3.3	các
+3.4	chúng+tôi
+3.5	chúng+ta
+4.0	là
+4.1	không+phải+là
+4.2	re:(?<![A-Za-zÀ-ỹĐđ])không(?![A-Za-zÀ-ỹĐđ])(?!\s*(phải\s+là|\?|$|[.!]))
+4.3	của
+4.4	cũng
+4.5	tên _ gì ?;tên gì ?
+4.6	re:(?<!trước )(?<!gần )(?<!dạo )(?<!lâu )(?<![A-Za-zÀ-ỹĐđ])đây(?![A-Za-zÀ-ỹĐđ])
+4.7	^ (đó|đấy|kia) là;(đó|đấy|kia) là
+4.8	re:(?<![A-Za-zÀ-ỹĐđ])có(?![A-Za-zÀ-ỹĐđ])(?![^.?!]*không\s*\?)
+5.0	có _ không ?
+5.1	có+phải _ không ?;, có+phải+không ?
+5.2	phải+không ?;phải+không (anh|chị|em|ông|bà|cô|bạn|cậu|thầy|ạ) ?
+5.3	re:(?<!thế )(?<!như thế )(?<![A-Za-zÀ-ỹĐđ])(gì|nào)(?![A-Za-zÀ-ỹĐđ])(?!\s+(cũng|đó|cả))
+5.4	thế+nào ?
+5.5	ai
+5.6	người+nước+nào
+5.7	có _ không ?;phải+không ?
+6.0	ạ
+6.1	à ?
+6.2	vậy ?
+6.3	(hả|há|hở) ?;(hả|há|hở) (anh|chị|em|ông|bà|cô|bạn|cậu|thầy|ạ) ?
+6.4	nhỉ ?
+7.0	(mười|mươi|trăm)
+7.1	re:(?<![A-Za-zÀ-ỹĐđ])mươi\s+(mốt|tư|lăm)(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])mười\s+lăm(?![A-Za-zÀ-ỹĐđ])
+7.2	re:(\d|(?<![A-Za-zÀ-ỹĐđ])(nghìn|ngàn|triệu|trăm)(?![A-Za-zÀ-ỹĐđ]))[\d.,]*\s*(nghìn|ngàn|triệu)?\s*(?<![A-Za-zÀ-ỹĐđ])đồng(?![A-Za-zÀ-ỹĐđ])(?!\s+(nghiệp|hồ|ý|bào|phục|thời))
+8.0	(bao+nhiêu|mấy) _ ?
+8.1	bao+nhiêu+tiền
+8.2	(bao+nhiêu|mấy)+tuổi
+8.3	(gia+đình|kết+hôn|lập+gia+đình|người+con|đứa+con) _ (chưa|mấy)
+9.0	re:(?<![A-Za-zÀ-ỹĐđ])(\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|mấy|vài|nửa|những|các|mỗi|mọi|từng)\s+(cái|cuốn|quyển|chiếc|bức|tờ|ly|cốc|bát|tô|đĩa|chai|trái|quả|căn|ngôi|bộ|đôi|tấm|cây|chùm|ổ|lon|kí|ký|lít|mét|cân)(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])(\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|mấy|vài|nửa|những|mỗi|mọi|từng)\s+con(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])(cái|con|cuốn|quyển|chiếc|bức|tờ|căn|ngôi)(?![A-Za-zÀ-ỹĐđ])\s+(?!thứ|út|cả|một|trai|gái)[A-Za-zÀ-ỹĐđ]+(\s+[A-Za-zÀ-ỹĐđ]+)?\s+(này|kia|đó|ấy)(?![A-Za-zÀ-ỹĐđ])
+9.1	các
+9.2	những
+9.3	mấy
+9.4	re:(?<![A-Za-zÀ-ỹĐđ])(khoảng|chừng|độ|vài)(?![A-Za-zÀ-ỹĐđ])\s+(\d|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|người|ngày|tháng|năm|phút|giờ|tiếng|cây|lần);re:(?<![A-Za-zÀ-ỹĐđ])(hơn|gần)\s+(\d|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|trăm|nghìn|ngàn|triệu)(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])(trên|dưới)\s+(\d|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|trăm|nghìn|ngàn|triệu)(?![A-Za-zÀ-ỹĐđ])
+9.5	một (ít|chút|số)
+10.0	đang
+10.1	đã
+10.2	sẽ
+10.3	(đã|đang|sẽ)
+10.4	sắp
+10.5	re:^(?![^.?!]*(?<![A-Za-zÀ-ỹĐđ])vừa(?![A-Za-zÀ-ỹĐđ])[^.?!]*(?<![A-Za-zÀ-ỹĐđ])vừa(?![A-Za-zÀ-ỹĐđ])).*?(?<![A-Za-zÀ-ỹĐđ])(vừa mới|vừa|mới)(?![A-Za-zÀ-ỹĐđ])\s+(rồi|xong|về|đến|đi|ăn|làm|học|gặp|mua|nói|gọi|khóc|biết|xem|uống|ngủ|dậy|được)(?![A-Za-zÀ-ỹĐđ])
+11.0	chưa ?;re:(?<![A-Za-zÀ-ỹĐđ])chưa(?![A-Za-zÀ-ỹĐđ])\s+(?!(ạ|anh|chị|em|ông|bà|cô|nhỉ|vậy|thế|hả|à|nhé|bạn|cậu|em nhỉ|anh nhỉ)\s*[.?!]?\s*$)(?!(rồi|xong)(?![A-Za-zÀ-ỹĐđ]))[A-Za-zÀ-ỹĐđ]
+11.2	xong
+11.3	bao+giờ+chưa
+11.5	lâu
+11.6	đã !
+12.0	rất
+12.1	lắm
+12.2	quá
+12.3	(rất|quá|lắm)
+12.4	re:(?<!xe )(?<![A-Za-zÀ-ỹĐđ])hơi(?![A-Za-zÀ-ỹĐđ])
+12.5	khá
+12.6	re:(?<!xe )(?<![A-Za-zÀ-ỹĐđ])hơi(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])khá(?![A-Za-zÀ-ỹĐđ])
+12.7	(cao|dài|rộng|sâu|nặng|xa) bao+nhiêu
+13.0	mấy+giờ;giờ (rưỡi|sáng|chiều|tối|trưa|đêm|kém)
+13.1	lúc _ giờ
+13.2	re:(?<![A-Za-zÀ-ỹĐđ])buổi\s+(sáng|trưa|chiều|tối)(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])ban\s+(đêm|ngày)(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])(sáng|trưa|chiều|tối)\s+(nay|qua|mai|hôm qua)(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])giờ\s+(sáng|trưa|chiều|tối|đêm)(?![A-Za-zÀ-ỹĐđ])
+13.3	re:(?<![A-Za-zÀ-ỹĐđ])(mấy|bao nhiêu|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|nửa)\s+tiếng(?![A-Za-zÀ-ỹĐđ])(?!\s+(việt|anh|hàn|nhật|pháp|trung|đức))
+13.4	bao+lâu
+13.5	bao+lâu+rồi;bao+lâu+nữa;đã _ bao+lâu
+14.0	(hôm+qua|hôm+nay|ngày+mai|ngày+kia|hôm+kia|tuần+trước|tuần+sau|tuần+này|năm+ngoái|năm+nay|năm+sau|tháng+trước|tháng+sau|tháng+này|tối+nay|sáng+nay|chiều+nay|bây+giờ|dạo+này);(sáng|trưa|chiều|tối|đêm)+(nay|qua|mai);(tuần|tháng|năm)+tới;cuối+tuần;tối+hôm+qua
+14.1	re:(?<!con )(?<!lần )(?<![A-Za-zÀ-ỹĐđ])(thứ\s+(hai|ba|tư|năm|sáu|bảy|mấy)|chủ\s+nhật)(?![A-Za-zÀ-ỹĐđ])
+14.2	re:(?<![A-Za-zÀ-ỹĐđ])(ngày|mồng|mùng)\s+\d+;re:(?<![A-Za-zÀ-ỹĐđ])(ngày|hôm nay là ngày)\s+mấy(?![A-Za-zÀ-ỹĐđ])
+14.3	tháng (một|hai|ba|tư|năm|sáu|bảy|tám|chín|mười|mấy|giêng|chạp|\d+)
+14.4	vào (thứ|ngày|tháng|năm|buổi|lúc|mùa|chủ+nhật|sáng|chiều|tối|cuối|dịp|tuần)
+14.5	mùa
+15.0	(bao+giờ|lúc+nào|khi+nào)
+15.1	bao (giờ|lâu|nhiêu|xa)
+15.2	re:(?<![A-Za-zÀ-ỹĐđ])(luôn luôn|thỉnh thoảng|ít khi|hiếm khi|không bao giờ)(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])(anh|chị|em|ông|bà|cô|thầy|chú|bác|nó|họ|tôi|mình|cậu|bạn)\s+(hay|thường)(?![A-Za-zÀ-ỹĐđ])\s+(?!là|không);re:(?<![A-Za-zÀ-ỹĐđ])(tôi|em|anh|chị|mình|cháu|chúng tôi|chúng ta|con|bạn|cô|ông|bà|họ|mẹ|bố|thầy|chú|bác|mọi người|các bạn|cậu|nó|gia đình|vợ|chồng|ai|người yêu|đồng nghiệp|sếp|ấy)\s+(luôn|thường xuyên)\s+(?!luôn)[A-Za-zÀ-ỹĐđ]
+15.3	re:(?<!bình )(?<!phòng )(?<!khác )(?<!lạ )(?<!phi )(?<![A-Za-zÀ-ỹĐđ])thường(?![A-Za-zÀ-ỹĐđ])(?!\s+(thì|xuyên)\s*$)
+15.4	(bao+giờ|lúc+nào|khi+nào) cũng
+15.5	không+mấy+khi
+16.0	màu
+16.1	(mặc|đội|đeo|thắt) _ (áo|quần|mũ|nón|kính|giày|dép|cà+vạt|đồng+hồ|váy|đầm)
+16.2	re:(?<![A-Za-zÀ-ỹĐđ])(tóc|mắt|mũi|da|dáng người|vóc người|khuôn mặt)(?![A-Za-zÀ-ỹĐđ])\s+(\S+\s+)?(dài|ngắn|to|nhỏ|cao|thấp|thẳng|xoăn|trắng|đen|vàng|đẹp|tròn|một mí|hai mí|2 mí)(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])(anh|chị|em|ông|bà|cô|thầy|chú|bác|nó|họ|tôi|mình|cậu|bạn)(\s+ấy)?\s+(rất\s+|hơi\s+|khá\s+)?(cao|thấp|béo|gầy|mập|ốm|đẹp trai|xinh|vui tính|hiền|dễ thương)(?![A-Za-zÀ-ỹĐđ])(?!\s+(huyết|điểm))
+16.3	(nhìn|trông|xem|thấy|ngắm)
+17.0	ở+đâu;đi+đâu;đâu ?
+17.1	đi+thế+nào;(rẽ|quẹo) (trái|phải);đi+thẳng
+17.2	ở (đây|kia|đó|đấy)
+17.3	(ra|vào|lên|xuống) (chợ|nhà|phòng|lớp|xe|núi|phố|ngoài|trong|tầng|thành+phố|hà+nội|sài+gòn|đà+lạt|sân|biển|đây|đó)
+17.4	re:(?<!nước )(?<!người )(?<!tuần )(?<!tháng )(?<!năm )(?<!ngày )(?<!hôm )(?<!lần )(?<!giờ )(?<!phút )(?<![A-Za-zÀ-ỹĐđ])(trên|dưới|trong|ngoài|trước|sau)(?![A-Za-zÀ-ỹĐđ])(?!\s+(khi|đây|đó|này|nữa|cùng|hết|không|đi|rồi))(?!\s*[.,?!])
+17.5	đi (học|làm|chơi|chợ|về|ngủ|dạo|bộ);(đến|tới) (nhà|trường|công+ty|lớp|văn+phòng|sân+bay);về (nhà|quê|nước|phòng);re:(?<![A-Za-zÀ-ỹĐđ])đi\s+(ăn|uống|mua|xem|gặp|thăm|khám|bơi|du lịch|công tác|dạo|câu cá|tập|chạy|nhậu|hát|dự|đón|lấy|rút|gửi|tắm|cắt|giao|mua sắm|ngắm|leo|thuê|đổi|chụp|nghe|tham quan|picnic|dã ngoại|siêu thị|nhà hàng|ngân hàng|bệnh viện|bưu điện)(?![A-Za-zÀ-ỹĐđ])
+18.0	từ _ đến;từ _ tới
+18.1	từ _ sang
+18.2	bằng
+18.3	(đến|tới) (\d|mấy|giờ|ngày|tháng|năm|cuối|hết|khi|tận|bây+giờ)
+18.4	tận
+18.5	re:(?<!tính )(?<!phong )(?<!một )(?<![A-Za-zÀ-ỹĐđ])cách(?![A-Za-zÀ-ỹĐđ])\s+(đây|\d|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|mấy|khoảng|bao|nhà|trường|công ty)
+18.6	re:(?<![A-Za-zÀ-ỹĐđ])trong\s+(khi|(\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|mấy|vài|nửa|những|các|mỗi|mọi|từng)\s+(ngày|tuần|tháng|năm|giờ|tiếng|phút|lúc)|lúc)(?![A-Za-zÀ-ỹĐđ])
+18.7	(trước|trong|sau)+khi;(sau|trước)+đó
+23.0	muốn
+19.0	biết
+19.1	re:(?<![A-Za-zÀ-ỹĐđ])(nói|viết|đọc|nghe|biết)(\s+[A-Za-zÀ-ỹĐđ]+){0,3}\s+(một chút|khá|giỏi|tốt|kém|không giỏi)(?![A-Za-zÀ-ỹĐđ])
+19.2	có+thể;re:(?<=[A-Za-zÀ-ỹĐđ] )(?<!vui )(?<!không )(?<!cũng )(?<![A-Za-zÀ-ỹĐđ])được(?![A-Za-zÀ-ỹĐđ])(?!\s+(khen|tặng|cho|mời|thưởng|nhận|điểm|giải|nghỉ|gặp|đi\s+chơi|ngủ\s+nướng));re:(?<![A-Za-zÀ-ỹĐđ])không\s+được\s*([.!?,]|$)
+19.3	được+không ?
+19.4	nào+cũng+được
+19.5	có+thể;re:(?<![A-Za-zÀ-ỹĐđ])biết\s+(nói|viết|đọc|bơi|lái|nấu|làm|chơi|hát|đi xe|sửa|dùng)(?![A-Za-zÀ-ỹĐđ])
+19.6	re:(?<![A-Za-zÀ-ỹĐđ])không\s+thể(?![A-Za-zÀ-ỹĐđ])(?!\s+không);re:(?<![A-Za-zÀ-ỹĐđ])không(?![A-Za-zÀ-ỹĐđ])(\s+[A-Za-zÀ-ỹĐđ]+){1,3}\s+được(?![A-Za-zÀ-ỹĐđ]);không+được
+20.0	re:(?<!không )(?<!có )(?<!dạ, )(?<!vâng, )(?<!đúng, )(?<![A-Za-zÀ-ỹĐđ])phải(?![A-Za-zÀ-ỹĐđ])(?!\s*(không|là|rồi|chi|chăng|[.,!?]|$))
+20.1	cần
+20.2	nên
+20.3	chứ+không (nên|cần)
+20.4	đáng
+21.0	re:(?<!sẽ )(?<!đang )(?<!đã )(?<!sắp )(?<!không )(?<!chưa )(?<!muốn )(?<!cùng )(?<=[A-Za-zÀ-ỹĐđ] )đi\s*!;re:(?<=[A-Za-zÀ-ỹĐđ] )đi\s+nhé(?![A-Za-zÀ-ỹĐđ]);re:(?<=[A-Za-zÀ-ỹĐđ] )(?<!sẽ )(?<!đang )(?<!đã )(?<!sắp )(?<!không )(?<!chưa )(?<!muốn )(?<!tôi )(?<!em )(?<!anh )(?<!chị )(?<!mình )đi\s*\.?\s*$
+21.1	hãy
+21.2	nào !
+21.3	nhé
+21.4	cứ
+22.0	đừng
+22.1	đừng;đi !
+22.2	re:(?<![A-Za-zÀ-ỹĐđ])(nhớ|đừng quên)\s+(gọi|gửi|mang|làm|đến|đi|uống|ăn|mua|học|viết|đóng|tắt|khóa|khoá|trả|đặt|chuẩn bị|ngủ|về|đem|nói|xem|giữ|ôn|tập)(?![A-Za-zÀ-ỹĐđ])
+22.3	kẻo
+22.4	làm+ơn
+22.5	làm+ơn+cho
+22.6	xin+phép
+23.1	(mong|hy+vọng|hi+vọng|ước);re:(?<![A-Za-zÀ-ỹĐđ])chúc(?![A-Za-zÀ-ỹĐđ])(?!\s+mừng)
+23.2	re:(?<!tân )(?<!quyết )(?<!nhất )(?<!ổn )(?<!xác )(?<!cố )(?<!chỉ )(?<!dự )(?<!khẳng )(?<!giả )(?<!thiết )(?<!quy )(?<!bình )(?<![A-Za-zÀ-ỹĐđ])định(?![A-Za-zÀ-ỹĐđ])
+23.3	thử
+23.4	dám
+23.5	(thói+quen|quen)
+23.6	(sở+thích|thích)
+24.0	re:(?<!gọi )(?<!mua )(?<!làm )(?<!nấu )(?<!gửi )(?<!dạy )(?<!viết )(?<!mang )(?<!lấy )(?<!đưa )(?<!bán )(?<!ơn )(?<!xin )(?<!để )(?<![A-Za-zÀ-ỹĐđ])cho\s+(anh|chị|em|ông|bà|cô|thầy|chú|bác|nó|họ|tôi|mình|cậu|bạn)\s+(\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|mấy|vài|nửa|những|các|mỗi|mọi|từng)(?![A-Za-zÀ-ỹĐđ])
+24.1	(nói|gửi|mua|tặng|viết|gọi|đưa|làm|dạy|kể|để+lại|chuyển) _ cho (tôi|em|anh|chị|mình|cháu|chúng+tôi|con|bạn|cô|ông|bà|họ|mẹ|bố|ai);(giải+thích|chỉ+đường|hướng+dẫn|trả|nấu|đặt|mang|đem|lấy|bán|mở|đọc|hát|chụp|gọi+điện|nhắn|cho+mượn|giới+thiệu|đổi|sửa|chuẩn+bị|dịch|kiểm+tra) _ cho (tôi|em|anh|chị|mình|cháu|chúng+tôi|chúng+ta|con|bạn|cô|ông|bà|họ|mẹ|bố|thầy|chú|bác|mọi+người|các+bạn|cậu|nó|gia+đình|vợ|chồng|ai|người+yêu|đồng+nghiệp|sếp)
+24.2	cho (đẹp|nhanh|sạch|kỹ|rõ|tốt|chắc|vui|khỏe|dễ|đúng|cẩn+thận)
+24.3	re:(?<!^tôi )(?<! tôi )(?<!^em )(?<! em )(?<!^anh )(?<! anh )(?<!^chị )(?<! chị )(?<!^cùng )(?<! cùng )(?<!^sẽ )(?<! sẽ )(?<!^mình )(?<! mình )(?<!^muốn )(?<! muốn )(?<=[A-Za-zÀ-ỹĐđ] )(giúp|hộ|giùm)(?![A-Za-zÀ-ỹĐđ])(?!\s+(chiếu|đỡ|việc|gia))
+24.4	để (tôi|em|anh|chị|mình|con|nó|họ|cháu|chúng+tôi|bạn)
+24.5	dành
+25.0	cùng
+25.1	cùng;re:(?<![A-Za-zÀ-ỹĐđ])(đi|ăn|uống|học|sống|chơi|nói chuyện|gặp|xem|làm việc|ở|đến|về|du lịch|tập|nhảy|hát|cười|cãi nhau|kết hôn|lấy nhau)(\s+[A-Za-zÀ-ỹĐđ]+){0,3}\s+với\s+(tôi|em|anh|chị|mình|cháu|chúng tôi|chúng ta|con|bạn|cô|ông|bà|họ|mẹ|bố|thầy|chú|bác|mọi người|các bạn|cậu|nó|gia đình|vợ|chồng|ai|người yêu|đồng nghiệp|sếp)(?![A-Za-zÀ-ỹĐđ])
+25.2	re:(?<![A-Za-zÀ-ỹĐđ])đối\s+với(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])(nói|giới thiệu|hỏi|kể|tốt|thân thiện|lịch sự|quen|hợp|hứa|xin lỗi|cười)\s+với(?![A-Za-zÀ-ỹĐđ])(?!\s+nhau)
+25.3	với $;với !
+25.4	nhau
+25.5	re:(?<!thứ )(?<!số )(?<![A-Za-zÀ-ỹĐđ])tự(?![A-Za-zÀ-ỹĐđ])(?!\s+(do|nhiên|tin|động|hào|điển|sát|tại|nguyện|tử|vệ|chủ|lập));re:(?<![A-Za-zÀ-ỹĐđ])lấy(?![A-Za-zÀ-ỹĐđ])(?=\s+(làm|nấu|viết|đi))
+26.0	theo
+26.1	^ theo
+26.2	re:(?<![A-Za-zÀ-ỹĐđ])(nói|hỏi|biết|kể|nghĩ|đọc|viết|tìm hiểu|nói chuyện|lo lắng|thảo luận|học|giới thiệu|thông tin|sách|phim|bài)\s+về(?![A-Za-zÀ-ỹĐđ])(?!\s*(nhà|nước|quê|thì|rồi|muộn|sớm|trễ|$|[.,!?]));re:^\s*về\s+(kỹ năng|vấn đề|chuyện|việc)(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])(câu hỏi|bài viết|câu chuyện|chuyện|ý kiến|kiến thức|hiểu biết|quan tâm|lo|suy nghĩ|bàn|trao đổi|hỏi thăm|tin tức|tin|bài báo|nghiên cứu|giải thích|cảm nghĩ|ấn tượng)\s+về(?![A-Za-zÀ-ỹĐđ])(?!\s*(nhà|nước|quê|thì|rồi|muộn|sớm|trễ|$|[.,!?]))
+27.3	^ còn;còn (anh|chị|em|ông|bà|cô|bạn|tôi|họ|cậu|mình|cháu|thầy);, còn (bố|mẹ|vợ|chồng|con|người|ở|cái|món|tiếng|em+gái|em+trai|anh+trai|chị+gái|bạn+tôi|chúng+tôi|buổi)
+27.4	re:^(?![^.?!]*(?<![A-Za-zÀ-ỹĐđ])(những|ngoài|chỉ)(?![A-Za-zÀ-ỹĐđ])).*?(?<=[A-Za-zÀ-ỹĐđ] )(?<!mà )(?<!không )(?<!thì )còn(?![A-Za-zÀ-ỹĐđ])(?!\s+(anh|chị|em|ông|bà|cô|thầy|chú|bác|nó|họ|tôi|mình|cậu|bạn)(?![A-Za-zÀ-ỹĐđ]))(?!\s+lại);re:(?<![A-Za-zÀ-ỹĐđ])không còn(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])chỉ còn(?![A-Za-zÀ-ỹĐđ])
+27.8	re:^(?![^.?!]*(?<![A-Za-zÀ-ỹĐđ])không (những|chỉ|phải)(?![A-Za-zÀ-ỹĐđ])).*?(?<=[A-Za-zÀ-ỹĐđ] )mà(?![A-Za-zÀ-ỹĐđ])(?!\s+(còn|là|thôi))
+27.6	re:^(?!.*(?<![A-Za-zÀ-ỹĐđ])(nếu|khi|hễ|cứ)(?![A-Za-zÀ-ỹĐđ]))(?!\s*thế thì).*?(?<![A-Za-zÀ-ỹĐđ])thì(?![A-Za-zÀ-ỹĐđ]).*?(,|(?<![A-Za-zÀ-ỹĐđ])còn(?![A-Za-zÀ-ỹĐđ])|(?<![A-Za-zÀ-ỹĐđ])nhưng(?![A-Za-zÀ-ỹĐđ])).*?(?<![A-Za-zÀ-ỹĐđ])thì(?![A-Za-zÀ-ỹĐđ])
+27.5	thế+còn
+27.7	thế+thì;(vậy|thế)+thì;^ (vậy|thế) ,
+27.2	re:(?<!tôi )(?<!anh )(?<!chị )(?<!em )(?<!nó )(?<!họ )(?<!mình )(?<!ông )(?<!bà )(?<!cô )(?<!cũng )(?<!thường )(?<!rất )(?<![A-Za-zÀ-ỹĐđ])hay(?![A-Za-zÀ-ỹĐđ])(?!\s+(lắm|quá|không));re:(?<![A-Za-zÀ-ỹĐđ])hoặc(?![A-Za-zÀ-ỹĐđ])
+28.0	đều
+28.1	re:(?<!trở )(?<!gặp )(?<!quay )(?<![A-Za-zÀ-ỹĐđ])lại(?![A-Za-zÀ-ỹĐđ])(?!\s+(đây|nhé))
+28.2	thêm
+28.3	hết
+28.4	vẫn
+28.5	ngay
+29.0	re:(?<![A-Za-zÀ-ỹĐđ])vì\s+sao(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])tại\s+sao(?![A-Za-zÀ-ỹĐđ]);re:(?<!không )(?<!bị )(?<!như )(?<!vì )(?<!tại )(?<![A-Za-zÀ-ỹĐđ])sao(?![A-Za-zÀ-ỹĐđ])(?!\s+(rồi|cũng|đâu))
+29.1	vì _ nên
+29.2	bởi _ nên;vì+vậy
+29.3	do _ nên
+29.4	re:(?<![A-Za-zÀ-ỹĐđ])để\s+làm\s+gì(?![A-Za-zÀ-ỹĐđ]);re:(?<=[A-Za-zÀ-ỹĐđ] )(?:(?<=việt nam )|(?<!nam ))(?<!lan )để(?![A-Za-zÀ-ỹĐđ])(?!\s+(tôi|em|anh|chị|mình|cuốn|cái|quyển|nó|dành))
+30.0	nhờ
+30.1	là nhờ
+30.2	sở+dĩ
+31.0	nếu
+31.1	khi _ thì;re:(?<![A-Za-zÀ-ỹĐđ])(?<!trước )(?<!trong )(?<!sau )(?<!ít )(?<!hiếm )(?<!có )(?<!đôi )(?<!một )khi(?![A-Za-zÀ-ỹĐđ])(?!\s+(nào|đó|ấy)(?![A-Za-zÀ-ỹĐđ]))\s+[A-Za-zÀ-ỹĐđ];re:(?<![A-Za-zÀ-ỹĐđ])lúc\s+(tôi|em|anh|chị|mình|cháu|chúng tôi|chúng ta|con|bạn|cô|ông|bà|họ|mẹ|bố|thầy|chú|bác|mọi người|các bạn|cậu|nó|gia đình|vợ|chồng|ai|người yêu|đồng nghiệp|sếp)\s+(?!ơi)[A-Za-zÀ-ỹĐđ]
+31.2	không+thì
+32.0	hễ
+32.1	re:(^|(?<=[A-Za-zÀ-ỹĐđ] ))(?<![A-Za-zÀ-ỹĐđ])cứ\s+[A-Za-zÀ-ỹĐđ]+(\s+[A-Za-zÀ-ỹĐđ]+)?\s+(là|thì)(?![A-Za-zÀ-ỹĐđ])
+32.2	(phải+chi|ước+gì)
+32.3	(lẽ+ra|đáng+ra|đáng+lẽ)
+33.0	re:(?<!xe )(?<![A-Za-zÀ-ỹĐđ])hơn(?![A-Za-zÀ-ỹĐđ])(?!\s+(\d|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|nửa|trăm|nữa));so+với
+33.1	thích _ hơn
+33.2	re:(?<!hình )(?<!dường )(?<!ví )(?<!hạn )(?<![A-Za-zÀ-ỹĐđ])như(?![A-Za-zÀ-ỹĐđ])(?!\s+(vậy|thế|nhau));re:(?<![A-Za-zÀ-ỹĐđ])(làm|nói|nghĩ|sống|viết|học|nấu)\s+như\s+(vậy|thế)(?![A-Za-zÀ-ỹĐđ])(?!\s+nào)
+47.0	càng _ càng;re:(?<!ngày )(?<![A-Za-zÀ-ỹĐđ])càng(?![A-Za-zÀ-ỹĐđ])(?!\s+(ngày|lúc)(?![A-Za-zÀ-ỹĐđ]))
+47.1	ngày+càng
+47.2	(béo|gầy|đẹp|xấu|trẻ|già|khỏe|tốt|lớn|nhỏ|cao|thấp|nhanh|chậm|nóng|lạnh|giỏi|xinh|mập|ốm) (ra|đi|lên|lại)
+47.3	(trở+thành|trở+nên)
+34.0	vừa _ vừa
+34.1	vừa _ vừa
+34.2	không _ cũng+không
+34.3	không+những _ mà+còn;không+chỉ _ mà+còn
+34.4	cả _ lẫn
+34.5	ngoài _ còn
+34.6	trừ
+35.0	re:(?<!chăm )(?<!địa )(?<!giấy )(?<!chỉ )(?<![A-Za-zÀ-ỹĐđ])chỉ(?![A-Za-zÀ-ỹĐđ])(?!\s+(đường|tiêu|số|thị))
+35.1	thôi
+35.2	có (một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|\d) _ thôi
+35.3	những (hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|trăm|\d)
+35.4	chỉ _ mới
+35.5	thì+mới;re:(?<![A-Za-zÀ-ỹĐđ])(\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|mười một|mười hai)\s+giờ(\s+(sáng|trưa|chiều|tối|đêm|rưỡi))?(\s+[A-Za-zÀ-ỹĐđ]+){0,3}\s+mới(?![A-Za-zÀ-ỹĐđ])\s+[A-Za-zÀ-ỹĐđ];re:(?<![A-Za-zÀ-ỹĐđ])(đến|tới)\s+(khi|lúc)[^.?!]*(?<![A-Za-zÀ-ỹĐđ])mới(?![A-Za-zÀ-ỹĐđ])
+36.0	re:^(?![^.?!]*(?<![A-Za-zÀ-ỹĐđ])lẫn(?![A-Za-zÀ-ỹĐđ])).*?(?<!tất )(?<!gì )(?<!ai )(?<!đâu )(?<!nào )(?<![A-Za-zÀ-ỹĐđ])cả(?![A-Za-zÀ-ỹĐđ])(?!\s*[.!?,]?\s*$)(?!\s+(hai|ba|bốn|năm|sáu));re:(?<![A-Za-zÀ-ỹĐđ])tất\s+cả(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])toàn\s+(bộ|thể)(?![A-Za-zÀ-ỹĐđ])
+36.1	tất+cả
+36.2	re:(?<!tất )(?<![A-Za-zÀ-ỹĐđ])cả\s+(nhà|lớp|ngày|tuần|tháng|năm|công ty|gia đình|thành phố|đêm|hai|ba|bốn|năm|\d|quyển|cuốn|bài)(?![A-Za-zÀ-ỹĐđ])
+36.3	(mỗi|mọi)
+36.4	re:(?<![A-Za-zÀ-ỹĐđ])mỗi\s+[A-Za-zÀ-ỹĐđ]+(\s+[A-Za-zÀ-ỹĐđ]+)?\s+một\s+[A-Za-zÀ-ỹĐđ]+
+37.0	(nào|gì|ai|đâu) cũng
+37.1	gì cũng
+37.2	re:(?<![A-Za-zÀ-ỹĐđ])nào(\s+[A-Za-zÀ-ỹĐđ]+){1,4}\s+(?<!anh )(?<!chị )(?<!em )(?<!ông )(?<!bà )(?<!cô )(?<!nó )ấy(?![A-Za-zÀ-ỹĐđ])
+37.3	re:(?<![A-Za-zÀ-ỹĐđ])đâu(\s+[A-Za-zÀ-ỹĐđ]+){1,4}\s+đấy(?![A-Za-zÀ-ỹĐđ])(?!\s*[?/]);re:(?<![A-Za-zÀ-ỹĐđ])bao nhiêu.*?(?<![A-Za-zÀ-ỹĐđ])bấy nhiêu(?![A-Za-zÀ-ỹĐđ])
+37.4	nào+đó
+37.5	cả _ cũng
+38.0	đấy $
+38.1	chứ $;chứ ?;chứ (anh|chị|em|ông|bà|cô|bạn|cậu|thầy|ạ) $
+38.2	chứ+không
+38.3	(đấy|chứ) $
+38.4	mà $
+38.5	(người|cái|việc|món|chỗ|nơi|quyển|cuốn|nhà|sách|phim|bài) _ mà
+38.6	re:(?<!ngồi )(?<!ở )(?<!đứng )(?<!lại )(?<!vào )(?<!nằm )(?<!chờ )(?<!đợi )(?<![A-Za-zÀ-ỹĐđ])đây\s*!
+39.0	re:(?<![A-Za-zÀ-ỹĐđ])không(\s+[A-Za-zÀ-ỹĐđ"]+){1,4}\s+(?<!ở )đâu\s*[.!]?\s*$;re:(?<![A-Za-zÀ-ỹĐđ])không phải đâu(?![A-Za-zÀ-ỹĐđ])
+39.1	có _ gì+đâu
+39.2	cái+gì+thế (này|kia)
+39.3	(thế+ạ|thế+à|ra+thế|ra+vậy|vậy+à|vậy+ạ)
+40.0	re:(?<![A-Za-zÀ-ỹĐđ])(?<!chuẩn )(?<!thiết )(?<!dự )(?<!trang )bị(?![A-Za-zÀ-ỹĐđ]);được (khen|tặng|cho|mời|thưởng|nhận|điểm|giải|nghỉ|ngủ|đi|xem|ăn|về|học|làm)
+40.1	re:(?<!tháng )(?<![A-Za-zÀ-ỹĐđ])(\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|mấy|vài|nửa|những|các|mỗi|mọi|từng)\s+(hôm|ngày|tuần|tháng|năm|bữa)\s+nay(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])(lâu|dạo)\s+nay(?![A-Za-zÀ-ỹĐđ])
+40.2	đỡ
+41.0	(mặc+dù|tuy|dù) _ nhưng;mặc+dù;re:(?<![A-Za-zÀ-ỹĐđ])tuy(?![A-Za-zÀ-ỹĐđ])(?!\s+nhiên)
+41.1	đã _ lại
+42.0	(hình+như|dường+như)
+42.1	hẳn+là
+42.2	thế+nào _ cũng
+42.3	chính
+42.4	lấy+làm
+43.0	đến+nỗi
+43.1	một+cách
+43.2	không+được _ lắm;không+được (khỏe|tốt|ngon|đẹp|vui|hay|rẻ|đúng|rõ|nhiều|cao|lớn)
+43.3	không _ nào _ như
+43.4	re:(?<![A-Za-zÀ-ỹĐđ])không(\s+[A-Za-zÀ-ỹĐđ]+){1,2}\s+bằng(?![A-Za-zÀ-ỹĐđ])(?!\s+(xe|tiếng|máy|tàu|taxi|tắc|cách|tay))
+44.0	không+thể+không
+44.1	không+tránh+khỏi
+44.2	không+thể _ nếu+không
+44.3	không+thể _ nếu+thiếu
+44.4	không+chê+vào+đâu+được
+44.5	re:(?<![A-Za-zÀ-ỹĐđ])(nổi|xuể)(?![A-Za-zÀ-ỹĐđ])(?!\s+tiếng)(?=\s*[.!?,]|\s*$|\s+(đâu|nữa|rồi|không))
+45.0	(chẳng|chả) _ là+gì
+45.1	không+nhằm _ mà+là+để
+45.2	không+phải+chỉ+vì _ mà+còn
+46.0	(a+lô|alô|ai+đấy|cho+tôi+gặp|gọi+điện|nghe+máy)
+46.1	mời _ vào;ngồi+đi;dùng+gì
+46.2	mời _ ăn;ăn+thêm;ngon+quá
+46.3	re:(^\s*|(?<![A-Za-zÀ-ỹĐđ])(cô|anh|chị|em|bác|chú|ông|bà)\s+)cho\s+(tôi|em|mình|anh|chị|cháu)\s+(\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|mấy|vài|nửa|những|các|mỗi|mọi|từng)(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])uống\s+gì(?![A-Za-zÀ-ỹĐđ])
+46.4	(tính+tiền|mang+về|dùng+ở+đây|đợi+một+lát|hay+mang+về)
+46.5	cà+phê (sữa|đen) (nóng|đá)
+46.6	(ít|nhiều|thêm|không) (đường|sữa|đá)
+# ── 2026-10-06 add2.py 로 넣은 문형(교재 대화에 녹아 있던 것) — 과 맨 끝 번호
+3.6	ơi
+6.5	^ (dạ|vâng|ừ|ừm|ờ)
+11.1	rồi
+11.4	lần
+17.6	(gần|xa|bên+phải|bên+trái|bên+cạnh|cạnh|giữa|đối+diện|bao+xa)
+27.0	và
+28.6	nữa
+33.3	nhất
+33.4	(giống|khác)
+39.4	(không+sao|được+rồi|tất+nhiên)
+42.5	(có+lẽ|chắc+là|chắc)
+# ── add3.py (사이드 1권 문법 상자에서)
+4.9	re:(?<![A-Za-zÀ-ỹĐđ])(cái|con|quyển|cuốn|chiếc|cây|ngôi|căn|bức|tờ|người|nhà|xe|bàn|ghế|bút|sách|áo|phòng|món|việc|chỗ|lớp|trường|nhà hàng|khách sạn|công ty|quán|thành phố|bài|phim|ngày|tuần|tháng|năm)(?![A-Za-zÀ-ỹĐđ])(\s+[A-Za-zÀ-ỹĐđ]+)?\s+(?<!anh )(?<!chị )(?<!em )(?<!ông )(?<!bà )(?<!cô )(?<!thầy )(này|kia|ấy)(?![A-Za-zÀ-ỹĐđ])
+16.4	là+người (tốt|xấu|hiền|vui+tính|thông+minh|chăm+chỉ|lười|tử+tế|thế+nào|như+thế+nào|rất|khá|hơi)
+16.5	trông
+17.7	(sống|làm+việc|học|dạy|ở|làm|ăn|gặp|mua|chơi|ngủ|nghỉ) (ở|tại) _;(sinh|lớn+lên|du+học|đỗ|đậu|gặp+nhau|mua+sắm|ăn+trưa|ăn+tối|ăn+sáng|xem+phim|đợi|chờ|tập|bơi|ngồi|đứng|nằm|thuê|bán|nấu) (ở|tại) _
+33.5	bằng (nhau|anh|chị|em|tôi|bạn|cô|ông|bà|nó|họ|cái|con|người|mình|cậu)
+10.6	sắp _ chưa ?
+27.1	nhưng
+9.6	re:(?<!một )(?<!số )(?<![A-Za-zÀ-ỹĐđ])nhiều(?![A-Za-zÀ-ỹĐđ]);re:(?<!một )(?<!số )(?<![A-Za-zÀ-ỹĐđ])ít(?![A-Za-zÀ-ỹĐđ])(?!\s+(khi|nhất)(?![A-Za-zÀ-ỹĐđ]))
+26.3	nghe+nói
+26.4	(nói|nghĩ|thấy|biết|hy+vọng|hi+vọng|tin|nhớ|bảo) (là|rằng);rằng
+24.6	re:(?<![A-Za-zÀ-ỹĐđ])(mời|nhờ|bảo|khuyên)\s+(tôi|em|anh|chị|mình|cháu|chúng tôi|chúng ta|con|bạn|cô|ông|bà|họ|mẹ|bố|thầy|chú|bác|mọi người|các bạn|cậu|nó)(?![A-Za-zÀ-ỹĐđ])(?!\s+(ấy\s+)?mà(?![A-Za-zÀ-ỹĐđ]))\s+[A-Za-zÀ-ỹĐđ]
+24.7	re:(?<!cầu )(?<![A-Za-zÀ-ỹĐđ])khiến(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])làm\s+(cho\s+)?([A-Za-zÀ-ỹĐđ]+\s+){1,3}?(vui|buồn|lo|lo lắng|ngạc nhiên|mệt|sợ|nhớ|thích|cười|khóc|giận|bực|bực mình|hạnh phúc|thất vọng|xấu hổ|cảm động|khó chịu|thoải mái|yên tâm|hiểu|đau|chán|thú vị|bất ngờ|quan tâm)(?![A-Za-zÀ-ỹĐđ])
+37.6	không _ (gì|ai|đâu) cả;không+ai;re:(?<![A-Za-zÀ-ỹĐđ])chẳng(?![A-Za-zÀ-ỹĐđ])(?!\s+(hạn|lẽ)(?![A-Za-zÀ-ỹĐđ]));re:(?<![A-Za-zÀ-ỹĐđ])không\s+(?!có gì\s*[.!]?\s*$)([A-Za-zÀ-ỹĐđ]+\s+){1,3}(gì|ai)(?![A-Za-zÀ-ỹĐđ])(?!\s+(không|chưa|à|vậy|thế|đấy|đó|nhỉ|hả|ạ)(?![A-Za-zÀ-ỹĐđ]))\s*[.!]?\s*$
+9.7	re:(?<!ngôi )(?<![A-Za-zÀ-ỹĐđ])thứ\s+nhất(?![A-Za-zÀ-ỹĐđ]);re:(?<![A-Za-zÀ-ỹĐđ])(con|lần|tầng|người|bài|năm|cái|quyển|chương|phần|trang|câu|giải|lớp|hàng|đứa|tuần|học kỳ|ngày thứ)\s+thứ\s+(hai|ba|tư|năm|sáu|bảy|tám|chín|mười|mấy|\d+)(?![A-Za-zÀ-ỹĐđ])
+12.8	re:(?<!sự )(?<![A-Za-zÀ-ỹĐđ])thật(?![A-Za-zÀ-ỹĐđ])(?!\s+ra(?![A-Za-zÀ-ỹĐđ]))
+38.7	kìa
+39.5	trời+ơi;re:^\s*(à|ồ|ôi|ủa|ơ|ối|ô|a)\s*[,!]
+27.9	(tuy+nhiên|chẳng+hạn|thật+ra|thực+ra);^ hơn+nữa;đặc+biệt+là;^ đặc+biệt ,
+22.7	xin (tự+giới+thiệu|giới+thiệu|mời|cảm+ơn|chúc|hỏi|cho+phép|gửi|trình+bày|báo|được|nhắc|thông+báo|đợi|chờ|lưu+ý|chia+buồn)
+23.7	re:(?<![A-Za-zÀ-ỹĐđ])(bắt đầu|tiếp tục|cố gắng)\s+(?!(lúc|từ|vào|rồi|nhé|nhá|nha|nào|à|mà|và|thì|khi|năm|ngày|tháng|tuần|hôm|sáng|chiều|tối|lên|đi\s*[.!?]?\s*$)(?![A-Za-zÀ-ỹĐđ]))[A-Za-zÀ-ỹĐđ];thôi (hút+thuốc|học|làm+việc|việc|uống+rượu)
+14.6	(hiện+nay|hiện+tại|trước+đây|hồi+nãy|lúc+nãy|ban+nãy|sau+này|ngày+xưa|hồi+trước|dạo+gần+đây);re:^\s*gần đây\s*,?\s+(tôi|em|anh|chị|mình|cháu|chúng tôi|chúng ta|con|bạn|cô|ông|bà|họ|mẹ|bố|thầy|chú|bác|mọi người|các bạn|cậu|nó)(?![A-Za-zÀ-ỹĐđ]);(lúc|khi|hồi)+đó
+33.6	re:(?<![A-Za-zÀ-ỹĐđ])(nhỏ|lớn|ít|nhiều)\s+(tuổi\s+)?hơn(?![A-Za-zÀ-ỹĐđ]).*?\btuổi\b;(bằng|cùng)+tuổi;re:(?<![A-Za-zÀ-ỹĐđ])hơn\s+[^.?!]*?\s(\d+|một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)\s+tuổi;(ít|nhiều)+tuổi+(hơn|nhất)
