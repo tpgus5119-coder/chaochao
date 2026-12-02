@@ -581,6 +581,14 @@ def main():
             # 것을 잡았다 — 폭우 기사에 아파트, 화재 기사에 아파트, 차량호출 기사에 조립 공장이
             # 깔렸다. 위에 놓아야 아래의 넓은 낱말('주택'·'전기차')보다 먼저 걸린다.
             SUBJECT = [
+              # 2026-12-03 새벽(예약 작업): 버크셔 고용 기사가 원문 제목의 '화학'에 걸려 화학 공장이, 무형유산·밀린 사업·
+              # 블록체인·텅스텐·억만장자 기사는 기본 배경이 될 판이었다. 글자를 부르는 장면(간판·화면)은 피했다.
+              (["엔지니어"], "engineers working at computer desks in a bright open office"),
+              (["므엉"], "a traditional wooden stilt house in a green mountain valley with morning mist"),
+              (["밀린 사업"], "a construction site with tall cranes beside a city river"),
+              (["블록체인"], "glowing network nodes connected by thin lines in dark blue space"),
+              (["텅스텐"], "an open-pit mine with excavators under a cloudy sky"),
+              (["팜녓브엉"], "a modern city skyline of tall towers at dusk"),
               # 2026-12-02 새벽(예약 작업): 호찌민 성장 기사가 'opportunity' 속 'port' 에 걸려 항구가, 카지노·노동허가·
               # 제조업 PMI·방산전시회가 기본 배경이 될 판이었다. 중국차 수입은 빈패스트 조립 라인과 겹쳐 따로 뒀다.
               (["두 자릿수 성장"], "shopping bags and wrapped gift boxes on a table under warm string lights"),
