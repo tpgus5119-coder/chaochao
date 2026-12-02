@@ -1,0 +1,1154 @@
+{
+ "note": "주간시험 6 모의고사 1 — 교재 2권 7·8과 범위(tools/mock6, 대표님 2026-12-02). 말하기는 뺌(쌤과 실제 대화). 실제 1·2차 시험지 꼴(둘은 틀이 같다 — 다른 곳은 읽기 4 방향·쓰기 시간·말하기 낱말 출처뿐, tools/mock3/common3.py 머리글), 듣기 3·4 는 실제 2회차 녹음처럼 1~5 문장·6~10 대화, 듣기 3 은 오답 보기도 들리게(a3_trap.py), 소리는 두 번. 클로드가 냄(2026-10-13).",
+ "title": "모의고사 1",
+ "time": 90,
+ "pts": {
+  "A": 30,
+  "B": 30,
+  "C": 20
+ },
+ "q": [
+  {
+   "sec": "A 듣기 · 1 그림 맞다/틀리다",
+   "k": "tf",
+   "img": "d47-hieu-thuoc.webp",
+   "audio": "Đây là một nhà thuốc.",
+   "ans": true,
+   "made": true,
+   "word": "nhà thuốc",
+   "exp": "들은 말: Đây là một nhà thuốc.\n이것은 약국이에요.\n그림: nhà thuốc(약국) → 맞다"
+  },
+  {
+   "sec": "A 듣기 · 1 그림 맞다/틀리다",
+   "k": "tf",
+   "img": "b-nga-tu.webp",
+   "audio": "Đây là một con hẻm.",
+   "ans": false,
+   "made": true,
+   "word": "ngã tư",
+   "exp": "들은 말: Đây là một con hẻm.\n이것은 골목이에요.\n그림: ngã tư(사거리) → 틀리다"
+  },
+  {
+   "sec": "A 듣기 · 1 그림 맞다/틀리다",
+   "k": "tf",
+   "img": "b-tuc-gian.webp",
+   "audio": "Anh ấy đang rất tức giận.",
+   "ans": true,
+   "made": true,
+   "word": "tức giận",
+   "exp": "들은 말: Anh ấy đang rất tức giận.\n그는 몹시 화가 나 있어요.\n그림: tức giận(화나다) → 맞다"
+  },
+  {
+   "sec": "A 듣기 · 1 그림 맞다/틀리다",
+   "k": "tf",
+   "img": "w-9d1b920d8a.webp",
+   "audio": "Cô ấy không chịu được tiếng ồn.",
+   "ans": true,
+   "made": true,
+   "word": "tiếng ồn",
+   "exp": "들은 말: Cô ấy không chịu được tiếng ồn.\n그녀는 소음을 견디지 못해요.\n그림: tiếng ồn(소음) → 맞다"
+  },
+  {
+   "sec": "A 듣기 · 1 그림 맞다/틀리다",
+   "k": "tf",
+   "img": "b-khat.webp",
+   "audio": "Đây là một cái áo khoác.",
+   "ans": false,
+   "made": true,
+   "word": "khát",
+   "exp": "들은 말: Đây là một cái áo khoác.\n이것은 겉옷이에요.\n그림: khát(목마르다) → 틀리다"
+  },
+  {
+   "sec": "A 듣기 · 2 맞는 그림",
+   "k": "pick",
+   "audio": "Anh ấy đang hỏi đường một người bảo vệ.",
+   "opts": [
+    "mock6-1-pc.webp",
+    "mock6-1-pa.webp",
+    "mock6-1-pe.webp",
+    "mock6-1-pb.webp",
+    "mock6-1-pd.webp"
+   ],
+   "ans": 1,
+   "made": true,
+   "words": [
+    "buồn",
+    "hỏi đường",
+    "việc nhà",
+    "qua cầu",
+    "mỏi chân"
+   ],
+   "exp": "들은 말: Anh ấy đang hỏi đường một người bảo vệ.\n그는 경비원에게 길을 묻고 있어요.\n답: B hỏi đường(길을 묻다)"
+  },
+  {
+   "sec": "A 듣기 · 2 맞는 그림",
+   "k": "pick",
+   "audio": "Anh ấy đang đi bộ qua cầu.",
+   "opts": [
+    "mock6-1-pc.webp",
+    "mock6-1-pa.webp",
+    "mock6-1-pe.webp",
+    "mock6-1-pb.webp",
+    "mock6-1-pd.webp"
+   ],
+   "ans": 3,
+   "made": true,
+   "words": [
+    "buồn",
+    "hỏi đường",
+    "việc nhà",
+    "qua cầu",
+    "mỏi chân"
+   ],
+   "exp": "들은 말: Anh ấy đang đi bộ qua cầu.\n그는 걸어서 다리를 건너고 있어요.\n답: D qua cầu(다리를 건너다)"
+  },
+  {
+   "sec": "A 듣기 · 2 맞는 그림",
+   "k": "pick",
+   "audio": "Anh ấy đang ngồi một mình, trông rất buồn.",
+   "opts": [
+    "mock6-1-pc.webp",
+    "mock6-1-pa.webp",
+    "mock6-1-pe.webp",
+    "mock6-1-pb.webp",
+    "mock6-1-pd.webp"
+   ],
+   "ans": 0,
+   "made": true,
+   "words": [
+    "buồn",
+    "hỏi đường",
+    "việc nhà",
+    "qua cầu",
+    "mỏi chân"
+   ],
+   "exp": "들은 말: Anh ấy đang ngồi một mình, trông rất buồn.\n그는 혼자 앉아 있는데, 아주 슬퍼 보여요.\n답: A buồn(슬픈)"
+  },
+  {
+   "sec": "A 듣기 · 2 맞는 그림",
+   "k": "pick",
+   "audio": "Anh ấy bị mỏi chân nên ngồi nghỉ trên ghế.",
+   "opts": [
+    "mock6-1-pc.webp",
+    "mock6-1-pa.webp",
+    "mock6-1-pe.webp",
+    "mock6-1-pb.webp",
+    "mock6-1-pd.webp"
+   ],
+   "ans": 4,
+   "made": true,
+   "words": [
+    "buồn",
+    "hỏi đường",
+    "việc nhà",
+    "qua cầu",
+    "mỏi chân"
+   ],
+   "exp": "들은 말: Anh ấy bị mỏi chân nên ngồi nghỉ trên ghế.\n그는 다리가 아파서 의자에 앉아 쉬고 있어요.\n답: E mỏi chân(다리가 아프다(피곤하다))"
+  },
+  {
+   "sec": "A 듣기 · 2 맞는 그림",
+   "k": "pick",
+   "audio": "Cuối tuần anh ấy ở nhà làm việc nhà.",
+   "opts": [
+    "mock6-1-pc.webp",
+    "mock6-1-pa.webp",
+    "mock6-1-pe.webp",
+    "mock6-1-pb.webp",
+    "mock6-1-pd.webp"
+   ],
+   "ans": 2,
+   "made": true,
+   "words": [
+    "buồn",
+    "hỏi đường",
+    "việc nhà",
+    "qua cầu",
+    "mỏi chân"
+   ],
+   "exp": "들은 말: Cuối tuần anh ấy ở nhà làm việc nhà.\n주말에 그는 집에서 집안일을 해요.\n답: C việc nhà(집안일)"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Đến ngã tư thì đi thế nào?",
+   "audio": "Đến ngã tư, anh đừng rẽ phải, cứ đi thẳng khoảng hai trăm mét là tới.",
+   "opts": [
+    "Rẽ trái",
+    "Đi thẳng",
+    "Rẽ phải"
+   ],
+   "ans": 1,
+   "made": true,
+   "exp": "들은 말: Đến ngã tư, anh đừng rẽ phải, cứ đi thẳng khoảng hai trăm mét là tới.\n사거리에서 우회전하지 말고, 그냥 200미터쯤 직진하면 도착해요.\n물음: Đến ngã tư thì đi thế nào? — 사거리에 가면 어떻게 가요?\n답: Đi thẳng"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Người nói nghĩ anh Nam đang làm gì?",
+   "audio": "Tôi gọi mấy lần mà anh Nam không nghe máy, hình như anh ấy đang họp.",
+   "opts": [
+    "Đang họp",
+    "Đang ngủ",
+    "Đang lái xe"
+   ],
+   "ans": 0,
+   "made": true,
+   "exp": "들은 말: Tôi gọi mấy lần mà anh Nam không nghe máy, hình như anh ấy đang họp.\n제가 몇 번 전화했는데 남 씨가 안 받아요, 회의 중인 것 같아요.\n물음: Người nói nghĩ anh Nam đang làm gì? — 말하는 사람은 남 씨가 무엇을 하고 있다고 생각해요?\n답: Đang họp"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Gần nhà người nói không có gì?",
+   "audio": "Ngoài tiệm sách, gần nhà tôi còn có một nhà thuốc và một quán phở.",
+   "opts": [
+    "Quán phở",
+    "Nhà thuốc",
+    "Rạp chiếu phim"
+   ],
+   "ans": 2,
+   "made": true,
+   "exp": "들은 말: Ngoài tiệm sách, gần nhà tôi còn có một nhà thuốc và một quán phở.\n저희 집 근처에는 서점 말고도 약국 하나와 쌀국수 집 하나가 있어요.\n물음: Gần nhà người nói không có gì? — 말하는 사람의 집 근처에 없는 것은 무엇이에요?\n답: Rạp chiếu phim"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Ai không thích xem phim hoạt hình?",
+   "audio": "Cả nhà tôi đều thích xem phim hoạt hình, trừ bố tôi.",
+   "opts": [
+    "Cả nhà",
+    "Mẹ",
+    "Bố"
+   ],
+   "ans": 2,
+   "made": true,
+   "exp": "들은 말: Cả nhà tôi đều thích xem phim hoạt hình, trừ bố tôi.\n저희 아버지만 빼고 우리 가족 모두 만화영화 보는 것을 좋아해요.\n물음: Ai không thích xem phim hoạt hình? — 누가 만화영화 보는 것을 안 좋아해요?\n답: Bố"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Hôm nay anh Hùng thế nào?",
+   "audio": "Hôm nay anh Hùng thấy không được khỏe lắm nên không đi làm thêm.",
+   "opts": [
+    "Đi làm thêm",
+    "Khỏe lắm",
+    "Không khỏe lắm"
+   ],
+   "ans": 2,
+   "made": true,
+   "exp": "들은 말: Hôm nay anh Hùng thấy không được khỏe lắm nên không đi làm thêm.\n오늘 훙 씨는 몸이 그다지 좋지 않아서 아르바이트를 가지 않아요.\n물음: Hôm nay anh Hùng thế nào? — 오늘 훙 씨는 어때요?\n답: Không khỏe lắm"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Đến ngã ba thì phải làm gì?",
+   "audio": "Xin lỗi, đến bưu điện đi thế nào, anh?\nChị đi thẳng, đến ngã ba thì rẽ phải.",
+   "voices": "fm",
+   "opts": [
+    "Rẽ phải",
+    "Đi thẳng",
+    "Rẽ trái"
+   ],
+   "ans": 0,
+   "made": true,
+   "exp": "들은 대화\n여: Xin lỗi, đến bưu điện đi thế nào, anh? — 실례지만 우체국에 어떻게 가요?\n남: Chị đi thẳng, đến ngã ba thì rẽ phải. — 직진하다가 삼거리에서 우회전하세요.\n물음: Đến ngã ba thì phải làm gì? — 삼거리에 가면 어떻게 해야 해요?\n답: Rẽ phải"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Nhà thuốc cách đây bao xa?",
+   "audio": "Nhà thuốc gần nhất cách đây bao xa, chị?\nKhoảng năm trăm mét thôi, anh đi bộ cũng được.",
+   "voices": "mf",
+   "opts": [
+    "Năm trăm mét",
+    "Một cây số",
+    "Năm cây số"
+   ],
+   "ans": 0,
+   "made": true,
+   "exp": "들은 대화\n남: Nhà thuốc gần nhất cách đây bao xa, chị? — 가장 가까운 약국은 여기서 얼마나 멀어요?\n여: Khoảng năm trăm mét thôi, anh đi bộ cũng được. — 500미터쯤밖에 안 돼요, 걸어가도 돼요.\n물음: Nhà thuốc cách đây bao xa? — 약국은 여기서 얼마나 멀어요?\n답: Năm trăm mét"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Anh ấy đã đến Huế mấy lần?",
+   "audio": "Anh đã đến Huế mấy lần rồi?\nHai lần rồi, nhưng lần nào tôi cũng bị lạc đường.",
+   "voices": "fm",
+   "opts": [
+    "Ba lần",
+    "Hai lần",
+    "Một lần"
+   ],
+   "ans": 1,
+   "made": true,
+   "exp": "들은 대화\n여: Anh đã đến Huế mấy lần rồi? — 후에에 몇 번 가 봤어요?\n남: Hai lần rồi, nhưng lần nào tôi cũng bị lạc đường. — 두 번이요, 그런데 갈 때마다 길을 잃었어요.\n물음: Anh ấy đã đến Huế mấy lần? — 그는 후에에 몇 번 가 봤어요?\n답: Hai lần"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Sau khi chuyển nhà chị ấy cảm thấy thế nào?",
+   "audio": "Chị cảm thấy thế nào sau khi chuyển nhà?\nNhà mới rộng rãi nhưng tôi cảm thấy hơi cô đơn.",
+   "voices": "mf",
+   "opts": [
+    "Rất hạnh phúc",
+    "Hơi cô đơn",
+    "Rất mệt"
+   ],
+   "ans": 1,
+   "made": true,
+   "exp": "들은 대화\n남: Chị cảm thấy thế nào sau khi chuyển nhà? — 이사한 뒤에 기분이 어때요?\n여: Nhà mới rộng rãi nhưng tôi cảm thấy hơi cô đơn. — 새 집은 널찍한데 좀 외로워요.\n물음: Sau khi chuyển nhà chị ấy cảm thấy thế nào? — 이사한 뒤에 그녀는 기분이 어때요?\n답: Hơi cô đơn"
+  },
+  {
+   "sec": "A 듣기 · 3 듣고 고르기",
+   "k": "choice",
+   "prompt": "Khi đi xe buýt anh ấy bị sao?",
+   "audio": "Sao anh không đi xe buýt?\nHễ đi xe buýt là tôi bị chóng mặt.",
+   "voices": "fm",
+   "opts": [
+    "Bị lạc đường",
+    "Bị chóng mặt",
+    "Bị đau răng"
+   ],
+   "ans": 1,
+   "made": true,
+   "exp": "들은 대화\n여: Sao anh không đi xe buýt? — 왜 버스를 안 타요?\n남: Hễ đi xe buýt là tôi bị chóng mặt. — 버스만 타면 저는 어지러워요.\n물음: Khi đi xe buýt anh ấy bị sao? — 버스를 타면 그는 어떻게 돼요?\n답: Bị chóng mặt"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "Tôi đã gặp lại ____ người bạn cũ ở bữa tiệc.",
+   "audio": "Tôi đã gặp lại những người bạn cũ ở bữa tiệc.",
+   "acc": [
+    "những"
+   ],
+   "made": true,
+   "exp": "들은 말: Tôi đã gặp lại những người bạn cũ ở bữa tiệc.\n저는 파티에서 옛 친구들을 다시 만났어요.\n답: những"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "Anh cho thêm ____ muối nhé.",
+   "audio": "Anh cho thêm một chút muối nhé.",
+   "acc": [
+    "một chút"
+   ],
+   "made": true,
+   "exp": "들은 말: Anh cho thêm một chút muối nhé.\n소금을 조금 더 넣어 주세요.\n답: một chút"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "Ở trạm xăng ____ hút thuốc.",
+   "audio": "Ở trạm xăng không được hút thuốc.",
+   "acc": [
+    "không được"
+   ],
+   "made": true,
+   "exp": "들은 말: Ở trạm xăng không được hút thuốc.\n주유소에서는 담배를 피우면 안 돼요.\n답: không được"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "____ sáng tôi đi bộ qua cây cầu này.",
+   "audio": "Mỗi sáng tôi đi bộ qua cây cầu này.",
+   "acc": [
+    "Mỗi"
+   ],
+   "made": true,
+   "exp": "들은 말: Mỗi sáng tôi đi bộ qua cây cầu này.\n매일 아침 저는 이 다리를 걸어서 건너요.\n답: Mỗi"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "Hôm qua tôi mệt quá, không làm ____ cả.",
+   "audio": "Hôm qua tôi mệt quá, không làm gì cả.",
+   "acc": [
+    "gì"
+   ],
+   "made": true,
+   "exp": "들은 말: Hôm qua tôi mệt quá, không làm gì cả.\n어제 너무 피곤해서 아무것도 안 했어요.\n답: gì"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Xin lỗi, rạp chiếu phim ở đâu ạ? B: Anh đi đến ____ rồi rẽ trái.",
+   "audio": "Xin lỗi, rạp chiếu phim ở đâu ạ?\nAnh đi đến ngã tư rồi rẽ trái.",
+   "voices": "mf",
+   "acc": [
+    "ngã tư"
+   ],
+   "made": true,
+   "exp": "들은 대화\n남: Xin lỗi, rạp chiếu phim ở đâu ạ? — 실례지만 영화관이 어디에 있어요?\n여: Anh đi đến ngã tư rồi rẽ trái. — 사거리까지 가서 좌회전하세요.\n답: ngã tư"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Thứ bảy này anh có đến bữa tiệc của chị Lan không? B: Có ____! Tôi sẽ mang quà đến.",
+   "audio": "Thứ bảy này anh có đến bữa tiệc của chị Lan không?\nCó chứ! Tôi sẽ mang quà đến.",
+   "voices": "fm",
+   "acc": [
+    "chứ"
+   ],
+   "made": true,
+   "exp": "들은 대화\n여: Thứ bảy này anh có đến bữa tiệc của chị Lan không? — 이번 토요일에 란 씨 파티에 와요?\n남: Có chứ! Tôi sẽ mang quà đến. — 물론이죠! 선물 가져갈게요.\n답: chứ"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Tôi ngồi đây được không, chị? B: Được, anh ____ ngồi đi.",
+   "audio": "Tôi ngồi đây được không, chị?\nĐược, anh cứ ngồi đi.",
+   "voices": "mf",
+   "acc": [
+    "cứ"
+   ],
+   "made": true,
+   "exp": "들은 대화\n남: Tôi ngồi đây được không, chị? — 여기 앉아도 돼요?\n여: Được, anh cứ ngồi đi. — 네, 그냥 앉으세요.\n답: cứ"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Sao chị Mai không đến? B: ____ chị ấy bị đau bụng.",
+   "audio": "Sao chị Mai không đến?\nHình như chị ấy bị đau bụng.",
+   "voices": "fm",
+   "acc": [
+    "Hình như"
+   ],
+   "made": true,
+   "exp": "들은 대화\n여: Sao chị Mai không đến? — 마이 씨는 왜 안 왔어요?\n남: Hình như chị ấy bị đau bụng. — 배가 아픈 것 같아요.\n답: Hình như"
+  },
+  {
+   "sec": "A 듣기 · 4 듣고 빈칸",
+   "k": "type",
+   "prompt": "A: Sao trông chị buồn vậy? B: Vì tôi vừa ____ người yêu.",
+   "audio": "Sao trông chị buồn vậy?\nVì tôi vừa chia tay người yêu.",
+   "voices": "mf",
+   "acc": [
+    "chia tay"
+   ],
+   "made": true,
+   "exp": "들은 대화\n남: Sao trông chị buồn vậy? — 왜 그렇게 슬퍼 보여요?\n여: Vì tôi vừa chia tay người yêu. — 애인이랑 막 헤어졌거든요.\n답: chia tay"
+  },
+  {
+   "sec": "B 읽기 · 1 빈칸",
+   "k": "choice",
+   "prompt": "Nếu không biết đường, em ____ hỏi người đi đường, đừng ngại.",
+   "opts": [
+    "những",
+    "cứ",
+    "trừ",
+    "hình như",
+    "mấy"
+   ],
+   "ans": 1,
+   "exp": "Nếu không biết đường, em cứ hỏi người đi đường, đừng ngại.\n길을 모르면 망설이지 말고 그냥 지나가는 사람에게 물어봐."
+  },
+  {
+   "sec": "B 읽기 · 1 빈칸",
+   "k": "choice",
+   "prompt": "Tôi thích tất cả ____ quán phở trong khu vực này.",
+   "opts": [
+    "những",
+    "cứ",
+    "trừ",
+    "hình như",
+    "mấy"
+   ],
+   "ans": 0,
+   "exp": "Tôi thích tất cả những quán phở trong khu vực này.\n저는 이 지역의 쌀국수 집을 전부 좋아해요."
+  },
+  {
+   "sec": "B 읽기 · 1 빈칸",
+   "k": "choice",
+   "prompt": "Cả văn phòng đều đi ăn trưa, ____ anh Long.",
+   "opts": [
+    "những",
+    "cứ",
+    "trừ",
+    "hình như",
+    "mấy"
+   ],
+   "ans": 2,
+   "exp": "Cả văn phòng đều đi ăn trưa, trừ anh Long.\n롱 씨를 빼고 사무실 사람 모두 점심을 먹으러 갔어요."
+  },
+  {
+   "sec": "B 읽기 · 1 빈칸",
+   "k": "choice",
+   "prompt": "Từ đây đến bưu điện đi bộ mất ____ phút?",
+   "opts": [
+    "những",
+    "cứ",
+    "trừ",
+    "hình như",
+    "mấy"
+   ],
+   "ans": 4,
+   "exp": "Từ đây đến bưu điện đi bộ mất mấy phút?\n여기서 우체국까지 걸어서 몇 분 걸려요?"
+  },
+  {
+   "sec": "B 읽기 · 1 빈칸",
+   "k": "choice",
+   "prompt": "____ chị Thư đang buồn, hôm nay chị ấy không nói gì cả.",
+   "opts": [
+    "những",
+    "cứ",
+    "trừ",
+    "hình như",
+    "mấy"
+   ],
+   "ans": 3,
+   "exp": "hình như chị Thư đang buồn, hôm nay chị ấy không nói gì cả.\n투 씨가 슬픈 것 같아요. 오늘 아무 말도 안 해요."
+  },
+  {
+   "sec": "B 읽기 · 2 읽고 고르기",
+   "k": "choice",
+   "text": "Lan ơi, từ trạm xe buýt em đi thẳng khoảng hai trăm mét rồi rẽ phải ở ngã tư. Nhà chị ở bên trái, đối diện tiệm bánh mì.",
+   "prompt": "Nhà người viết ở đâu?",
+   "opts": [
+    "đối diện tiệm bánh mì",
+    "ở cuối đường",
+    "bên cạnh tiệm bánh mì"
+   ],
+   "ans": 0,
+   "exp": "물음: Nhà người viết ở đâu? — 글쓴이의 집은 어디에 있어요?\n글: 란, 버스 정류장에서 200미터쯤 직진하다가 사거리에서 우회전해. 우리 집은 왼쪽, 빵집 맞은편이야.\n답: đối diện tiệm bánh mì"
+  },
+  {
+   "sec": "B 읽기 · 2 읽고 고르기",
+   "k": "choice",
+   "text": "Tiệm giày của chị Hoa nằm ở góc đường, giữa một ngân hàng và một quán cà phê. Tiệm mở cửa từ tám giờ sáng.",
+   "prompt": "Tiệm giày nằm ở đâu?",
+   "opts": [
+    "đối diện quán cà phê",
+    "trong ngân hàng",
+    "ở góc đường"
+   ],
+   "ans": 2,
+   "exp": "물음: Tiệm giày nằm ở đâu? — 신발 가게는 어디에 있어요?\n글: 호아 씨의 신발 가게는 길모퉁이, 은행과 카페 사이에 있어요. 가게는 아침 8시부터 열어요.\n답: ở góc đường"
+  },
+  {
+   "sec": "B 읽기 · 2 읽고 고르기",
+   "k": "choice",
+   "text": "Hôm nay tôi rất vui vì được lên chức. Tối nay tôi sẽ mời các đồng nghiệp đi ăn.",
+   "prompt": "Vì sao người viết vui?",
+   "opts": [
+    "vì được đi du lịch",
+    "vì được lên chức",
+    "vì gặp lại bạn cũ"
+   ],
+   "ans": 1,
+   "exp": "물음: Vì sao người viết vui? — 글쓴이는 왜 기뻐요?\n글: 오늘 저는 승진해서 아주 기뻐요. 오늘 저녁 동료들에게 밥을 살 거예요.\n답: vì được lên chức"
+  },
+  {
+   "sec": "B 읽기 · 2 읽고 고르기",
+   "k": "choice",
+   "text": "Sáng nay anh Long thấy đau đầu và hơi sốt. Anh ấy đến nhà thuốc mua thuốc rồi về nhà nghỉ ngơi, không đi làm.",
+   "prompt": "Anh Long mua thuốc ở đâu?",
+   "opts": [
+    "ở siêu thị",
+    "ở bệnh viện",
+    "ở nhà thuốc"
+   ],
+   "ans": 2,
+   "exp": "물음: Anh Long mua thuốc ở đâu? — 롱 씨는 약을 어디서 샀어요?\n글: 오늘 아침 롱 씨는 머리가 아프고 열이 좀 났어요. 약국에 가서 약을 사고 집에 돌아가 쉬었고, 출근하지 않았어요.\n답: ở nhà thuốc"
+  },
+  {
+   "sec": "B 읽기 · 2 읽고 고르기",
+   "k": "choice",
+   "text": "Chị Kate thích món ăn Việt Nam, nhưng chị ấy không chịu được mùi nước mắm. Khi ăn phở, chị ấy không cho nước mắm vào.",
+   "prompt": "Chị Kate không chịu được gì?",
+   "opts": [
+    "món ăn cay",
+    "mùi nước mắm",
+    "món phở"
+   ],
+   "ans": 1,
+   "exp": "물음: Chị Kate không chịu được gì? — 케이트 씨는 무엇을 못 참아요?\n글: 케이트 씨는 베트남 음식을 좋아하지만 느억맘 냄새는 못 참아요. 쌀국수를 먹을 때 느억맘을 넣지 않아요.\n답: mùi nước mắm"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Từ trường học đến thư viện không xa. Bạn đi thẳng khoảng năm trăm mét, đến ngã tư thì rẽ trái. Thư viện ở bên phải, đối diện bưu điện.",
+   "prompt": "Đến ngã tư thì rẽ phải.",
+   "ans": false,
+   "exp": "Đến ngã tư thì rẽ phải. — 사거리에서 우회전해요.\n글: 학교에서 도서관까지는 멀지 않아요. 500미터쯤 직진하다가 사거리에서 좌회전하세요. 도서관은 오른쪽, 우체국 맞은편에 있어요.\n→ 틀리다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Từ trường học đến thư viện không xa. Bạn đi thẳng khoảng năm trăm mét, đến ngã tư thì rẽ trái. Thư viện ở bên phải, đối diện bưu điện.",
+   "prompt": "Thư viện ở đối diện bưu điện.",
+   "ans": true,
+   "exp": "Thư viện ở đối diện bưu điện. — 도서관은 우체국 맞은편에 있어요.\n글: 학교에서 도서관까지는 멀지 않아요. 500미터쯤 직진하다가 사거리에서 좌회전하세요. 도서관은 오른쪽, 우체국 맞은편에 있어요.\n→ 맞다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Lần đầu đến Hà Nội, tôi đi bộ một mình và bị lạc đường. Tôi hỏi một người bảo vệ ở ngân hàng, anh ấy chỉ đường cho tôi về khách sạn.",
+   "prompt": "Một người bảo vệ chỉ đường cho người viết.",
+   "ans": true,
+   "exp": "Một người bảo vệ chỉ đường cho người viết. — 경비원이 글쓴이에게 길을 알려 줬어요.\n글: 하노이에 처음 갔을 때 혼자 걷다가 길을 잃었어요. 은행 경비원에게 물었더니 호텔로 돌아가는 길을 알려 줬어요.\n→ 맞다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Lần đầu đến Hà Nội, tôi đi bộ một mình và bị lạc đường. Tôi hỏi một người bảo vệ ở ngân hàng, anh ấy chỉ đường cho tôi về khách sạn.",
+   "prompt": "Người viết đi với bạn.",
+   "ans": false,
+   "exp": "Người viết đi với bạn. — 글쓴이는 친구와 함께 갔어요.\n글: 하노이에 처음 갔을 때 혼자 걷다가 길을 잃었어요. 은행 경비원에게 물었더니 호텔로 돌아가는 길을 알려 줬어요.\n→ 틀리다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Sáng nay chị Lan buồn vì làm mất máy tính xách tay. Buổi chiều có người mang máy tính đến công ty trả cho chị ấy, nên chị ấy cảm thấy nhẹ nhõm.",
+   "prompt": "Buổi chiều chị Lan cảm thấy nhẹ nhõm.",
+   "ans": true,
+   "exp": "Buổi chiều chị Lan cảm thấy nhẹ nhõm. — 오후에 란 씨는 마음이 홀가분해졌어요.\n글: 오늘 아침 란 씨는 노트북을 잃어버려서 슬펐어요. 오후에 누군가 노트북을 회사로 가져와 돌려줘서 마음이 홀가분해졌어요.\n→ 맞다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Sáng nay chị Lan buồn vì làm mất máy tính xách tay. Buổi chiều có người mang máy tính đến công ty trả cho chị ấy, nên chị ấy cảm thấy nhẹ nhõm.",
+   "prompt": "Chị Lan vui suốt cả ngày.",
+   "ans": false,
+   "exp": "Chị Lan vui suốt cả ngày. — 란 씨는 하루 종일 기뻤어요.\n글: 오늘 아침 란 씨는 노트북을 잃어버려서 슬펐어요. 오후에 누군가 노트북을 회사로 가져와 돌려줘서 마음이 홀가분해졌어요.\n→ 틀리다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Tháng trước tôi chuyển đến một chung cư ở trung tâm thành phố. Nhà mới rộng rãi và mát mẻ, nhưng suốt ngày đêm có tiếng xe ngoài đường nên tôi hơi khó chịu.",
+   "prompt": "Nhà mới nhỏ và nóng.",
+   "ans": false,
+   "exp": "Nhà mới nhỏ và nóng. — 새 집은 작고 더워요.\n글: 지난달 저는 시내 중심의 아파트로 이사했어요. 새 집은 널찍하고 시원하지만, 밤낮으로 길에서 차 소리가 나서 좀 불편해요.\n→ 틀리다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Tháng trước tôi chuyển đến một chung cư ở trung tâm thành phố. Nhà mới rộng rãi và mát mẻ, nhưng suốt ngày đêm có tiếng xe ngoài đường nên tôi hơi khó chịu.",
+   "prompt": "Người viết khó chịu vì tiếng xe.",
+   "ans": true,
+   "exp": "Người viết khó chịu vì tiếng xe. — 글쓴이는 차 소리 때문에 불편해요.\n글: 지난달 저는 시내 중심의 아파트로 이사했어요. 새 집은 널찍하고 시원하지만, 밤낮으로 길에서 차 소리가 나서 좀 불편해요.\n→ 맞다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Mỗi sáng tôi đi bộ ở công viên lúc sáu giờ. Nhưng sáng nay tôi mệt quá nên không làm gì cả, chỉ nằm ở nhà.",
+   "prompt": "Sáng nay người viết đi bộ ở công viên.",
+   "ans": false,
+   "exp": "Sáng nay người viết đi bộ ở công viên. — 오늘 아침 글쓴이는 공원에서 걸었어요.\n글: 매일 아침 저는 6시에 공원에서 걸어요. 하지만 오늘 아침에는 너무 피곤해서 아무것도 안 하고 집에 누워만 있었어요.\n→ 틀리다"
+  },
+  {
+   "sec": "B 읽기 · 3 맞다/틀리다",
+   "k": "tf",
+   "text": "Mỗi sáng tôi đi bộ ở công viên lúc sáu giờ. Nhưng sáng nay tôi mệt quá nên không làm gì cả, chỉ nằm ở nhà.",
+   "prompt": "Sáng nay người viết không đi bộ.",
+   "ans": true,
+   "exp": "Sáng nay người viết không đi bộ. — 오늘 아침 글쓴이는 걷지 않았어요.\n글: 매일 아침 저는 6시에 공원에서 걸어요. 하지만 오늘 아침에는 너무 피곤해서 아무것도 안 하고 집에 누워만 있었어요.\n→ 맞다"
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Xin lỗi, đến bưu điện đi thế nào ạ?",
+   "opts": [
+    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Tôi thấy khỏe hơn hôm qua rồi.",
+    "Không, chị vòng qua bùng binh rồi đi thẳng.",
+    "Tôi không chịu được mùi thuốc lá trong đó.",
+    "Anh đi thẳng, đến ngã tư thì rẽ trái.",
+    "Vậy mình hỏi người đi đường đi.",
+    "Có chứ, tôi sẽ đến sớm.",
+    "Khoảng ba trăm mét thôi.",
+    "Tuyến số mười bảy.",
+    "Không được hay lắm."
+   ],
+   "ans": 4,
+   "abc": true,
+   "exp": "Xin lỗi, đến bưu điện đi thế nào ạ? — 실례지만, 우체국에 어떻게 가요?\n답: E. Anh đi thẳng, đến ngã tư thì rẽ trái. — 직진하다가 사거리에서 좌회전하세요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Siêu thị cách đây bao xa?",
+   "opts": [
+    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Tôi thấy khỏe hơn hôm qua rồi.",
+    "Không, chị vòng qua bùng binh rồi đi thẳng.",
+    "Tôi không chịu được mùi thuốc lá trong đó.",
+    "Anh đi thẳng, đến ngã tư thì rẽ trái.",
+    "Vậy mình hỏi người đi đường đi.",
+    "Có chứ, tôi sẽ đến sớm.",
+    "Khoảng ba trăm mét thôi.",
+    "Tuyến số mười bảy.",
+    "Không được hay lắm."
+   ],
+   "ans": 7,
+   "abc": true,
+   "exp": "Siêu thị cách đây bao xa? — 슈퍼마켓은 여기서 얼마나 멀어요?\n답: H. Khoảng ba trăm mét thôi. — 300미터쯤밖에 안 돼요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Đến bùng binh thì tôi rẽ phải, phải không?",
+   "opts": [
+    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Tôi thấy khỏe hơn hôm qua rồi.",
+    "Không, chị vòng qua bùng binh rồi đi thẳng.",
+    "Tôi không chịu được mùi thuốc lá trong đó.",
+    "Anh đi thẳng, đến ngã tư thì rẽ trái.",
+    "Vậy mình hỏi người đi đường đi.",
+    "Có chứ, tôi sẽ đến sớm.",
+    "Khoảng ba trăm mét thôi.",
+    "Tuyến số mười bảy.",
+    "Không được hay lắm."
+   ],
+   "ans": 2,
+   "abc": true,
+   "exp": "Đến bùng binh thì tôi rẽ phải, phải không? — 로터리에서 우회전하는 거 맞죠?\n답: C. Không, chị vòng qua bùng binh rồi đi thẳng. — 아니요, 로터리를 돌아서 직진하세요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Xe buýt số mấy đi sân bay?",
+   "opts": [
+    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Tôi thấy khỏe hơn hôm qua rồi.",
+    "Không, chị vòng qua bùng binh rồi đi thẳng.",
+    "Tôi không chịu được mùi thuốc lá trong đó.",
+    "Anh đi thẳng, đến ngã tư thì rẽ trái.",
+    "Vậy mình hỏi người đi đường đi.",
+    "Có chứ, tôi sẽ đến sớm.",
+    "Khoảng ba trăm mét thôi.",
+    "Tuyến số mười bảy.",
+    "Không được hay lắm."
+   ],
+   "ans": 8,
+   "abc": true,
+   "exp": "Xe buýt số mấy đi sân bay? — 몇 번 버스가 공항에 가요?\n답: I. Tuyến số mười bảy. — 17번 노선이요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Hình như chúng ta lạc đường rồi.",
+   "opts": [
+    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Tôi thấy khỏe hơn hôm qua rồi.",
+    "Không, chị vòng qua bùng binh rồi đi thẳng.",
+    "Tôi không chịu được mùi thuốc lá trong đó.",
+    "Anh đi thẳng, đến ngã tư thì rẽ trái.",
+    "Vậy mình hỏi người đi đường đi.",
+    "Có chứ, tôi sẽ đến sớm.",
+    "Khoảng ba trăm mét thôi.",
+    "Tuyến số mười bảy.",
+    "Không được hay lắm."
+   ],
+   "ans": 5,
+   "abc": true,
+   "exp": "Hình như chúng ta lạc đường rồi. — 우리 길을 잃은 것 같아요.\n답: F. Vậy mình hỏi người đi đường đi. — 그럼 지나가는 사람에게 물어봐요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Hôm nay anh cảm thấy thế nào?",
+   "opts": [
+    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Tôi thấy khỏe hơn hôm qua rồi.",
+    "Không, chị vòng qua bùng binh rồi đi thẳng.",
+    "Tôi không chịu được mùi thuốc lá trong đó.",
+    "Anh đi thẳng, đến ngã tư thì rẽ trái.",
+    "Vậy mình hỏi người đi đường đi.",
+    "Có chứ, tôi sẽ đến sớm.",
+    "Khoảng ba trăm mét thôi.",
+    "Tuyến số mười bảy.",
+    "Không được hay lắm."
+   ],
+   "ans": 1,
+   "abc": true,
+   "exp": "Hôm nay anh cảm thấy thế nào? — 오늘 몸은 좀 어때요?\n답: B. Tôi thấy khỏe hơn hôm qua rồi. — 어제보다 나아졌어요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Sao anh không ngồi trong quán?",
+   "opts": [
+    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Tôi thấy khỏe hơn hôm qua rồi.",
+    "Không, chị vòng qua bùng binh rồi đi thẳng.",
+    "Tôi không chịu được mùi thuốc lá trong đó.",
+    "Anh đi thẳng, đến ngã tư thì rẽ trái.",
+    "Vậy mình hỏi người đi đường đi.",
+    "Có chứ, tôi sẽ đến sớm.",
+    "Khoảng ba trăm mét thôi.",
+    "Tuyến số mười bảy.",
+    "Không được hay lắm."
+   ],
+   "ans": 3,
+   "abc": true,
+   "exp": "Sao anh không ngồi trong quán? — 왜 가게 안에 안 앉아요?\n답: D. Tôi không chịu được mùi thuốc lá trong đó. — 안의 담배 냄새를 못 참겠어요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Bộ phim hôm qua thế nào?",
+   "opts": [
+    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Tôi thấy khỏe hơn hôm qua rồi.",
+    "Không, chị vòng qua bùng binh rồi đi thẳng.",
+    "Tôi không chịu được mùi thuốc lá trong đó.",
+    "Anh đi thẳng, đến ngã tư thì rẽ trái.",
+    "Vậy mình hỏi người đi đường đi.",
+    "Có chứ, tôi sẽ đến sớm.",
+    "Khoảng ba trăm mét thôi.",
+    "Tuyến số mười bảy.",
+    "Không được hay lắm."
+   ],
+   "ans": 9,
+   "abc": true,
+   "exp": "Bộ phim hôm qua thế nào? — 어제 그 영화 어땠어요?\n답: J. Không được hay lắm. — 그다지 재미있지 않았어요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Ở gần đây chỉ có một siêu thị thôi à?",
+   "opts": [
+    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Tôi thấy khỏe hơn hôm qua rồi.",
+    "Không, chị vòng qua bùng binh rồi đi thẳng.",
+    "Tôi không chịu được mùi thuốc lá trong đó.",
+    "Anh đi thẳng, đến ngã tư thì rẽ trái.",
+    "Vậy mình hỏi người đi đường đi.",
+    "Có chứ, tôi sẽ đến sớm.",
+    "Khoảng ba trăm mét thôi.",
+    "Tuyến số mười bảy.",
+    "Không được hay lắm."
+   ],
+   "ans": 0,
+   "abc": true,
+   "exp": "Ở gần đây chỉ có một siêu thị thôi à? — 이 근처에는 슈퍼마켓 하나뿐이에요?\n답: A. Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa. — 아니요, 슈퍼마켓 말고 편의점도 있어요."
+  },
+  {
+   "sec": "B 읽기 · 4 알맞은 문장",
+   "k": "choice",
+   "prompt": "Mai anh đến bữa tiệc của tôi chứ?",
+   "opts": [
+    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Tôi thấy khỏe hơn hôm qua rồi.",
+    "Không, chị vòng qua bùng binh rồi đi thẳng.",
+    "Tôi không chịu được mùi thuốc lá trong đó.",
+    "Anh đi thẳng, đến ngã tư thì rẽ trái.",
+    "Vậy mình hỏi người đi đường đi.",
+    "Có chứ, tôi sẽ đến sớm.",
+    "Khoảng ba trăm mét thôi.",
+    "Tuyến số mười bảy.",
+    "Không được hay lắm."
+   ],
+   "ans": 6,
+   "abc": true,
+   "exp": "Mai anh đến bữa tiệc của tôi chứ? — 내일 제 파티에 오시는 거죠?\n답: G. Có chứ, tôi sẽ đến sớm. — 물론이죠, 일찍 갈게요."
+  },
+  {
+   "sec": "C 쓰기 · 1 낱말 배열",
+   "k": "puzzle",
+   "vi": "Ngoài tiếng Anh, chị Mai còn biết nói tiếng Trung.",
+   "tiles": [
+    "còn",
+    "biết nói",
+    "tiếng Trung",
+    "ngoài tiếng Anh",
+    "chị Mai"
+   ],
+   "exp": "Ngoài tiếng Anh, chị Mai còn biết nói tiếng Trung.\n마이 씨는 영어 말고도 중국어도 할 줄 알아요.",
+   "alts": [
+    "Chị Mai ngoài tiếng Anh còn biết nói tiếng Trung."
+   ]
+  },
+  {
+   "sec": "C 쓰기 · 1 낱말 배열",
+   "k": "puzzle",
+   "vi": "Hễ trời mưa là đường này kẹt xe.",
+   "tiles": [
+    "đường này",
+    "kẹt xe",
+    "trời mưa",
+    "là",
+    "hễ"
+   ],
+   "exp": "Hễ trời mưa là đường này kẹt xe.\n비만 오면 이 길은 차가 막혀요."
+  },
+  {
+   "sec": "C 쓰기 · 1 낱말 배열",
+   "k": "puzzle",
+   "vi": "Chị cứ rẽ trái ở ngã tư đi.",
+   "tiles": [
+    "đi",
+    "chị cứ",
+    "ở",
+    "ngã tư",
+    "rẽ trái"
+   ],
+   "exp": "Chị cứ rẽ trái ở ngã tư đi.\n사거리에서 그냥 좌회전하세요.",
+   "alts": [
+    "Ở ngã tư chị cứ rẽ trái đi.",
+    "Ở ngã tư, chị cứ rẽ trái đi."
+   ]
+  },
+  {
+   "sec": "C 쓰기 · 1 낱말 배열",
+   "k": "puzzle",
+   "vi": "Trừ chủ nhật, ngày nào tôi cũng đi làm.",
+   "tiles": [
+    "ngày nào",
+    "đi làm",
+    "tôi",
+    "trừ chủ nhật",
+    "cũng"
+   ],
+   "exp": "Trừ chủ nhật, ngày nào tôi cũng đi làm.\n저는 일요일만 빼고 날마다 출근해요.",
+   "alts": [
+    "Ngày nào tôi cũng đi làm trừ chủ nhật.",
+    "Ngày nào tôi cũng đi làm, trừ chủ nhật."
+   ]
+  },
+  {
+   "sec": "C 쓰기 · 1 낱말 배열",
+   "k": "puzzle",
+   "vi": "Hôm nay tôi không muốn ăn gì cả.",
+   "tiles": [
+    "gì cả",
+    "tôi",
+    "ăn",
+    "không muốn",
+    "hôm nay"
+   ],
+   "exp": "Hôm nay tôi không muốn ăn gì cả.\n오늘 저는 아무것도 먹고 싶지 않아요.",
+   "alts": [
+    "Tôi hôm nay không muốn ăn gì cả."
+   ]
+  },
+  {
+   "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
+   "k": "type",
+   "prompt": "Bạn các của tôi đều thích uống cà phê.",
+   "acc": [
+    "Các bạn của tôi đều thích uống cà phê.",
+    "Các bạn tôi đều thích uống cà phê.",
+    "Những người bạn của tôi đều thích uống cà phê."
+   ],
+   "fix": "Các bạn của tôi đều thích uống cà phê.",
+   "ko": "제 친구들은 모두 커피 마시는 걸 좋아해요.",
+   "dung": true,
+   "exp": "Bạn các của tôi đều thích uống cà phê.\n답: Các bạn của tôi đều thích uống cà phê.\nCác bạn của tôi đều thích uống cà phê. — 제 친구들은 모두 커피 마시는 걸 좋아해요."
+  },
+  {
+   "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
+   "k": "type",
+   "prompt": "Phòng bên cạnh ồn ào quá, tôi không được ngủ.",
+   "acc": [
+    "Phòng bên cạnh ồn ào quá, tôi không ngủ được.",
+    "Phòng bên cạnh ồn ào quá, tôi không thể ngủ được.",
+    "Phòng bên cạnh ồn ào quá, tôi không thể ngủ."
+   ],
+   "fix": "Phòng bên cạnh ồn ào quá, tôi không ngủ được.",
+   "ko": "옆방이 너무 시끄러워서 저는 잠을 못 자요.",
+   "dung": true,
+   "exp": "Phòng bên cạnh ồn ào quá, tôi không được ngủ.\n답: Phòng bên cạnh ồn ào quá, tôi không ngủ được.\nPhòng bên cạnh ồn ào quá, tôi không ngủ được. — 옆방이 너무 시끄러워서 저는 잠을 못 자요."
+  },
+  {
+   "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
+   "k": "type",
+   "prompt": "Anh nói chậm một ít được không?",
+   "acc": [
+    "Anh nói chậm một chút được không?"
+   ],
+   "fix": "Anh nói chậm một chút được không?",
+   "ko": "좀 천천히 말씀해 주시겠어요?",
+   "dung": true,
+   "exp": "Anh nói chậm một ít được không?\n답: Anh nói chậm một chút được không?\nAnh nói chậm một chút được không? — 좀 천천히 말씀해 주시겠어요?"
+  },
+  {
+   "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
+   "k": "type",
+   "prompt": "Hình như chị Lan không khỏe.",
+   "acc": [
+    "Đúng",
+    "Đ",
+    "Hình như chị Lan không khỏe."
+   ],
+   "fix": "Hình như chị Lan không khỏe.",
+   "ko": "란 씨는 몸이 안 좋은 것 같아요.",
+   "dung": true,
+   "exp": "Hình như chị Lan không khỏe.\n답: Đúng\nHình như chị Lan không khỏe. — 란 씨는 몸이 안 좋은 것 같아요."
+  },
+  {
+   "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
+   "k": "type",
+   "prompt": "Bưu điện cách đây khoảng năm trăm mét.",
+   "acc": [
+    "Đúng",
+    "Đ",
+    "Bưu điện cách đây khoảng năm trăm mét."
+   ],
+   "fix": "Bưu điện cách đây khoảng năm trăm mét.",
+   "ko": "우체국은 여기서 500미터쯤 떨어져 있어요.",
+   "dung": true,
+   "exp": "Bưu điện cách đây khoảng năm trăm mét.\n답: Đúng\nBưu điện cách đây khoảng năm trăm mét. — 우체국은 여기서 500미터쯤 떨어져 있어요."
+  },
+  {
+   "sec": "C 쓰기 · 3 그림 보고 5문장",
+   "k": "free",
+   "img": "mock6-1-w3.webp",
+   "prompt": "그림을 보고 문장 5개를 쓰세요.",
+   "model": [
+    "Đây là một ngã tư.",
+    "Chị Kate bị lạc đường.",
+    "Anh Long đang chỉ đường cho chị Kate.",
+    "Ông Sáu đang qua đường.",
+    "Anh Phúc đang dừng xe máy ở ngã tư."
+   ],
+   "model_ko": [
+    "여기는 사거리예요.",
+    "케이트 씨는 길을 잃었어요.",
+    "롱 씨는 케이트 씨에게 길을 알려 주고 있어요.",
+    "사우 할아버지는 길을 건너고 있어요.",
+    "푹 씨는 사거리에서 오토바이를 세우고 있어요."
+   ],
+   "n": 5,
+   "pts": 10,
+   "gram": {
+    "say": [
+     "đây là ngã tư",
+     "đây là một con đường",
+     "đây là đường",
+     "ngã tư có bốn người",
+     "có bốn người",
+     "ở ngã tư có bốn người",
+     "có bốn người ở ngã tư",
+     "có một tiệm sách",
+     "ở góc đường có một tiệm sách",
+     "tiệm sách ở góc đường",
+     "tiệm sách nằm ở góc đường",
+     "đường rất đông",
+     "đường đông xe",
+     "đường này đông xe",
+     "ngã tư rất đông",
+     "có nhiều xe máy",
+     "đây là một ngã tư",
+     "chị kate bị lạc đường",
+     "anh long đang chỉ đường cho chị kate",
+     "ông sáu đang qua đường",
+     "anh phúc đang dừng xe máy ở ngã tư"
+    ],
+    "facts": [
+     [
+      [
+       "chị kate",
+       "chị ấy",
+       "cô ấy"
+      ],
+      [
+       "bị lạc đường",
+       "lạc đường",
+       "đang hỏi đường",
+       "đang hỏi đường anh long",
+       "đang hỏi đường người đi đường",
+       "đang đi lạc",
+       "đang đứng",
+       "đang tìm đường",
+       "đang xem điện thoại",
+       "là người nước ngoài",
+       "là khách du lịch"
+      ],
+      0
+     ],
+     [
+      [
+       "anh long",
+       "anh ấy"
+      ],
+      [
+       "đang chỉ đường",
+       "đang chỉ đường cho chị kate",
+       "đang chỉ tay",
+       "đang hướng dẫn chị kate",
+       "đang giúp chị kate",
+       "là bảo vệ",
+       "là người bảo vệ",
+       "là người đi đường",
+       "đang đứng",
+       "rất tốt bụng"
+      ],
+      0
+     ],
+     [
+      [
+       "ông sáu",
+       "ông ấy",
+       "cụ già"
+      ],
+      [
+       "đang qua đường",
+       "đang đi qua đường",
+       "đang băng qua đường",
+       "đang đi bộ",
+       "đang đi"
+      ],
+      0
+     ],
+     [
+      [
+       "anh phúc",
+       "anh ấy"
+      ],
+      [
+       "đang dừng xe máy",
+       "đang dừng xe máy ở ngã tư",
+       "đang dừng xe",
+       "đang dừng lại",
+       "đang ngừng lại",
+       "đang đi xe máy",
+       "đang chờ",
+       "đang ngồi trên xe máy",
+       "đang đợi ông sáu qua đường",
+       "đang chờ ông sáu qua đường"
+      ],
+      0
+     ],
+     [
+      [
+       "chị kate và anh long",
+       "anh long và chị kate"
+      ],
+      [
+       "đang nói chuyện",
+       "đang đứng"
+      ],
+      1
+     ],
+     [
+      [
+       "họ",
+       "bốn người"
+      ],
+      [
+       "đang ở ngã tư",
+       "đang ở trên đường"
+      ],
+      1
+     ]
+    ],
+    "pre": [
+     "bây giờ",
+     "hôm nay",
+     "ở ngã tư",
+     "trên đường",
+     "ở góc đường"
+    ],
+    "post": [
+     "ở ngã tư",
+     "trên đường",
+     "ở góc đường",
+     "bây giờ",
+     "hôm nay"
+    ]
+   },
+   "exp": "Đây là một ngã tư. — 여기는 사거리예요.\nChị Kate bị lạc đường. — 케이트 씨는 길을 잃었어요.\nAnh Long đang chỉ đường cho chị Kate. — 롱 씨는 케이트 씨에게 길을 알려 주고 있어요.\nÔng Sáu đang qua đường. — 사우 할아버지는 길을 건너고 있어요.\nAnh Phúc đang dừng xe máy ở ngã tư. — 푹 씨는 사거리에서 오토바이를 세우고 있어요."
+  }
+ ]
+}

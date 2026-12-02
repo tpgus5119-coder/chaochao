@@ -12037,7 +12037,10 @@ const FIXED_EXAMS = { m1_1: { file: 'data/mock1_1.json', name: '모의고사 1',
   m4_4: { file: 'data/mock4_4.json', name: '모의고사 4', round: 4 }, m4_5: { file: 'data/mock4_5.json', name: '모의고사 5', round: 4 },
   /* 주간시험 5 (교재 2권 3~6과, 2026-11-20) — tools/mock5. 틀은 4회와 같다(말하기 뺌) */
   m5_1: { file: 'data/mock5_1.json', name: '모의고사 1', round: 5 }, m5_2: { file: 'data/mock5_2.json', name: '모의고사 2', round: 5 }, m5_3: { file: 'data/mock5_3.json', name: '모의고사 3', round: 5 },
-  m5_4: { file: 'data/mock5_4.json', name: '모의고사 4', round: 5 }, m5_5: { file: 'data/mock5_5.json', name: '모의고사 5', round: 5 } };
+  m5_4: { file: 'data/mock5_4.json', name: '모의고사 4', round: 5 }, m5_5: { file: 'data/mock5_5.json', name: '모의고사 5', round: 5 },
+  /* 주간시험 6 (교재 2권 7·8과, 2026-12-02) — tools/mock6. 틀은 5회와 같다(말하기 뺌), 문장은 모두 새로 지음(교재 문장 없음) */
+  m6_1: { file: 'data/mock6_1.json', name: '모의고사 1', round: 6 }, m6_2: { file: 'data/mock6_2.json', name: '모의고사 2', round: 6 }, m6_3: { file: 'data/mock6_3.json', name: '모의고사 3', round: 6 },
+  m6_4: { file: 'data/mock6_4.json', name: '모의고사 4', round: 6 }, m6_5: { file: 'data/mock6_5.json', name: '모의고사 5', round: 6 } };
 /* 주간시험 1 = 실제 1차 시험지 그대로, 주간시험 2 = 2차 시험 안내 틀(tools/mock2/common.py)로 낸 모의고사 다섯(1~7과). 옛 2차 예상 시험지(exam2)는 모의고사 1 로 다시 냈다 (2026-10-06) */   // 파일 이름을 글자 그대로 적어야 배포 목록에 든다. 2차는 교재 1권 1~7과로 클로드가 냄 (2026-10-06)
 let EXAM1_TIMER = 0, FIXED = {};
 /* 시험 이어 하기 (대표님 2026-10-07 "테스트들은 중간에 나가도 시험 보던 곳이 기억되도록") — **주간시험(시험지)과 22기 단어 시험만**.
