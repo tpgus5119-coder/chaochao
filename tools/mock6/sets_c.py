@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """주간시험 6 모의고사 쓰기 1·2 — 벌마다 같은 짜임(교재 2권 7·8과). 쓰기 1 자리: Ngoài…còn · hễ…là · cứ…đi(권유) · trừ + N · không…gì cả.
-쓰기 2 자리: các/những 자리(틀림) · không được V ↔ không V được(틀림, 뜻과 어긋남) · mấy/bao nhiêu · một ít/một chút(틀림) · hình như(Đúng) · cách đây(Đúng).
+쓰기 2 자리: các/những 자리(틀림) · không được V ↔ không V được(틀림, 뜻과 어긋남) · một ít→một chút(틀림, 다섯 벌 모두 — 2026-12-03 3·4벌의 mấy/bao nhiêu 를 바꿈) · hình như(Đúng) · cách đây(Đúng).
 문장은 모두 새로 씀(교재 문장 대조 tools/copyfree has_book·near_book)."""
 from common6 import *
 
@@ -44,12 +44,12 @@ C2_ = {
      C2("Tôi đến Việt Nam cách đây hai năm.", "Tôi đến Việt Nam cách đây hai năm.", "저는 2년 전에 베트남에 왔어요.", dung=True)],
  3: [C2("Cô giáo đang nói chuyện với học sinh các.", "Cô giáo đang nói chuyện với các học sinh.", "선생님이 학생들과 이야기하고 있어요."),
      C2("Tôi bị đau chân nên không được đi bộ.", "Tôi bị đau chân nên không đi bộ được.", "저는 다리가 아파서 걸을 수가 없어요.", ["Tôi bị đau chân nên không thể đi bộ.", "Tôi bị đau chân nên không thể đi bộ được."]),
-     C2("Bây giờ là bao nhiêu giờ rồi?", "Bây giờ là mấy giờ rồi?", "지금 몇 시예요?", ["Bây giờ mấy giờ rồi?"]),
+     C2("Em đợi anh một ít nhé, anh ra ngay.", "Em đợi anh một chút nhé, anh ra ngay.", "잠깐만 기다려, 금방 나갈게.", ["Em đợi anh một lát nhé, anh ra ngay."]),
      C2("Hình như anh ấy lạc đường rồi.", "Hình như anh ấy lạc đường rồi.", "그는 길을 잃은 것 같아요.", dung=True),
      C2("Sân bay cách đây mười cây số.", "Sân bay cách đây mười cây số.", "공항은 여기서 10킬로미터 떨어져 있어요.", dung=True)],
  4: [C2("Ông giám đốc muốn gặp nhân viên các mới.", "Ông giám đốc muốn gặp các nhân viên mới.", "사장님은 새 직원들을 만나고 싶어 하세요.", ["Ông giám đốc muốn gặp những nhân viên mới."]),
      C2("Trẻ em không xem phim kinh dị được.", "Trẻ em không được xem phim kinh dị.", "아이들은 공포 영화를 보면 안 돼요."),
-     C2("Bé Bin là con thứ bao nhiêu của chị?", "Bé Bin là con thứ mấy của chị?", "빈은 몇째 아이예요?"),
+     C2("Chị đi chậm một ít, tôi theo không kịp.", "Chị đi chậm một chút, tôi theo không kịp.", "좀 천천히 걸어요, 못 따라가겠어요."),
      C2("Hình như quán phở này đóng cửa rồi.", "Hình như quán phở này đóng cửa rồi.", "이 쌀국수 집은 문을 닫은 것 같아요.", dung=True),
      C2("Cách đây một tuần, tôi gặp lại một người bạn cũ.", "Cách đây một tuần, tôi gặp lại một người bạn cũ.", "일주일 전에 저는 옛 친구 한 명을 다시 만났어요.", dung=True)],
  5: [C2("Chị mua đôi giày những này ở đâu?", "Chị mua những đôi giày này ở đâu?", "이 신발들 어디서 샀어요?", ["Chị mua các đôi giày này ở đâu?"]),

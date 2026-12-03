@@ -286,8 +286,8 @@
   {
    "sec": "A 듣기 · 3 듣고 고르기",
    "k": "choice",
-   "prompt": "Sau đó chị ấy cảm thấy thế nào?",
-   "audio": "Chị cảm thấy thế nào khi gặp lại bạn cũ?\nLúc đầu hơi mắc cỡ, nhưng sau đó tôi thấy rất vui.",
+   "prompt": "Khi gặp lại bạn cũ chị ấy cảm thấy thế nào?",
+   "audio": "Chị cảm thấy thế nào khi gặp lại bạn cũ?\nBình thường tôi hay mắc cỡ, nhưng hôm đó tôi thấy rất vui.",
    "voices": "mf",
    "opts": [
     "Rất buồn",
@@ -296,7 +296,7 @@
    ],
    "ans": 2,
    "made": true,
-   "exp": "들은 대화\n남: Chị cảm thấy thế nào khi gặp lại bạn cũ? — 옛 친구를 다시 만났을 때 기분이 어땠어요?\n여: Lúc đầu hơi mắc cỡ, nhưng sau đó tôi thấy rất vui. — 처음엔 좀 쑥스러웠는데, 나중엔 아주 즐거웠어요.\n물음: Sau đó chị ấy cảm thấy thế nào? — 나중에 그녀는 어떤 기분이었어요?\n답: Rất vui"
+   "exp": "들은 대화\n남: Chị cảm thấy thế nào khi gặp lại bạn cũ? — 옛 친구를 다시 만났을 때 기분이 어땠어요?\n여: Bình thường tôi hay mắc cỡ, nhưng hôm đó tôi thấy rất vui. — 평소에는 쑥스러움을 잘 타는데, 그날은 아주 즐거웠어요.\n물음: Khi gặp lại bạn cũ chị ấy cảm thấy thế nào? — 옛 친구를 다시 만났을 때 그녀는 어떤 기분이었어요?\n답: Rất vui"
   },
   {
    "sec": "A 듣기 · 3 듣고 고르기",
@@ -650,14 +650,14 @@
    "opts": [
     "Tôi vô cùng hạnh phúc.",
     "Đúng rồi, rẽ phải là thấy ngay.",
-    "Không, ngoài đứa con trai tôi còn có hai đứa con gái.",
+    "Có, một đứa. Ngoài ra, tôi còn có hai đứa con gái.",
     "Chị muốn đi đâu? Tôi chỉ đường cho.",
     "Tôi không chịu được bụi bặm ngoài đường.",
     "Được chứ, tôi thích ăn cay.",
     "Em đón tuyến số một ở trạm trước mặt.",
     "Khoảng tám cây số.",
     "Anh vòng qua bùng binh rồi đi thẳng khoảng một trăm mét.",
-    "Dạ, không được giỏi lắm."
+    "Không được ngon lắm, tôi chỉ uống một ít rồi về."
    ],
    "ans": 8,
    "abc": true,
@@ -670,14 +670,14 @@
    "opts": [
     "Tôi vô cùng hạnh phúc.",
     "Đúng rồi, rẽ phải là thấy ngay.",
-    "Không, ngoài đứa con trai tôi còn có hai đứa con gái.",
+    "Có, một đứa. Ngoài ra, tôi còn có hai đứa con gái.",
     "Chị muốn đi đâu? Tôi chỉ đường cho.",
     "Tôi không chịu được bụi bặm ngoài đường.",
     "Được chứ, tôi thích ăn cay.",
     "Em đón tuyến số một ở trạm trước mặt.",
     "Khoảng tám cây số.",
     "Anh vòng qua bùng binh rồi đi thẳng khoảng một trăm mét.",
-    "Dạ, không được giỏi lắm."
+    "Không được ngon lắm, tôi chỉ uống một ít rồi về."
    ],
    "ans": 7,
    "abc": true,
@@ -690,14 +690,14 @@
    "opts": [
     "Tôi vô cùng hạnh phúc.",
     "Đúng rồi, rẽ phải là thấy ngay.",
-    "Không, ngoài đứa con trai tôi còn có hai đứa con gái.",
+    "Có, một đứa. Ngoài ra, tôi còn có hai đứa con gái.",
     "Chị muốn đi đâu? Tôi chỉ đường cho.",
     "Tôi không chịu được bụi bặm ngoài đường.",
     "Được chứ, tôi thích ăn cay.",
     "Em đón tuyến số một ở trạm trước mặt.",
     "Khoảng tám cây số.",
     "Anh vòng qua bùng binh rồi đi thẳng khoảng một trăm mét.",
-    "Dạ, không được giỏi lắm."
+    "Không được ngon lắm, tôi chỉ uống một ít rồi về."
    ],
    "ans": 1,
    "abc": true,
@@ -710,14 +710,14 @@
    "opts": [
     "Tôi vô cùng hạnh phúc.",
     "Đúng rồi, rẽ phải là thấy ngay.",
-    "Không, ngoài đứa con trai tôi còn có hai đứa con gái.",
+    "Có, một đứa. Ngoài ra, tôi còn có hai đứa con gái.",
     "Chị muốn đi đâu? Tôi chỉ đường cho.",
     "Tôi không chịu được bụi bặm ngoài đường.",
     "Được chứ, tôi thích ăn cay.",
     "Em đón tuyến số một ở trạm trước mặt.",
     "Khoảng tám cây số.",
     "Anh vòng qua bùng binh rồi đi thẳng khoảng một trăm mét.",
-    "Dạ, không được giỏi lắm."
+    "Không được ngon lắm, tôi chỉ uống một ít rồi về."
    ],
    "ans": 6,
    "abc": true,
@@ -730,14 +730,14 @@
    "opts": [
     "Tôi vô cùng hạnh phúc.",
     "Đúng rồi, rẽ phải là thấy ngay.",
-    "Không, ngoài đứa con trai tôi còn có hai đứa con gái.",
+    "Có, một đứa. Ngoài ra, tôi còn có hai đứa con gái.",
     "Chị muốn đi đâu? Tôi chỉ đường cho.",
     "Tôi không chịu được bụi bặm ngoài đường.",
     "Được chứ, tôi thích ăn cay.",
     "Em đón tuyến số một ở trạm trước mặt.",
     "Khoảng tám cây số.",
     "Anh vòng qua bùng binh rồi đi thẳng khoảng một trăm mét.",
-    "Dạ, không được giỏi lắm."
+    "Không được ngon lắm, tôi chỉ uống một ít rồi về."
    ],
    "ans": 3,
    "abc": true,
@@ -750,14 +750,14 @@
    "opts": [
     "Tôi vô cùng hạnh phúc.",
     "Đúng rồi, rẽ phải là thấy ngay.",
-    "Không, ngoài đứa con trai tôi còn có hai đứa con gái.",
+    "Có, một đứa. Ngoài ra, tôi còn có hai đứa con gái.",
     "Chị muốn đi đâu? Tôi chỉ đường cho.",
     "Tôi không chịu được bụi bặm ngoài đường.",
     "Được chứ, tôi thích ăn cay.",
     "Em đón tuyến số một ở trạm trước mặt.",
     "Khoảng tám cây số.",
     "Anh vòng qua bùng binh rồi đi thẳng khoảng một trăm mét.",
-    "Dạ, không được giỏi lắm."
+    "Không được ngon lắm, tôi chỉ uống một ít rồi về."
    ],
    "ans": 0,
    "abc": true,
@@ -770,14 +770,14 @@
    "opts": [
     "Tôi vô cùng hạnh phúc.",
     "Đúng rồi, rẽ phải là thấy ngay.",
-    "Không, ngoài đứa con trai tôi còn có hai đứa con gái.",
+    "Có, một đứa. Ngoài ra, tôi còn có hai đứa con gái.",
     "Chị muốn đi đâu? Tôi chỉ đường cho.",
     "Tôi không chịu được bụi bặm ngoài đường.",
     "Được chứ, tôi thích ăn cay.",
     "Em đón tuyến số một ở trạm trước mặt.",
     "Khoảng tám cây số.",
     "Anh vòng qua bùng binh rồi đi thẳng khoảng một trăm mét.",
-    "Dạ, không được giỏi lắm."
+    "Không được ngon lắm, tôi chỉ uống một ít rồi về."
    ],
    "ans": 4,
    "abc": true,
@@ -786,42 +786,42 @@
   {
    "sec": "B 읽기 · 4 알맞은 문장",
    "k": "choice",
-   "prompt": "Tiếng Việt của em thế nào?",
+   "prompt": "Cà phê ở quán đó thế nào?",
    "opts": [
     "Tôi vô cùng hạnh phúc.",
     "Đúng rồi, rẽ phải là thấy ngay.",
-    "Không, ngoài đứa con trai tôi còn có hai đứa con gái.",
+    "Có, một đứa. Ngoài ra, tôi còn có hai đứa con gái.",
     "Chị muốn đi đâu? Tôi chỉ đường cho.",
     "Tôi không chịu được bụi bặm ngoài đường.",
     "Được chứ, tôi thích ăn cay.",
     "Em đón tuyến số một ở trạm trước mặt.",
     "Khoảng tám cây số.",
     "Anh vòng qua bùng binh rồi đi thẳng khoảng một trăm mét.",
-    "Dạ, không được giỏi lắm."
+    "Không được ngon lắm, tôi chỉ uống một ít rồi về."
    ],
    "ans": 9,
    "abc": true,
-   "exp": "Tiếng Việt của em thế nào? — 네 베트남어 실력은 어때?\n답: J. Dạ, không được giỏi lắm. — 그다지 잘하지 못해요."
+   "exp": "Cà phê ở quán đó thế nào? — 그 가게 커피 어때요?\n답: J. Không được ngon lắm, tôi chỉ uống một ít rồi về. — 그다지 맛있지 않아서 조금만 마시고 왔어요."
   },
   {
    "sec": "B 읽기 · 4 알맞은 문장",
    "k": "choice",
-   "prompt": "Nhà chị chỉ có một đứa con thôi à?",
+   "prompt": "Chị có con trai không?",
    "opts": [
     "Tôi vô cùng hạnh phúc.",
     "Đúng rồi, rẽ phải là thấy ngay.",
-    "Không, ngoài đứa con trai tôi còn có hai đứa con gái.",
+    "Có, một đứa. Ngoài ra, tôi còn có hai đứa con gái.",
     "Chị muốn đi đâu? Tôi chỉ đường cho.",
     "Tôi không chịu được bụi bặm ngoài đường.",
     "Được chứ, tôi thích ăn cay.",
     "Em đón tuyến số một ở trạm trước mặt.",
     "Khoảng tám cây số.",
     "Anh vòng qua bùng binh rồi đi thẳng khoảng một trăm mét.",
-    "Dạ, không được giỏi lắm."
+    "Không được ngon lắm, tôi chỉ uống một ít rồi về."
    ],
    "ans": 2,
    "abc": true,
-   "exp": "Nhà chị chỉ có một đứa con thôi à? — 댁에는 아이가 하나뿐이에요?\n답: C. Không, ngoài đứa con trai tôi còn có hai đứa con gái. — 아니요, 아들 말고 딸도 둘 있어요."
+   "exp": "Chị có con trai không? — 아들이 있어요?\n답: C. Có, một đứa. Ngoài ra, tôi còn có hai đứa con gái. — 네, 하나 있어요. 그 밖에 딸도 둘 있어요."
   },
   {
    "sec": "B 읽기 · 4 알맞은 문장",
@@ -830,14 +830,14 @@
    "opts": [
     "Tôi vô cùng hạnh phúc.",
     "Đúng rồi, rẽ phải là thấy ngay.",
-    "Không, ngoài đứa con trai tôi còn có hai đứa con gái.",
+    "Có, một đứa. Ngoài ra, tôi còn có hai đứa con gái.",
     "Chị muốn đi đâu? Tôi chỉ đường cho.",
     "Tôi không chịu được bụi bặm ngoài đường.",
     "Được chứ, tôi thích ăn cay.",
     "Em đón tuyến số một ở trạm trước mặt.",
     "Khoảng tám cây số.",
     "Anh vòng qua bùng binh rồi đi thẳng khoảng một trăm mét.",
-    "Dạ, không được giỏi lắm."
+    "Không được ngon lắm, tôi chỉ uống một ít rồi về."
    ],
    "ans": 5,
    "abc": true,

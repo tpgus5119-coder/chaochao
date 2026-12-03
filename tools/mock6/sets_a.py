@@ -2,8 +2,8 @@
 """주간시험 6 모의고사 듣기 — 벌마다 같은 짜임(대표님 "같은 회차 모의고사 사이에 차별점 두지 마라" — 2권 7·8과 문법을 자리마다 고정).
 듣기 1: 7과 장소 · 7과 길 · 8과 감정 · 8과 생활·싫어하는 것 · 7·8과 다른 낱말 /
 듣기 2(한 사람 다섯 장면, 그림 mock6-N-pa..pe.webp — 장면 글은 scenes_a2.json): 길 묻기 · 길 걷기·건너기·버스 · 감정 · 컨디션·아픔 · 생활 /
-듣기 3 문장: cứ · hình như · Ngoài…còn · trừ · không được…lắm / 대화: đi thế nào(길) · cách (đây) · mấy · cảm thấy · hễ…là /
-듣기 4 문장: các·những · một ít·một chút·một số · không V được·không được V · mỗi·mọi · không…gì·ai (cả) / 대화: 길 안내 · …chứ · cứ · hình như · 감정 이유.
+듣기 3 문장: cứ · hình như · Ngoài…còn · trừ · không được…lắm / 대화: đi thế nào(길) · cách (đây) · mấy · cảm thấy + Bình thường A nhưng B(보통 때 모습이 오답 보기, 2026-12-03) · hễ…là /
+듣기 4 문장: các·những · một số(2026-12-03 다섯 벌 같게 — một ít 은 읽기 4, một chút 은 쓰기 2) · không V được·không được V · mỗi·mọi · không…gì·ai (cả) / 대화: 길 안내 · …chứ · cứ · hình như · 감정 이유.
 문장은 모두 새로 씀(교재 문장 베끼지 않음 — tools/copyfree has_book·near_book 로 확인).
 대화 목소리: 'fm' 여→남, 'mf' 남→여 — 묻는 말이 anh 이면 대답은 남자(fm), chị·cô 면 대답은 여자(mf)."""
 from common6 import *
@@ -74,7 +74,7 @@ A3 = {
      _3d("Đến ngã ba thì phải làm gì?", "삼거리에 가면 어떻게 해야 해요?", [("Xin lỗi, đến bưu điện đi thế nào, anh?", "실례지만 우체국에 어떻게 가요?"), ("Chị đi thẳng, đến ngã ba thì rẽ phải.", "직진하다가 삼거리에서 우회전하세요.")], ["Rẽ phải", "Đi thẳng", "Rẽ trái"], 'fm'),
      _3d("Nhà thuốc cách đây bao xa?", "약국은 여기서 얼마나 멀어요?", [("Nhà thuốc gần nhất cách đây bao xa, chị?", "가장 가까운 약국은 여기서 얼마나 멀어요?"), ("Khoảng năm trăm mét thôi, anh đi bộ cũng được.", "500미터쯤밖에 안 돼요, 걸어가도 돼요.")], ["Năm trăm mét", "Năm cây số", "Một cây số"], 'mf'),
      _3d("Anh ấy đã đến Huế mấy lần?", "그는 후에에 몇 번 가 봤어요?", [("Anh đã đến Huế mấy lần rồi?", "후에에 몇 번 가 봤어요?"), ("Hai lần rồi, nhưng lần nào tôi cũng bị lạc đường.", "두 번이요, 그런데 갈 때마다 길을 잃었어요.")], ["Hai lần", "Một lần", "Ba lần"], 'fm'),
-     _3d("Sau khi chuyển nhà chị ấy cảm thấy thế nào?", "이사한 뒤에 그녀는 기분이 어때요?", [("Chị cảm thấy thế nào sau khi chuyển nhà?", "이사한 뒤에 기분이 어때요?"), ("Nhà mới rộng rãi nhưng tôi cảm thấy hơi cô đơn.", "새 집은 널찍한데 좀 외로워요.")], ["Hơi cô đơn", "Rất hạnh phúc", "Rất mệt"], 'mf'),
+     _3d("Ở nhà mới chị ấy cảm thấy thế nào?", "새 집에서 그녀는 기분이 어때요?", [("Chị cảm thấy thế nào sau khi chuyển nhà?", "이사한 뒤에 기분이 어때요?"), ("Bình thường tôi thích ở một mình, nhưng ở nhà mới tôi cảm thấy hơi cô đơn.", "평소에는 혼자 있는 걸 좋아하는데, 새 집에서는 좀 외로워요.")], ["Hơi cô đơn", "Thích ở một mình", "Rất mệt"], 'mf'),
      _3d("Khi đi xe buýt anh ấy bị sao?", "버스를 타면 그는 어떻게 돼요?", [("Sao anh không đi xe buýt?", "왜 버스를 안 타요?"), ("Hễ đi xe buýt là tôi bị chóng mặt.", "버스만 타면 저는 어지러워요.")], ["Bị chóng mặt", "Bị lạc đường", "Bị đau răng"], 'fm')],
  2: [_3s("Người nói bảo nên hỏi ai?", "말하는 사람은 누구에게 물어보라고 해요?", "Nếu lạc đường, anh cứ hỏi người bảo vệ, họ biết rõ khu vực này hơn người đi đường.", "길을 잃으면 그냥 경비원에게 물어보세요, 그분들이 지나가는 사람들보다 이 구역을 더 잘 알아요.", ["Người bảo vệ", "Người đi đường", "Cụ già"]),
      _3s("Người nói nghĩ tiệm bánh mì thế nào?", "말하는 사람은 빵집이 어떻다고 생각해요?", "Hình như hôm nay tiệm bánh mì ở góc đường không mở cửa.", "오늘 길모퉁이 빵집이 문을 안 연 것 같아요.", ["Không mở cửa", "Đông khách", "Mới mở"]),
@@ -84,7 +84,7 @@ A3 = {
      _3d("Qua hai ngã tư thì làm gì?", "사거리 두 개를 지나면 어떻게 해요?", [("Anh ơi, từ đây đến ga Hà Nội đi thế nào?", "저기요, 여기서 하노이역까지 어떻게 가요?"), ("Chị cứ đi thẳng, qua hai ngã tư thì rẽ phải.", "계속 직진하다가 사거리 두 개를 지나서 우회전하세요.")], ["Rẽ phải", "Đi thẳng", "Rẽ trái"], 'fm'),
      _3d("Trạm xăng cách đây bao xa?", "주유소는 여기서 얼마나 멀어요?", [("Trạm xăng cách đây xa không, chị?", "주유소가 여기서 멀어요?"), ("Không xa đâu, chỉ cách đây khoảng một cây số.", "안 멀어요, 여기서 1킬로미터쯤밖에 안 돼요.")], ["Khoảng một cây số", "Khoảng hai cây số", "Khoảng năm trăm mét"], 'mf'),
      _3d("Đi xe máy đến bùng binh mất mấy phút?", "오토바이로 로터리까지 몇 분 걸려요?", [("Từ đây đến bùng binh mất mấy phút, anh?", "여기서 로터리까지 몇 분 걸려요?"), ("Đi xe máy thì mười phút, đi bộ thì phải ba mươi phút.", "오토바이로는 10분, 걸어가면 30분은 걸려요.")], ["Mười phút", "Ba mươi phút", "Năm phút"], 'fm'),
-     _3d("Hôm nay cô ấy cảm thấy thế nào?", "오늘 그녀는 몸이 어때요?", [("Hôm nay em cảm thấy thế nào?", "오늘은 몸이 어때?"), ("Em cảm thấy đỡ hơn rồi, nhưng vẫn còn hơi mệt.", "좀 나아졌는데, 아직 조금 피곤해요.")], ["Đỡ hơn nhưng hơi mệt", "Rất khỏe", "Mệt hơn hôm qua"], 'mf'),
+     _3d("Hôm nay cô ấy cảm thấy thế nào?", "오늘 그녀는 몸이 어때요?", [("Hôm nay em cảm thấy thế nào?", "오늘은 몸이 어때?"), ("Bình thường em khỏe lắm, nhưng hôm nay em cảm thấy hơi chóng mặt.", "평소에는 아주 건강한데, 오늘은 좀 어지러워요.")], ["Hơi chóng mặt", "Rất khỏe", "Đỡ hơn hôm qua"], 'mf'),
      _3d("Khi trời nóng chị ấy thấy sao?", "날씨가 더우면 그녀는 어때요?", [("Chị có thích mùa hè ở Hà Nội không?", "하노이의 여름을 좋아해요?"), ("Không, hễ trời nóng là tôi thấy mệt.", "아니요, 날이 덥기만 하면 저는 피곤해요.")], ["Thấy mệt", "Thấy vui", "Thấy đói"], 'mf')],
  3: [_3s("Khi cần gì thì nên làm gì?", "필요한 것이 있으면 어떻게 하면 돼요?", "Nếu cần gì, em cứ gọi điện cho chị, không cần nhắn tin trước.", "필요한 게 있으면 미리 문자할 필요 없이 그냥 나한테 전화해.", ["Gọi điện", "Nhắn tin", "Đến nhà"]),
      _3s("Người nói nghĩ anh Sơn thế nào?", "말하는 사람은 선 씨가 어떻다고 생각해요?", "Hình như anh Sơn không vui, từ sáng đến giờ anh ấy ngồi một mình.", "선 씨는 기분이 안 좋은 것 같아요, 아침부터 지금까지 혼자 앉아 있어요.", ["Không vui", "Rất vui", "Bị sốt"]),
@@ -94,7 +94,7 @@ A3 = {
      _3d("Anh ấy xuống xe ở đâu?", "그는 어디에서 차에서 내려요?", [("Chị ơi, đến chợ Bến Thành đi thế nào ạ?", "저기요, 벤탄 시장에 어떻게 가요?"), ("Anh đi xe buýt số ba, xuống ở bùng binh rồi đi bộ một chút.", "3번 버스를 타고 로터리에서 내려서 조금 걸어가세요.")], ["Bùng binh", "Chợ Bến Thành", "Ngã tư"], 'mf'),
      _3d("Trường học cách đây bao xa?", "학교는 여기서 얼마나 멀어요?", [("Trường học của con anh cách đây bao xa?", "아이 학교는 여기서 얼마나 멀어요?"), ("Cách đây hai cây số, đi xe máy mất năm phút.", "여기서 2킬로미터예요, 오토바이로 5분 걸려요.")], ["Hai cây số", "Ba cây số", "Năm trăm mét"], 'fm'),
      _3d("Chị ấy ở Hà Nội mấy ngày?", "그녀는 하노이에 며칠 있어요?", [("Chị đi Hà Nội mấy ngày?", "하노이에 며칠 가요?"), ("Ba ngày thôi. Sau đó tôi đi Huế thêm hai ngày.", "사흘만요. 그다음에 후에에 이틀 더 가요.")], ["Ba ngày", "Hai ngày", "Năm ngày"], 'mf'),
-     _3d("Anh ấy thấy công việc mới thế nào?", "그는 새 일이 어떻다고 느껴요?", [("Anh cảm thấy công việc mới thế nào?", "새 일은 어떻게 느껴져요?"), ("Tôi cảm thấy thoải mái, đồng nghiệp ai cũng tốt bụng.", "편해요, 동료들이 다 마음씨가 좋아요.")], ["Thoải mái", "Căng thẳng", "Chán"], 'fm'),
+     _3d("Anh ấy thấy công việc mới thế nào?", "그는 새 일이 어떻다고 느껴요?", [("Anh cảm thấy công việc mới thế nào?", "새 일은 어떻게 느껴져요?"), ("Bình thường tôi hay căng thẳng, nhưng ở công ty mới tôi cảm thấy thoải mái.", "평소에는 자주 긴장하는데, 새 회사에서는 편해요.")], ["Thoải mái", "Căng thẳng", "Chán"], 'fm'),
      _3d("Khi ăn dầu mỡ cô ấy bị sao?", "기름진 것을 먹으면 그녀는 어떻게 돼요?", [("Sao em không ăn món này?", "왜 이 음식 안 먹어?"), ("Hễ ăn dầu mỡ là em bị đau bụng.", "기름진 걸 먹기만 하면 배가 아파요.")], ["Bị đau bụng", "Bị đau đầu", "Bị sốt"], 'mf')],
  4: [_3s("Người nói bảo chị ấy làm gì?", "말하는 사람은 그녀에게 무엇을 하라고 해요?", "Trời mưa to quá, chị cứ ở lại đây, đừng về nhà bây giờ.", "비가 너무 많이 와요, 지금 집에 가지 말고 그냥 여기 있어요.", ["Ở lại đây", "Về nhà", "Đi ra ngoài"]),
      _3s("Người nói nghĩ anh Tuấn thế nào?", "말하는 사람은 뚜언 씨가 어떻게 됐다고 생각해요?", "Hình như anh Tuấn chuyển nhà rồi, tôi đến chung cư cũ mà không gặp anh ấy.", "뚜언 씨는 이사한 것 같아요, 예전 아파트에 갔는데 못 만났어요.", ["Đã chuyển nhà", "Đang đi công tác", "Bị sốt"]),
@@ -104,7 +104,7 @@ A3 = {
      _3d("Qua cầu rồi làm gì?", "다리를 건넌 다음 어떻게 해요?", [("Xin lỗi, đến viện bảo tàng đi thế nào ạ?", "실례지만 박물관에 어떻게 가요?"), ("Anh qua cầu, rồi rẽ trái ở góc đường đầu tiên.", "다리를 건너서 첫 번째 길모퉁이에서 좌회전하세요.")], ["Rẽ trái", "Rẽ phải", "Quay lại"], 'mf'),
      _3d("Biển cách đây bao xa?", "바다는 여기서 얼마나 멀어요?", [("Biển cách đây xa không, anh?", "바다가 여기서 멀어요?"), ("Không xa, chỉ cách đây mười lăm phút đi bộ thôi.", "안 멀어요, 여기서 걸어서 15분밖에 안 돼요.")], ["Mười lăm phút đi bộ", "Năm phút đi bộ", "Mười lăm phút đi xe máy"], 'fm'),
      _3d("Anh ấy mua mấy kí nho?", "그는 포도를 몇 킬로 샀어요?", [("Anh mua mấy kí nho?", "포도 몇 킬로 샀어요?"), ("Hai kí, tôi mua thêm một kí xoài nữa.", "2킬로요, 망고도 1킬로 더 샀어요.")], ["Hai kí", "Một kí", "Ba kí"], 'fm'),
-     _3d("Lúc đầu chị ấy cảm thấy thế nào?", "처음에 그녀는 어떤 기분이었어요?", [("Lần đầu đi máy bay, chị cảm thấy thế nào?", "처음 비행기를 탔을 때 기분이 어땠어요?"), ("Lúc đầu tôi rất sợ, nhưng sau đó thấy thoải mái.", "처음엔 아주 무서웠는데, 나중엔 편해졌어요.")], ["Rất sợ", "Thoải mái", "Rất vui"], 'mf'),
+     _3d("Hôm nay đi máy bay chị ấy cảm thấy thế nào?", "오늘 비행기를 탈 때 그녀는 어떤 기분이었어요?", [("Hôm nay đi máy bay, chị cảm thấy thế nào?", "오늘 비행기 탈 때 기분이 어땠어요?"), ("Bình thường tôi không sợ, nhưng hôm nay trời mưa to nên tôi thấy hơi sợ.", "평소에는 안 무서운데, 오늘은 비가 많이 와서 좀 무서웠어요.")], ["Hơi sợ", "Không sợ", "Rất vui"], 'mf'),
      _3d("Khi có thời gian anh ấy làm gì?", "시간이 나면 그는 무엇을 해요?", [("Cuối tuần anh hay làm gì?", "주말에 보통 뭐 해요?"), ("Hễ có thời gian là tôi đi xem phim với con.", "시간만 나면 아이랑 영화를 보러 가요.")], ["Xem phim với con", "Đi siêu thị", "Làm việc nhà"], 'fm')],
  5: [_3s("Đến sân bay nên đi bằng gì?", "공항에 가려면 무엇을 타면 돼요?", "Anh không cần gọi tắc xi, cứ đi xe buýt số mười là đến sân bay.", "택시를 부를 필요 없이 그냥 10번 버스를 타면 공항에 가요.", ["Xe buýt", "Tắc xi", "Xe máy"]),
      _3s("Vì sao người nói nghĩ trời sắp mưa?", "말하는 사람은 왜 곧 비가 올 거라고 생각해요?", "Hình như trời sắp mưa, có nhiều mây đen quá.", "곧 비가 올 것 같아요, 먹구름이 아주 많아요.", ["Vì có nhiều mây đen", "Vì trời nóng", "Vì kẹt xe"]),
@@ -114,12 +114,12 @@ A3 = {
      _3d("Qua bùng binh rồi đi thêm bao xa?", "로터리를 지나서 얼마나 더 가요?", [("Anh ơi, đến khách sạn Hòa Bình đi thế nào?", "저기요, 호아빈 호텔에 어떻게 가요?"), ("Chị qua bùng binh, đi thẳng thêm một trăm mét là thấy.", "로터리를 지나 100미터 더 직진하면 보여요.")], ["Một trăm mét", "Hai trăm mét", "Một cây số"], 'fm'),
      _3d("Ngân hàng cách đây bao xa?", "은행은 여기서 얼마나 멀어요?", [("Ngân hàng cách đây bao xa, chị?", "은행은 여기서 얼마나 멀어요?"), ("Khoảng ba trăm mét, ở đối diện bưu điện.", "300미터쯤이요, 우체국 맞은편에 있어요.")], ["Khoảng ba trăm mét", "Khoảng ba cây số", "Khoảng một trăm mét"], 'mf'),
      _3d("Phòng làm việc của anh ấy ở tầng mấy?", "그의 사무실은 몇 층에 있어요?", [("Anh làm việc ở tầng mấy?", "몇 층에서 일해요?"), ("Tầng năm, còn phòng họp ở tầng ba.", "5층이요, 회의실은 3층에 있어요.")], ["Tầng năm", "Tầng ba", "Tầng mười"], 'fm'),
-     _3d("Sau đó chị ấy cảm thấy thế nào?", "나중에 그녀는 어떤 기분이었어요?", [("Chị cảm thấy thế nào khi gặp lại bạn cũ?", "옛 친구를 다시 만났을 때 기분이 어땠어요?"), ("Lúc đầu hơi mắc cỡ, nhưng sau đó tôi thấy rất vui.", "처음엔 좀 쑥스러웠는데, 나중엔 아주 즐거웠어요.")], ["Rất vui", "Hơi mắc cỡ", "Rất buồn"], 'mf'),
+     _3d("Khi gặp lại bạn cũ chị ấy cảm thấy thế nào?", "옛 친구를 다시 만났을 때 그녀는 어떤 기분이었어요?", [("Chị cảm thấy thế nào khi gặp lại bạn cũ?", "옛 친구를 다시 만났을 때 기분이 어땠어요?"), ("Bình thường tôi hay mắc cỡ, nhưng hôm đó tôi thấy rất vui.", "평소에는 쑥스러움을 잘 타는데, 그날은 아주 즐거웠어요.")], ["Rất vui", "Hơi mắc cỡ", "Rất buồn"], 'mf'),
      _3d("Khi trời mưa thì sao?", "비가 오면 어떻게 돼요?", [("Sao anh không thích mùa mưa?", "왜 우기를 안 좋아해요?"), ("Vì hễ trời mưa là đường này lại kẹt xe.", "비만 오면 이 길이 또 막히거든요.")], ["Kẹt xe", "Mất ngủ", "Bị cảm"], 'fm')],
 }
 A4 = {
  1: [A4s("Tôi đã gặp lại [những] người bạn cũ ở bữa tiệc.", "저는 파티에서 옛 친구들을 다시 만났어요."),
-     A4s("Anh cho thêm [một chút] muối nhé.", "소금을 조금 더 넣어 주세요."),
+     A4s("[Một số] cửa hàng ở khu này đóng cửa vào chủ nhật.", "이 동네 가게 몇 곳은 일요일에 문을 닫아요."),
      A4s("Ở trạm xăng [không được] hút thuốc.", "주유소에서는 담배를 피우면 안 돼요."),
      A4s("[Mỗi] sáng tôi đi bộ qua cây cầu này.", "매일 아침 저는 이 다리를 걸어서 건너요."),
      A4s("Hôm qua tôi mệt quá, không làm [gì] cả.", "어제 너무 피곤해서 아무것도 안 했어요."),
@@ -129,7 +129,7 @@ A4 = {
      A4d("Sao chị Mai không đến?", "마이 씨는 왜 안 왔어요?", "[Hình như] chị ấy bị đau bụng.", "배가 아픈 것 같아요.", 'fm'),
      A4d("Sao trông chị buồn vậy?", "왜 그렇게 슬퍼 보여요?", "Vì tôi vừa [chia tay] người yêu.", "애인이랑 막 헤어졌거든요.", 'mf')],
  2: [A4s("Mẹ tôi không thích [những] bộ phim buồn.", "우리 어머니는 슬픈 영화들을 좋아하지 않아요."),
-     A4s("Tôi muốn mua [một ít] nho để làm quà.", "선물로 포도를 조금 사고 싶어요."),
+     A4s("Tôi muốn mua [một số] món quà cho gia đình.", "가족에게 줄 선물을 몇 가지 사고 싶어요."),
      A4s("Tiếng xe ồn ào quá, tôi không [ngủ được].", "차 소리가 너무 시끄러워서 잠을 잘 수가 없어요."),
      A4s("[Mọi] người trong công ty đều hâm mộ anh ấy.", "회사 사람들 모두 그를 우러러봐요."),
      A4s("Hôm qua tôi gọi điện nhưng không [ai] nghe máy cả.", "어제 전화했는데 아무도 받지 않았어요."),
@@ -149,7 +149,7 @@ A4 = {
      A4d("Anh có thấy chị Linh đâu không?", "린 씨 어디 있는지 봤어요?", "[Hình như] chị ấy vừa ra về.", "방금 집에 간 것 같아요.", 'fm'),
      A4d("Sao chị trông lo thế?", "왜 그렇게 걱정스러워 보여요?", "Vì con tôi [bị sốt] từ tối hôm qua.", "우리 아이가 어젯밤부터 열이 나서요.", 'mf')],
  4: [A4s("Tôi thích đi dạo ở [những] con hẻm nhỏ của Hà Nội.", "저는 하노이의 작은 골목들을 산책하는 걸 좋아해요."),
-     A4s("Tôi chỉ biết [một ít] tiếng Trung thôi.", "저는 중국어를 조금밖에 몰라요."),
+     A4s("Anh ấy đã đọc [một số] quyển sách về Việt Nam.", "그는 베트남에 관한 책을 몇 권 읽었어요."),
      A4s("Tôi mỏi chân quá, không [đi được] nữa.", "다리가 너무 아파서 더는 못 걷겠어요."),
      A4s("Cô giáo cho [mỗi] học sinh một quyển sách.", "선생님이 학생마다 책을 한 권씩 줬어요."),
      A4s("Tôi ở nhà một mình, không gặp [ai] cả.", "혼자 집에 있어서 아무도 안 만났어요."),

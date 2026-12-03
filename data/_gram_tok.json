@@ -296,7 +296,7 @@
 ],
 "always": false,
 "tok": [],
-"selftest": "3/4",
+"selftest": "4/4",
 "first": "1-1"
 },
 {
@@ -327,7 +327,7 @@
 "có",
 "không"
 ],
-"selftest": "3/4",
+"selftest": "4/4",
 "first": "1-1"
 },
 {
@@ -426,7 +426,7 @@
 "tok": [
 "người nước nào"
 ],
-"selftest": "2/5",
+"selftest": "3/5",
 "first": "1-2"
 },
 {
@@ -477,7 +477,7 @@
 "tok": [
 "à"
 ],
-"selftest": "3/5",
+"selftest": "4/5",
 "first": "1-5"
 },
 {
@@ -683,7 +683,7 @@
 "tok": [
 "các"
 ],
-"selftest": "3/4",
+"selftest": "4/4",
 "first": "1-2"
 },
 {
@@ -699,7 +699,7 @@
 "tok": [
 "những"
 ],
-"selftest": "2/3",
+"selftest": "3/3",
 "first": "2-3"
 },
 {
@@ -906,7 +906,7 @@
 "tok": [
 "chưa"
 ],
-"selftest": "7/9",
+"selftest": "8/9",
 "first": "1-9"
 },
 {
@@ -954,7 +954,7 @@
 "tok": [
 "bao giờ chưa"
 ],
-"selftest": "3/5",
+"selftest": "4/5",
 "first": "2-1"
 },
 {
@@ -1002,7 +1002,7 @@
 "tok": [
 "đã"
 ],
-"selftest": "1/3",
+"selftest": "2/3",
 "first": "2-10"
 },
 {
@@ -1353,7 +1353,7 @@
 "tok": [
 "bao giờ"
 ],
-"selftest": "6/7",
+"selftest": "7/7",
 "first": "1-9"
 },
 {
@@ -1593,7 +1593,7 @@
 "ra",
 "chợ"
 ],
-"selftest": "3/5",
+"selftest": "5/5",
 "first": "1-4"
 },
 {
@@ -1607,7 +1607,7 @@
 ],
 "always": false,
 "tok": [],
-"selftest": "2/4",
+"selftest": "4/4",
 "first": "1-6"
 },
 {
@@ -1843,7 +1843,7 @@
 "tok": [
 "có thể"
 ],
-"selftest": "7/8",
+"selftest": "8/8",
 "first": "1-8"
 },
 {
@@ -1892,7 +1892,7 @@
 "tok": [
 "có thể"
 ],
-"selftest": "5/9",
+"selftest": "7/9",
 "first": "1-8"
 },
 {
@@ -2700,7 +2700,7 @@
 "anh",
 "bố"
 ],
-"selftest": "3/4",
+"selftest": "2/4",
 "first": "1-10"
 },
 {
@@ -2802,6 +2802,23 @@
 "đặc biệt"
 ],
 "selftest": "4/5",
+"first": "2-8"
+},
+{
+"id": "27.10",
+"no": 27,
+"li": 26,
+"gi": 10,
+"t": "Bình thường A nhưng B — 평소에는 A인데 (오늘은) B",
+"re": [
+"(?<![A-Za-zÀ-ỹĐđ])bình\\s+thường(?![A-Za-zÀ-ỹĐđ]).*?(?<![A-Za-zÀ-ỹĐđ])nhưng(?![A-Za-zÀ-ỹĐđ])"
+],
+"always": false,
+"tok": [
+"bình thường",
+"nhưng"
+],
+"selftest": "4/4",
 "first": "2-8"
 },
 {
@@ -3343,7 +3360,7 @@
 "mà còn",
 "không chỉ"
 ],
-"selftest": "4/5",
+"selftest": "5/5",
 "first": "2-3"
 },
 {
@@ -3360,7 +3377,7 @@
 "cả",
 "lẫn"
 ],
-"selftest": "5/6",
+"selftest": "6/6",
 "first": "2-9"
 },
 {
@@ -3370,14 +3387,16 @@
 "gi": 5,
 "t": "Ngoài … còn … — ~말고도 ~가 더",
 "re": [
-"(?<![A-Za-zÀ-ỹĐđ])ngoài(?![A-Za-zÀ-ỹĐđ]).*?(?<![A-Za-zÀ-ỹĐđ])còn(?![A-Za-zÀ-ỹĐđ])"
+"(?<![A-Za-zÀ-ỹĐđ])ngoài(?![A-Za-zÀ-ỹĐđ]).*?(?<![A-Za-zÀ-ỹĐđ])còn(?![A-Za-zÀ-ỹĐđ])",
+"(?<![A-Za-zÀ-ỹĐđ])ngoài\\s+ra(?![A-Za-zÀ-ỹĐđ])\\s*,"
 ],
 "always": false,
 "tok": [
 "ngoài",
-"còn"
+"còn",
+"ngoài ra"
 ],
-"selftest": "4/5",
+"selftest": "7/7",
 "first": "2-8"
 },
 {
@@ -3539,7 +3558,7 @@
 ],
 "always": false,
 "tok": [],
-"selftest": "3/4",
+"selftest": "4/4",
 "first": "2-4"
 },
 {
@@ -3926,7 +3945,7 @@
 "được",
 "khen"
 ],
-"selftest": "4/5",
+"selftest": "5/5",
 "first": "2-3"
 },
 {

@@ -286,17 +286,17 @@
   {
    "sec": "A 듣기 · 3 듣고 고르기",
    "k": "choice",
-   "prompt": "Sau khi chuyển nhà chị ấy cảm thấy thế nào?",
-   "audio": "Chị cảm thấy thế nào sau khi chuyển nhà?\nNhà mới rộng rãi nhưng tôi cảm thấy hơi cô đơn.",
+   "prompt": "Ở nhà mới chị ấy cảm thấy thế nào?",
+   "audio": "Chị cảm thấy thế nào sau khi chuyển nhà?\nBình thường tôi thích ở một mình, nhưng ở nhà mới tôi cảm thấy hơi cô đơn.",
    "voices": "mf",
    "opts": [
-    "Rất hạnh phúc",
+    "Thích ở một mình",
     "Hơi cô đơn",
     "Rất mệt"
    ],
    "ans": 1,
    "made": true,
-   "exp": "들은 대화\n남: Chị cảm thấy thế nào sau khi chuyển nhà? — 이사한 뒤에 기분이 어때요?\n여: Nhà mới rộng rãi nhưng tôi cảm thấy hơi cô đơn. — 새 집은 널찍한데 좀 외로워요.\n물음: Sau khi chuyển nhà chị ấy cảm thấy thế nào? — 이사한 뒤에 그녀는 기분이 어때요?\n답: Hơi cô đơn"
+   "exp": "들은 대화\n남: Chị cảm thấy thế nào sau khi chuyển nhà? — 이사한 뒤에 기분이 어때요?\n여: Bình thường tôi thích ở một mình, nhưng ở nhà mới tôi cảm thấy hơi cô đơn. — 평소에는 혼자 있는 걸 좋아하는데, 새 집에서는 좀 외로워요.\n물음: Ở nhà mới chị ấy cảm thấy thế nào? — 새 집에서 그녀는 기분이 어때요?\n답: Hơi cô đơn"
   },
   {
    "sec": "A 듣기 · 3 듣고 고르기",
@@ -327,13 +327,13 @@
   {
    "sec": "A 듣기 · 4 듣고 빈칸",
    "k": "type",
-   "prompt": "Anh cho thêm ____ muối nhé.",
-   "audio": "Anh cho thêm một chút muối nhé.",
+   "prompt": "____ cửa hàng ở khu này đóng cửa vào chủ nhật.",
+   "audio": "Một số cửa hàng ở khu này đóng cửa vào chủ nhật.",
    "acc": [
-    "một chút"
+    "Một số"
    ],
    "made": true,
-   "exp": "들은 말: Anh cho thêm một chút muối nhé.\n소금을 조금 더 넣어 주세요.\n답: một chút"
+   "exp": "들은 말: Một số cửa hàng ở khu này đóng cửa vào chủ nhật.\n이 동네 가게 몇 곳은 일요일에 문을 닫아요.\n답: Một số"
   },
   {
    "sec": "A 듣기 · 4 듣고 빈칸",
@@ -648,7 +648,7 @@
    "k": "choice",
    "prompt": "Xin lỗi, đến bưu điện đi thế nào ạ?",
    "opts": [
-    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Có. Ngoài ra, ở đây còn có cửa hàng tiện lợi nữa.",
     "Tôi thấy khỏe hơn hôm qua rồi.",
     "Không, chị vòng qua bùng binh rồi đi thẳng.",
     "Tôi không chịu được mùi thuốc lá trong đó.",
@@ -657,7 +657,7 @@
     "Có chứ, tôi sẽ đến sớm.",
     "Khoảng ba trăm mét thôi.",
     "Tuyến số mười bảy.",
-    "Không được hay lắm."
+    "Không được ngon lắm, anh cho thêm một ít muối đi."
    ],
    "ans": 4,
    "abc": true,
@@ -668,7 +668,7 @@
    "k": "choice",
    "prompt": "Siêu thị cách đây bao xa?",
    "opts": [
-    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Có. Ngoài ra, ở đây còn có cửa hàng tiện lợi nữa.",
     "Tôi thấy khỏe hơn hôm qua rồi.",
     "Không, chị vòng qua bùng binh rồi đi thẳng.",
     "Tôi không chịu được mùi thuốc lá trong đó.",
@@ -677,7 +677,7 @@
     "Có chứ, tôi sẽ đến sớm.",
     "Khoảng ba trăm mét thôi.",
     "Tuyến số mười bảy.",
-    "Không được hay lắm."
+    "Không được ngon lắm, anh cho thêm một ít muối đi."
    ],
    "ans": 7,
    "abc": true,
@@ -688,7 +688,7 @@
    "k": "choice",
    "prompt": "Đến bùng binh thì tôi rẽ phải, phải không?",
    "opts": [
-    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Có. Ngoài ra, ở đây còn có cửa hàng tiện lợi nữa.",
     "Tôi thấy khỏe hơn hôm qua rồi.",
     "Không, chị vòng qua bùng binh rồi đi thẳng.",
     "Tôi không chịu được mùi thuốc lá trong đó.",
@@ -697,7 +697,7 @@
     "Có chứ, tôi sẽ đến sớm.",
     "Khoảng ba trăm mét thôi.",
     "Tuyến số mười bảy.",
-    "Không được hay lắm."
+    "Không được ngon lắm, anh cho thêm một ít muối đi."
    ],
    "ans": 2,
    "abc": true,
@@ -708,7 +708,7 @@
    "k": "choice",
    "prompt": "Xe buýt số mấy đi sân bay?",
    "opts": [
-    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Có. Ngoài ra, ở đây còn có cửa hàng tiện lợi nữa.",
     "Tôi thấy khỏe hơn hôm qua rồi.",
     "Không, chị vòng qua bùng binh rồi đi thẳng.",
     "Tôi không chịu được mùi thuốc lá trong đó.",
@@ -717,7 +717,7 @@
     "Có chứ, tôi sẽ đến sớm.",
     "Khoảng ba trăm mét thôi.",
     "Tuyến số mười bảy.",
-    "Không được hay lắm."
+    "Không được ngon lắm, anh cho thêm một ít muối đi."
    ],
    "ans": 8,
    "abc": true,
@@ -728,7 +728,7 @@
    "k": "choice",
    "prompt": "Hình như chúng ta lạc đường rồi.",
    "opts": [
-    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Có. Ngoài ra, ở đây còn có cửa hàng tiện lợi nữa.",
     "Tôi thấy khỏe hơn hôm qua rồi.",
     "Không, chị vòng qua bùng binh rồi đi thẳng.",
     "Tôi không chịu được mùi thuốc lá trong đó.",
@@ -737,7 +737,7 @@
     "Có chứ, tôi sẽ đến sớm.",
     "Khoảng ba trăm mét thôi.",
     "Tuyến số mười bảy.",
-    "Không được hay lắm."
+    "Không được ngon lắm, anh cho thêm một ít muối đi."
    ],
    "ans": 5,
    "abc": true,
@@ -748,7 +748,7 @@
    "k": "choice",
    "prompt": "Hôm nay anh cảm thấy thế nào?",
    "opts": [
-    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Có. Ngoài ra, ở đây còn có cửa hàng tiện lợi nữa.",
     "Tôi thấy khỏe hơn hôm qua rồi.",
     "Không, chị vòng qua bùng binh rồi đi thẳng.",
     "Tôi không chịu được mùi thuốc lá trong đó.",
@@ -757,7 +757,7 @@
     "Có chứ, tôi sẽ đến sớm.",
     "Khoảng ba trăm mét thôi.",
     "Tuyến số mười bảy.",
-    "Không được hay lắm."
+    "Không được ngon lắm, anh cho thêm một ít muối đi."
    ],
    "ans": 1,
    "abc": true,
@@ -768,7 +768,7 @@
    "k": "choice",
    "prompt": "Sao anh không ngồi trong quán?",
    "opts": [
-    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Có. Ngoài ra, ở đây còn có cửa hàng tiện lợi nữa.",
     "Tôi thấy khỏe hơn hôm qua rồi.",
     "Không, chị vòng qua bùng binh rồi đi thẳng.",
     "Tôi không chịu được mùi thuốc lá trong đó.",
@@ -777,7 +777,7 @@
     "Có chứ, tôi sẽ đến sớm.",
     "Khoảng ba trăm mét thôi.",
     "Tuyến số mười bảy.",
-    "Không được hay lắm."
+    "Không được ngon lắm, anh cho thêm một ít muối đi."
    ],
    "ans": 3,
    "abc": true,
@@ -786,9 +786,9 @@
   {
    "sec": "B 읽기 · 4 알맞은 문장",
    "k": "choice",
-   "prompt": "Bộ phim hôm qua thế nào?",
+   "prompt": "Món này thế nào?",
    "opts": [
-    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Có. Ngoài ra, ở đây còn có cửa hàng tiện lợi nữa.",
     "Tôi thấy khỏe hơn hôm qua rồi.",
     "Không, chị vòng qua bùng binh rồi đi thẳng.",
     "Tôi không chịu được mùi thuốc lá trong đó.",
@@ -797,18 +797,18 @@
     "Có chứ, tôi sẽ đến sớm.",
     "Khoảng ba trăm mét thôi.",
     "Tuyến số mười bảy.",
-    "Không được hay lắm."
+    "Không được ngon lắm, anh cho thêm một ít muối đi."
    ],
    "ans": 9,
    "abc": true,
-   "exp": "Bộ phim hôm qua thế nào? — 어제 그 영화 어땠어요?\n답: J. Không được hay lắm. — 그다지 재미있지 않았어요."
+   "exp": "Món này thế nào? — 이 음식 어때요?\n답: J. Không được ngon lắm, anh cho thêm một ít muối đi. — 그다지 맛있지 않아요, 소금을 좀 더 넣으세요."
   },
   {
    "sec": "B 읽기 · 4 알맞은 문장",
    "k": "choice",
-   "prompt": "Ở gần đây chỉ có một siêu thị thôi à?",
+   "prompt": "Ở gần đây có siêu thị không?",
    "opts": [
-    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Có. Ngoài ra, ở đây còn có cửa hàng tiện lợi nữa.",
     "Tôi thấy khỏe hơn hôm qua rồi.",
     "Không, chị vòng qua bùng binh rồi đi thẳng.",
     "Tôi không chịu được mùi thuốc lá trong đó.",
@@ -817,18 +817,18 @@
     "Có chứ, tôi sẽ đến sớm.",
     "Khoảng ba trăm mét thôi.",
     "Tuyến số mười bảy.",
-    "Không được hay lắm."
+    "Không được ngon lắm, anh cho thêm một ít muối đi."
    ],
    "ans": 0,
    "abc": true,
-   "exp": "Ở gần đây chỉ có một siêu thị thôi à? — 이 근처에는 슈퍼마켓 하나뿐이에요?\n답: A. Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa. — 아니요, 슈퍼마켓 말고 편의점도 있어요."
+   "exp": "Ở gần đây có siêu thị không? — 이 근처에 슈퍼마켓 있어요?\n답: A. Có. Ngoài ra, ở đây còn có cửa hàng tiện lợi nữa. — 있어요. 그 밖에 편의점도 있어요."
   },
   {
    "sec": "B 읽기 · 4 알맞은 문장",
    "k": "choice",
    "prompt": "Mai anh đến bữa tiệc của tôi chứ?",
    "opts": [
-    "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.",
+    "Có. Ngoài ra, ở đây còn có cửa hàng tiện lợi nữa.",
     "Tôi thấy khỏe hơn hôm qua rồi.",
     "Không, chị vòng qua bùng binh rồi đi thẳng.",
     "Tôi không chịu được mùi thuốc lá trong đó.",
@@ -837,7 +837,7 @@
     "Có chứ, tôi sẽ đến sớm.",
     "Khoảng ba trăm mét thôi.",
     "Tuyến số mười bảy.",
-    "Không được hay lắm."
+    "Không được ngon lắm, anh cho thêm một ít muối đi."
    ],
    "ans": 6,
    "abc": true,

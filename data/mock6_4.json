@@ -286,17 +286,17 @@
   {
    "sec": "A 듣기 · 3 듣고 고르기",
    "k": "choice",
-   "prompt": "Lúc đầu chị ấy cảm thấy thế nào?",
-   "audio": "Lần đầu đi máy bay, chị cảm thấy thế nào?\nLúc đầu tôi rất sợ, nhưng sau đó thấy thoải mái.",
+   "prompt": "Hôm nay đi máy bay chị ấy cảm thấy thế nào?",
+   "audio": "Hôm nay đi máy bay, chị cảm thấy thế nào?\nBình thường tôi không sợ, nhưng hôm nay trời mưa to nên tôi thấy hơi sợ.",
    "voices": "mf",
    "opts": [
-    "Thoải mái",
+    "Không sợ",
     "Rất vui",
-    "Rất sợ"
+    "Hơi sợ"
    ],
    "ans": 2,
    "made": true,
-   "exp": "들은 대화\n남: Lần đầu đi máy bay, chị cảm thấy thế nào? — 처음 비행기를 탔을 때 기분이 어땠어요?\n여: Lúc đầu tôi rất sợ, nhưng sau đó thấy thoải mái. — 처음엔 아주 무서웠는데, 나중엔 편해졌어요.\n물음: Lúc đầu chị ấy cảm thấy thế nào? — 처음에 그녀는 어떤 기분이었어요?\n답: Rất sợ"
+   "exp": "들은 대화\n남: Hôm nay đi máy bay, chị cảm thấy thế nào? — 오늘 비행기 탈 때 기분이 어땠어요?\n여: Bình thường tôi không sợ, nhưng hôm nay trời mưa to nên tôi thấy hơi sợ. — 평소에는 안 무서운데, 오늘은 비가 많이 와서 좀 무서웠어요.\n물음: Hôm nay đi máy bay chị ấy cảm thấy thế nào? — 오늘 비행기를 탈 때 그녀는 어떤 기분이었어요?\n답: Hơi sợ"
   },
   {
    "sec": "A 듣기 · 3 듣고 고르기",
@@ -327,13 +327,13 @@
   {
    "sec": "A 듣기 · 4 듣고 빈칸",
    "k": "type",
-   "prompt": "Tôi chỉ biết ____ tiếng Trung thôi.",
-   "audio": "Tôi chỉ biết một ít tiếng Trung thôi.",
+   "prompt": "Anh ấy đã đọc ____ quyển sách về Việt Nam.",
+   "audio": "Anh ấy đã đọc một số quyển sách về Việt Nam.",
    "acc": [
-    "một ít"
+    "một số"
    ],
    "made": true,
-   "exp": "들은 말: Tôi chỉ biết một ít tiếng Trung thôi.\n저는 중국어를 조금밖에 몰라요.\n답: một ít"
+   "exp": "들은 말: Anh ấy đã đọc một số quyển sách về Việt Nam.\n그는 베트남에 관한 책을 몇 권 읽었어요.\n답: một số"
   },
   {
    "sec": "A 듣기 · 4 듣고 빈칸",
@@ -650,14 +650,14 @@
    "opts": [
     "Thôi, tôi không chịu được mùi sầu riêng.",
     "Lúc đầu buồn, nhưng bây giờ nhẹ nhõm hơn.",
-    "Không được đẹp lắm, nhưng sạch.",
+    "Không được giỏi lắm, tôi chỉ biết một ít thôi.",
     "Khoảng mười cây số, nên tôi đi xe máy.",
     "Tôi bị lạc đường, phải hỏi nhiều người mới về được.",
     "Xong rồi chứ, em gửi cho anh rồi.",
     "Không phải, chị rẽ phải ở đó.",
     "Khoảng bốn mươi phút, nếu không kẹt xe.",
     "Cháu đi thẳng, qua hai ngã tư là tới.",
-    "Không, ngoài công ty tôi còn đi làm thêm buổi tối."
+    "Vâng. Ngoài ra, tôi còn đi làm thêm buổi tối."
    ],
    "ans": 8,
    "abc": true,
@@ -670,14 +670,14 @@
    "opts": [
     "Thôi, tôi không chịu được mùi sầu riêng.",
     "Lúc đầu buồn, nhưng bây giờ nhẹ nhõm hơn.",
-    "Không được đẹp lắm, nhưng sạch.",
+    "Không được giỏi lắm, tôi chỉ biết một ít thôi.",
     "Khoảng mười cây số, nên tôi đi xe máy.",
     "Tôi bị lạc đường, phải hỏi nhiều người mới về được.",
     "Xong rồi chứ, em gửi cho anh rồi.",
     "Không phải, chị rẽ phải ở đó.",
     "Khoảng bốn mươi phút, nếu không kẹt xe.",
     "Cháu đi thẳng, qua hai ngã tư là tới.",
-    "Không, ngoài công ty tôi còn đi làm thêm buổi tối."
+    "Vâng. Ngoài ra, tôi còn đi làm thêm buổi tối."
    ],
    "ans": 3,
    "abc": true,
@@ -690,14 +690,14 @@
    "opts": [
     "Thôi, tôi không chịu được mùi sầu riêng.",
     "Lúc đầu buồn, nhưng bây giờ nhẹ nhõm hơn.",
-    "Không được đẹp lắm, nhưng sạch.",
+    "Không được giỏi lắm, tôi chỉ biết một ít thôi.",
     "Khoảng mười cây số, nên tôi đi xe máy.",
     "Tôi bị lạc đường, phải hỏi nhiều người mới về được.",
     "Xong rồi chứ, em gửi cho anh rồi.",
     "Không phải, chị rẽ phải ở đó.",
     "Khoảng bốn mươi phút, nếu không kẹt xe.",
     "Cháu đi thẳng, qua hai ngã tư là tới.",
-    "Không, ngoài công ty tôi còn đi làm thêm buổi tối."
+    "Vâng. Ngoài ra, tôi còn đi làm thêm buổi tối."
    ],
    "ans": 6,
    "abc": true,
@@ -710,14 +710,14 @@
    "opts": [
     "Thôi, tôi không chịu được mùi sầu riêng.",
     "Lúc đầu buồn, nhưng bây giờ nhẹ nhõm hơn.",
-    "Không được đẹp lắm, nhưng sạch.",
+    "Không được giỏi lắm, tôi chỉ biết một ít thôi.",
     "Khoảng mười cây số, nên tôi đi xe máy.",
     "Tôi bị lạc đường, phải hỏi nhiều người mới về được.",
     "Xong rồi chứ, em gửi cho anh rồi.",
     "Không phải, chị rẽ phải ở đó.",
     "Khoảng bốn mươi phút, nếu không kẹt xe.",
     "Cháu đi thẳng, qua hai ngã tư là tới.",
-    "Không, ngoài công ty tôi còn đi làm thêm buổi tối."
+    "Vâng. Ngoài ra, tôi còn đi làm thêm buổi tối."
    ],
    "ans": 7,
    "abc": true,
@@ -730,14 +730,14 @@
    "opts": [
     "Thôi, tôi không chịu được mùi sầu riêng.",
     "Lúc đầu buồn, nhưng bây giờ nhẹ nhõm hơn.",
-    "Không được đẹp lắm, nhưng sạch.",
+    "Không được giỏi lắm, tôi chỉ biết một ít thôi.",
     "Khoảng mười cây số, nên tôi đi xe máy.",
     "Tôi bị lạc đường, phải hỏi nhiều người mới về được.",
     "Xong rồi chứ, em gửi cho anh rồi.",
     "Không phải, chị rẽ phải ở đó.",
     "Khoảng bốn mươi phút, nếu không kẹt xe.",
     "Cháu đi thẳng, qua hai ngã tư là tới.",
-    "Không, ngoài công ty tôi còn đi làm thêm buổi tối."
+    "Vâng. Ngoài ra, tôi còn đi làm thêm buổi tối."
    ],
    "ans": 4,
    "abc": true,
@@ -750,14 +750,14 @@
    "opts": [
     "Thôi, tôi không chịu được mùi sầu riêng.",
     "Lúc đầu buồn, nhưng bây giờ nhẹ nhõm hơn.",
-    "Không được đẹp lắm, nhưng sạch.",
+    "Không được giỏi lắm, tôi chỉ biết một ít thôi.",
     "Khoảng mười cây số, nên tôi đi xe máy.",
     "Tôi bị lạc đường, phải hỏi nhiều người mới về được.",
     "Xong rồi chứ, em gửi cho anh rồi.",
     "Không phải, chị rẽ phải ở đó.",
     "Khoảng bốn mươi phút, nếu không kẹt xe.",
     "Cháu đi thẳng, qua hai ngã tư là tới.",
-    "Không, ngoài công ty tôi còn đi làm thêm buổi tối."
+    "Vâng. Ngoài ra, tôi còn đi làm thêm buổi tối."
    ],
    "ans": 1,
    "abc": true,
@@ -770,14 +770,14 @@
    "opts": [
     "Thôi, tôi không chịu được mùi sầu riêng.",
     "Lúc đầu buồn, nhưng bây giờ nhẹ nhõm hơn.",
-    "Không được đẹp lắm, nhưng sạch.",
+    "Không được giỏi lắm, tôi chỉ biết một ít thôi.",
     "Khoảng mười cây số, nên tôi đi xe máy.",
     "Tôi bị lạc đường, phải hỏi nhiều người mới về được.",
     "Xong rồi chứ, em gửi cho anh rồi.",
     "Không phải, chị rẽ phải ở đó.",
     "Khoảng bốn mươi phút, nếu không kẹt xe.",
     "Cháu đi thẳng, qua hai ngã tư là tới.",
-    "Không, ngoài công ty tôi còn đi làm thêm buổi tối."
+    "Vâng. Ngoài ra, tôi còn đi làm thêm buổi tối."
    ],
    "ans": 0,
    "abc": true,
@@ -786,42 +786,42 @@
   {
    "sec": "B 읽기 · 4 알맞은 문장",
    "k": "choice",
-   "prompt": "Phòng khách sạn có đẹp không?",
+   "prompt": "Tiếng Trung của anh thế nào?",
    "opts": [
     "Thôi, tôi không chịu được mùi sầu riêng.",
     "Lúc đầu buồn, nhưng bây giờ nhẹ nhõm hơn.",
-    "Không được đẹp lắm, nhưng sạch.",
+    "Không được giỏi lắm, tôi chỉ biết một ít thôi.",
     "Khoảng mười cây số, nên tôi đi xe máy.",
     "Tôi bị lạc đường, phải hỏi nhiều người mới về được.",
     "Xong rồi chứ, em gửi cho anh rồi.",
     "Không phải, chị rẽ phải ở đó.",
     "Khoảng bốn mươi phút, nếu không kẹt xe.",
     "Cháu đi thẳng, qua hai ngã tư là tới.",
-    "Không, ngoài công ty tôi còn đi làm thêm buổi tối."
+    "Vâng. Ngoài ra, tôi còn đi làm thêm buổi tối."
    ],
    "ans": 2,
    "abc": true,
-   "exp": "Phòng khách sạn có đẹp không? — 호텔 방 예뻐요?\n답: C. Không được đẹp lắm, nhưng sạch. — 그다지 예쁘진 않지만 깨끗해요."
+   "exp": "Tiếng Trung của anh thế nào? — 중국어 실력은 어때요?\n답: C. Không được giỏi lắm, tôi chỉ biết một ít thôi. — 그다지 잘하지 못해요, 조금밖에 몰라요."
   },
   {
    "sec": "B 읽기 · 4 알맞은 문장",
    "k": "choice",
-   "prompt": "Anh chỉ làm ở công ty thôi à?",
+   "prompt": "Anh làm nhân viên văn phòng à?",
    "opts": [
     "Thôi, tôi không chịu được mùi sầu riêng.",
     "Lúc đầu buồn, nhưng bây giờ nhẹ nhõm hơn.",
-    "Không được đẹp lắm, nhưng sạch.",
+    "Không được giỏi lắm, tôi chỉ biết một ít thôi.",
     "Khoảng mười cây số, nên tôi đi xe máy.",
     "Tôi bị lạc đường, phải hỏi nhiều người mới về được.",
     "Xong rồi chứ, em gửi cho anh rồi.",
     "Không phải, chị rẽ phải ở đó.",
     "Khoảng bốn mươi phút, nếu không kẹt xe.",
     "Cháu đi thẳng, qua hai ngã tư là tới.",
-    "Không, ngoài công ty tôi còn đi làm thêm buổi tối."
+    "Vâng. Ngoài ra, tôi còn đi làm thêm buổi tối."
    ],
    "ans": 9,
    "abc": true,
-   "exp": "Anh chỉ làm ở công ty thôi à? — 회사에서만 일해요?\n답: J. Không, ngoài công ty tôi còn đi làm thêm buổi tối. — 아니요, 회사 말고 저녁에 아르바이트도 해요."
+   "exp": "Anh làm nhân viên văn phòng à? — 사무직으로 일해요?\n답: J. Vâng. Ngoài ra, tôi còn đi làm thêm buổi tối. — 네. 그 밖에 저녁에 아르바이트도 해요."
   },
   {
    "sec": "B 읽기 · 4 알맞은 문장",
@@ -830,14 +830,14 @@
    "opts": [
     "Thôi, tôi không chịu được mùi sầu riêng.",
     "Lúc đầu buồn, nhưng bây giờ nhẹ nhõm hơn.",
-    "Không được đẹp lắm, nhưng sạch.",
+    "Không được giỏi lắm, tôi chỉ biết một ít thôi.",
     "Khoảng mười cây số, nên tôi đi xe máy.",
     "Tôi bị lạc đường, phải hỏi nhiều người mới về được.",
     "Xong rồi chứ, em gửi cho anh rồi.",
     "Không phải, chị rẽ phải ở đó.",
     "Khoảng bốn mươi phút, nếu không kẹt xe.",
     "Cháu đi thẳng, qua hai ngã tư là tới.",
-    "Không, ngoài công ty tôi còn đi làm thêm buổi tối."
+    "Vâng. Ngoài ra, tôi còn đi làm thêm buổi tối."
    ],
    "ans": 5,
    "abc": true,
@@ -948,14 +948,14 @@
   {
    "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",
    "k": "type",
-   "prompt": "Bé Bin là con thứ bao nhiêu của chị?",
+   "prompt": "Chị đi chậm một ít, tôi theo không kịp.",
    "acc": [
-    "Bé Bin là con thứ mấy của chị?"
+    "Chị đi chậm một chút, tôi theo không kịp."
    ],
-   "fix": "Bé Bin là con thứ mấy của chị?",
-   "ko": "빈은 몇째 아이예요?",
+   "fix": "Chị đi chậm một chút, tôi theo không kịp.",
+   "ko": "좀 천천히 걸어요, 못 따라가겠어요.",
    "dung": true,
-   "exp": "Bé Bin là con thứ bao nhiêu của chị?\n답: Bé Bin là con thứ mấy của chị?\nBé Bin là con thứ mấy của chị? — 빈은 몇째 아이예요?"
+   "exp": "Chị đi chậm một ít, tôi theo không kịp.\n답: Chị đi chậm một chút, tôi theo không kịp.\nChị đi chậm một chút, tôi theo không kịp. — 좀 천천히 걸어요, 못 따라가겠어요."
   },
   {
    "sec": "C 쓰기 · 2 맞으면 Đúng, 틀리면 고치기",

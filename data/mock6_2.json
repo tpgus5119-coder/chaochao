@@ -287,16 +287,16 @@
    "sec": "A 듣기 · 3 듣고 고르기",
    "k": "choice",
    "prompt": "Hôm nay cô ấy cảm thấy thế nào?",
-   "audio": "Hôm nay em cảm thấy thế nào?\nEm cảm thấy đỡ hơn rồi, nhưng vẫn còn hơi mệt.",
+   "audio": "Hôm nay em cảm thấy thế nào?\nBình thường em khỏe lắm, nhưng hôm nay em cảm thấy hơi chóng mặt.",
    "voices": "mf",
    "opts": [
     "Rất khỏe",
-    "Mệt hơn hôm qua",
-    "Đỡ hơn nhưng hơi mệt"
+    "Đỡ hơn hôm qua",
+    "Hơi chóng mặt"
    ],
    "ans": 2,
    "made": true,
-   "exp": "들은 대화\n남: Hôm nay em cảm thấy thế nào? — 오늘은 몸이 어때?\n여: Em cảm thấy đỡ hơn rồi, nhưng vẫn còn hơi mệt. — 좀 나아졌는데, 아직 조금 피곤해요.\n물음: Hôm nay cô ấy cảm thấy thế nào? — 오늘 그녀는 몸이 어때요?\n답: Đỡ hơn nhưng hơi mệt"
+   "exp": "들은 대화\n남: Hôm nay em cảm thấy thế nào? — 오늘은 몸이 어때?\n여: Bình thường em khỏe lắm, nhưng hôm nay em cảm thấy hơi chóng mặt. — 평소에는 아주 건강한데, 오늘은 좀 어지러워요.\n물음: Hôm nay cô ấy cảm thấy thế nào? — 오늘 그녀는 몸이 어때요?\n답: Hơi chóng mặt"
   },
   {
    "sec": "A 듣기 · 3 듣고 고르기",
@@ -327,13 +327,13 @@
   {
    "sec": "A 듣기 · 4 듣고 빈칸",
    "k": "type",
-   "prompt": "Tôi muốn mua ____ nho để làm quà.",
-   "audio": "Tôi muốn mua một ít nho để làm quà.",
+   "prompt": "Tôi muốn mua ____ món quà cho gia đình.",
+   "audio": "Tôi muốn mua một số món quà cho gia đình.",
    "acc": [
-    "một ít"
+    "một số"
    ],
    "made": true,
-   "exp": "들은 말: Tôi muốn mua một ít nho để làm quà.\n선물로 포도를 조금 사고 싶어요.\n답: một ít"
+   "exp": "들은 말: Tôi muốn mua một số món quà cho gia đình.\n가족에게 줄 선물을 몇 가지 사고 싶어요.\n답: một số"
   },
   {
    "sec": "A 듣기 · 4 듣고 빈칸",
@@ -654,8 +654,8 @@
     "Không xa, cách đây khoảng năm trăm mét.",
     "Tôi cảm thấy cô đơn vì nhớ nhà.",
     "Không, anh đi thẳng thêm một chút rồi mới rẽ phải.",
-    "Không, ngoài tiền nhà tôi còn trả tiền Internet.",
-    "Không được ngon lắm, hơi nhạt.",
+    "Vâng. Ngoài ra, tôi còn phải trả tiền Internet.",
+    "Không được ngon lắm, tôi phải cho thêm một ít nước mắm.",
     "Anh đi qua cầu rồi rẽ phải là tới.",
     "Em đang ở đâu? Trước mặt em có gì?"
    ],
@@ -674,8 +674,8 @@
     "Không xa, cách đây khoảng năm trăm mét.",
     "Tôi cảm thấy cô đơn vì nhớ nhà.",
     "Không, anh đi thẳng thêm một chút rồi mới rẽ phải.",
-    "Không, ngoài tiền nhà tôi còn trả tiền Internet.",
-    "Không được ngon lắm, hơi nhạt.",
+    "Vâng. Ngoài ra, tôi còn phải trả tiền Internet.",
+    "Không được ngon lắm, tôi phải cho thêm một ít nước mắm.",
     "Anh đi qua cầu rồi rẽ phải là tới.",
     "Em đang ở đâu? Trước mặt em có gì?"
    ],
@@ -694,8 +694,8 @@
     "Không xa, cách đây khoảng năm trăm mét.",
     "Tôi cảm thấy cô đơn vì nhớ nhà.",
     "Không, anh đi thẳng thêm một chút rồi mới rẽ phải.",
-    "Không, ngoài tiền nhà tôi còn trả tiền Internet.",
-    "Không được ngon lắm, hơi nhạt.",
+    "Vâng. Ngoài ra, tôi còn phải trả tiền Internet.",
+    "Không được ngon lắm, tôi phải cho thêm một ít nước mắm.",
     "Anh đi qua cầu rồi rẽ phải là tới.",
     "Em đang ở đâu? Trước mặt em có gì?"
    ],
@@ -714,8 +714,8 @@
     "Không xa, cách đây khoảng năm trăm mét.",
     "Tôi cảm thấy cô đơn vì nhớ nhà.",
     "Không, anh đi thẳng thêm một chút rồi mới rẽ phải.",
-    "Không, ngoài tiền nhà tôi còn trả tiền Internet.",
-    "Không được ngon lắm, hơi nhạt.",
+    "Vâng. Ngoài ra, tôi còn phải trả tiền Internet.",
+    "Không được ngon lắm, tôi phải cho thêm một ít nước mắm.",
     "Anh đi qua cầu rồi rẽ phải là tới.",
     "Em đang ở đâu? Trước mặt em có gì?"
    ],
@@ -734,8 +734,8 @@
     "Không xa, cách đây khoảng năm trăm mét.",
     "Tôi cảm thấy cô đơn vì nhớ nhà.",
     "Không, anh đi thẳng thêm một chút rồi mới rẽ phải.",
-    "Không, ngoài tiền nhà tôi còn trả tiền Internet.",
-    "Không được ngon lắm, hơi nhạt.",
+    "Vâng. Ngoài ra, tôi còn phải trả tiền Internet.",
+    "Không được ngon lắm, tôi phải cho thêm một ít nước mắm.",
     "Anh đi qua cầu rồi rẽ phải là tới.",
     "Em đang ở đâu? Trước mặt em có gì?"
    ],
@@ -754,8 +754,8 @@
     "Không xa, cách đây khoảng năm trăm mét.",
     "Tôi cảm thấy cô đơn vì nhớ nhà.",
     "Không, anh đi thẳng thêm một chút rồi mới rẽ phải.",
-    "Không, ngoài tiền nhà tôi còn trả tiền Internet.",
-    "Không được ngon lắm, hơi nhạt.",
+    "Vâng. Ngoài ra, tôi còn phải trả tiền Internet.",
+    "Không được ngon lắm, tôi phải cho thêm một ít nước mắm.",
     "Anh đi qua cầu rồi rẽ phải là tới.",
     "Em đang ở đâu? Trước mặt em có gì?"
    ],
@@ -774,8 +774,8 @@
     "Không xa, cách đây khoảng năm trăm mét.",
     "Tôi cảm thấy cô đơn vì nhớ nhà.",
     "Không, anh đi thẳng thêm một chút rồi mới rẽ phải.",
-    "Không, ngoài tiền nhà tôi còn trả tiền Internet.",
-    "Không được ngon lắm, hơi nhạt.",
+    "Vâng. Ngoài ra, tôi còn phải trả tiền Internet.",
+    "Không được ngon lắm, tôi phải cho thêm một ít nước mắm.",
     "Anh đi qua cầu rồi rẽ phải là tới.",
     "Em đang ở đâu? Trước mặt em có gì?"
    ],
@@ -794,19 +794,19 @@
     "Không xa, cách đây khoảng năm trăm mét.",
     "Tôi cảm thấy cô đơn vì nhớ nhà.",
     "Không, anh đi thẳng thêm một chút rồi mới rẽ phải.",
-    "Không, ngoài tiền nhà tôi còn trả tiền Internet.",
-    "Không được ngon lắm, hơi nhạt.",
+    "Vâng. Ngoài ra, tôi còn phải trả tiền Internet.",
+    "Không được ngon lắm, tôi phải cho thêm một ít nước mắm.",
     "Anh đi qua cầu rồi rẽ phải là tới.",
     "Em đang ở đâu? Trước mặt em có gì?"
    ],
    "ans": 7,
    "abc": true,
-   "exp": "Quán phở mới có ngon không? — 새 쌀국수 집 맛있어요?\n답: H. Không được ngon lắm, hơi nhạt. — 그다지 맛있지 않아요, 좀 싱거워요."
+   "exp": "Quán phở mới có ngon không? — 새 쌀국수 집 맛있어요?\n답: H. Không được ngon lắm, tôi phải cho thêm một ít nước mắm. — 그다지 맛있지 않아요, 느억맘을 좀 더 넣어야 했어요."
   },
   {
    "sec": "B 읽기 · 4 알맞은 문장",
    "k": "choice",
-   "prompt": "Mỗi tháng chị chỉ trả tiền nhà thôi à?",
+   "prompt": "Mỗi tháng chị phải trả tiền nhà à?",
    "opts": [
     "Có, anh xuống xe ở trạm thứ tư.",
     "Biết chứ, tuần nào tôi cũng đi đường đó.",
@@ -814,14 +814,14 @@
     "Không xa, cách đây khoảng năm trăm mét.",
     "Tôi cảm thấy cô đơn vì nhớ nhà.",
     "Không, anh đi thẳng thêm một chút rồi mới rẽ phải.",
-    "Không, ngoài tiền nhà tôi còn trả tiền Internet.",
-    "Không được ngon lắm, hơi nhạt.",
+    "Vâng. Ngoài ra, tôi còn phải trả tiền Internet.",
+    "Không được ngon lắm, tôi phải cho thêm một ít nước mắm.",
     "Anh đi qua cầu rồi rẽ phải là tới.",
     "Em đang ở đâu? Trước mặt em có gì?"
    ],
    "ans": 6,
    "abc": true,
-   "exp": "Mỗi tháng chị chỉ trả tiền nhà thôi à? — 매달 집세만 내요?\n답: G. Không, ngoài tiền nhà tôi còn trả tiền Internet. — 아니요, 집세 말고 인터넷 요금도 내요."
+   "exp": "Mỗi tháng chị phải trả tiền nhà à? — 매달 집세를 내야 해요?\n답: G. Vâng. Ngoài ra, tôi còn phải trả tiền Internet. — 네. 그 밖에 인터넷 요금도 내야 해요."
   },
   {
    "sec": "B 읽기 · 4 알맞은 문장",
@@ -834,8 +834,8 @@
     "Không xa, cách đây khoảng năm trăm mét.",
     "Tôi cảm thấy cô đơn vì nhớ nhà.",
     "Không, anh đi thẳng thêm một chút rồi mới rẽ phải.",
-    "Không, ngoài tiền nhà tôi còn trả tiền Internet.",
-    "Không được ngon lắm, hơi nhạt.",
+    "Vâng. Ngoài ra, tôi còn phải trả tiền Internet.",
+    "Không được ngon lắm, tôi phải cho thêm một ít nước mắm.",
     "Anh đi qua cầu rồi rẽ phải là tới.",
     "Em đang ở đâu? Trước mặt em có gì?"
    ],

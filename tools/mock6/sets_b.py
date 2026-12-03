@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """주간시험 6 모의고사 읽기 — 벌마다 같은 짜임(교재 2권 7·8과). 읽기 1 보기: cứ · những(tất cả những) · trừ · mấy(물음) · hình như(문장 맨 앞) — 다섯을 문장마다 넣어 보아 답이 하나뿐 /
 읽기 2: 길 안내 쪽지·문자 · 가게 위치 · 감정(일기·문자) · 컨디션·약국 · không chịu được / 읽기 3: 길 안내 · lạc đường · 감정 변화 · 새 집·이웃 소음 · mỗi/mọi·không…gì(ai·đâu) cả /
-읽기 4 자리: 0 đi thế nào 1 cách đây·bao xa 2 rẽ 확인(đúng/phải không?) 3 xe buýt·tuyến 4 lạc đường 5 cảm thấy 6 không chịu được 7 không được…lắm 8 Ngoài…còn 9 …chứ.
+읽기 4 자리: 0 đi thế nào 1 cách đây·bao xa 2 rẽ 확인(đúng/phải không?) 3 xe buýt·tuyến 4 lạc đường 5 cảm thấy 6 không chịu được 7 không được…lắm + một ít 8 A. Ngoài ra, (주어) còn B 9 …chứ.
+(2026-12-03 대표님 수업 슬라이드 문법 반영: 7에 một ít, 8은 Ngoài…còn 에서 Ngoài ra 꼴로 — Ngoài A còn B 는 듣기 3·쓰기 1에 남음)
 문장은 모두 새로 씀(교재 문장·실제 2차 시험지와 겹치지 않게 copyfree has_book/near_book 로 검사)."""
 from common6 import *
 
@@ -124,8 +125,8 @@ B4 = {
      ("Hình như chúng ta lạc đường rồi.", "우리 길을 잃은 것 같아요.", "Vậy mình hỏi người đi đường đi.", "그럼 지나가는 사람에게 물어봐요."),
      ("Hôm nay anh cảm thấy thế nào?", "오늘 몸은 좀 어때요?", "Tôi thấy khỏe hơn hôm qua rồi.", "어제보다 나아졌어요."),
      ("Sao anh không ngồi trong quán?", "왜 가게 안에 안 앉아요?", "Tôi không chịu được mùi thuốc lá trong đó.", "안의 담배 냄새를 못 참겠어요."),
-     ("Bộ phim hôm qua thế nào?", "어제 그 영화 어땠어요?", "Không được hay lắm.", "그다지 재미있지 않았어요."),
-     ("Ở gần đây chỉ có một siêu thị thôi à?", "이 근처에는 슈퍼마켓 하나뿐이에요?", "Không, ngoài siêu thị còn có cửa hàng tiện lợi nữa.", "아니요, 슈퍼마켓 말고 편의점도 있어요."),
+     ("Món này thế nào?", "이 음식 어때요?", "Không được ngon lắm, anh cho thêm một ít muối đi.", "그다지 맛있지 않아요, 소금을 좀 더 넣으세요."),
+     ("Ở gần đây có siêu thị không?", "이 근처에 슈퍼마켓 있어요?", "Có. Ngoài ra, ở đây còn có cửa hàng tiện lợi nữa.", "있어요. 그 밖에 편의점도 있어요."),
      ("Mai anh đến bữa tiệc của tôi chứ?", "내일 제 파티에 오시는 거죠?", "Có chứ, tôi sẽ đến sớm.", "물론이죠, 일찍 갈게요.")],
  2: [("Chị ơi, đến nhà thuốc gần nhất đi thế nào?", "가장 가까운 약국에 어떻게 가요?", "Anh đi qua cầu rồi rẽ phải là tới.", "다리를 건너서 우회전하면 도착해요."),
      ("Từ đây đến công viên có xa không?", "여기서 공원까지 멀어요?", "Không xa, cách đây khoảng năm trăm mét.", "안 멀어요, 여기서 500미터쯤이에요."),
@@ -134,8 +135,8 @@ B4 = {
      ("Alô, anh ơi, em bị lạc đường rồi!", "여보세요, 저 길을 잃었어요!", "Em đang ở đâu? Trước mặt em có gì?", "지금 어디야? 앞에 뭐가 있어?"),
      ("Sao trông chị buồn vậy?", "왜 슬퍼 보여요?", "Tôi cảm thấy cô đơn vì nhớ nhà.", "집이 그리워서 외로워요."),
      ("Anh có thích sống ở Sài Gòn không?", "사이공에 사는 거 좋아요?", "Thích, nhưng tôi không chịu được cái nóng.", "좋아요, 하지만 더위는 못 참겠어요."),
-     ("Quán phở mới có ngon không?", "새 쌀국수 집 맛있어요?", "Không được ngon lắm, hơi nhạt.", "그다지 맛있지 않아요, 좀 싱거워요."),
-     ("Mỗi tháng chị chỉ trả tiền nhà thôi à?", "매달 집세만 내요?", "Không, ngoài tiền nhà tôi còn trả tiền Internet.", "아니요, 집세 말고 인터넷 요금도 내요."),
+     ("Quán phở mới có ngon không?", "새 쌀국수 집 맛있어요?", "Không được ngon lắm, tôi phải cho thêm một ít nước mắm.", "그다지 맛있지 않아요, 느억맘을 좀 더 넣어야 했어요."),
+     ("Mỗi tháng chị phải trả tiền nhà à?", "매달 집세를 내야 해요?", "Vâng. Ngoài ra, tôi còn phải trả tiền Internet.", "네. 그 밖에 인터넷 요금도 내야 해요."),
      ("Anh biết đường đến sân bay chứ?", "공항 가는 길 알죠?", "Biết chứ, tuần nào tôi cũng đi đường đó.", "물론 알죠, 매주 그 길로 다녀요.")],
  3: [("Anh ơi, đến rạp chiếu phim đi thế nào?", "영화관에 어떻게 가요?", "Em đi thẳng đến cuối đường rồi rẽ trái.", "길 끝까지 직진해서 좌회전해."),
      ("Nhà em cách trường bao xa?", "너희 집은 학교에서 얼마나 멀어?", "Khoảng hai cây số, em đi xe đạp.", "2킬로쯤이에요, 자전거로 다녀요."),
@@ -144,8 +145,8 @@ B4 = {
      ("Hôm qua anh đi lạc à?", "어제 길을 잃었어요?", "Ừ, anh đi vòng vòng hai tiếng mới về được.", "응, 두 시간을 헤매고서야 돌아왔어."),
      ("Ngày mai em thi, em có lo không?", "내일 시험인데 걱정돼?", "Dạ, em cảm thấy hồi hộp lắm.", "네, 많이 긴장돼요."),
      ("Sao chị chuyển nhà?", "왜 이사해요?", "Vì tôi không chịu được tiếng ồn ở đó.", "거기 소음을 못 참아서요."),
-     ("Hôm nay sức khỏe của chị thế nào?", "오늘 몸 상태는 어때요?", "Không được khỏe lắm, tôi hơi đau đầu.", "그다지 좋지 않아요, 머리가 좀 아파요."),
-     ("Ở Đà Nẵng chỉ có biển thôi à?", "다낭에는 바다만 있어요?", "Không, ngoài biển còn có nhiều món ăn ngon.", "아니요, 바다 말고도 맛있는 음식이 많아요."),
+     ("Hôm nay sức khỏe của chị thế nào?", "오늘 몸 상태는 어때요?", "Không được khỏe lắm, tôi chỉ ăn được một ít cơm.", "그다지 좋지 않아요, 밥을 조금밖에 못 먹었어요."),
+     ("Biển ở Đà Nẵng có đẹp không?", "다낭 바다는 예뻐요?", "Đẹp lắm. Ngoài ra, ở đó còn có nhiều món ăn ngon.", "아주 예뻐요. 그 밖에 맛있는 음식도 많아요."),
      ("Chị còn nhớ tôi chứ?", "저 아직 기억하시죠?", "Nhớ chứ! Lâu quá không gặp.", "물론 기억하죠! 정말 오랜만이에요.")],
  4: [("Bác ơi, đến chợ đi thế nào ạ?", "어르신, 시장에 어떻게 가요?", "Cháu đi thẳng, qua hai ngã tư là tới.", "직진해서 사거리 두 개를 지나면 돼."),
      ("Công ty anh cách nhà bao xa?", "회사가 집에서 얼마나 멀어요?", "Khoảng mười cây số, nên tôi đi xe máy.", "10킬로쯤이라서 오토바이로 다녀요."),
@@ -154,8 +155,8 @@ B4 = {
      ("Sao anh về trễ vậy?", "왜 이렇게 늦게 왔어요?", "Tôi bị lạc đường, phải hỏi nhiều người mới về được.", "길을 잃어서 여러 사람에게 묻고서야 돌아왔어요."),
      ("Sau khi chia tay, chị cảm thấy thế nào?", "헤어진 뒤 기분이 어때요?", "Lúc đầu buồn, nhưng bây giờ nhẹ nhõm hơn.", "처음엔 슬펐는데 지금은 더 홀가분해요."),
      ("Anh có muốn ăn sầu riêng không?", "두리안 먹을래요?", "Thôi, tôi không chịu được mùi sầu riêng.", "아니요, 두리안 냄새는 못 참아요."),
-     ("Phòng khách sạn có đẹp không?", "호텔 방 예뻐요?", "Không được đẹp lắm, nhưng sạch.", "그다지 예쁘진 않지만 깨끗해요."),
-     ("Anh chỉ làm ở công ty thôi à?", "회사에서만 일해요?", "Không, ngoài công ty tôi còn đi làm thêm buổi tối.", "아니요, 회사 말고 저녁에 아르바이트도 해요."),
+     ("Tiếng Trung của anh thế nào?", "중국어 실력은 어때요?", "Không được giỏi lắm, tôi chỉ biết một ít thôi.", "그다지 잘하지 못해요, 조금밖에 몰라요."),
+     ("Anh làm nhân viên văn phòng à?", "사무직으로 일해요?", "Vâng. Ngoài ra, tôi còn đi làm thêm buổi tối.", "네. 그 밖에 저녁에 아르바이트도 해요."),
      ("Em làm xong báo cáo rồi chứ?", "보고서 다 했지?", "Xong rồi chứ, em gửi cho anh rồi.", "물론 다 했죠, 보내 드렸어요.")],
  5: [("Xin lỗi, đến khách sạn Hòa Bình đi thế nào?", "실례지만, 호아빈 호텔에 어떻게 가요?", "Anh vòng qua bùng binh rồi đi thẳng khoảng một trăm mét.", "로터리를 돌아서 100미터쯤 직진하세요."),
      ("Sân bay cách trung tâm thành phố bao xa?", "공항은 시내 중심에서 얼마나 멀어요?", "Khoảng tám cây số.", "8킬로쯤이요."),
@@ -164,7 +165,7 @@ B4 = {
      ("Anh ơi, tôi bị lạc đường rồi.", "저기요, 저 길을 잃었어요.", "Chị muốn đi đâu? Tôi chỉ đường cho.", "어디 가세요? 길을 알려 드릴게요."),
      ("Được thưởng, anh cảm thấy thế nào?", "상을 받으니 기분이 어때요?", "Tôi vô cùng hạnh phúc.", "정말 행복해요."),
      ("Sao chị đóng cửa sổ?", "왜 창문을 닫아요?", "Tôi không chịu được bụi bặm ngoài đường.", "길의 먼지를 못 참겠어요."),
-     ("Tiếng Việt của em thế nào?", "네 베트남어 실력은 어때?", "Dạ, không được giỏi lắm.", "그다지 잘하지 못해요."),
-     ("Nhà chị chỉ có một đứa con thôi à?", "댁에는 아이가 하나뿐이에요?", "Không, ngoài đứa con trai tôi còn có hai đứa con gái.", "아니요, 아들 말고 딸도 둘 있어요."),
+     ("Cà phê ở quán đó thế nào?", "그 가게 커피 어때요?", "Không được ngon lắm, tôi chỉ uống một ít rồi về.", "그다지 맛있지 않아서 조금만 마시고 왔어요."),
+     ("Chị có con trai không?", "아들이 있어요?", "Có, một đứa. Ngoài ra, tôi còn có hai đứa con gái.", "네, 하나 있어요. 그 밖에 딸도 둘 있어요."),
      ("Anh ăn được món cay chứ?", "매운 음식 드실 수 있죠?", "Được chứ, tôi thích ăn cay.", "물론이죠, 매운 거 좋아해요.")],
 }
