@@ -581,6 +581,13 @@ def main():
             # 것을 잡았다 — 폭우 기사에 아파트, 화재 기사에 아파트, 차량호출 기사에 조립 공장이
             # 깔렸다. 위에 놓아야 아래의 넓은 낱말('주택'·'전기차')보다 먼저 걸린다.
             SUBJECT = [
+                # 2026-12-04 보탬: 외자유치·설 상여금·영어 교사·점안제·달러 환율·신발 공장 태양광이 갈래 기본/겹친 장면으로 떨어졌다
+                (["외자유치", "외국인 직접투자", "외국인직접투자"], "a new industrial park with modern factory buildings and cranes under a blue sky"),
+                (["상여금"], "red lucky money envelopes beside peach blossom branches on a wooden table"),
+                (["영어 교사", "영어 필수"], "a bright primary school classroom with small desks and colorful backpacks"),
+                (["점안제"], "rows of small eye drop bottles on a clean pharmaceutical production line"),
+                (["달러 환율"], "a glass jar of coins next to a small globe on a wooden desk"),
+                (["신발 공장"], "a footwear factory floor with sewing stations and rows of sneakers"),
               # 2026-12-03 새벽(예약 작업): 버크셔 고용 기사가 원문 제목의 '화학'에 걸려 화학 공장이, 무형유산·밀린 사업·
               # 블록체인·텅스텐·억만장자 기사는 기본 배경이 될 판이었다. 글자를 부르는 장면(간판·화면)은 피했다.
               (["엔지니어"], "engineers working at computer desks in a bright open office"),
