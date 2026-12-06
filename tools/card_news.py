@@ -581,6 +581,17 @@ def main():
             # 것을 잡았다 — 폭우 기사에 아파트, 화재 기사에 아파트, 차량호출 기사에 조립 공장이
             # 깔렸다. 위에 놓아야 아래의 넓은 낱말('주택'·'전기차')보다 먼저 걸린다.
             SUBJECT = [
+                # 2026-12-07 보탬: 위성 인터넷·임대 공장·기업공개·인수합병·면허세·K팝 축제·태국 추격은 갈래 기본, 건설 채용 두 편은 같은 아파트 장면, 데이터센터는 로봇 팔 장면이 될 판이었다
+                (["스타링크", "위성 인터넷"], "a white satellite dish antenna on a rooftop under a clear blue sky"),
+                (["임대 공장", "기성 공장"], "a row of new empty warehouse factory buildings in a quiet industrial park"),
+                (["기업공개"], "stacked coins and a rising line chart on a plain table"),
+                (["인수합병"], "two businesspeople shaking hands across a meeting table in a bright office"),
+                (["면허세"], "a calculator and stacks of coins on a wooden desk"),
+                (["K팝 축제", "음악 축제"], "an outdoor concert stage with colorful lights and a cheering crowd at night"),
+                (["태국 경제"], "a container port with cranes and cargo ships at sunrise"),
+                (["빈콘스"], "construction workers in yellow helmets on a building site with tower cranes"),
+                (["인력난"], "an engineer in a helmet looking at a bridge under construction"),
+                (["데이터센터"], "rows of server racks with blue lights in a data center hall"),
                 # 2026-12-04 보탬: 외자유치·설 상여금·영어 교사·점안제·달러 환율·신발 공장 태양광이 갈래 기본/겹친 장면으로 떨어졌다
                 (["외자유치", "외국인 직접투자", "외국인직접투자"], "a new industrial park with modern factory buildings and cranes under a blue sky"),
                 (["상여금"], "red lucky money envelopes beside peach blossom branches on a wooden table"),
