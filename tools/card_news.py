@@ -581,6 +581,14 @@ def main():
             # 것을 잡았다 — 폭우 기사에 아파트, 화재 기사에 아파트, 차량호출 기사에 조립 공장이
             # 깔렸다. 위에 놓아야 아래의 넓은 낱말('주택'·'전기차')보다 먼저 걸린다.
             SUBJECT = [
+                # 2026-12-08 보탬: 관광비자 불법취업·닌빈 공항은 '관광'에 걸려 해변이, 소매판매·디지털광고·트럼프타워·억만장자는 갈래 기본, 다낭 항공부품 공장은 카메라 모듈 장면이 될 판이었다
+                (["관광비자", "불법취업"], "a small travel suitcase beside an office desk with a laptop near a bright window"),  # 여권·서류 장면은 가짜 글자가 그려졌다
+                (["닌빈 국제공항", "international airport"], "a passenger airplane flying over green limestone mountains and a calm river"),
+                (["소매판매", "소매 판매"], "a shopping cart in a bright supermarket aisle with colorful shelves"),
+                (["디지털광고", "디지털 광고"], "a smartphone on a small tripod with a ring light beside a laptop on a desk"),
+                (["트럼프타워", "초고층"], "a tall glass skyscraper rising beside a calm lake under a blue sky"),
+                (["억만장자"], "a leather armchair and a wooden desk by a large window overlooking a city skyline"),
+                (["항공부품", "항공 부품"], "polished metal aircraft parts on a clean factory workbench"),
                 # 2026-12-07 보탬: 위성 인터넷·임대 공장·기업공개·인수합병·면허세·K팝 축제·태국 추격은 갈래 기본, 건설 채용 두 편은 같은 아파트 장면, 데이터센터는 로봇 팔 장면이 될 판이었다
                 (["스타링크", "위성 인터넷"], "a white satellite dish antenna on a rooftop under a clear blue sky"),
                 (["임대 공장", "기성 공장"], "a row of new empty warehouse factory buildings in a quiet industrial park"),
