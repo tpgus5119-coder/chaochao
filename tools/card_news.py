@@ -581,6 +581,13 @@ def main():
             # 것을 잡았다 — 폭우 기사에 아파트, 화재 기사에 아파트, 차량호출 기사에 조립 공장이
             # 깔렸다. 위에 놓아야 아래의 넓은 낱말('주택'·'전기차')보다 먼저 걸린다.
             SUBJECT = [
+                # 2026-12-09 보탬: 물리학자 귀국·호치민 세입·부가세·타이어코드 공장은 갈래 기본, 문화산업은 '키우기'의 '우기'에 걸려 빗길 장면, 요구불예금은 증시와 같은 동전 장면이 될 판이었다
+                (["물리학자", "인재 영입"], "a physics laboratory with a laser optics table and lab equipment in soft light"),
+                (["세입"], "an aerial view of a dense modern city skyline along a river at sunset"),
+                (["부가가치세"], "a shopping basket full of groceries on a bright kitchen counter"),
+                (["타이어코드", "타이어"], "large spools of strong white fiber cord in a clean textile factory"),
+                (["문화산업"], "a traditional water puppet stage with colorful puppets on a calm pond"),
+                (["요구불예금"], "a bank card beside a smartphone and a few coins on a wooden table"),
                 # 2026-12-08 보탬: 관광비자 불법취업·닌빈 공항은 '관광'에 걸려 해변이, 소매판매·디지털광고·트럼프타워·억만장자는 갈래 기본, 다낭 항공부품 공장은 카메라 모듈 장면이 될 판이었다
                 (["관광비자", "불법취업"], "a small travel suitcase beside an office desk with a laptop near a bright window"),  # 여권·서류 장면은 가짜 글자가 그려졌다
                 (["닌빈 국제공항", "international airport"], "a passenger airplane flying over green limestone mountains and a calm river"),
