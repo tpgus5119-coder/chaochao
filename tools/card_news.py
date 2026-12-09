@@ -581,6 +581,14 @@ def main():
             # 것을 잡았다 — 폭우 기사에 아파트, 화재 기사에 아파트, 차량호출 기사에 조립 공장이
             # 깔렸다. 위에 놓아야 아래의 넓은 낱말('주택'·'전기차')보다 먼저 걸린다.
             SUBJECT = [
+                # 2026-12-10 보탬: 외국인 근로자·라오스 전력·공시지가·하노이 더위는 갈래 기본, 삼성메디슨 취업기는 '캄보디아'에 걸려 국경 트럭, 대학 강사·영어학원은 둘 다 같은 교실, 무역협정·수출은 둘 다 같은 항구가 될 판이었다
+                (["외국인 근로자"], "rows of sewing machines in an empty garment factory under bright lights"),
+                (["삼성메디슨"], "a modern ultrasound machine in a clean bright hospital room"),
+                (["외국인 강사"], "a large university lecture hall with empty seats and warm lights"),
+                (["공시지가"], "a quiet residential neighborhood with small houses and green trees seen from above"),
+                (["라오스 전력"], "power lines and an electric pylon crossing green mountains under a clear sky"),
+                (["이상 고온", "34도"], "a blazing sun over hazy city rooftops on a hot afternoon"),
+                (["상호무역협정"], "two large cargo ships passing on a calm sea under a wide blue sky"),
                 # 2026-12-09 보탬: 물리학자 귀국·호치민 세입·부가세·타이어코드 공장은 갈래 기본, 문화산업은 '키우기'의 '우기'에 걸려 빗길 장면, 요구불예금은 증시와 같은 동전 장면이 될 판이었다
                 (["물리학자", "인재 영입"], "a physics laboratory with a laser optics table and lab equipment in soft light"),
                 (["세입"], "an aerial view of a dense modern city skyline along a river at sunset"),
