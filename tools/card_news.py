@@ -581,6 +581,14 @@ def main():
             # 것을 잡았다 — 폭우 기사에 아파트, 화재 기사에 아파트, 차량호출 기사에 조립 공장이
             # 깔렸다. 위에 놓아야 아래의 넓은 낱말('주택'·'전기차')보다 먼저 걸린다.
             SUBJECT = [
+                # 2026-12-11 보탬: 마산 고용주상·테크페스트·신설 법인·총리 투자 방향·출국금지는 갈래 기본, 야근 설문은 '중소기업'에 걸려 작업장, 은행 이익 목표는 증시와 같은 동전 장면이 될 판이었다
+                (["야근"], "a modern open office at night with desk lamps glowing over empty desks"),
+                (["올해의 고용주"], "a group of smiling young office workers in a bright modern meeting room"),
+                (["테크페스트"], "a lively outdoor tech fair with white tents along a lakeside walking street"),
+                (["신설 법인"], "a newly opened small office with boxes and fresh plants near a sunny window"),
+                (["고부가가치", "투자 방향"], "a clean high tech factory floor with robotic arms and soft blue light"),
+                (["출국금지"], "an airport departure hall with rows of seats and large windows at dawn"),
+                (["이익 목표"], "a calculator and a small stack of coins beside a potted plant on a wooden desk"),
                 # 2026-12-10 보탬: 외국인 근로자·라오스 전력·공시지가·하노이 더위는 갈래 기본, 삼성메디슨 취업기는 '캄보디아'에 걸려 국경 트럭, 대학 강사·영어학원은 둘 다 같은 교실, 무역협정·수출은 둘 다 같은 항구가 될 판이었다
                 (["외국인 근로자"], "rows of sewing machines in an empty garment factory under bright lights"),
                 (["삼성메디슨"], "a modern ultrasound machine in a clean bright hospital room"),
