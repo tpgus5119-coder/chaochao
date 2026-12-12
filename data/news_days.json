@@ -232,7 +232,7 @@
     ],
     "extra": []
    },
-   "n": 118
+   "n": 121
   },
   {
    "ts": "2026-12-11",
@@ -494,8 +494,237 @@
    },
    "title_card": "베트남 구직자 97% 한국 중소기업도 OK…걱정 1순위는 야근",
    "pub": "2026-12-11",
-   "n": 117,
+   "n": 120,
    "card": 15
+  },
+  {
+   "ts": "2026-12-11",
+   "day": "Nno=44731",
+   "track": "news",
+   "theme": "주식과 계좌",
+   "title": "베트남, 11월 한 달간 신규개설 증권계좌 28만 개 돌파…3월 이후 최고치",
+   "u": "https://www.insidevina.com/news/articleView.html?idxno=44731",
+   "cat": "경제",
+   "intro": "11월 베트남 신규 증권계좌가 28만 개를 돌파했다. 증시 약세 속에도 누적 계좌 수는 1,470만 개에 달했다.",
+   "words": [
+    {
+     "vi": "chứng khoán",
+     "ko": "증권, 주식",
+     "kr_read": "쯩 코안",
+     "emoji": "📈",
+     "en": "a green stock chart going up on a screen",
+     "tones": [
+      {
+       "syl": "chứng",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "khoán",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-chung-khoan.webp"
+    },
+    {
+     "vi": "tài khoản",
+     "ko": "계좌",
+     "kr_read": "따이 코안",
+     "emoji": "💳",
+     "en": "a bank account card on a table",
+     "tones": [
+      {
+       "syl": "tài",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "khoản",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-tai-khoan.webp"
+    },
+    {
+     "vi": "đầu tư",
+     "ko": "투자하다",
+     "kr_read": "더우 뜨",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "đầu",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "tư",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "thị trường",
+     "ko": "시장",
+     "kr_read": "티 쯔엉",
+     "emoji": "🏪",
+     "en": "a bustling local market with fruit stalls",
+     "tones": [
+      {
+       "syl": "thị",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "trường",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-thi-truong.webp"
+    },
+    {
+     "vi": "tăng",
+     "ko": "증가하다, 오르다",
+     "kr_read": "땅",
+     "emoji": "⬆️",
+     "en": "a blue arrow pointing upwards",
+     "tones": [
+      {
+       "syl": "tăng",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-tang.webp"
+    },
+    {
+     "vi": "mở",
+     "ko": "열다, 개설하다",
+     "kr_read": "머",
+     "emoji": "🚪",
+     "en": "a person opening a door",
+     "tones": [
+      {
+       "syl": "mở",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-mo.webp"
+    }
+   ],
+   "dialog": {
+    "title": "주식과 계좌",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Anh có chơi chứng khoán không?",
+      "ko": "형, 주식 하세요?",
+      "kr_read": "아인 꼬 쩌이 쯩 코안 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Anh",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "chơi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "chứng",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "khoán",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Tôi vừa mở tài khoản mới.",
+      "ko": "나 방금 새 계좌 개설했어.",
+      "kr_read": "또이 브어 머 따이 코안 머이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Tôi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "vừa",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "mở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "tài",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "khoản",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "mới.",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 119
   },
   {
    "ts": "2026-12-11",
@@ -769,7 +998,7 @@
    },
    "title_card": "마산그룹, 스티비 '올해의 고용주' 금상…직원 약 5만 명",
    "pub": "2026-12-11",
-   "n": 116,
+   "n": 118,
    "card": 13
   },
   {
@@ -1007,7 +1236,7 @@
     ],
     "extra": []
    },
-   "n": 115
+   "n": 117
   },
   {
    "ts": "2026-12-11",
@@ -1245,7 +1474,7 @@
    },
    "title_card": "베트남 전기차 판매 3년 새 20배…동남아 최대 시장",
    "pub": "2026-12-11",
-   "n": 114,
+   "n": 116,
    "card": 11
   },
   {
@@ -1482,7 +1711,7 @@
     ],
     "extra": []
    },
-   "n": 113
+   "n": 115
   },
   {
    "ts": "2026-12-11",
@@ -1680,7 +1909,7 @@
     ],
     "extra": []
    },
-   "n": 112
+   "n": 114
   },
   {
    "ts": "2026-12-11",
@@ -1930,7 +2159,7 @@
    },
    "title_card": "베트남 민영은행 3곳, 올해 이익 목표 낮춰…금리 인하 여파",
    "pub": "2026-12-11",
-   "n": 111,
+   "n": 113,
    "card": 7
   },
   {
@@ -2223,7 +2452,7 @@
    },
    "title_card": "레민흥 총리 \"외국인 투자, 규모보다 기술·부가가치\"",
    "pub": "2026-12-11",
-   "n": 110,
+   "n": 112,
    "card": 3
   },
   {
@@ -2504,8 +2733,254 @@
    },
    "title_card": "호찌민, 옥상 태양광 가구에 최대 3,500만 동 지원",
    "pub": "2026-12-11",
-   "n": 109,
+   "n": 111,
    "card": 10
+  },
+  {
+   "ts": "2026-12-11",
+   "day": "Nno=44724",
+   "track": "news",
+   "theme": "오해와 진실",
+   "title": "베트남 유학생은 왜 '마약 밀수 공범'이 되었나 (2편) [양원준 변호사의 리걸 비나]",
+   "u": "https://www.insidevina.com/news/articleView.html?idxno=44724",
+   "cat": "경제",
+   "intro": "마약 밀수 공범으로 몰렸던 베트남 유학생이 재판에서 혐의를 벗고 무죄 판결을 받았다.",
+   "words": [
+    {
+     "vi": "luật sư",
+     "ko": "변호사",
+     "kr_read": "루엇 쓰",
+     "emoji": "🧑‍💼",
+     "en": "a lawyer with official documents",
+     "tones": [
+      {
+       "syl": "luật",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "sư",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-luat-su.webp"
+    },
+    {
+     "vi": "bạn trai",
+     "ko": "남자친구",
+     "kr_read": "반 짜이",
+     "emoji": "👦",
+     "en": "a young man smiling",
+     "tones": [
+      {
+       "syl": "bạn",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "trai",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-ban-trai.webp"
+    },
+    {
+     "vi": "sự thật",
+     "ko": "진실",
+     "kr_read": "쓰 텃",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "sự",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "thật",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "rõ ràng",
+     "ko": "분명하다",
+     "kr_read": "조 장",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "rõ",
+       "name": "ngã",
+       "ko": "끊었다 올림",
+       "shape": "∿"
+      },
+      {
+       "syl": "ràng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    },
+    {
+     "vi": "cảnh sát",
+     "ko": "경찰",
+     "kr_read": "까인 쌋",
+     "emoji": "👮",
+     "en": "a police officer in uniform",
+     "tones": [
+      {
+       "syl": "cảnh",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "sát",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-canh-sat.webp"
+    },
+    {
+     "vi": "giấy tờ",
+     "ko": "서류",
+     "kr_read": "저이 떠",
+     "emoji": "📄",
+     "en": "official papers on a desk",
+     "tones": [
+      {
+       "syl": "giấy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "tờ",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-giay-to.webp"
+    }
+   ],
+   "dialog": {
+    "title": "오해와 진실",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Chuyện này có hiểu lầm gì không?",
+      "ko": "이 일에 무슨 오해가 있나요?",
+      "kr_read": "쭈옌 나이 꼬 히에우 럼 지 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Chuyện",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "hiểu",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "lầm",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "gì",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Không, mọi chuyện rất rõ ràng.",
+      "ko": "아니요, 모든 것이 아주 분명해요.",
+      "kr_read": "콩 모이 쭈옌 젓 조 장",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Không,",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "mọi",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "chuyện",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "rất",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "rõ",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "ràng.",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 110
   },
   {
    "ts": "2026-12-11",
@@ -2791,7 +3266,7 @@
    },
    "title_card": "하노이 복합 도시구역 아파트, 3년 전매 제한 없앴다",
    "pub": "2026-12-11",
-   "n": 108,
+   "n": 109,
    "card": 4
   },
   {
@@ -3054,7 +3529,7 @@
    },
    "title_card": "베트남 신설 법인 17만2,700곳…청산은 2배 넘게 늘어",
    "pub": "2026-12-11",
-   "n": 107,
+   "n": 108,
    "card": 8
   },
   {
@@ -3323,7 +3798,7 @@
    },
    "title_card": "세금 밀리면 출국금지…여권 번호로도 온라인 조회",
    "pub": "2026-12-11",
-   "n": 106,
+   "n": 107,
    "card": 2
   },
   {
@@ -3568,7 +4043,7 @@
    },
    "title_card": "VN지수 0.05포인트 올라 1,672…거래대금 32% 줄어",
    "pub": "2026-12-11",
-   "n": 105,
+   "n": 106,
    "card": 6
   },
   {
@@ -3807,7 +4282,7 @@
    },
    "title_card": "호찌민 배달 기사 하루 14시간 일해도 설 상여금 없어",
    "pub": "2026-12-11",
-   "n": 104,
+   "n": 105,
    "card": 14
   },
   {
@@ -4022,7 +4497,7 @@
    },
    "title_card": "휘발유 값 7차례 인하 끝 소폭 올라…경유는 982동 내려",
    "pub": "2026-12-11",
-   "n": 103,
+   "n": 104,
    "card": 5
   },
   {
@@ -4297,7 +4772,7 @@
    },
    "title_card": "베트남 구글 올해 검색어 4위 '클로드'…챗GPT는 8위",
    "pub": "2026-12-11",
-   "n": 102,
+   "n": 103,
    "card": 1
   },
   {
@@ -4602,7 +5077,7 @@
    },
    "title_card": "한국 창업기업 10곳, 하노이 테크페스트 참가…11~13일",
    "pub": "2026-12-11",
-   "n": 101,
+   "n": 102,
    "card": 9
   },
   {
@@ -4853,7 +5328,7 @@
    },
    "title_card": "하노이 국제방산전시회에 한국 기업 9곳…베트남군에 설명회",
    "pub": "2026-12-11",
-   "n": 100,
+   "n": 101,
    "card": 12
   },
   {
@@ -5116,7 +5591,7 @@
    },
    "title_card": "삼성SDI 베트남 사원에서 삼성메디슨 마케터로…판티테 씨",
    "pub": "2026-12-10",
-   "n": 99,
+   "n": 100,
    "card": 13
   },
   {
@@ -5385,7 +5860,7 @@
    },
    "title_card": "베트남 전자상거래 올해 370억 달러 넘을 듯…21% 성장",
    "pub": "2026-12-10",
-   "n": 98,
+   "n": 99,
    "card": 9
   },
   {
@@ -5624,7 +6099,7 @@
    },
    "title_card": "하노이 12월인데 34도…겨울옷 안 팔리고 에어컨 다시 켜",
    "pub": "2026-12-10",
-   "n": 97,
+   "n": 98,
    "card": 1
   },
   {
@@ -5875,7 +6350,7 @@
    },
    "title_card": "내년 7월부터 외국인은 베트남 개별주택 못 사…아파트만 허용",
    "pub": "2026-12-10",
-   "n": 96,
+   "n": 97,
    "card": 2
   },
   {
@@ -6126,7 +6601,7 @@
    },
    "title_card": "호찌민 공장 일손 부족…외국인 근로자 5만 명 시범 채용 제안",
    "pub": "2026-12-10",
-   "n": 95,
+   "n": 96,
    "card": 15
   },
   {
@@ -6401,7 +6876,7 @@
    },
    "title_card": "외국인 강사 많은 베트남 대학…호찌민 국립대 1,162명 1위",
    "pub": "2026-12-10",
-   "n": 94,
+   "n": 95,
    "card": 14
   },
   {
@@ -6650,7 +7125,7 @@
     ],
     "extra": []
    },
-   "n": 93
+   "n": 94
   },
   {
    "ts": "2026-12-10",
@@ -6912,7 +7387,7 @@
    },
    "title_card": "영어학원 AMES 15곳 문 닫아…하노이 14곳 중 13곳",
    "pub": "2026-12-10",
-   "n": 92,
+   "n": 93,
    "card": 6
   },
   {
@@ -7175,7 +7650,7 @@
    },
    "title_card": "베트남 식당·숙박업 7천 곳 가까이 문 닫아…해산 93% 늘어",
    "pub": "2026-12-10",
-   "n": 91,
+   "n": 92,
    "card": 7
   },
   {
@@ -7399,6 +7874,260 @@
         "name": "sắc",
         "ko": "짧게 올라감",
         "shape": "／"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 91
+  },
+  {
+   "ts": "2026-12-10",
+   "day": "N426.html",
+   "track": "news",
+   "theme": "식당 예약",
+   "title": "American steakhouse Smith & Wollensky to open in Ho Chi Minh City",
+   "u": "https://e.vnexpress.net/news/travel/american-steakhouse-smith-wollensky-to-open-in-ho-chi-minh-city-5153426.html",
+   "cat": "소식",
+   "intro": "미국 스테이크하우스가 호찌민에 문을 엽니다. 비즈니스 모임과 행사 장소로 운영될 예정입니다.",
+   "words": [
+    {
+     "vi": "nhà hàng",
+     "ko": "식당",
+     "kr_read": "냐 항",
+     "emoji": "🍽️",
+     "en": "a fancy restaurant building",
+     "tones": [
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "hàng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-nha-hang.webp"
+    },
+    {
+     "vi": "đặt bàn",
+     "ko": "예약하다",
+     "kr_read": "닷 반",
+     "emoji": "📅",
+     "en": "a reservation card on a table",
+     "tones": [
+      {
+       "syl": "đặt",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "bàn",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-dat-ban.webp"
+    },
+    {
+     "vi": "thịt bò",
+     "ko": "소고기",
+     "kr_read": "팃 보",
+     "emoji": "🥩",
+     "en": "a fresh beef steak on a plate",
+     "tones": [
+      {
+       "syl": "thịt",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "bò",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-thit-bo.webp"
+    },
+    {
+     "vi": "ăn trưa",
+     "ko": "점심을 먹다",
+     "kr_read": "안 쯔어",
+     "emoji": "🍱",
+     "en": "a lunch box with food",
+     "tones": [
+      {
+       "syl": "ăn",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "trưa",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-an-trua.webp"
+    },
+    {
+     "vi": "ăn tối",
+     "ko": "저녁을 먹다",
+     "kr_read": "안 또이",
+     "emoji": "🍲",
+     "en": "a bowl of warm soup on a dining table",
+     "tones": [
+      {
+       "syl": "ăn",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "tối",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-an-toi.webp"
+    },
+    {
+     "vi": "đối tác",
+     "ko": "거래처",
+     "kr_read": "도이 딱",
+     "emoji": "🤝",
+     "en": "two business people shaking hands",
+     "tones": [
+      {
+       "syl": "đối",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "tác",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-doi-tac.webp"
+    }
+   ],
+   "dialog": {
+    "title": "식당 예약",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Anh đã đặt bàn nhà hàng chưa?",
+      "ko": "식당 예약하셨어요?",
+      "kr_read": "아인 다 닷 반 냐 항 쯔어",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Anh",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "đã",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "đặt",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "bàn",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "nhà",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "hàng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "chưa?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Tôi đã đặt cho tối nay rồi.",
+      "ko": "오늘 저녁으로 예약했어요.",
+      "kr_read": "또이 다 닷 쪼 또이 나이 조이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Tôi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "đã",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "đặt",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "cho",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "tối",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "nay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "rồi.",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
        }
       ],
       "gloss": []
@@ -30572,5 +31301,5 @@
    "n": 1
   }
  ],
- "updated": "2026-12-12 12:56"
+ "updated": "2026-12-12 20:27"
 }
