@@ -228,7 +228,7 @@
     ],
     "extra": []
    },
-   "n": 120
+   "n": 121
   },
   {
    "ts": "2026-12-12",
@@ -487,7 +487,7 @@
     ],
     "extra": []
    },
-   "n": 119
+   "n": 120
   },
   {
    "ts": "2026-12-12",
@@ -696,6 +696,224 @@
         "name": "sắc",
         "ko": "짧게 올라감",
         "shape": "／"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 119
+  },
+  {
+   "ts": "2026-12-12",
+   "day": "N279.html",
+   "track": "news",
+   "theme": "마을 여행",
+   "title": "Vietnam absent as Asian neighbors dominate world's best tourism villages in 2026",
+   "u": "https://e.vnexpress.net/news/travel/places/vietnam-absent-as-asian-neighbors-dominate-world-s-best-tourism-villages-in-2026-5155279.html",
+   "cat": "문화·생활",
+   "intro": "유엔 최우수 관광 마을 목록에 베트남은 한 곳도 들지 못했습니다. 아시아에서는 일본과 인도네시아 등 24개 마을이 선정되었습니다.",
+   "words": [
+    {
+     "vi": "làng",
+     "ko": "마을",
+     "kr_read": "랑",
+     "emoji": "🏡",
+     "en": "a peaceful rural village",
+     "tones": [
+      {
+       "syl": "làng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-lang.webp"
+    },
+    {
+     "vi": "du lịch",
+     "ko": "관광, 여행",
+     "kr_read": "주 릭",
+     "emoji": "🧳",
+     "en": "a travel backpack and luggage",
+     "tones": [
+      {
+       "syl": "du",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "lịch",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-du-lich.webp"
+    },
+    {
+     "vi": "đi chơi",
+     "ko": "놀러 가다",
+     "kr_read": "디 쩌이",
+     "emoji": "🚶",
+     "en": "two friends walking happily in a park",
+     "tones": [
+      {
+       "syl": "đi",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "chơi",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-di-choi.webp"
+    },
+    {
+     "vi": "quê",
+     "ko": "고향, 시골",
+     "kr_read": "꾸에",
+     "emoji": "🌾",
+     "en": "green rice fields in the countryside",
+     "tones": [
+      {
+       "syl": "quê",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-que.webp"
+    },
+    {
+     "vi": "cảnh",
+     "ko": "경치, 풍경",
+     "kr_read": "까인",
+     "emoji": "🏞️",
+     "en": "a scenic landscape with mountains and lake",
+     "tones": [
+      {
+       "syl": "cảnh",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-canh.webp"
+    },
+    {
+     "vi": "rừng",
+     "ko": "숲",
+     "kr_read": "증",
+     "emoji": "🌲",
+     "en": "a green forest with tall trees",
+     "tones": [
+      {
+       "syl": "rừng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-rung.webp"
+    }
+   ],
+   "dialog": {
+    "title": "마을 여행",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Cuối tuần đi chơi ở đâu?",
+      "ko": "주말에 어디 놀러 가요?",
+      "kr_read": "꾸오이 뚜언 디 쩌이 어 더우",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Cuối",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "tuần",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "đi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "chơi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "đâu?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Tôi đi du lịch làng quê.",
+      "ko": "저 시골 마을로 여행 가요.",
+      "kr_read": "또이 디 주 릭 랑 꾸에",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Tôi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "đi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "du",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "lịch",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "làng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "quê.",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
        }
       ],
       "gloss": []
@@ -30986,5 +31204,5 @@
    "n": 1
   }
  ],
- "updated": "2026-12-13 11:35"
+ "updated": "2026-12-13 18:18"
 }
