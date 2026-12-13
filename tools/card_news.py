@@ -581,6 +581,16 @@ def main():
             # 것을 잡았다 — 폭우 기사에 아파트, 화재 기사에 아파트, 차량호출 기사에 조립 공장이
             # 깔렸다. 위에 놓아야 아래의 넓은 낱말('주택'·'전기차')보다 먼저 걸린다.
             SUBJECT = [
+                # 2026-12-14 보탬: 센트럴 리테일·태국 배당·수협 선원은 갈래 기본, 주택개발사 빚은 '금융'에 걸려 동전, 사파 창업·떤손녓 자동심사는 '관광'에 걸려 바닷가, 푸꾸옥 공사는 APEC 회의장, 생선요리는 항구가 될 판이었다
+                (["센트럴 리테일"], "a bright supermarket aisle with shelves of groceries and a cart"),
+                (["배당"], "a tall glass of golden beer with foam on a wooden bar counter"),
+                (["선원"], "a small fishing boat at sea with crew working on deck under a clear sky"),
+                (["주택개발"], "high-rise apartment buildings under construction with tower cranes"),
+                (["사파"], "misty green terraced rice fields in the mountains at sunrise"),
+                (["자동출입국"], "a bright modern airport arrival hall with glass gates and travelers walking"),
+                (["푸꾸옥 공항"], "a modern glass airport terminal under construction with cranes near the sea"),
+                (["직장인 건강"], "an office desk with a laptop and an ergonomic chair beside a sunny window"),
+                (["생선요리"], "a sizzling pan of yellow turmeric grilled fish with fresh dill and herbs"),
                 # 2026-12-11 보탬: 마산 고용주상·테크페스트·신설 법인·총리 투자 방향·출국금지는 갈래 기본, 야근 설문은 '중소기업'에 걸려 작업장, 은행 이익 목표는 증시와 같은 동전 장면이 될 판이었다
                 (["야근"], "a modern open office at night with desk lamps glowing over empty desks"),
                 (["올해의 고용주"], "a group of smiling young office workers in a bright modern meeting room"),
