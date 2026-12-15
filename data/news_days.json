@@ -1,6 +1,4005 @@
 {
  "days": [
   {
+   "ts": "2026-12-16",
+   "day": "Nno=44755",
+   "track": "news",
+   "theme": "넷플릭스 요금",
+   "title": "넷플릭스, 다음달부터 베트남 구독료 최대 16.5% 인상…프리미엄 월 31.8만 동",
+   "u": "https://www.insidevina.com/news/articleView.html?idxno=44755",
+   "cat": "문화·생활",
+   "intro": "넷플릭스가 베트남 구독료를 올려요",
+   "sum5": [
+    "넷플릭스가 베트남 구독료를 올려요",
+    "이용자들이 지난주부터 안내 이메일을 받았어요",
+    "프리미엄은 27만3,000동에서 31만8,000동이 돼요",
+    "16.5% 올라 인상 폭이 가장 커요",
+    "스탠다드는 23만1,000동에서 26만2,000동으로 올라요",
+    "베이직은 11만4,000동에서 12만9,000동이 돼요",
+    "가장 싼 모바일은 7만8,000동으로 4,000동 올라요",
+    "스탠다드는 1월 8일부터 새 요금이 붙을 전망이에요",
+    "결제일이 달라 계정마다 시점은 조금 달라요",
+    "지난해 7월에도 세금 때문에 5~5.7% 올렸어요"
+   ],
+   "words": [
+    {
+     "vi": "phim",
+     "ko": "영화",
+     "kr_read": "핌",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "phim",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "giá",
+     "ko": "가격",
+     "kr_read": "자",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "giá",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "tăng",
+     "ko": "오르다",
+     "kr_read": "땅",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "tăng",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "tài khoản",
+     "ko": "계정",
+     "kr_read": "따이 코안",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "tài",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "khoản",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ]
+    },
+    {
+     "vi": "hàng tháng",
+     "ko": "매달",
+     "kr_read": "항 탕",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "hàng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "tháng",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "xem",
+     "ko": "보다",
+     "kr_read": "쌤",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "xem",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "구독료 인상",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Giá xem phim hàng tháng lại tăng rồi.",
+      "ko": "매달 내는 영화 구독료가 또 올랐어.",
+      "kr_read": "자 쌤 핌 항 탕 라이 땅 조이",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Giá",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "xem",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "phim",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "hàng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "tháng",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "lại",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "tăng",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "rồi.",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Hay là mình dùng chung tài khoản nhé?",
+      "ko": "우리 계정 같이 쓸까?",
+      "kr_read": "하이 라 민 중 쭝 따이 코안 냬",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Hay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "là",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "mình",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "dùng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "chung",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "tài",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "khoản",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "nhé?",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "title_card": "넷플릭스 베트남 요금 1월부터 최대 16.5% 오른다",
+   "pub": "2026-12-16",
+   "n": 125,
+   "card": 1
+  },
+  {
+   "ts": "2026-12-16",
+   "day": "Nno=44754",
+   "track": "news",
+   "theme": "저출산 대책",
+   "title": "‘저출산고령화’ 베트남 총리 “일자리·소득·주거 대책으로 청년 결혼·출산 뒷받침할 것”",
+   "u": "https://www.insidevina.com/news/articleView.html?idxno=44754",
+   "cat": "사회",
+   "intro": "베트남 출산율이 올해 1.9명까지 내려갔어요",
+   "sum5": [
+    "베트남 출산율이 올해 1.9명까지 내려갔어요",
+    "역대 가장 낮은 수준으로 추정돼요",
+    "인구를 유지하는 기준인 2.1명을 5년째 밑돌아요",
+    "첫 결혼 나이는 27.3세로 높아졌어요",
+    "총리는 일자리와 소득, 주거를 함께 풀겠다고 했어요",
+    "7월부터 둘째 출산휴가가 7개월로 늘었어요",
+    "아빠도 둘째가 태어나면 10일 쉴 수 있어요",
+    "두 자녀 이상이면 사회주택을 먼저 얻을 수 있어요",
+    "1월부터는 일부 엄마에게 최소 200만 동을 줘요",
+    "2050년엔 노인이 인구의 27.7%가 될 전망이에요"
+   ],
+   "words": [
+    {
+     "vi": "kết hôn",
+     "ko": "결혼하다",
+     "kr_read": "껫 혼",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "kết",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "hôn",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "sinh con",
+     "ko": "아이를 낳다",
+     "kr_read": "씬 꼰",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "sinh",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "con",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "nghỉ thai sản",
+     "ko": "출산휴가",
+     "kr_read": "응이 타이 싼",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "nghỉ",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "thai",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "sản",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ]
+    },
+    {
+     "vi": "dân số",
+     "ko": "인구",
+     "kr_read": "전 쏘",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "dân",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "số",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "thanh niên",
+     "ko": "청년",
+     "kr_read": "타인 니엔",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "thanh",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "niên",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "gia đình",
+     "ko": "가족",
+     "kr_read": "자 딘",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "gia",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "đình",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "출산휴가",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Chị được nghỉ thai sản mấy tháng?",
+      "ko": "출산휴가 몇 달 받아요?",
+      "kr_read": "찌 드억 응이 타이 싼 머이 탕",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Chị",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "được",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "nghỉ",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "thai",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "sản",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "mấy",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "tháng?",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Con thứ hai nên được bảy tháng.",
+      "ko": "둘째라서 일곱 달이요.",
+      "kr_read": "꼰 트 하이 넨 드억 바이 탕",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Con",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "thứ",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "hai",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nên",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "được",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "bảy",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "tháng.",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "title_card": "베트남 출산율 1.9명 역대 최저…청년 일자리·주거 지원",
+   "pub": "2026-12-16",
+   "n": 124,
+   "card": 2
+  },
+  {
+   "ts": "2026-12-16",
+   "day": "N56105011",
+   "track": "news",
+   "theme": "롯데건설 주택사업",
+   "title": "\"핵심 관문 넘었다\"...롯데건설, 베트남 호찌민 넌득빌라 1차 토지할당 승인 획득",
+   "u": "https://www.fnnews.com/news/202612151756105011",
+   "cat": "경제",
+   "intro": "롯데건설이 호찌민 넌득빌라 사업 승인을 받았어요",
+   "sum5": [
+    "롯데건설이 호찌민 넌득빌라 사업 승인을 받았어요",
+    "정부가 땅을 쓸 권리를 주는 토지할당 승인이에요",
+    "베트남에선 개발과 분양 전에 꼭 거치는 절차예요",
+    "자리는 호찌민 남부 히엡푹, 옛 냐베현이에요",
+    "낮은 층 주택 214세대를 지어요",
+    "타운하우스 127세대와 샵하우스 62세대, 빌라 25세대예요",
+    "중산층 이상을 겨냥해 설계했어요",
+    "착공과 분양은 2027년 7월로 예정돼 있어요",
+    "근처에는 대학 2곳이 이미 들어와 있어요",
+    "롯데건설은 투티엠 신도시 개발도 하고 있어요"
+   ],
+   "words": [
+    {
+     "vi": "đất",
+     "ko": "땅",
+     "kr_read": "덧",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "đất",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "nhà",
+     "ko": "집",
+     "kr_read": "냐",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    },
+    {
+     "vi": "xây dựng",
+     "ko": "건설",
+     "kr_read": "써이 증",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "xây",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "dựng",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "khu dân cư",
+     "ko": "주거 단지",
+     "kr_read": "쿠 전 끄",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "khu",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "dân",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "cư",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "giấy phép",
+     "ko": "허가증",
+     "kr_read": "저이 팹",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "giấy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "phép",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "bán",
+     "ko": "팔다",
+     "kr_read": "반",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "bán",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "새 주택 단지",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Khu dân cư này bao giờ bán nhà?",
+      "ko": "이 주거 단지는 언제 분양해요?",
+      "kr_read": "쿠 전 끄 나이 바오 저 반 냐",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Khu",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "dân",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "cư",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "bao",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "giờ",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "bán",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "nhà?",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Nghe nói là mùa hè năm sau.",
+      "ko": "내년 여름이래요.",
+      "kr_read": "응애 노이 라 무어 해 남 싸우",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Nghe",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nói",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "là",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "mùa",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "hè",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "năm",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "sau.",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "title_card": "롯데건설, 호찌민 남부 214세대 토지 승인 받았다",
+   "pub": "2026-12-16",
+   "n": 123,
+   "card": 3
+  },
+  {
+   "ts": "2026-12-16",
+   "day": "Nno=85168",
+   "track": "news",
+   "theme": "은행의 AI 투자",
+   "title": "[IT] 테콤뱅크, AI 플랫폼 기업에 5년간 3060억동 투자",
+   "u": "https://www.goodmorningvietnam.co.kr/news/article.html?no=85168",
+   "cat": "경제",
+   "intro": "테크콤은행이 인공지능 투자를 크게 늘려요",
+   "sum5": [
+    "테크콤은행이 인공지능 투자를 크게 늘려요",
+    "데이터와 AI 플랫폼에 5년간 3060억 동을 써요",
+    "일을 맡은 곳은 다낭의 원넥서스예요",
+    "2025년에 생긴 회사로 자본금은 300억 동이에요",
+    "대표는 구글 브레인과 오픈AI 등을 거친 전문가예요",
+    "올해 5월부터 은행의 AI 전환 부문도 맡고 있어요",
+    "은행 내부 인사와 관계있는 회사와의 거래예요",
+    "은행은 지난해 기술에 3800억 동을 썼어요",
+    "한 해 전보다 약 30% 늘어난 금액이에요",
+    "베트남 은행의 생성형 AI 활용은 아직 실험 단계래요"
+   ],
+   "words": [
+    {
+     "vi": "trí tuệ nhân tạo",
+     "ko": "인공지능",
+     "kr_read": "찌 뚜에 년 따오",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "trí",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "tuệ",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "nhân",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "tạo",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "ngân hàng",
+     "ko": "은행",
+     "kr_read": "응언 항",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "ngân",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "hàng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    },
+    {
+     "vi": "dữ liệu",
+     "ko": "데이터",
+     "kr_read": "즈 리에우",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "dữ",
+       "name": "ngã",
+       "ko": "끊었다 올림",
+       "shape": "∿"
+      },
+      {
+       "syl": "liệu",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "công nghệ",
+     "ko": "기술",
+     "kr_read": "꽁 응에",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "công",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "nghệ",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "chuyên gia",
+     "ko": "전문가",
+     "kr_read": "쭈옌 자",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "chuyên",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "gia",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "phần mềm",
+     "ko": "소프트웨어",
+     "kr_read": "펀 멤",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "phần",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "mềm",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "은행 앱",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Ngân hàng này dùng trí tuệ nhân tạo à?",
+      "ko": "이 은행은 인공지능을 써요?",
+      "kr_read": "응언 항 나이 중 찌 뚜에 년 따오 아",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Ngân",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "hàng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "dùng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "trí",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "tuệ",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "nhân",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "tạo",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "à?",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Vâng, họ đầu tư nhiều vào công nghệ.",
+      "ko": "네, 기술에 투자를 많이 해요.",
+      "kr_read": "벙 호 더우 뜨 니에우 바오 꽁 응에",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Vâng,",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "họ",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "đầu",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "tư",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nhiều",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "vào",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "công",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nghệ.",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "title_card": "테크콤은행, AI 플랫폼에 5년간 3,060억 동 쓴다",
+   "pub": "2026-12-16",
+   "n": 122,
+   "card": 4
+  },
+  {
+   "ts": "2026-12-16",
+   "day": "Nno=85169",
+   "track": "news",
+   "theme": "베트남 증시",
+   "title": "12월 15일 증시, 중·소형주 상한가 속출에도 VIC 하락으로 VN지수 약보합 마감",
+   "u": "https://www.goodmorningvietnam.co.kr/news/article.html?no=85169",
+   "cat": "경제",
+   "intro": "15일 VN지수가 조금 내려 마감했어요",
+   "sum5": [
+    "15일 VN지수가 조금 내려 마감했어요",
+    "2.84포인트, 0.17% 내린 1659.18이에요",
+    "오전엔 1653.83까지 밀렸다가 오후에 회복했어요",
+    "빈그룹 주가가 1.63% 내려 지수를 끌어내렸어요",
+    "오른 종목은 169개, 내린 종목은 143개예요",
+    "중소형주에 돈이 몰려 19개가 상한가를 찍었어요",
+    "FPT는 2% 이상 올라 4만8700동이에요",
+    "거래대금은 16조 3천억 동을 넘었어요",
+    "하루 전보다 27% 늘어난 규모예요",
+    "외국인은 1230억 동 이상을 순매수했어요"
+   ],
+   "words": [
+    {
+     "vi": "chứng khoán",
+     "ko": "증권",
+     "kr_read": "쯩 코안",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "chứng",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "khoán",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "giảm",
+     "ko": "내리다",
+     "kr_read": "잠",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "giảm",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ]
+    },
+    {
+     "vi": "tăng",
+     "ko": "오르다",
+     "kr_read": "땅",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "tăng",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "nhà đầu tư",
+     "ko": "투자자",
+     "kr_read": "냐 더우 뜨",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "đầu",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "tư",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "cổ phiếu",
+     "ko": "주식",
+     "kr_read": "꼬 피에우",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "cổ",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "phiếu",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "giá",
+     "ko": "가격",
+     "kr_read": "자",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "giá",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "오늘 증시",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Hôm nay chứng khoán tăng hay giảm?",
+      "ko": "오늘 증시 올랐어요, 내렸어요?",
+      "kr_read": "홈 나이 쯩 코안 땅 하이 잠",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Hôm",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "chứng",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "khoán",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "tăng",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "hay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "giảm?",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Giảm nhẹ, nhưng cổ phiếu nhỏ tăng mạnh.",
+      "ko": "조금 내렸는데 작은 주식은 많이 올랐어요.",
+      "kr_read": "잠 냬 능 꼬 피에우 뇨 땅 마인",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Giảm",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "nhẹ,",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "nhưng",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "cổ",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "phiếu",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "nhỏ",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "tăng",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "mạnh.",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "title_card": "VN지수 0.17% 내려 1,659…중소형주 19개는 상한가",
+   "pub": "2026-12-16",
+   "n": 121,
+   "card": 5
+  },
+  {
+   "ts": "2026-12-16",
+   "day": "N/197442/",
+   "track": "news",
+   "theme": "증시 두 무대로",
+   "title": "베트남 주식 프라임보드 편입 예정 131개 종목 공개",
+   "u": "https://chaovietnam.co.kr/197442/",
+   "cat": "경제",
+   "intro": "호찌민 증권거래소가 상장 주식을 둘로 나눠요",
+   "sum5": [
+    "호찌민 증권거래소가 상장 주식을 둘로 나눠요",
+    "이름은 프라임보드와 스탠더드보드예요",
+    "예비 분류 명단이 먼저 공개됐어요",
+    "심사한 412개 가운데 131개가 프라임보드예요",
+    "비율로는 약 32%예요",
+    "나머지 281개는 스탠더드보드로 가요",
+    "비엣콤은행 등 은행 종목이 많이 들어갔어요",
+    "빈그룹 계열 네 종목도 이름을 올렸어요",
+    "최종 결과는 12월 28일에 발표돼요",
+    "같은 날 하노이 상장 주식도 호찌민으로 옮겨 와요"
+   ],
+   "words": [
+    {
+     "vi": "cổ phiếu",
+     "ko": "주식",
+     "kr_read": "꼬 피에우",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "cổ",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "phiếu",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "chứng khoán",
+     "ko": "증권",
+     "kr_read": "쯩 코안",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "chứng",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "khoán",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "thị trường",
+     "ko": "시장",
+     "kr_read": "티 쯔엉",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "thị",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "trường",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    },
+    {
+     "vi": "công bố",
+     "ko": "발표하다",
+     "kr_read": "꽁 보",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "công",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "bố",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "danh sách",
+     "ko": "명단",
+     "kr_read": "자인 싹",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "danh",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "sách",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "ngân hàng",
+     "ko": "은행",
+     "kr_read": "응언 항",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "ngân",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "hàng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "주식 명단",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Anh xem danh sách cổ phiếu mới chưa?",
+      "ko": "새 주식 명단 봤어요?",
+      "kr_read": "아인 쌤 자인 싹 꼬 피에우 머이 쯔어",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Anh",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "xem",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "danh",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "sách",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "cổ",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "phiếu",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "mới",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "chưa?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Rồi, có nhiều cổ phiếu ngân hàng.",
+      "ko": "네, 은행 주식이 많더라고요.",
+      "kr_read": "조이 꼬 니에우 꼬 피에우 응언 항",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Rồi,",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "nhiều",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "cổ",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "phiếu",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "ngân",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "hàng.",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "title_card": "호찌민 증시 28일 새 단장…131개 종목 '프라임보드'로",
+   "pub": "2026-12-16",
+   "n": 120,
+   "card": 6
+  },
+  {
+   "ts": "2026-12-16",
+   "day": "N/197382/",
+   "track": "news",
+   "theme": "호찌민 새 지하철",
+   "title": "호찌민시, 총연장 167km·사업비 558조 동 규모 5개 메트로 노선 이달 착공 추진",
+   "u": "https://chaovietnam.co.kr/197382/",
+   "cat": "경제",
+   "intro": "호찌민시가 새 도시철도 5개 노선을 준비해요",
+   "sum5": [
+    "호찌민시가 새 도시철도 5개 노선을 준비해요",
+    "이달 안에 착공 조건을 마무리할 계획이에요",
+    "모두 합쳐 약 167km, 정거장은 104개예요",
+    "사업비는 558조 동이 넘을 것으로 보여요",
+    "1호선은 빈즈엉 신도시까지 약 31km 늘어나요",
+    "6호선은 떤선녓공항에서 시 동부까지 가요",
+    "투티엠~롱타인 노선은 롱타인 신공항까지 가요",
+    "2호선은 꾸찌와 투저우못 쪽으로 뻗어요",
+    "지금은 19.7km 길이의 1호선만 다니고 있어요",
+    "노선별 착공 날짜는 아직 발표되지 않았어요"
+   ],
+   "words": [
+    {
+     "vi": "tàu điện ngầm",
+     "ko": "지하철",
+     "kr_read": "따우 디엔 응엄",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "tàu",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "điện",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "ngầm",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    },
+    {
+     "vi": "tuyến",
+     "ko": "노선",
+     "kr_read": "뚜옌",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "tuyến",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "sân bay",
+     "ko": "공항",
+     "kr_read": "썬 바이",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "sân",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "bay",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "ga",
+     "ko": "역",
+     "kr_read": "가",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "ga",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "khởi công",
+     "ko": "착공하다",
+     "kr_read": "커이 꽁",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "khởi",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "công",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "kẹt xe",
+     "ko": "교통 체증",
+     "kr_read": "깻 쌔",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "kẹt",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "xe",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "지하철 타고",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Sắp có tàu điện ngầm ra sân bay à?",
+      "ko": "곧 공항 가는 지하철이 생겨요?",
+      "kr_read": "쌉 꼬 따우 디엔 응엄 자 썬 바이 아",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Sắp",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "tàu",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "điện",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "ngầm",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "ra",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "sân",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "bay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "à?",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Ừ, lúc đó sẽ đỡ kẹt xe hơn.",
+      "ko": "응, 그때는 길이 덜 막힐 거야.",
+      "kr_read": "으 룩 도 쌔 더 깻 쌔 헌",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Ừ,",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "lúc",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "đó",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "sẽ",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "đỡ",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "kẹt",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "xe",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "hơn.",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "title_card": "호찌민 지하철 5개 노선 이달 착공 추진…총 167km",
+   "pub": "2026-12-16",
+   "n": 119,
+   "card": 7
+  },
+  {
+   "ts": "2026-12-16",
+   "day": "Nno=85170",
+   "track": "news",
+   "theme": "외국인 투자",
+   "title": "외국인직접투자, 11개월 등록 581억 달러…전년 대비 72.5% 급증",
+   "u": "https://www.goodmorningvietnam.co.kr/news/article.html?no=85170",
+   "cat": "경제",
+   "intro": "올해 11월까지 베트남 외국인 투자가 크게 늘었어요",
+   "sum5": [
+    "올해 11월까지 베트남 외국인 투자가 크게 늘었어요",
+    "등록 금액이 581억 1000만 달러예요",
+    "지난해 같은 기간보다 72.5% 많아요",
+    "새로 등록한 사업은 3815개예요",
+    "실제로 들어온 돈은 268억 달러로 13.6% 늘었어요",
+    "최근 5년 같은 기간 가운데 가장 많아요",
+    "그 돈의 80% 이상이 제조·가공업에 쓰였어요",
+    "새 투자는 싱가포르가 1위, 한국이 그다음이에요",
+    "지역으로는 호찌민시가 35% 이상을 차지해요",
+    "정부는 반도체·AI·녹색산업 투자를 먼저 챙겨요"
+   ],
+   "words": [
+    {
+     "vi": "đầu tư",
+     "ko": "투자",
+     "kr_read": "더우 뜨",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "đầu",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "tư",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "nước ngoài",
+     "ko": "외국",
+     "kr_read": "느억 응오아이",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "nước",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "ngoài",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    },
+    {
+     "vi": "đăng ký",
+     "ko": "등록",
+     "kr_read": "당 끼",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "đăng",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "ký",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "tăng",
+     "ko": "늘다",
+     "kr_read": "땅",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "tăng",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "dự án",
+     "ko": "사업, 프로젝트",
+     "kr_read": "즈 안",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "dự",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "án",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "sản xuất",
+     "ko": "생산",
+     "kr_read": "싼 쑤엇",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "sản",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "xuất",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "외국인 투자",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Năm nay đầu tư nước ngoài tăng nhiều nhỉ?",
+      "ko": "올해 외국인 투자가 많이 늘었죠?",
+      "kr_read": "남 나이 더우 뜨 느억 응오아이 땅 니에우 니",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Năm",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "đầu",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "tư",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nước",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "ngoài",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "tăng",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nhiều",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "nhỉ?",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Ừ, nhiều nhà máy mới sắp mở.",
+      "ko": "응, 새 공장이 많이 열릴 거야.",
+      "kr_read": "으 니에우 냐 마이 머이 쌉 머",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Ừ,",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "nhiều",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "nhà",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "máy",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "mới",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "sắp",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "mở.",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "title_card": "베트남 외국인 투자 11개월 581억 달러…72.5% 늘어",
+   "pub": "2026-12-16",
+   "n": 118,
+   "card": 8
+  },
+  {
+   "ts": "2026-12-16",
+   "day": "Nno=44756",
+   "track": "news",
+   "theme": "미국 무역협정",
+   "title": "미국·베트남, ‘무역협정’ 협상 20여 개월 만에 마무리…럼 서기장·트럼프 공동성명 서명",
+   "u": "https://www.insidevina.com/news/articleView.html?idxno=44756",
+   "cat": "경제",
+   "intro": "베트남과 미국 정상이 무역협정 공동성명에 서명했어요",
+   "sum5": [
+    "베트남과 미국 정상이 무역협정 공동성명에 서명했어요",
+    "협상을 시작한 지 20개월 넘게 지나 마무리됐어요",
+    "공식 대면 협상만 7차례 열렸어요",
+    "관세와 디지털 무역, 경제 안보를 두루 다뤄요",
+    "이제 협정 서명과 발효를 준비하는 단계예요",
+    "서로 매길 관세율과 발효 시기는 아직 안 나왔어요",
+    "미국은 베트남에 최대 35% 관세를 예고했었어요",
+    "베트남은 협정을 맺으면 20%로 내려갈 수 있다고 봐요",
+    "미국은 베트남의 최대 수출시장이에요",
+    "두 나라 교역액은 약 2,004억 달러로 28.7% 늘었어요"
+   ],
+   "words": [
+    {
+     "vi": "hiệp định",
+     "ko": "협정",
+     "kr_read": "히엡 딘",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "hiệp",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "định",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "thương mại",
+     "ko": "무역",
+     "kr_read": "트엉 마이",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "thương",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "mại",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "thuế quan",
+     "ko": "관세",
+     "kr_read": "투에 꽌",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "thuế",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "quan",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "xuất khẩu",
+     "ko": "수출",
+     "kr_read": "쑤엇 커우",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "xuất",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "khẩu",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ]
+    },
+    {
+     "vi": "đàm phán",
+     "ko": "협상",
+     "kr_read": "담 판",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "đàm",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "phán",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "ký",
+     "ko": "서명하다",
+     "kr_read": "끼",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "ký",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "무역협정",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Việt Nam và Mỹ đã đàm phán xong chưa?",
+      "ko": "베트남과 미국 협상이 끝났어요?",
+      "kr_read": "비엣 남 바 미 다 담 판 쏭 쯔어",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Việt",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "Nam",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "và",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "Mỹ",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "đã",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "đàm",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "phán",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "xong",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "chưa?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Xong rồi, nhưng chưa công bố thuế quan.",
+      "ko": "끝났는데 관세는 아직 발표 안 했어요.",
+      "kr_read": "쏭 조이 능 쯔어 꽁 보 투에 꽌",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Xong",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "rồi,",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "nhưng",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "chưa",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "công",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "bố",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "thuế",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "quan.",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "title_card": "베트남·미국, 무역협정 공동성명 서명…관세율은 미공개",
+   "pub": "2026-12-16",
+   "n": 117,
+   "card": 9
+  },
+  {
+   "ts": "2026-12-16",
+   "day": "Nno=85158",
+   "track": "news",
+   "theme": "방산 전시회 계약",
+   "title": "베트남, 국방 전시회서 10억 달러 이상 계약 체결…2년 전 대비 3.6배 증가",
+   "u": "https://www.goodmorningvietnam.co.kr/news/article.html?no=85158",
+   "cat": "공장·산업",
+   "intro": "하노이 국제 국방 전시회의 계약 성적이 나왔어요",
+   "sum5": [
+    "하노이 국제 국방 전시회의 계약 성적이 나왔어요",
+    "상업 계약 23건, 10억 4000만 달러예요",
+    "금액은 2024년의 3.6배가 넘어요",
+    "협력 협약과 프로그램 18건도 따로 맺었어요",
+    "37개국에서 371개 기업과 기관이 참가했어요",
+    "10일부터 13일까지 약 70만 명이 찾았어요",
+    "관람객이 2년 전의 두 배예요",
+    "베트남 국산 제품 579개가 전시됐어요",
+    "경전차와 무인기, 군용 함정도 처음 공개됐어요",
+    "전시한 국산 제품의 자립도는 약 95%라고 해요"
+   ],
+   "words": [
+    {
+     "vi": "triển lãm",
+     "ko": "전시회",
+     "kr_read": "찌엔 람",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "triển",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "lãm",
+       "name": "ngã",
+       "ko": "끊었다 올림",
+       "shape": "∿"
+      }
+     ]
+    },
+    {
+     "vi": "hợp đồng",
+     "ko": "계약",
+     "kr_read": "헙 동",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "hợp",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "đồng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    },
+    {
+     "vi": "quốc phòng",
+     "ko": "국방",
+     "kr_read": "꾸옥 퐁",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "quốc",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "phòng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    },
+    {
+     "vi": "sản phẩm",
+     "ko": "제품",
+     "kr_read": "싼 펌",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "sản",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "phẩm",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ]
+    },
+    {
+     "vi": "tham gia",
+     "ko": "참가하다",
+     "kr_read": "탐 자",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "tham",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "gia",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "công nghệ",
+     "ko": "기술",
+     "kr_read": "꽁 응에",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "công",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "nghệ",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "전시회 구경",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Triển lãm có đông người không?",
+      "ko": "전시회에 사람 많았어요?",
+      "kr_read": "찌엔 람 꼬 동 응으어이 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Triển",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "lãm",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "đông",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "người",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Đông lắm, có nhiều sản phẩm mới.",
+      "ko": "아주 많았어요, 새 제품도 많고요.",
+      "kr_read": "동 람 꼬 니에우 싼 펌 머이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Đông",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "lắm,",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "nhiều",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "sản",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "phẩm",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "mới.",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "title_card": "하노이 방산전시회, 계약 10억 달러 넘었다…2년 새 3.6배",
+   "pub": "2026-12-16",
+   "n": 116,
+   "card": 10
+  },
+  {
+   "ts": "2026-12-16",
+   "day": "N/197324/",
+   "track": "news",
+   "theme": "공장 AI 도입",
+   "title": "Korean News – 베트남 진출 제조기업 CEO들, 호치민서 AI·스마트 제조 해법 모색",
+   "u": "https://chaovietnam.co.kr/197324/",
+   "cat": "공장·산업",
+   "intro": "한국 제조기업 경영진 60여 명이 호찌민에 모였어요",
+   "sum5": [
+    "한국 제조기업 경영진 60여 명이 호찌민에 모였어요",
+    "인공지능과 스마트 제조 도입을 논의했어요",
+    "인건비가 오르고 일손이 모자란 게 배경이에요",
+    "노동·사회보험·외국인 고용 법규도 늘고 있어요",
+    "전문가들은 작은 시범 사업부터 시작하라고 했어요",
+    "사무 관리 업무를 먼저 AI로 바꾸라는 조언이 나왔어요",
+    "아낀 돈을 생산 설비에 쓰라는 거예요",
+    "기계 한 대에 센서를 달아 90일간 살피는 방법도 나왔어요",
+    "한국 중소·중견 제조기업 스마트공장 도입률은 19.5%예요",
+    "베트남 진출 기업 71%는 현지 경쟁력을 인정해요"
+   ],
+   "words": [
+    {
+     "vi": "trí tuệ nhân tạo",
+     "ko": "인공지능",
+     "kr_read": "찌 뚜에 년 따오",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "trí",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "tuệ",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "nhân",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "tạo",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "sản xuất",
+     "ko": "생산",
+     "kr_read": "싼 쑤엇",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "sản",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "xuất",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "máy móc",
+     "ko": "기계",
+     "kr_read": "마이 목",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "máy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "móc",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "chi phí",
+     "ko": "비용",
+     "kr_read": "찌 피",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "chi",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "phí",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "quản lý",
+     "ko": "관리",
+     "kr_read": "꽌 리",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "quản",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "lý",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "thiếu",
+     "ko": "모자라다",
+     "kr_read": "티에우",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "thiếu",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "공장의 AI",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Nhà máy mình đang thiếu người.",
+      "ko": "우리 공장은 사람이 모자라요.",
+      "kr_read": "냐 마이 민 당 티에우 응으어이",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Nhà",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "máy",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "mình",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "đang",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "thiếu",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "người.",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Thử dùng trí tuệ nhân tạo để giảm chi phí đi.",
+      "ko": "인공지능을 써서 비용을 줄여 봐요.",
+      "kr_read": "트 중 찌 뚜에 년 따오 데 잠 찌 피 디",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Thử",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "dùng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "trí",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "tuệ",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "nhân",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "tạo",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "để",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "giảm",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "chi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "phí",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "đi.",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "title_card": "호찌민 한국 제조기업 대표들, AI 공장 해법 찾았다",
+   "pub": "2026-12-16",
+   "n": 115,
+   "card": 11
+  },
+  {
+   "ts": "2026-12-16",
+   "day": "N15000852",
+   "track": "news",
+   "theme": "락앤락 베트남",
+   "title": "김상영 락앤락 대표, '베트남 성공모델' 동남아 확산 속도",
+   "u": "https://www.newspim.com/news/view/20261215000852",
+   "cat": "공장·산업",
+   "intro": "락앤락의 베트남 매출이 크게 늘었어요",
+   "sum5": [
+    "락앤락의 베트남 매출이 크게 늘었어요",
+    "올해 3분기까지 지난해보다 50% 늘었어요",
+    "한국에선 밀폐용기, 베트남에선 텀블러로 유명해요",
+    "덥고 오토바이가 많은 환경에 맞춰 만들었어요",
+    "고리가 달려 들고 다니기 쉬운 텀블러예요",
+    "락앤락은 2008년 베트남에 진출했어요",
+    "이 방식을 태국과 필리핀 등으로 넓힐 계획이에요",
+    "말레이시아와 필리핀엔 새 법인도 검토해요",
+    "지난해 매출은 4546억 원, 영업이익은 181억 원이에요",
+    "소형가전과 뷰티 기기로 제품을 늘리고 있어요"
+   ],
+   "words": [
+    {
+     "vi": "bình giữ nhiệt",
+     "ko": "텀블러",
+     "kr_read": "빈 즈 니엣",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "bình",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "giữ",
+       "name": "ngã",
+       "ko": "끊었다 올림",
+       "shape": "∿"
+      },
+      {
+       "syl": "nhiệt",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "hộp",
+     "ko": "용기, 상자",
+     "kr_read": "홉",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "hộp",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "thương hiệu",
+     "ko": "브랜드",
+     "kr_read": "트엉 히에우",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "thương",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "hiệu",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "doanh thu",
+     "ko": "매출",
+     "kr_read": "조아인 투",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "doanh",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "thu",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "xe máy",
+     "ko": "오토바이",
+     "kr_read": "쌔 마이",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "xe",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "máy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "tiện lợi",
+     "ko": "편리하다",
+     "kr_read": "띠엔 러이",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "tiện",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "lợi",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "텀블러",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Bình giữ nhiệt này mua ở đâu thế?",
+      "ko": "이 텀블러 어디서 샀어요?",
+      "kr_read": "빈 즈 니엣 나이 무어 어 더우 테",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Bình",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "giữ",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "nhiệt",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "mua",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "đâu",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "thế?",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Ở siêu thị, đi xe máy mang theo rất tiện.",
+      "ko": "슈퍼에서요, 오토바이 탈 때 들고 다니기 편해요.",
+      "kr_read": "어 씨에우 티 디 쌔 마이 망 태오 젓 띠엔",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "siêu",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "thị,",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "đi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "xe",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "máy",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "mang",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "theo",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "rất",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "tiện.",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "title_card": "락앤락, 베트남 매출 50% 늘어…동남아로 넓힌다",
+   "pub": "2026-12-16",
+   "n": 114,
+   "card": 12
+  },
+  {
+   "ts": "2026-12-16",
+   "day": "N30813825",
+   "track": "news",
+   "theme": "하이브리드 SUV",
+   "title": "베트남서 팰리세이드 판매량 3배 껑충…현대차, 하이브리드 SUV 가능성 확인",
+   "u": "https://www.ajunews.com/view/20261214130813825",
+   "cat": "공장·산업",
+   "intro": "현대차 팰리세이드가 베트남에서 잘 팔려요",
+   "sum5": [
+    "현대차 팰리세이드가 베트남에서 잘 팔려요",
+    "11월에 685대가 팔려 10월 219대의 3배가 됐어요",
+    "이 가운데 589대, 86%가 하이브리드예요",
+    "10월 말부터 베트남 공장에서 조립해 팔고 있어요",
+    "현대차 전체 11월 판매도 3837대로 12.1% 늘었어요",
+    "다만 1~11월 누적은 8.3% 줄어든 4만2671대예요",
+    "베트남 하이브리드 판매는 올해 60.2% 늘었어요",
+    "일반 승용차 판매는 같은 기간 5.5% 줄었어요",
+    "연비 기준을 맞춘 하이브리드는 특소세율이 30% 낮아요",
+    "현대차는 투싼 하이브리드도 지난달 내놨어요"
+   ],
+   "words": [
+    {
+     "vi": "ô tô",
+     "ko": "자동차",
+     "kr_read": "오 또",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "ô",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "tô",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "xăng",
+     "ko": "휘발유",
+     "kr_read": "쌍",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "xăng",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "lắp ráp",
+     "ko": "조립하다",
+     "kr_read": "랍 잡",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "lắp",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "ráp",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "doanh số",
+     "ko": "판매량",
+     "kr_read": "조아인 쏘",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "doanh",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "số",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "thuế",
+     "ko": "세금",
+     "kr_read": "투에",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "thuế",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "tiết kiệm",
+     "ko": "절약하다",
+     "kr_read": "띠엣 끼엠",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "tiết",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "kiệm",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "차 고르기",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Anh muốn mua xe xăng hay xe lai?",
+      "ko": "휘발유차 살 거예요, 하이브리드 살 거예요?",
+      "kr_read": "아인 무온 무어 쌔 쌍 하이 쌔 라이",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Anh",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "muốn",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "mua",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "xe",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "xăng",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "hay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "xe",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "lai?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Xe lai, vì tiết kiệm xăng hơn.",
+      "ko": "하이브리드요, 기름이 덜 들어서요.",
+      "kr_read": "쌔 라이 비 띠엣 끼엠 쌍 헌",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Xe",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "lai,",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "vì",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "tiết",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "kiệm",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "xăng",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "hơn.",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "title_card": "현대차 팰리세이드, 베트남 판매 한 달 새 3배로",
+   "pub": "2026-12-16",
+   "n": 113,
+   "card": 13
+  },
+  {
+   "ts": "2026-12-16",
+   "day": "NSTYC4RU/",
+   "track": "news",
+   "theme": "고용허가제 예치금",
+   "title": "인신매매 논란에도… 고용허가제 ‘1억동 의무 예치’ 베트남서 재개",
+   "u": "https://biz.chosun.com/topics/topics_social/2026/12/15/TMCQU7TLM5CT3HORVHESTYC4RU/",
+   "cat": "일자리",
+   "intro": "한국행을 앞둔 베트남 노동자에게 예치금 의무가 생겼어요",
+   "sum5": [
+    "한국행을 앞둔 베트남 노동자에게 예치금 의무가 생겼어요",
+    "금액은 1억 동, 한국 돈으로 약 550만 원이에요",
+    "고용허가제로 한국에 가는 사람이 대상이에요",
+    "베트남 해외노동센터 4분기 선발 공고에 적혀 있대요",
+    "사회정책은행 계좌에 넣어야 출국할 수 있어요",
+    "이주노동자 단체들이 15일 반대 성명을 냈어요",
+    "2013년에 고친 제도가 되살아났다고 비판해요",
+    "빚을 내 예치금을 마련하는 사람이 생긴다고 봐요",
+    "돈을 뺏길까 봐 일터를 못 옮긴다는 걱정도 있어요",
+    "단체들은 고용노동부에 전수조사를 요구했어요"
+   ],
+   "words": [
+    {
+     "vi": "tiền đặt cọc",
+     "ko": "보증금",
+     "kr_read": "띠엔 닷 꼭",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "tiền",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "đặt",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "cọc",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "người lao động",
+     "ko": "노동자",
+     "kr_read": "응으어이 라오 동",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "người",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "lao",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "động",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "nước ngoài",
+     "ko": "외국",
+     "kr_read": "느억 응오아이",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "nước",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "ngoài",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    },
+    {
+     "vi": "ngân hàng",
+     "ko": "은행",
+     "kr_read": "응언 항",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "ngân",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "hàng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    },
+    {
+     "vi": "tài khoản",
+     "ko": "계좌",
+     "kr_read": "따이 코안",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "tài",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "khoản",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ]
+    },
+    {
+     "vi": "hợp đồng",
+     "ko": "계약",
+     "kr_read": "헙 동",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "hợp",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "đồng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "한국에 일하러",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Đi làm ở Hàn Quốc phải đặt cọc bao nhiêu?",
+      "ko": "한국에 일하러 갈 때 보증금이 얼마예요?",
+      "kr_read": "디 람 어 한 꾸옥 파이 닷 꼭 바오 니에우",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Đi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "làm",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "Hàn",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "Quốc",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "phải",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "đặt",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "cọc",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "bao",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nhiêu?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Một trăm triệu đồng, gửi vào ngân hàng.",
+      "ko": "1억 동이요, 은행에 넣어요.",
+      "kr_read": "못 짬 찌에우 동 그이 바오 응언 항",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Một",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "trăm",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "triệu",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "đồng,",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "gửi",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "vào",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "ngân",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "hàng.",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "title_card": "한국 취업 베트남인에 1억 동 예치 의무…노동단체 반발",
+   "pub": "2026-12-16",
+   "n": 112,
+   "card": 14
+  },
+  {
+   "ts": "2026-12-16",
+   "day": "N240.html",
+   "track": "news",
+   "theme": "이온 베트남 확장",
+   "title": "Japan’s largest retailer Aeon set to double Vietnam investment to $4B",
+   "u": "https://e.vnexpress.net/news/business/companies/japan-s-largest-retailer-aeon-set-to-double-vietnam-investment-to-4b-5156240.html",
+   "cat": "일자리",
+   "intro": "일본 최대 유통기업 이온이 베트남 투자를 늘려요",
+   "sum5": [
+    "일본 최대 유통기업 이온이 베트남 투자를 늘려요",
+    "2030년까지 투자액을 지금의 두 배로 키울 계획이에요",
+    "동남아 투자금의 약 60%가 베트남 몫이에요",
+    "이온은 베트남에서 이미 약 13,000명을 고용해요",
+    "새 쇼핑몰 하나에 일자리 3,000~4,000개가 생겨요",
+    "입점 매장과 협력사 일자리까지 합친 숫자예요",
+    "올해에만 쇼핑몰 4곳을 새로 열었어요",
+    "내년에는 북부와 메콩델타에 한 곳씩 열 계획이에요",
+    "매장 상품의 90%는 베트남 안에서 사들여요",
+    "중소 도시로 넓히는 데 특히 힘을 쏟아요"
+   ],
+   "words": [
+    {
+     "vi": "trung tâm thương mại",
+     "ko": "쇼핑몰",
+     "kr_read": "쭝 떰 트엉 마이",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "trung",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "tâm",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "thương",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "mại",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "việc làm",
+     "ko": "일자리",
+     "kr_read": "비엑 람",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "việc",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "làm",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    },
+    {
+     "vi": "mở rộng",
+     "ko": "넓히다",
+     "kr_read": "머 종",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "mở",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "rộng",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "đầu tư",
+     "ko": "투자",
+     "kr_read": "더우 뜨",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "đầu",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "tư",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "siêu thị",
+     "ko": "슈퍼마켓",
+     "kr_read": "씨에우 티",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "siêu",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "thị",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "nhân viên",
+     "ko": "직원",
+     "kr_read": "년 비엔",
+     "emoji": "",
+     "tones": [
+      {
+       "syl": "nhân",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "viên",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "새 쇼핑몰",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Trung tâm thương mại mới có tuyển nhân viên không?",
+      "ko": "새 쇼핑몰에서 직원을 뽑아요?",
+      "kr_read": "쭝 떰 트엉 마이 머이 꼬 뚜옌 년 비엔 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Trung",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "tâm",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "thương",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "mại",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "mới",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "tuyển",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "nhân",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "viên",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Có, họ cần rất nhiều người.",
+      "ko": "네, 사람이 아주 많이 필요해요.",
+      "kr_read": "꼬 호 껀 젓 니에우 응으어이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Có,",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "họ",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "cần",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "rất",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "nhiều",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "người.",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "title_card": "이온 베트남 투자 두 배로…쇼핑몰 한 곳에 일자리 3천 개",
+   "pub": "2026-12-16",
+   "n": 111,
+   "card": 15
+  },
+  {
    "ts": "2026-12-15",
    "day": "Nno=85156",
    "track": "news",
