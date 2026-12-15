@@ -11,7 +11,7 @@ R = pathlib.Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(R / "tools"))
 from vi_kr import word as vi_kr  # noqa: E402
 SRC = pathlib.Path.home() / "짜오짜오/원본자료/베트남어 학습자료/22기 자료"
-DATES = ['9/22', '9/23', '9/24', '9/25', '9/26', '9/28', '9/29', '9/30', '10/1', '10/2', '10/5', '10/6', '10/7', '10/8', '10/9', '10/13', '10/14', '10/15', '10/16', '10/17', '10/19', '10/20', '10/21', '10/22', '10/23', '10/24', '10/27', '10/28', '10/29', '10/30', '11/18', '12/1', '12/2', '12/3', '12/11']      # 시험 날짜들 (2026-10-05 대표님: 10/2 다음 시험은 10/5 — 11회 두 반 다 10/5, 12회 10/6) (일요일 9/27 없음)
+DATES = ['9/22', '9/23', '9/24', '9/25', '9/26', '9/28', '9/29', '9/30', '10/1', '10/2', '10/5', '10/6', '10/7', '10/8', '10/9', '10/13', '10/14', '10/15', '10/16', '10/17', '10/19', '10/20', '10/21', '10/22', '10/23', '10/24', '10/27', '10/28', '10/29', '10/30', '11/18', '12/1', '12/2', '12/3', '12/11', '12/16']      # 시험 날짜들 (2026-10-05 대표님: 10/2 다음 시험은 10/5 — 11회 두 반 다 10/5, 12회 10/6) (일요일 9/27 없음)
 nfc = lambda s: unicodedata.normalize('NFC', s)
 def bare(s):
     s = unicodedata.normalize('NFD', nfc(s).lower().replace('đ', 'd'))
@@ -45,6 +45,9 @@ def kr_of(vi):
             if r: out.append(r)
             i += 1
     return ' '.join(out)
+# 규칙(GRAM)으로 못 가리는 문장의 문법 과 번호 — 손으로 적음 (12/16 b37: đã…lại 의 đã 가 시제 10과로 잡혔다)
+GRAM_OVR = {('b37', 1): [41], ('b37', 2): [6, 12], ('b37', 3): [47], ('b37', 4): [47], ('b37', 5): [27], ('b37', 6): [27], ('b37', 7): [16],
+            ('b37', 8): [27, 31], ('b37', 9): [28, 36], ('b37', 10): [21]}
 def gram_of(vi):
     v = nfc(vi).lower(); out = []
     for pat, n in GRAM:
@@ -60,7 +63,7 @@ def main():
         f, no, d, vi, ko, alt, src = r[:7]
         assert d in ('to_vi', 'to_ko'), r
         sents.setdefault(f, []).append({"no": int(no), "dir": d, "vi": vi.strip(), "ko": ko.strip(), "alt": [a.strip() for a in alt.split(' / ') if a.strip()],
-                                        "kr": kr_of(vi.strip()), "gram": gram_of(vi), "src": src.strip()})
+                                        "kr": kr_of(vi.strip()), "gram": GRAM_OVR.get((f, int(no)), gram_of(vi)), "src": src.strip()})
     tests, audio, seen = [], [], {}
     nth = {}
     for d in sorted(C['days'], key=lambda d: d['no']):
