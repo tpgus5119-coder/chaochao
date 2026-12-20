@@ -228,7 +228,7 @@
     ],
     "extra": []
    },
-   "n": 102
+   "n": 106
   },
   {
    "ts": "2026-12-19",
@@ -456,7 +456,7 @@
     ],
     "extra": []
    },
-   "n": 101
+   "n": 105
   },
   {
    "ts": "2026-12-19",
@@ -690,7 +690,7 @@
     ],
     "extra": []
    },
-   "n": 100
+   "n": 104
   },
   {
    "ts": "2026-12-19",
@@ -912,7 +912,472 @@
     ],
     "extra": []
    },
-   "n": 99
+   "n": 103
+  },
+  {
+   "ts": "2026-12-19",
+   "day": "N285.html",
+   "track": "news",
+   "theme": "대학 전공 선택",
+   "title": "Business and engineering lead Vietnam's university major choices, mathematics among least favored",
+   "u": "https://e.vnexpress.net/news/news/education/business-and-engineering-lead-vietnam-s-university-major-choices-mathematics-among-least-favored-5157285.html",
+   "cat": "소식",
+   "intro": "베트남 대학에서 경영과 공학 전공이 가장 인기를 끌었습니다. 수학과 농업 등 일부 학과는 지원자 수가 적었습니다.",
+   "words": [
+    {
+     "vi": "đại học",
+     "ko": "대학교",
+     "kr_read": "다이 혹",
+     "emoji": "🏫",
+     "en": "a university building",
+     "tones": [
+      {
+       "syl": "đại",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "học",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-dai-hoc.webp"
+    },
+    {
+     "vi": "sinh viên",
+     "ko": "대학생",
+     "kr_read": "씬 비엔",
+     "emoji": "👨‍🎓",
+     "en": "a university student holding books",
+     "tones": [
+      {
+       "syl": "sinh",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "viên",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-sinh-vien.webp"
+    },
+    {
+     "vi": "kỹ thuật",
+     "ko": "기술/공학",
+     "kr_read": "끼 투엇",
+     "emoji": "⚙️",
+     "en": "a metal gear wheel",
+     "tones": [
+      {
+       "syl": "kỹ",
+       "name": "ngã",
+       "ko": "끊었다 올림",
+       "shape": "∿"
+      },
+      {
+       "syl": "thuật",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-ky-thuat.webp"
+    },
+    {
+     "vi": "kinh tế",
+     "ko": "경영/경제",
+     "kr_read": "낀 떼",
+     "emoji": "📈",
+     "en": "a rising financial bar chart",
+     "tones": [
+      {
+       "syl": "kinh",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "tế",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-kinh-te.webp"
+    },
+    {
+     "vi": "máy tính",
+     "ko": "컴퓨터",
+     "kr_read": "마이 띤",
+     "emoji": "💻",
+     "en": "a laptop computer on a desk",
+     "tones": [
+      {
+       "syl": "máy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "tính",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-may-tinh.webp"
+    },
+    {
+     "vi": "ngành",
+     "ko": "전공/학과",
+     "kr_read": "응아인",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "ngành",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "대학 전공 선택",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Em học ngành gì ở đại học?",
+      "ko": "너 대학교에서 무슨 전공 했니?",
+      "kr_read": "앰 혹 응아인 지 어 다이 혹",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Em",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "học",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "ngành",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "gì",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "đại",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "học?",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Em học ngành kỹ thuật máy tính.",
+      "ko": "저 컴퓨터 공학 전공했어요.",
+      "kr_read": "앰 혹 응아인 끼 투엇 마이 띤",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Em",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "học",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "ngành",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "kỹ",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "thuật",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "máy",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "tính.",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 102
+  },
+  {
+   "ts": "2026-12-19",
+   "day": "N296.html",
+   "track": "news",
+   "theme": "공장 임금",
+   "title": "Vietnam labor productivity doubles, but earnings lag behind",
+   "u": "https://e.vnexpress.net/news/business/economy/vietnam-labor-productivity-doubles-but-earnings-lag-behind-5157296.html",
+   "cat": "소식",
+   "intro": "베트남 노동 생산성은 올랐지만 임금 상승은 이에 미치지 못함 전문가들은 생산성 향상을 위해 기술과 교육 투자가 필요하다고 함",
+   "words": [
+    {
+     "vi": "lương",
+     "ko": "월급",
+     "kr_read": "르엉",
+     "emoji": "💵",
+     "en": "a stack of cash money",
+     "tones": [
+      {
+       "syl": "lương",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-luong.webp"
+    },
+    {
+     "vi": "công ty",
+     "ko": "회사",
+     "kr_read": "꽁 띠",
+     "emoji": "🏢",
+     "en": "a modern office building",
+     "tones": [
+      {
+       "syl": "công",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "ty",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-cong-ty.webp"
+    },
+    {
+     "vi": "nhà máy",
+     "ko": "공장",
+     "kr_read": "냐 마이",
+     "emoji": "🏭",
+     "en": "a factory with smokestacks",
+     "tones": [
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "máy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-nha-may.webp"
+    },
+    {
+     "vi": "thợ",
+     "ko": "기술자",
+     "kr_read": "터",
+     "emoji": "👷",
+     "en": "a worker wearing a hard hat",
+     "tones": [
+      {
+       "syl": "thợ",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-tho.webp"
+    },
+    {
+     "vi": "làm",
+     "ko": "일하다",
+     "kr_read": "람",
+     "emoji": "🛠️",
+     "en": "a hand holding a wrench",
+     "tones": [
+      {
+       "syl": "làm",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-lam.webp"
+    },
+    {
+     "vi": "tăng",
+     "ko": "오르다",
+     "kr_read": "땅",
+     "emoji": "📈",
+     "en": "a rising chart arrow",
+     "tones": [
+      {
+       "syl": "tăng",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-tang.webp"
+    }
+   ],
+   "dialog": {
+    "title": "공장 임금",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Lương tháng này có tăng không?",
+      "ko": "이번 달 월급이 오르나요?",
+      "kr_read": "르엉 탕 나이 꼬 땅 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Lương",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "tháng",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "tăng",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Có, công ty tăng lương rồi.",
+      "ko": "네, 회사가 월급을 올렸어요.",
+      "kr_read": "꼬 꽁 띠 땅 르엉 조이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Có,",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "công",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "ty",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "tăng",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "lương",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "rồi.",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 101
   },
   {
    "ts": "2026-12-18",
@@ -1160,7 +1625,231 @@
     ],
     "extra": []
    },
-   "n": 98
+   "n": 100
+  },
+  {
+   "ts": "2026-12-18",
+   "day": "Nno=44787",
+   "track": "news",
+   "theme": "항공 이동",
+   "title": "베트남 하노이-호치민, ‘세계서 가장 붐비는 하늘길’ 국내선 4위…英OAG",
+   "u": "https://www.insidevina.com/news/articleView.html?idxno=44787",
+   "cat": "문화·생활",
+   "intro": "하노이-호치민 항공 노선이 세계에서 가장 붐비는 국내선 4위에 올랐다. 제주-김포 노선은 1위를 차지했으나 제공 좌석 수는 줄었다.",
+   "words": [
+    {
+     "vi": "sân bay",
+     "ko": "공항",
+     "kr_read": "썬 바이",
+     "emoji": "🛫",
+     "en": "an airport terminal building",
+     "tones": [
+      {
+       "syl": "sân",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "bay",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-san-bay.webp"
+    },
+    {
+     "vi": "vé",
+     "ko": "표",
+     "kr_read": "배",
+     "emoji": "🎫",
+     "en": "a paper airline ticket",
+     "tones": [
+      {
+       "syl": "vé",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-ve.webp"
+    },
+    {
+     "vi": "ghế",
+     "ko": "좌석",
+     "kr_read": "게",
+     "emoji": "💺",
+     "en": "an airplane passenger seat",
+     "tones": [
+      {
+       "syl": "ghế",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-ghe.webp"
+    },
+    {
+     "vi": "năm",
+     "ko": "해",
+     "kr_read": "남",
+     "emoji": "📅",
+     "en": "a calendar showing a year",
+     "tones": [
+      {
+       "syl": "năm",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-nam.webp"
+    },
+    {
+     "vi": "thành phố",
+     "ko": "도시",
+     "kr_read": "타인 포",
+     "emoji": "🏙️",
+     "en": "a big city with tall buildings",
+     "tones": [
+      {
+       "syl": "thành",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "phố",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-thanh-pho.webp"
+    },
+    {
+     "vi": "đường",
+     "ko": "길",
+     "kr_read": "드엉",
+     "emoji": "🛣️",
+     "en": "a paved road for traffic",
+     "tones": [
+      {
+       "syl": "đường",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-duong.webp"
+    }
+   ],
+   "dialog": {
+    "title": "항공 이동",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Sân bay này có đông khách không?",
+      "ko": "이 공항에 손님이 많나요?",
+      "kr_read": "썬 바이 나이 꼬 동 칵 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Sân",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "bay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "đông",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "khách",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Vâng, máy bay bay mỗi ngày.",
+      "ko": "네, 비행기가 매일 운항해요.",
+      "kr_read": "벙 마이 바이 바이 모이 응아이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Vâng,",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "máy",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "bay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "bay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "mỗi",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "ngày.",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 99
   },
   {
    "ts": "2026-12-18",
@@ -1431,7 +2120,7 @@
     ],
     "extra": []
    },
-   "n": 97
+   "n": 98
   },
   {
    "ts": "2026-12-18",
@@ -1688,7 +2377,7 @@
     ],
     "extra": []
    },
-   "n": 96
+   "n": 97
   },
   {
    "ts": "2026-12-18",
@@ -1895,6 +2584,218 @@
        },
        {
         "syl": "nhé.",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 96
+  },
+  {
+   "ts": "2026-12-18",
+   "day": "N628.html",
+   "track": "news",
+   "theme": "유명인 소식",
+   "title": "The short but beautiful life of Vietnamese YouTube star Hau Hoang with 8 million followers",
+   "u": "https://e.vnexpress.net/news/life/celebrities/the-short-but-beautiful-life-of-vietnamese-youtube-star-hau-hoang-with-8-million-followers-5157628.html",
+   "cat": "소식",
+   "intro": "베트남 유명 유튜버 하우 호앙이 백혈병으로 사망했습니다. 그녀는 유쾌한 음악 영상으로 큰 사랑을 받았습니다.",
+   "words": [
+    {
+     "vi": "xem",
+     "ko": "보다",
+     "kr_read": "쌤",
+     "emoji": "👁️",
+     "en": "a person watching a screen",
+     "tones": [
+      {
+       "syl": "xem",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-xem.webp"
+    },
+    {
+     "vi": "nhạc",
+     "ko": "음악",
+     "kr_read": "냑",
+     "emoji": "🎵",
+     "en": "musical notes floating in the air",
+     "tones": [
+      {
+       "syl": "nhạc",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-nhac.webp"
+    },
+    {
+     "vi": "cười",
+     "ko": "웃다",
+     "kr_read": "끄어이",
+     "emoji": "😄",
+     "en": "a smiling young woman face",
+     "tones": [
+      {
+       "syl": "cười",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-cuoi.webp"
+    },
+    {
+     "vi": "buồn",
+     "ko": "슬프다",
+     "kr_read": "부온",
+     "emoji": "😢",
+     "en": "a sad tearful face",
+     "tones": [
+      {
+       "syl": "buồn",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-buon.webp"
+    },
+    {
+     "vi": "bệnh viện",
+     "ko": "병원",
+     "kr_read": "벤 비엔",
+     "emoji": "🏥",
+     "en": "a hospital building with a red cross",
+     "tones": [
+      {
+       "syl": "bệnh",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "viện",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-benh-vien.webp"
+    },
+    {
+     "vi": "tin tức",
+     "ko": "소식",
+     "kr_read": "띤 뜩",
+     "emoji": "📰",
+     "en": "a newspaper on a table",
+     "tones": [
+      {
+       "syl": "tin",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "tức",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-tin-tuc.webp"
+    }
+   ],
+   "dialog": {
+    "title": "유명인 소식",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Bạn có xem video này chưa?",
+      "ko": "이 영상 봤어요?",
+      "kr_read": "반 꼬 쌤 비 데 오 나이 쯔어",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Bạn",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "xem",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "video",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "chưa?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Tôi xem rồi, buồn lắm.",
+      "ko": "봤어요, 너무 슬퍼요.",
+      "kr_read": "또이 쌤 조이 부온 람",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Tôi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "xem",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "rồi,",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "buồn",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "lắm.",
         "name": "sắc",
         "ko": "짧게 올라감",
         "shape": "／"
@@ -25142,5 +26043,5 @@
    "n": 1
   }
  ],
- "updated": "2026-12-20 00:50"
+ "updated": "2026-12-20 09:06"
 }
