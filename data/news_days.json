@@ -2,6 +2,260 @@
  "days": [
   {
    "ts": "2026-12-20",
+   "day": "N903.html",
+   "track": "news",
+   "theme": "항공권 예매",
+   "title": "Viet Phoenix Air targets 30-aircraft fleet in 2027",
+   "u": "https://e.vnexpress.net/news/business/companies/viet-phoenix-air-targets-30-aircraft-fleet-in-2027-5157903.html",
+   "cat": "소식",
+   "intro": "비엣피닉스항공이 2027년까지 비행기 30대 확보와 노선 확대를 추진합니다.",
+   "words": [
+    {
+     "vi": "máy bay",
+     "ko": "비행기",
+     "kr_read": "마이 바이",
+     "emoji": "✈️",
+     "en": "a commercial airplane flying in the sky",
+     "tones": [
+      {
+       "syl": "máy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "bay",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-may-bay.webp"
+    },
+    {
+     "vi": "sân bay",
+     "ko": "공항",
+     "kr_read": "썬 바이",
+     "emoji": "🛫",
+     "en": "a modern airport terminal building",
+     "tones": [
+      {
+       "syl": "sân",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "bay",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-san-bay.webp"
+    },
+    {
+     "vi": "vé máy bay",
+     "ko": "비행기 표",
+     "kr_read": "배 마이 바이",
+     "emoji": "🎫",
+     "en": "an airline flight ticket",
+     "tones": [
+      {
+       "syl": "vé",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "máy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "bay",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-ve-may-bay.webp"
+    },
+    {
+     "vi": "mua",
+     "ko": "사다",
+     "kr_read": "무어",
+     "emoji": "🛒",
+     "en": "a person shopping at a store",
+     "tones": [
+      {
+       "syl": "mua",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-mua.webp"
+    },
+    {
+     "vi": "đặt vé",
+     "ko": "표를 예매하다",
+     "kr_read": "닷 배",
+     "emoji": "📱",
+     "en": "a person booking tickets on a smartphone",
+     "tones": [
+      {
+       "syl": "đặt",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "vé",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-dat-ve.webp"
+    },
+    {
+     "vi": "đi công tác",
+     "ko": "출장 가다",
+     "kr_read": "디 꽁 딱",
+     "emoji": "💼",
+     "en": "a person carrying a business briefcase",
+     "tones": [
+      {
+       "syl": "đi",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "công",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "tác",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-di-cong-tac.webp"
+    }
+   ],
+   "dialog": {
+    "title": "항공권 예매",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Anh đã mua vé máy bay chưa?",
+      "ko": "형, 비행기 표 샀어요?",
+      "kr_read": "아인 다 무어 배 마이 바이 쯔어",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Anh",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "đã",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "mua",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "vé",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "máy",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "bay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "chưa?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Tôi mua vé máy bay rồi.",
+      "ko": "나 비행기 표 샀어요.",
+      "kr_read": "또이 무어 배 마이 바이 조이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Tôi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "mua",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "vé",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "máy",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "bay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "rồi.",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 106
+  },
+  {
+   "ts": "2026-12-20",
    "day": "N104.html",
    "track": "news",
    "theme": "범죄 예방",
@@ -227,7 +481,7 @@
     ],
     "extra": []
    },
-   "n": 103
+   "n": 105
   },
   {
    "ts": "2026-12-20",
@@ -462,7 +716,7 @@
     ],
     "extra": []
    },
-   "n": 102
+   "n": 104
   },
   {
    "ts": "2026-12-19",
@@ -692,7 +946,7 @@
     ],
     "extra": []
    },
-   "n": 101
+   "n": 103
   },
   {
    "ts": "2026-12-19",
@@ -886,7 +1140,7 @@
     ],
     "extra": []
    },
-   "n": 100
+   "n": 102
   },
   {
    "ts": "2026-12-19",
@@ -1114,7 +1368,7 @@
     ],
     "extra": []
    },
-   "n": 99
+   "n": 101
   },
   {
    "ts": "2026-12-19",
@@ -1348,7 +1602,7 @@
     ],
     "extra": []
    },
-   "n": 98
+   "n": 100
   },
   {
    "ts": "2026-12-19",
@@ -1560,6 +1814,441 @@
        },
        {
         "syl": "quá.",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 99
+  },
+  {
+   "ts": "2026-12-19",
+   "day": "N758.html",
+   "track": "news",
+   "theme": "신공항 연기",
+   "title": "Days before its scheduled opening, Vietnam's Long Thanh airport may be pushed back to October 2027",
+   "u": "https://e.vnexpress.net/news/news/traffic/days-before-its-scheduled-opening-vietnam-s-long-thanh-airport-may-be-pushed-back-to-october-2027-5157758.html",
+   "cat": "소식",
+   "intro": "베트남 롱타인 신공항 개항 일정이 2027년 10월로 연기될 예정입니다.",
+   "words": [
+    {
+     "vi": "sân bay",
+     "ko": "공항",
+     "kr_read": "썬 바이",
+     "emoji": "✈️",
+     "en": "an airport terminal building",
+     "tones": [
+      {
+       "syl": "sân",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "bay",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-san-bay.webp"
+    },
+    {
+     "vi": "máy bay",
+     "ko": "비행기",
+     "kr_read": "마이 바이",
+     "emoji": "🛫",
+     "en": "an airplane flying in the sky",
+     "tones": [
+      {
+       "syl": "máy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "bay",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-may-bay.webp"
+    },
+    {
+     "vi": "chuyến bay",
+     "ko": "항공편",
+     "kr_read": "쭈옌 바이",
+     "emoji": "🎫",
+     "en": "an airplane boarding pass",
+     "tones": [
+      {
+       "syl": "chuyến",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "bay",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-chuyen-bay.webp"
+    },
+    {
+     "vi": "khách",
+     "ko": "손님, 승객",
+     "kr_read": "칵",
+     "emoji": "🧳",
+     "en": "a passenger walking with luggage",
+     "tones": [
+      {
+       "syl": "khách",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-khach.webp"
+    },
+    {
+     "vi": "chậm",
+     "ko": "늦다, 지연되다",
+     "kr_read": "쩜",
+     "emoji": "⏱️",
+     "en": "a wall clock showing delay",
+     "tones": [
+      {
+       "syl": "chậm",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-cham.webp"
+    },
+    {
+     "vi": "mở cửa",
+     "ko": "개장하다, 문을 열다",
+     "kr_read": "머 끄어",
+     "emoji": "🚪",
+     "en": "an open door of a building",
+     "tones": [
+      {
+       "syl": "mở",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "cửa",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-mo-cua.webp"
+    }
+   ],
+   "dialog": {
+    "title": "신공항 연기",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Sân bay mới mở cửa chưa?",
+      "ko": "새 공항 문 열었나요?",
+      "kr_read": "썬 바이 머이 머 끄어 쯔어",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Sân",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "bay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "mới",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "mở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "cửa",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "chưa?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Chưa, việc xây dựng bị chậm.",
+      "ko": "아직이요, 공사가 늦어졌어요.",
+      "kr_read": "쯔어 비엑 써이 증 비 쩜",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Chưa,",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "việc",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "xây",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "dựng",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "bị",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "chậm.",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 98
+  },
+  {
+   "ts": "2026-12-19",
+   "day": "N949.html",
+   "track": "news",
+   "theme": "도로 공사",
+   "title": "Winding overpasses, glowing towers and elevated toll road planned for Ho Chi Minh City's southern gateway",
+   "u": "https://e.vnexpress.net/photo/traffic/winding-overpasses-glowing-towers-and-elevated-toll-road-planned-for-ho-chi-minh-citys-southern-gateway-5157949.html",
+   "cat": "소식",
+   "intro": "호치민시 남부 게이트웨이에 새로운 입체 교차로가 건설된다. 도로 확장과 고가도로 건설로 교통 체증이 해소될 예정이다.",
+   "words": [
+    {
+     "vi": "đường",
+     "ko": "도로",
+     "kr_read": "드엉",
+     "emoji": "🛣️",
+     "en": "a wide asphalt road",
+     "tones": [
+      {
+       "syl": "đường",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-duong.webp"
+    },
+    {
+     "vi": "xe",
+     "ko": "차",
+     "kr_read": "쌔",
+     "emoji": "🚗",
+     "en": "a passenger car on the street",
+     "tones": [
+      {
+       "syl": "xe",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-xe.webp"
+    },
+    {
+     "vi": "đèn",
+     "ko": "불빛",
+     "kr_read": "댄",
+     "emoji": "💡",
+     "en": "a glowing street light",
+     "tones": [
+      {
+       "syl": "đèn",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-den.webp"
+    },
+    {
+     "vi": "cây",
+     "ko": "나무",
+     "kr_read": "꺼이",
+     "emoji": "🌳",
+     "en": "a green tree",
+     "tones": [
+      {
+       "syl": "cây",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-cay.webp"
+    },
+    {
+     "vi": "cầu",
+     "ko": "다리",
+     "kr_read": "꺼우",
+     "emoji": "🌉",
+     "en": "a large bridge",
+     "tones": [
+      {
+       "syl": "cầu",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-cau.webp"
+    },
+    {
+     "vi": "giá",
+     "ko": "가격",
+     "kr_read": "자",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "giá",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "도로 공사",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Đường này có xe đi không?",
+      "ko": "이 도로에 차가 다닐 수 있나요?",
+      "kr_read": "드엉 나이 꼬 쌔 디 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Đường",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "xe",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "đi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Có, xe chạy trên cầu mới.",
+      "ko": "네, 새 다리 위로 차가 다녀요.",
+      "kr_read": "꼬 쌔 짜이 쩬 꺼우 머이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Có,",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "xe",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "chạy",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "trên",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "cầu",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "mới.",
         "name": "sắc",
         "ko": "짧게 올라감",
         "shape": "／"
@@ -25312,5 +26001,5 @@
    "card": 13
   }
  ],
- "updated": "2026-12-21 01:04"
+ "updated": "2026-12-21 09:44"
 }
