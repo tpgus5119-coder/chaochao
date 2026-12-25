@@ -270,7 +270,7 @@
     ],
     "extra": []
    },
-   "n": 97
+   "n": 103
   },
   {
    "ts": "2026-12-24",
@@ -516,7 +516,207 @@
     ],
     "extra": []
    },
-   "n": 96
+   "n": 102
+  },
+  {
+   "ts": "2026-12-24",
+   "day": "N911.html",
+   "track": "news",
+   "theme": "크리스마스 외출",
+   "title": "Thousands pack churches as Christmas Eve crowds fill Vietnam's streets",
+   "u": "https://e.vnexpress.net/photo/news/thousands-pack-churches-as-christmas-eve-crowds-fill-vietnams-streets-5159911.html",
+   "cat": "소식",
+   "intro": "크리스마스 이브를 맞아 베트남 거리에 많은 인파가 몰렸습니다. 호찌민과 하노이의 주요 성당 주변이 축제 분위기로 가득 찼습니다.",
+   "words": [
+    {
+     "vi": "đường",
+     "ko": "길",
+     "kr_read": "드엉",
+     "emoji": "🛣️",
+     "en": "a busy city street",
+     "tones": [
+      {
+       "syl": "đường",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-duong.webp"
+    },
+    {
+     "vi": "xe",
+     "ko": "차",
+     "kr_read": "쌔",
+     "emoji": "🚗",
+     "en": "a car on the road",
+     "tones": [
+      {
+       "syl": "xe",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-xe.webp"
+    },
+    {
+     "vi": "đông",
+     "ko": "붐비다",
+     "kr_read": "동",
+     "emoji": "👥",
+     "en": "a large crowd of people",
+     "tones": [
+      {
+       "syl": "đông",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-dong.webp"
+    },
+    {
+     "vi": "vui",
+     "ko": "즐겁다",
+     "kr_read": "부이",
+     "emoji": "😊",
+     "en": "a happy person smiling",
+     "tones": [
+      {
+       "syl": "vui",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-vui.webp"
+    },
+    {
+     "vi": "đẹp",
+     "ko": "예쁘다",
+     "kr_read": "댑",
+     "emoji": "✨",
+     "en": "a beautiful decorated building",
+     "tones": [
+      {
+       "syl": "đẹp",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-dep.webp"
+    },
+    {
+     "vi": "ảnh",
+     "ko": "사진",
+     "kr_read": "아인",
+     "emoji": "📸",
+     "en": "a person taking a photo",
+     "tones": [
+      {
+       "syl": "ảnh",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-anh.webp"
+    }
+   ],
+   "dialog": {
+    "title": "크리스마스 외출",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Tối nay đường đông quá nhỉ?",
+      "ko": "오늘 저녁 길에 사람이 정말 많네요?",
+      "kr_read": "또이 나이 드엉 동 꽈 니",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Tối",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "nay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "đường",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "đông",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "quá",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "nhỉ?",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Vâng, đi chơi rất vui.",
+      "ko": "네, 놀러 나오니 정말 즐겁네요.",
+      "kr_read": "벙 디 쩌이 젓 부이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Vâng,",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "đi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "chơi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "rất",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "vui.",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 101
   },
   {
    "ts": "2026-12-24",
@@ -588,7 +788,7 @@
      }
     ]
    },
-   "n": 95,
+   "n": 100,
    "card": 9
   },
   {
@@ -661,7 +861,7 @@
      }
     ]
    },
-   "n": 94,
+   "n": 99,
    "card": 1
   },
   {
@@ -734,7 +934,7 @@
      }
     ]
    },
-   "n": 93,
+   "n": 98,
    "card": 14
   },
   {
@@ -807,7 +1007,7 @@
      }
     ]
    },
-   "n": 92,
+   "n": 97,
    "card": 8
   },
   {
@@ -880,7 +1080,7 @@
      }
     ]
    },
-   "n": 91,
+   "n": 96,
    "card": 10
   },
   {
@@ -953,8 +1153,242 @@
      }
     ]
    },
-   "n": 90,
+   "n": 95,
    "card": 11
+  },
+  {
+   "ts": "2026-12-24",
+   "day": "Nno=44832",
+   "track": "news",
+   "theme": "은행 계좌 확인",
+   "title": "베트남 은행권, ‘다수계좌’ 보유자 자금흐름 검증 강화…사기 의심 땐 전자거래 중단",
+   "u": "https://www.insidevina.com/news/articleView.html?idxno=44832",
+   "cat": "경제",
+   "intro": "베트남 은행권이 다수계좌 검증을 강화합니다. 사기 의심 시 거래가 막히고 창구 확인을 받습니다.",
+   "words": [
+    {
+     "vi": "ngân hàng",
+     "ko": "은행",
+     "kr_read": "응언 항",
+     "emoji": "🏦",
+     "en": "a modern bank building",
+     "tones": [
+      {
+       "syl": "ngân",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "hàng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-ngan-hang.webp"
+    },
+    {
+     "vi": "tài khoản",
+     "ko": "계좌",
+     "kr_read": "따이 코안",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "tài",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "khoản",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ]
+    },
+    {
+     "vi": "thẻ",
+     "ko": "카드",
+     "kr_read": "태",
+     "emoji": "💳",
+     "en": "a plastic bank card",
+     "tones": [
+      {
+       "syl": "thẻ",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-the.webp"
+    },
+    {
+     "vi": "kiểm tra",
+     "ko": "확인하다",
+     "kr_read": "끼엠 짜",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "kiểm",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "tra",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    },
+    {
+     "vi": "điện thoại",
+     "ko": "전화기",
+     "kr_read": "디엔 토아이",
+     "emoji": "📱",
+     "en": "a modern smartphone",
+     "tones": [
+      {
+       "syl": "điện",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "thoại",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-dien-thoai.webp"
+    },
+    {
+     "vi": "căn cước",
+     "ko": "신분증",
+     "kr_read": "깐 끄억",
+     "emoji": "🪪",
+     "en": "a plastic identity card",
+     "tones": [
+      {
+       "syl": "căn",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "cước",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-can-cuoc.webp"
+    }
+   ],
+   "dialog": {
+    "title": "은행 계좌 확인",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Tôi không chuyển tiền được.",
+      "ko": "송금이 안 돼요.",
+      "kr_read": "또이 콩 쭈옌 띠엔 드억",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Tôi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "không",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "chuyển",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "tiền",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "được.",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Bạn đến ngân hàng kiểm tra nhé.",
+      "ko": "은행에 가서 확인해 보세요.",
+      "kr_read": "반 덴 응언 항 끼엠 짜 냬",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Bạn",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "đến",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "ngân",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "hàng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "kiểm",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "tra",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nhé.",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 94
   },
   {
    "ts": "2026-12-24",
@@ -1196,7 +1630,426 @@
     ],
     "extra": []
    },
-   "n": 89
+   "n": 93
+  },
+  {
+   "ts": "2026-12-24",
+   "day": "Nno=44827",
+   "track": "news",
+   "theme": "아파트 가격",
+   "title": "호치민시 아파트시장, 입주전 분양권 ‘손절매’ 확산…잔금·이자 부담에 수억 동 손해 감수",
+   "u": "https://www.insidevina.com/news/articleView.html?idxno=44827",
+   "cat": "경제",
+   "intro": "호치민시 아파트 분양권 손절매가 늘고 있습니다. 대출 이자와 잔금 부담으로 매매가가 하락세입니다.",
+   "words": [
+    {
+     "vi": "căn hộ",
+     "ko": "아파트",
+     "kr_read": "깐 호",
+     "emoji": "🏢",
+     "en": "a tall modern apartment building",
+     "tones": [
+      {
+       "syl": "căn",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "hộ",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-can-ho.webp"
+    },
+    {
+     "vi": "nhà",
+     "ko": "집",
+     "kr_read": "냐",
+     "emoji": "🏠",
+     "en": "a cozy residential house",
+     "tones": [
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-nha.webp"
+    },
+    {
+     "vi": "giá",
+     "ko": "가격",
+     "kr_read": "자",
+     "emoji": "🏷️",
+     "en": "a retail price tag",
+     "tones": [
+      {
+       "syl": "giá",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-gia.webp"
+    },
+    {
+     "vi": "giảm",
+     "ko": "내리다",
+     "kr_read": "잠",
+     "emoji": "📉",
+     "en": "a downward trending chart arrow",
+     "tones": [
+      {
+       "syl": "giảm",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-giam.webp"
+    },
+    {
+     "vi": "đắt",
+     "ko": "비싸다",
+     "kr_read": "닷",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "đắt",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "rẻ",
+     "ko": "싸다",
+     "kr_read": "재",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "rẻ",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "아파트 가격",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Căn hộ này có đắt không?",
+      "ko": "이 아파트는 비싼가요?",
+      "kr_read": "깐 호 나이 꼬 닷 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Căn",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "hộ",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "đắt",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Không, bây giờ giá đang giảm.",
+      "ko": "아니요, 지금 가격이 내리고 있어요.",
+      "kr_read": "콩 버이 저 자 당 잠",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Không,",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "bây",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "giờ",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "giá",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "đang",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "giảm.",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 92
+  },
+  {
+   "ts": "2026-12-24",
+   "day": "N812.html",
+   "track": "news",
+   "theme": "세금과 출국",
+   "title": "Vietnam eases travel restrictions on tax debtors",
+   "u": "https://e.vnexpress.net/news/business/economy/vietnam-eases-travel-restrictions-on-tax-debtors-5159812.html",
+   "cat": "문화·생활",
+   "intro": "베트남이 세금 체납자의 출국 금지 조치를 완화했습니다. 억울한 피해를 줄이고 관련 제도를 개선할 예정입니다.",
+   "words": [
+    {
+     "vi": "thuế",
+     "ko": "세금",
+     "kr_read": "투에",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "thuế",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "nợ",
+     "ko": "빚, 체납",
+     "kr_read": "너",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "nợ",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "máy bay",
+     "ko": "비행기",
+     "kr_read": "마이 바이",
+     "emoji": "✈️",
+     "en": "a passenger airplane flying in the sky",
+     "tones": [
+      {
+       "syl": "máy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "bay",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-may-bay.webp"
+    },
+    {
+     "vi": "vé",
+     "ko": "표, 티켓",
+     "kr_read": "배",
+     "emoji": "🎫",
+     "en": "an airline ticket with a barcode",
+     "tones": [
+      {
+       "syl": "vé",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-ve.webp"
+    },
+    {
+     "vi": "hộ chiếu",
+     "ko": "여권",
+     "kr_read": "호 찌에우",
+     "emoji": "📕",
+     "en": "a passport book on a desk",
+     "tones": [
+      {
+       "syl": "hộ",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "chiếu",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-ho-chieu.webp"
+    },
+    {
+     "vi": "đi",
+     "ko": "가다",
+     "kr_read": "디",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "đi",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ]
+    }
+   ],
+   "dialog": {
+    "title": "세금과 출국",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Tôi nộp thuế xong chưa?",
+      "ko": "저 세금 다 냈나요?",
+      "kr_read": "또이 놉 투에 쏭 쯔어",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Tôi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nộp",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "thuế",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "xong",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "chưa?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Xong rồi, anh đi được rồi.",
+      "ko": "다 됐어요, 가셔도 돼요.",
+      "kr_read": "쏭 조이 아인 디 드억 조이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Xong",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "rồi,",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "anh",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "đi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "được",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "rồi.",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 91
   },
   {
    "ts": "2026-12-24",
@@ -1268,8 +2121,262 @@
      }
     ]
    },
-   "n": 88,
+   "n": 90,
    "card": 5
+  },
+  {
+   "ts": "2026-12-24",
+   "day": "N835.html",
+   "track": "news",
+   "theme": "사무실 시설",
+   "title": "IFC Hanoi integrates employee amenities into office design",
+   "u": "https://e.vnexpress.net/news/business/ifc-hanoi-integrates-employee-amenities-into-office-design-5158835.html",
+   "cat": "소식",
+   "intro": "하노이에 직원 복지를 고려한 복합 오피스가 들어섭니다. 업무 공간과 휴식, 친환경 시설을 한곳에 갖췄습니다.",
+   "words": [
+    {
+     "vi": "văn phòng",
+     "ko": "사무실",
+     "kr_read": "반 퐁",
+     "emoji": "🏢",
+     "en": "a modern office room with desks",
+     "tones": [
+      {
+       "syl": "văn",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "phòng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-van-phong.webp"
+    },
+    {
+     "vi": "tòa nhà",
+     "ko": "건물",
+     "kr_read": "또아 냐",
+     "emoji": "🏢",
+     "en": "a tall modern glass building",
+     "tones": [
+      {
+       "syl": "tòa",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-toa-nha.webp"
+    },
+    {
+     "vi": "thang máy",
+     "ko": "엘리베이터",
+     "kr_read": "탕 마이",
+     "emoji": "🛗",
+     "en": "metal elevator doors in an office",
+     "tones": [
+      {
+       "syl": "thang",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "máy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-thang-may.webp"
+    },
+    {
+     "vi": "bãi đỗ xe",
+     "ko": "주차장",
+     "kr_read": "바이 도 쌔",
+     "emoji": "🅿️",
+     "en": "an underground parking lot with cars",
+     "tones": [
+      {
+       "syl": "bãi",
+       "name": "ngã",
+       "ko": "끊었다 올림",
+       "shape": "∿"
+      },
+      {
+       "syl": "đỗ",
+       "name": "ngã",
+       "ko": "끊었다 올림",
+       "shape": "∿"
+      },
+      {
+       "syl": "xe",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-bai-do-xe.webp"
+    },
+    {
+     "vi": "cây xanh",
+     "ko": "화초, 녹지",
+     "kr_read": "꺼이 싸인",
+     "emoji": "🌿",
+     "en": "green indoor plants in an office",
+     "tones": [
+      {
+       "syl": "cây",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "xanh",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-cay-xanh.webp"
+    },
+    {
+     "vi": "nhà hàng",
+     "ko": "식당",
+     "kr_read": "냐 항",
+     "emoji": "🍽️",
+     "en": "tables and chairs in a restaurant",
+     "tones": [
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "hàng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-nha-hang.webp"
+    }
+   ],
+   "dialog": {
+    "title": "사무실 시설",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Tòa nhà này có nhà hàng không?",
+      "ko": "이 건물에 식당이 있나요?",
+      "kr_read": "또아 냐 나이 꼬 냐 항 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Tòa",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "nhà",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "nhà",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "hàng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Có, nhà hàng ở tầng một.",
+      "ko": "네, 식당은 1층에 있어요.",
+      "kr_read": "꼬 냐 항 어 떵 못",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Có,",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "nhà",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "hàng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "tầng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "một.",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 89
   },
   {
    "ts": "2026-12-24",
@@ -1341,7 +2448,7 @@
      }
     ]
    },
-   "n": 87,
+   "n": 88,
    "card": 13
   },
   {
@@ -1414,7 +2521,7 @@
      }
     ]
    },
-   "n": 86,
+   "n": 87,
    "card": 15
   },
   {
@@ -1487,7 +2594,7 @@
      }
     ]
    },
-   "n": 85,
+   "n": 86,
    "card": 3
   },
   {
@@ -1685,7 +2792,7 @@
     ],
     "extra": []
    },
-   "n": 84
+   "n": 85
   },
   {
    "ts": "2026-12-24",
@@ -1757,7 +2864,7 @@
      }
     ]
    },
-   "n": 83,
+   "n": 84,
    "card": 4
   },
   {
@@ -1830,7 +2937,7 @@
      }
     ]
    },
-   "n": 82,
+   "n": 83,
    "card": 2
   },
   {
@@ -1903,7 +3010,7 @@
      }
     ]
    },
-   "n": 81,
+   "n": 82,
    "card": 6
   },
   {
@@ -1976,7 +3083,7 @@
      }
     ]
    },
-   "n": 80,
+   "n": 81,
    "card": 12
   },
   {
@@ -2223,7 +3330,7 @@
     ],
     "extra": []
    },
-   "n": 79
+   "n": 80
   },
   {
    "ts": "2026-12-24",
@@ -2471,7 +3578,7 @@
     ],
     "extra": []
    },
-   "n": 78
+   "n": 79
   },
   {
    "ts": "2026-12-24",
@@ -2543,7 +3650,7 @@
      }
     ]
    },
-   "n": 77,
+   "n": 78,
    "card": 7
   },
   {
@@ -2852,7 +3959,7 @@
     ],
     "extra": []
    },
-   "n": 76,
+   "n": 77,
    "card": 11
   },
   {
@@ -3089,7 +4196,7 @@
     ],
     "extra": []
    },
-   "n": 75,
+   "n": 76,
    "card": 7
   },
   {
@@ -3332,7 +4439,7 @@
     ],
     "extra": []
    },
-   "n": 74,
+   "n": 75,
    "card": 10
   },
   {
@@ -3587,7 +4694,7 @@
     ],
     "extra": []
    },
-   "n": 73,
+   "n": 74,
    "card": 1
   },
   {
@@ -3824,7 +4931,7 @@
     ],
     "extra": []
    },
-   "n": 72,
+   "n": 73,
    "card": 4
   },
   {
@@ -4025,7 +5132,7 @@
     ],
     "extra": []
    },
-   "n": 71
+   "n": 72
   },
   {
    "ts": "2026-12-23",
@@ -4273,7 +5380,7 @@
     ],
     "extra": []
    },
-   "n": 70,
+   "n": 71,
    "card": 6
   },
   {
@@ -4510,7 +5617,7 @@
     ],
     "extra": []
    },
-   "n": 69
+   "n": 70
   },
   {
    "ts": "2026-12-23",
@@ -4758,7 +5865,7 @@
     ],
     "extra": []
    },
-   "n": 68,
+   "n": 69,
    "card": 9
   },
   {
@@ -5019,7 +6126,7 @@
     ],
     "extra": []
    },
-   "n": 67,
+   "n": 68,
    "card": 5
   },
   {
@@ -5274,7 +6381,7 @@
     ],
     "extra": []
    },
-   "n": 66,
+   "n": 67,
    "card": 15
   },
   {
@@ -5541,7 +6648,7 @@
     ],
     "extra": []
    },
-   "n": 65,
+   "n": 66,
    "card": 12
   },
   {
@@ -5820,7 +6927,7 @@
     ],
     "extra": []
    },
-   "n": 64,
+   "n": 65,
    "card": 3
   },
   {
@@ -6081,7 +7188,7 @@
     ],
     "extra": []
    },
-   "n": 63,
+   "n": 64,
    "card": 8
   },
   {
@@ -6330,8 +7437,250 @@
     ],
     "extra": []
    },
-   "n": 62,
+   "n": 63,
    "card": 14
+  },
+  {
+   "ts": "2026-12-23",
+   "day": "Nno=44822",
+   "track": "news",
+   "theme": "마트 장보기",
+   "title": "日이온그룹, 호치민시 타오디엔 SSM 6호점 개점…드럭스토어·어린이놀이시설 한자리에",
+   "u": "https://www.insidevina.com/news/articleView.html?idxno=44822",
+   "cat": "경제",
+   "intro": "일본 이온그룹이 호치민에 새 대형 슈퍼를 열었습니다. 식료품과 약국, 간편식 코너를 한곳에 모았습니다.",
+   "words": [
+    {
+     "vi": "siêu thị",
+     "ko": "슈퍼마켓",
+     "kr_read": "씨에우 티",
+     "emoji": "🛒",
+     "en": "a modern supermarket aisle with shelves",
+     "tones": [
+      {
+       "syl": "siêu",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "thị",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-sieu-thi.webp"
+    },
+    {
+     "vi": "mua sắm",
+     "ko": "쇼핑하다",
+     "kr_read": "무어 쌈",
+     "emoji": "🛍️",
+     "en": "a person holding colorful shopping bags",
+     "tones": [
+      {
+       "syl": "mua",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "sắm",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-mua-sam.webp"
+    },
+    {
+     "vi": "cơm hộp",
+     "ko": "도시락",
+     "kr_read": "껌 홉",
+     "emoji": "🍱",
+     "en": "a packaged bento lunch box",
+     "tones": [
+      {
+       "syl": "cơm",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "hộp",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-com-hop.webp"
+    },
+    {
+     "vi": "rau tươi",
+     "ko": "신선한 채소",
+     "kr_read": "자우 뜨어이",
+     "emoji": "🥬",
+     "en": "fresh green vegetables in a basket",
+     "tones": [
+      {
+       "syl": "rau",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "tươi",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-rau-tuoi.webp"
+    },
+    {
+     "vi": "mỹ phẩm",
+     "ko": "화장품",
+     "kr_read": "미 펌",
+     "emoji": "💄",
+     "en": "cosmetic bottles and skincare products",
+     "tones": [
+      {
+       "syl": "mỹ",
+       "name": "ngã",
+       "ko": "끊었다 올림",
+       "shape": "∿"
+      },
+      {
+       "syl": "phẩm",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-my-pham.webp"
+    },
+    {
+     "vi": "tầng một",
+     "ko": "1층",
+     "kr_read": "떵 못",
+     "emoji": "🏢",
+     "en": "the ground floor entrance of a shopping mall",
+     "tones": [
+      {
+       "syl": "tầng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "một",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-tang-mot.webp"
+    }
+   ],
+   "dialog": {
+    "title": "마트 장보기",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Ở đây có bán cơm hộp không?",
+      "ko": "여기 도시락 팔아요?",
+      "kr_read": "어 더이 꼬 반 껌 홉 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "đây",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "bán",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "cơm",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "hộp",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Có, ở tầng một nhé.",
+      "ko": "네, 1층에 있어요.",
+      "kr_read": "꼬 어 떵 못 냬",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Có,",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "tầng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "một",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "nhé.",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 62
   },
   {
    "ts": "2026-12-23",
@@ -18068,5 +19417,5 @@
    "n": 1
   }
  ],
- "updated": "2026-12-25 02:39"
+ "updated": "2026-12-25 10:52"
 }
