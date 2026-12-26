@@ -1,6 +1,463 @@
 {
  "days": [
   {
+   "ts": "2026-12-26",
+   "day": "N508.html",
+   "track": "news",
+   "theme": "학교와 교육",
+   "title": "Da Nang hamlet gets its first permanent school",
+   "u": "https://e.vnexpress.net/news/news/da-nang-hamlet-gets-its-first-permanent-school-5160508.html",
+   "cat": "사회",
+   "intro": "다낭 산골 마을에 첫 번째 정식 학교가 세워졌습니다. 기업의 후원으로 아이들이 더 안전하게 공부하게 되었습니다.",
+   "words": [
+    {
+     "vi": "trường",
+     "ko": "학교",
+     "kr_read": "쯔엉",
+     "emoji": "🏫",
+     "en": "a school building with a playground",
+     "tones": [
+      {
+       "syl": "trường",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-truong.webp"
+    },
+    {
+     "vi": "lớp",
+     "ko": "교실",
+     "kr_read": "럽",
+     "emoji": "🚪",
+     "en": "a classroom with desks and chairs",
+     "tones": [
+      {
+       "syl": "lớp",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-lop.webp"
+    },
+    {
+     "vi": "giáo viên",
+     "ko": "교사",
+     "kr_read": "자오 비엔",
+     "emoji": "👩‍🏫",
+     "en": "a teacher standing in front of a whiteboard",
+     "tones": [
+      {
+       "syl": "giáo",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "viên",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-giao-vien.webp"
+    },
+    {
+     "vi": "trẻ em",
+     "ko": "어린이",
+     "kr_read": "째 앰",
+     "emoji": "👶",
+     "en": "young children smiling and playing together",
+     "tones": [
+      {
+       "syl": "trẻ",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "em",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-tre-em.webp"
+    },
+    {
+     "vi": "nhà",
+     "ko": "집",
+     "kr_read": "냐",
+     "emoji": "🏠",
+     "en": "a small residential house",
+     "tones": [
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-nha.webp"
+    },
+    {
+     "vi": "mưa",
+     "ko": "비",
+     "kr_read": "므어",
+     "emoji": "🌧️",
+     "en": "heavy rain falling from the sky",
+     "tones": [
+      {
+       "syl": "mưa",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-mua.webp"
+    }
+   ],
+   "dialog": {
+    "title": "학교와 교육",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Trường mới ở đâu thế?",
+      "ko": "새 학교는 어디에 있어요?",
+      "kr_read": "쯔엉 머이 어 더우 테",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Trường",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "mới",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "đâu",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "thế?",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Trường mới ở trong làng.",
+      "ko": "새 학교는 마을 안에 있어요.",
+      "kr_read": "쯔엉 머이 어 쫑 랑",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Trường",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "mới",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "trong",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "làng.",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 92
+  },
+  {
+   "ts": "2026-12-26",
+   "day": "N428.html",
+   "track": "news",
+   "theme": "직장 스트레스",
+   "title": "South Korean man arrested for assaulting Vietnamese student",
+   "u": "https://e.vnexpress.net/news/news/crime/south-korean-man-arrested-for-assaulting-vietnamese-student-5160428.html",
+   "cat": "사회",
+   "intro": "부산에서 한 남성이 베트남 유학생을 폭행했습니다. 피의자는 직장 스트레스로 술을 마신 상태였습니다.",
+   "words": [
+    {
+     "vi": "công việc",
+     "ko": "일, 업무",
+     "kr_read": "꽁 비엑",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "công",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "việc",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ]
+    },
+    {
+     "vi": "căng thẳng",
+     "ko": "스트레스받다, 긴장하다",
+     "kr_read": "깡 탕",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "căng",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "thẳng",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ]
+    },
+    {
+     "vi": "mệt mỏi",
+     "ko": "피곤하다, 지치다",
+     "kr_read": "멧 모이",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "mệt",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "mỏi",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ]
+    },
+    {
+     "vi": "uống rượu",
+     "ko": "술을 마시다",
+     "kr_read": "우옹 즈어우",
+     "emoji": "🍶",
+     "en": "a glass and bottle of liquor on a table",
+     "tones": [
+      {
+       "syl": "uống",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "rượu",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-uong-ruou.webp"
+    },
+    {
+     "vi": "hút thuốc",
+     "ko": "담배를 피우다",
+     "kr_read": "훗 투옥",
+     "emoji": "🚬",
+     "en": "a single cigarette burning with white smoke",
+     "tones": [
+      {
+       "syl": "hút",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "thuốc",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-hut-thuoc.webp"
+    },
+    {
+     "vi": "nhà hàng",
+     "ko": "식당",
+     "kr_read": "냐 항",
+     "emoji": "🍽️",
+     "en": "a simple restaurant storefront",
+     "tones": [
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "hàng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-nha-hang.webp"
+    }
+   ],
+   "dialog": {
+    "title": "직장 스트레스",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Hôm nay công việc căng thẳng quá.",
+      "ko": "오늘 업무가 너무 스트레스받네요.",
+      "kr_read": "홈 나이 꽁 비엑 깡 탕 꽈",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Hôm",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "công",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "việc",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "căng",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "thẳng",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "quá.",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Anh hãy nghỉ ngơi một chút đi.",
+      "ko": "잠시 좀 쉬세요.",
+      "kr_read": "아인 하이 응이 응어이 못 쭛 디",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Anh",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "hãy",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "nghỉ",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "ngơi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "một",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "chút",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "đi.",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 91
+  },
+  {
    "ts": "2026-12-25",
    "day": "N002.html",
    "track": "news",
@@ -234,7 +691,7 @@
     ],
     "extra": []
    },
-   "n": 98
+   "n": 90
   },
   {
    "ts": "2026-12-25",
@@ -470,7 +927,7 @@
     ],
     "extra": []
    },
-   "n": 97
+   "n": 89
   },
   {
    "ts": "2026-12-25",
@@ -694,7 +1151,7 @@
     ],
     "extra": []
    },
-   "n": 96
+   "n": 88
   },
   {
    "ts": "2026-12-25",
@@ -941,7 +1398,7 @@
     ],
     "extra": []
    },
-   "n": 95
+   "n": 87
   },
   {
    "ts": "2026-12-25",
@@ -1183,7 +1640,7 @@
     ],
     "extra": []
    },
-   "n": 94
+   "n": 86
   },
   {
    "ts": "2026-12-25",
@@ -1371,7 +1828,237 @@
     ],
     "extra": []
    },
-   "n": 93
+   "n": 85
+  },
+  {
+   "ts": "2026-12-25",
+   "day": "N872.html",
+   "track": "news",
+   "theme": "국경 다리 확장",
+   "title": "Vietnam-Cambodia border bridge being widened to eight lanes as traveler number surges 443%",
+   "u": "https://e.vnexpress.net/news/news/traffic/vietnam-cambodia-border-bridge-being-widened-to-eight-lanes-as-traveler-number-surges-443-5159872.html",
+   "cat": "문화·생활",
+   "intro": "베트남과 캄보디아 국경 다리가 8차선으로 확장됩니다. 여행객 수가 급증하며 운송 수요가 크게 늘었습니다.",
+   "words": [
+    {
+     "vi": "cầu",
+     "ko": "다리",
+     "kr_read": "꺼우",
+     "emoji": "🌉",
+     "en": "a long concrete bridge over a river",
+     "tones": [
+      {
+       "syl": "cầu",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-cau.webp"
+    },
+    {
+     "vi": "đường",
+     "ko": "도로",
+     "kr_read": "드엉",
+     "emoji": "🛣️",
+     "en": "an asphalt road with white lane markings",
+     "tones": [
+      {
+       "syl": "đường",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-duong.webp"
+    },
+    {
+     "vi": "xe tải",
+     "ko": "트럭",
+     "kr_read": "쌔 따이",
+     "emoji": "🚚",
+     "en": "a large cargo truck on a road",
+     "tones": [
+      {
+       "syl": "xe",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "tải",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-xe-tai.webp"
+    },
+    {
+     "vi": "hàng hóa",
+     "ko": "화물",
+     "kr_read": "항 호아",
+     "emoji": "📦",
+     "en": "cardboard boxes stacked in a warehouse",
+     "tones": [
+      {
+       "syl": "hàng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "hóa",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-hang-hoa.webp"
+    },
+    {
+     "vi": "cửa khẩu",
+     "ko": "국경 검문소",
+     "kr_read": "끄어 커우",
+     "emoji": "🛂",
+     "en": "an international border checkpoint with barrier gates",
+     "tones": [
+      {
+       "syl": "cửa",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "khẩu",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-cua-khau.webp"
+    },
+    {
+     "vi": "mở rộng",
+     "ko": "확장하다",
+     "kr_read": "머 종",
+     "emoji": "🏗️",
+     "en": "road widening construction with heavy machines",
+     "tones": [
+      {
+       "syl": "mở",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "rộng",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-mo-rong.webp"
+    }
+   ],
+   "dialog": {
+    "title": "국경 다리 확장",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Xe hàng qua cầu được không?",
+      "ko": "화물차가 다리를 건널 수 있나요?",
+      "kr_read": "쌔 항 꽈 꺼우 드억 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Xe",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "hàng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "qua",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "cầu",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "được",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Được, cầu bây giờ rất rộng.",
+      "ko": "돼요, 다리가 지금 아주 넓어요.",
+      "kr_read": "드억 꺼우 버이 저 젓 종",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Được,",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "cầu",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "bây",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "giờ",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "rất",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "rộng.",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 84
   },
   {
    "ts": "2026-12-25",
@@ -1613,7 +2300,7 @@
     ],
     "extra": []
    },
-   "n": 92
+   "n": 83
   },
   {
    "ts": "2026-12-24",
@@ -1885,7 +2572,7 @@
     ],
     "extra": []
    },
-   "n": 91
+   "n": 82
   },
   {
    "ts": "2026-12-24",
@@ -2131,7 +2818,7 @@
     ],
     "extra": []
    },
-   "n": 90
+   "n": 81
   },
   {
    "ts": "2026-12-24",
@@ -2331,7 +3018,7 @@
     ],
     "extra": []
    },
-   "n": 89
+   "n": 80
   },
   {
    "ts": "2026-12-24",
@@ -2560,7 +3247,7 @@
     ],
     "extra": []
    },
-   "n": 88
+   "n": 79
   },
   {
    "ts": "2026-12-24",
@@ -2632,7 +3319,7 @@
      }
     ]
    },
-   "n": 87,
+   "n": 78,
    "card": 9
   },
   {
@@ -2705,7 +3392,7 @@
      }
     ]
    },
-   "n": 86,
+   "n": 77,
    "card": 1
   },
   {
@@ -2778,7 +3465,7 @@
      }
     ]
    },
-   "n": 85,
+   "n": 76,
    "card": 14
   },
   {
@@ -2851,7 +3538,7 @@
      }
     ]
    },
-   "n": 84,
+   "n": 75,
    "card": 8
   },
   {
@@ -2924,7 +3611,7 @@
      }
     ]
    },
-   "n": 83,
+   "n": 74,
    "card": 10
   },
   {
@@ -2997,7 +3684,7 @@
      }
     ]
    },
-   "n": 82,
+   "n": 73,
    "card": 11
   },
   {
@@ -3232,7 +3919,7 @@
     ],
     "extra": []
    },
-   "n": 81
+   "n": 72
   },
   {
    "ts": "2026-12-24",
@@ -3474,7 +4161,7 @@
     ],
     "extra": []
    },
-   "n": 80
+   "n": 71
   },
   {
    "ts": "2026-12-24",
@@ -3684,7 +4371,7 @@
     ],
     "extra": []
    },
-   "n": 79
+   "n": 70
   },
   {
    "ts": "2026-12-24",
@@ -3893,7 +4580,7 @@
     ],
     "extra": []
    },
-   "n": 78
+   "n": 69
   },
   {
    "ts": "2026-12-24",
@@ -3965,7 +4652,7 @@
      }
     ]
    },
-   "n": 77,
+   "n": 68,
    "card": 5
   },
   {
@@ -4220,7 +4907,7 @@
     ],
     "extra": []
    },
-   "n": 76
+   "n": 67
   },
   {
    "ts": "2026-12-24",
@@ -4292,7 +4979,7 @@
      }
     ]
    },
-   "n": 75,
+   "n": 66,
    "card": 13
   },
   {
@@ -4365,7 +5052,7 @@
      }
     ]
    },
-   "n": 74,
+   "n": 65,
    "card": 15
   },
   {
@@ -4438,7 +5125,7 @@
      }
     ]
    },
-   "n": 73,
+   "n": 64,
    "card": 3
   },
   {
@@ -4636,7 +5323,7 @@
     ],
     "extra": []
    },
-   "n": 72
+   "n": 63
   },
   {
    "ts": "2026-12-24",
@@ -4708,7 +5395,7 @@
      }
     ]
    },
-   "n": 71,
+   "n": 62,
    "card": 4
   },
   {
@@ -4781,7 +5468,7 @@
      }
     ]
    },
-   "n": 70,
+   "n": 61,
    "card": 2
   },
   {
@@ -4854,7 +5541,7 @@
      }
     ]
    },
-   "n": 69,
+   "n": 60,
    "card": 6
   },
   {
@@ -4927,7 +5614,7 @@
      }
     ]
    },
-   "n": 68,
+   "n": 59,
    "card": 12
   },
   {
@@ -5174,7 +5861,7 @@
     ],
     "extra": []
    },
-   "n": 67
+   "n": 58
   },
   {
    "ts": "2026-12-24",
@@ -5422,7 +6109,7 @@
     ],
     "extra": []
    },
-   "n": 66
+   "n": 57
   },
   {
    "ts": "2026-12-24",
@@ -5494,7 +6181,7 @@
      }
     ]
    },
-   "n": 65,
+   "n": 56,
    "card": 7
   },
   {
@@ -5803,7 +6490,7 @@
     ],
     "extra": []
    },
-   "n": 64,
+   "n": 55,
    "card": 11
   },
   {
@@ -6040,7 +6727,7 @@
     ],
     "extra": []
    },
-   "n": 63,
+   "n": 54,
    "card": 7
   },
   {
@@ -6283,7 +6970,7 @@
     ],
     "extra": []
    },
-   "n": 62,
+   "n": 53,
    "card": 10
   },
   {
@@ -6538,7 +7225,7 @@
     ],
     "extra": []
    },
-   "n": 61,
+   "n": 52,
    "card": 1
   },
   {
@@ -6775,7 +7462,7 @@
     ],
     "extra": []
    },
-   "n": 60,
+   "n": 51,
    "card": 4
   },
   {
@@ -6976,7 +7663,7 @@
     ],
     "extra": []
    },
-   "n": 59
+   "n": 50
   },
   {
    "ts": "2026-12-23",
@@ -7224,7 +7911,7 @@
     ],
     "extra": []
    },
-   "n": 58,
+   "n": 49,
    "card": 6
   },
   {
@@ -7461,7 +8148,7 @@
     ],
     "extra": []
    },
-   "n": 57
+   "n": 48
   },
   {
    "ts": "2026-12-23",
@@ -7709,7 +8396,7 @@
     ],
     "extra": []
    },
-   "n": 56,
+   "n": 47,
    "card": 9
   },
   {
@@ -7970,7 +8657,7 @@
     ],
     "extra": []
    },
-   "n": 55,
+   "n": 46,
    "card": 5
   },
   {
@@ -8225,7 +8912,7 @@
     ],
     "extra": []
    },
-   "n": 54,
+   "n": 45,
    "card": 15
   },
   {
@@ -8492,7 +9179,7 @@
     ],
     "extra": []
    },
-   "n": 53,
+   "n": 44,
    "card": 12
   },
   {
@@ -8771,7 +9458,7 @@
     ],
     "extra": []
    },
-   "n": 52,
+   "n": 43,
    "card": 3
   },
   {
@@ -9032,7 +9719,7 @@
     ],
     "extra": []
    },
-   "n": 51,
+   "n": 42,
    "card": 8
   },
   {
@@ -9281,7 +9968,7 @@
     ],
     "extra": []
    },
-   "n": 50,
+   "n": 41,
    "card": 14
   },
   {
@@ -9524,7 +10211,7 @@
     ],
     "extra": []
    },
-   "n": 49
+   "n": 40
   },
   {
    "ts": "2026-12-23",
@@ -9760,7 +10447,7 @@
     ],
     "extra": []
    },
-   "n": 48
+   "n": 39
   },
   {
    "ts": "2026-12-23",
@@ -10032,7 +10719,7 @@
     ],
     "extra": []
    },
-   "n": 47,
+   "n": 38,
    "card": 13
   },
   {
@@ -10281,7 +10968,7 @@
     ],
     "extra": []
    },
-   "n": 46,
+   "n": 37,
    "card": 2
   },
   {
@@ -10517,7 +11204,7 @@
     ],
     "extra": []
    },
-   "n": 45
+   "n": 36
   },
   {
    "ts": "2026-12-23",
@@ -10758,7 +11445,7 @@
     ],
     "extra": []
    },
-   "n": 44
+   "n": 35
   },
   {
    "ts": "2026-12-22",
@@ -10831,7 +11518,7 @@
     ]
    },
    "card": 3,
-   "n": 43
+   "n": 34
   },
   {
    "ts": "2026-12-22",
@@ -10904,7 +11591,7 @@
     ]
    },
    "card": 10,
-   "n": 42
+   "n": 33
   },
   {
    "ts": "2026-12-22",
@@ -10977,7 +11664,7 @@
     ]
    },
    "card": 15,
-   "n": 41
+   "n": 32
   },
   {
    "ts": "2026-12-22",
@@ -11225,7 +11912,7 @@
     ],
     "extra": []
    },
-   "n": 40
+   "n": 31
   },
   {
    "ts": "2026-12-22",
@@ -11298,7 +11985,7 @@
     ]
    },
    "card": 2,
-   "n": 39
+   "n": 30
   },
   {
    "ts": "2026-12-22",
@@ -11371,7 +12058,7 @@
     ]
    },
    "card": 14,
-   "n": 38
+   "n": 29
   },
   {
    "ts": "2026-12-22",
@@ -11444,7 +12131,7 @@
     ]
    },
    "card": 9,
-   "n": 37
+   "n": 28
   },
   {
    "ts": "2026-12-22",
@@ -11517,7 +12204,7 @@
     ]
    },
    "card": 5,
-   "n": 36
+   "n": 27
   },
   {
    "ts": "2026-12-22",
@@ -11759,7 +12446,7 @@
     ],
     "extra": []
    },
-   "n": 35
+   "n": 26
   },
   {
    "ts": "2026-12-22",
@@ -11832,7 +12519,7 @@
     ]
    },
    "card": 7,
-   "n": 34
+   "n": 25
   },
   {
    "ts": "2026-12-22",
@@ -12042,7 +12729,7 @@
     ],
     "extra": []
    },
-   "n": 33
+   "n": 24
   },
   {
    "ts": "2026-12-22",
@@ -12266,7 +12953,7 @@
     ],
     "extra": []
    },
-   "n": 32
+   "n": 23
   },
   {
    "ts": "2026-12-22",
@@ -12339,7 +13026,7 @@
     ]
    },
    "card": 8,
-   "n": 31
+   "n": 22
   },
   {
    "ts": "2026-12-22",
@@ -12412,7 +13099,7 @@
     ]
    },
    "card": 11,
-   "n": 30
+   "n": 21
   },
   {
    "ts": "2026-12-22",
@@ -12630,7 +13317,7 @@
     ],
     "extra": []
    },
-   "n": 29
+   "n": 20
   },
   {
    "ts": "2026-12-22",
@@ -12836,7 +13523,7 @@
     ],
     "extra": []
    },
-   "n": 28
+   "n": 19
   },
   {
    "ts": "2026-12-22",
@@ -12909,7 +13596,7 @@
     ]
    },
    "card": 4,
-   "n": 27
+   "n": 18
   },
   {
    "ts": "2026-12-22",
@@ -13145,7 +13832,7 @@
     ],
     "extra": []
    },
-   "n": 26
+   "n": 17
   },
   {
    "ts": "2026-12-22",
@@ -13375,7 +14062,7 @@
     ],
     "extra": []
    },
-   "n": 25
+   "n": 16
   },
   {
    "ts": "2026-12-22",
@@ -13448,7 +14135,7 @@
     ]
    },
    "card": 12,
-   "n": 24
+   "n": 15
   },
   {
    "ts": "2026-12-22",
@@ -13521,7 +14208,7 @@
     ]
    },
    "card": 1,
-   "n": 23
+   "n": 14
   },
   {
    "ts": "2026-12-22",
@@ -13594,7 +14281,7 @@
     ]
    },
    "card": 13,
-   "n": 22
+   "n": 13
   },
   {
    "ts": "2026-12-22",
@@ -13667,7 +14354,7 @@
     ]
    },
    "card": 6,
-   "n": 21
+   "n": 12
   },
   {
    "ts": "2026-12-21",
@@ -13873,7 +14560,7 @@
     ],
     "extra": []
    },
-   "n": 20
+   "n": 11
   },
   {
    "ts": "2026-12-21",
@@ -14121,7 +14808,7 @@
     ],
     "extra": []
    },
-   "n": 19
+   "n": 10
   },
   {
    "ts": "2026-12-21",
@@ -14369,7 +15056,7 @@
     ],
     "extra": []
    },
-   "n": 18
+   "n": 9
   },
   {
    "ts": "2026-12-21",
@@ -14587,7 +15274,7 @@
     ],
     "extra": []
    },
-   "n": 17
+   "n": 8
   },
   {
    "ts": "2026-12-21",
@@ -14828,7 +15515,7 @@
     ],
     "extra": []
    },
-   "n": 16
+   "n": 7
   },
   {
    "ts": "2026-12-21",
@@ -15088,7 +15775,7 @@
     ],
     "extra": []
    },
-   "n": 15
+   "n": 6
   },
   {
    "ts": "2026-12-21",
@@ -15310,7 +15997,7 @@
     ],
     "extra": []
    },
-   "n": 14
+   "n": 5
   },
   {
    "ts": "2026-12-21",
@@ -15540,7 +16227,7 @@
     ],
     "extra": []
    },
-   "n": 13
+   "n": 4
   },
   {
    "ts": "2026-12-20",
@@ -15794,7 +16481,7 @@
     ],
     "extra": []
    },
-   "n": 12
+   "n": 3
   },
   {
    "ts": "2026-12-20",
@@ -16023,7 +16710,7 @@
     ],
     "extra": []
    },
-   "n": 11
+   "n": 2
   },
   {
    "ts": "2026-12-20",
@@ -16258,2016 +16945,8 @@
     ],
     "extra": []
    },
-   "n": 10
-  },
-  {
-   "ts": "2026-12-19",
-   "day": "N817.html",
-   "track": "news",
-   "theme": "화재 사고",
-   "title": "Midnight fire destroys houses, kills 5 family members in Vietnam's Can Tho",
-   "u": "https://e.vnexpress.net/news/news/midnight-fire-destroys-houses-kills-5-family-members-in-vietnam-s-can-tho-5157817.html",
-   "cat": "사회",
-   "intro": "껀터의 한 휴대전화 매장에서 불이 났다. 일가족 5명이 숨지고 주변으로 번졌다.",
-   "words": [
-    {
-     "vi": "cháy",
-     "ko": "불나다",
-     "kr_read": "짜이",
-     "emoji": "🔥",
-     "en": "a building catching fire",
-     "tones": [
-      {
-       "syl": "cháy",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      }
-     ],
-     "img": "n-chay.webp"
-    },
-    {
-     "vi": "lửa",
-     "ko": "불",
-     "kr_read": "르어",
-     "emoji": "🔥",
-     "en": "bright fire flames",
-     "tones": [
-      {
-       "syl": "lửa",
-       "name": "hỏi",
-       "ko": "내렸다 올림",
-       "shape": "∨"
-      }
-     ],
-     "img": "n-lua.webp"
-    },
-    {
-     "vi": "khói",
-     "ko": "연기",
-     "kr_read": "코이",
-     "emoji": "💨",
-     "en": "thick black smoke in the air",
-     "tones": [
-      {
-       "syl": "khói",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      }
-     ],
-     "img": "n-khoi.webp"
-    },
-    {
-     "vi": "cửa",
-     "ko": "문",
-     "kr_read": "끄어",
-     "emoji": "🚪",
-     "en": "a closed door",
-     "tones": [
-      {
-       "syl": "cửa",
-       "name": "hỏi",
-       "ko": "내렸다 올림",
-       "shape": "∨"
-      }
-     ],
-     "img": "n-cua.webp"
-    },
-    {
-     "vi": "xe cứu hỏa",
-     "ko": "소방차",
-     "kr_read": "쌔 끄우 호아",
-     "emoji": "🚒",
-     "en": "a red fire truck with flashing lights",
-     "tones": [
-      {
-       "syl": "xe",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      },
-      {
-       "syl": "cứu",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      },
-      {
-       "syl": "hỏa",
-       "name": "hỏi",
-       "ko": "내렸다 올림",
-       "shape": "∨"
-      }
-     ],
-     "img": "n-xe-cuu-hoa.webp"
-    },
-    {
-     "vi": "nguy hiểm",
-     "ko": "위험하다",
-     "kr_read": "응우이 히엠",
-     "emoji": "⚠️",
-     "en": "a yellow danger warning sign",
-     "tones": [
-      {
-       "syl": "nguy",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      },
-      {
-       "syl": "hiểm",
-       "name": "hỏi",
-       "ko": "내렸다 올림",
-       "shape": "∨"
-      }
-     ],
-     "img": "n-nguy-hiem.webp"
-    }
-   ],
-   "dialog": {
-    "title": "화재 사고",
-    "emoji": "📰",
-    "lines": [
-     {
-      "vi": "Ở đâu có mùi khói thế?",
-      "ko": "어디서 연기 냄새가 나요?",
-      "kr_read": "어 더우 꼬 무이 코이 테",
-      "who": "A",
-      "tones": [
-       {
-        "syl": "Ở",
-        "name": "hỏi",
-        "ko": "내렸다 올림",
-        "shape": "∨"
-       },
-       {
-        "syl": "đâu",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "có",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "mùi",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       },
-       {
-        "syl": "khói",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "thế?",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       }
-      ],
-      "gloss": []
-     },
-     {
-      "vi": "Có cháy rồi, chạy ra ngoài đi!",
-      "ko": "불났어요, 밖으로 뛰어나가요!",
-      "kr_read": "꼬 짜이 조이 짜이 자 응오아이 디",
-      "who": "B",
-      "tones": [
-       {
-        "syl": "Có",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "cháy",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "rồi,",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       },
-       {
-        "syl": "chạy",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       },
-       {
-        "syl": "ra",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "ngoài",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       },
-       {
-        "syl": "đi!",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       }
-      ],
-      "gloss": []
-     }
-    ],
-    "extra": []
-   },
-   "n": 9
-  },
-  {
-   "ts": "2026-12-19",
-   "day": "N642.html",
-   "track": "news",
-   "theme": "음식과 여행",
-   "title": "Phu Quoc among world's 14 best places to travel for food: Michelin Guide",
-   "u": "https://e.vnexpress.net/news/travel/food-recipes/phu-quoc-among-world-s-14-best-places-to-travel-for-food-michelin-guide-5156642.html",
-   "cat": "문화·생활",
-   "intro": "푸꾸옥이 미슐랭 가이드의 세계 14대 미식 여행지로 선정되었습니다. 신선한 청어 요리와 다양한 해산물 요리로 유명한 베트남 최대 섬입니다.",
-   "words": [
-    {
-     "vi": "món",
-     "ko": "요리",
-     "kr_read": "몬",
-     "emoji": "🍲",
-     "en": "a bowl of warm soup",
-     "tones": [
-      {
-       "syl": "món",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      }
-     ],
-     "img": "n-mon.webp"
-    },
-    {
-     "vi": "cá",
-     "ko": "생선",
-     "kr_read": "까",
-     "emoji": "🐟",
-     "en": "a fresh fish swimming",
-     "tones": [
-      {
-       "syl": "cá",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      }
-     ],
-     "img": "n-ca.webp"
-    },
-    {
-     "vi": "dừa",
-     "ko": "코코넛",
-     "kr_read": "즈어",
-     "emoji": "🥥",
-     "en": "a fresh coconut with a straw",
-     "tones": [
-      {
-       "syl": "dừa",
-       "name": "huyền",
-       "ko": "낮게 내려감",
-       "shape": "＼"
-      }
-     ],
-     "img": "n-dua.webp"
-    },
-    {
-     "vi": "ớt",
-     "ko": "고추",
-     "kr_read": "엇",
-     "emoji": "🌶️",
-     "en": "a red spicy chili pepper",
-     "tones": [
-      {
-       "syl": "ớt",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      }
-     ],
-     "img": "n-ot.webp"
-    },
-    {
-     "vi": "đảo",
-     "ko": "섬",
-     "kr_read": "다오",
-     "emoji": "🏝️",
-     "en": "a small island with palm trees",
-     "tones": [
-      {
-       "syl": "đảo",
-       "name": "hỏi",
-       "ko": "내렸다 올림",
-       "shape": "∨"
-      }
-     ],
-     "img": "n-dao.webp"
-    },
-    {
-     "vi": "biển",
-     "ko": "바다",
-     "kr_read": "비엔",
-     "emoji": "🌊",
-     "en": "blue ocean waves",
-     "tones": [
-      {
-       "syl": "biển",
-       "name": "hỏi",
-       "ko": "내렸다 올림",
-       "shape": "∨"
-      }
-     ],
-     "img": "n-bien.webp"
-    }
-   ],
-   "dialog": {
-    "title": "음식과 여행",
-    "emoji": "📰",
-    "lines": [
-     {
-      "vi": "Món này ăn ngon không?",
-      "ko": "이 요리 먹어보면 맛있나요?",
-      "kr_read": "몬 나이 안 응온 콩",
-      "who": "A",
-      "tones": [
-       {
-        "syl": "Món",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "này",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       },
-       {
-        "syl": "ăn",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "ngon",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "không?",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       }
-      ],
-      "gloss": []
-     },
-     {
-      "vi": "Dạ rất ngon và tươi.",
-      "ko": "네, 아주 맛있고 신선해요.",
-      "kr_read": "자 젓 응온 바 뜨어이",
-      "who": "B",
-      "tones": [
-       {
-        "syl": "Dạ",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       },
-       {
-        "syl": "rất",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "ngon",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "và",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       },
-       {
-        "syl": "tươi.",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       }
-      ],
-      "gloss": []
-     }
-    ],
-    "extra": []
-   },
-   "n": 8
-  },
-  {
-   "ts": "2026-12-19",
-   "day": "Nno=44775",
-   "track": "news",
-   "theme": "은행 대출",
-   "title": "자본은 1위, 수익률은 꼴찌…롯데파이낸스베트남, 1억 동 한도 밖 리스로 우회",
-   "u": "https://www.insidevina.com/news/articleView.html?idxno=44775",
-   "cat": "경제",
-   "intro": "롯데파이낸스가 종합금융회사로 전환해 리스와 기업금융에 나섰다. 개인 대출 한도 규제를 피하고 수익성을 개선하기 위한 조치다.",
-   "words": [
-    {
-     "vi": "ngân hàng",
-     "ko": "은행",
-     "kr_read": "응언 항",
-     "emoji": "🏦",
-     "en": "a modern bank building",
-     "tones": [
-      {
-       "syl": "ngân",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      },
-      {
-       "syl": "hàng",
-       "name": "huyền",
-       "ko": "낮게 내려감",
-       "shape": "＼"
-      }
-     ],
-     "img": "n-ngan-hang.webp"
-    },
-    {
-     "vi": "tiền",
-     "ko": "돈",
-     "kr_read": "띠엔",
-     "emoji": "💵",
-     "en": "a stack of paper money",
-     "tones": [
-      {
-       "syl": "tiền",
-       "name": "huyền",
-       "ko": "낮게 내려감",
-       "shape": "＼"
-      }
-     ],
-     "img": "n-tien.webp"
-    },
-    {
-     "vi": "vay",
-     "ko": "빌리다",
-     "kr_read": "바이",
-     "emoji": "",
-     "en": "",
-     "tones": [
-      {
-       "syl": "vay",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      }
-     ]
-    },
-    {
-     "vi": "lãi suất",
-     "ko": "이자율",
-     "kr_read": "라이 쑤엇",
-     "emoji": "",
-     "en": "",
-     "tones": [
-      {
-       "syl": "lãi",
-       "name": "ngã",
-       "ko": "끊었다 올림",
-       "shape": "∿"
-      },
-      {
-       "syl": "suất",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      }
-     ]
-    },
-    {
-     "vi": "ô tô",
-     "ko": "자동차",
-     "kr_read": "오 또",
-     "emoji": "🚗",
-     "en": "a sedan car on the road",
-     "tones": [
-      {
-       "syl": "ô",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      },
-      {
-       "syl": "tô",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      }
-     ],
-     "img": "n-o-to.webp"
-    },
-    {
-     "vi": "xe máy",
-     "ko": "오토바이",
-     "kr_read": "쌔 마이",
-     "emoji": "🛵",
-     "en": "a motor scooter",
-     "tones": [
-      {
-       "syl": "xe",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      },
-      {
-       "syl": "máy",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      }
-     ],
-     "img": "n-xe-may.webp"
-    }
-   ],
-   "dialog": {
-    "title": "은행 대출",
-    "emoji": "📰",
-    "lines": [
-     {
-      "vi": "Tôi muốn vay tiền mua xe.",
-      "ko": "차를 사려고 대출을 받고 싶어요.",
-      "kr_read": "또이 무온 바이 띠엔 무어 쌔",
-      "who": "A",
-      "tones": [
-       {
-        "syl": "Tôi",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "muốn",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "vay",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "tiền",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       },
-       {
-        "syl": "mua",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "xe.",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       }
-      ],
-      "gloss": []
-     },
-     {
-      "vi": "Bạn cần mang giấy tờ đến.",
-      "ko": "서류를 가지고 오셔야 해요.",
-      "kr_read": "반 껀 망 저이 떠 덴",
-      "who": "B",
-      "tones": [
-       {
-        "syl": "Bạn",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       },
-       {
-        "syl": "cần",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       },
-       {
-        "syl": "mang",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "giấy",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "tờ",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       },
-       {
-        "syl": "đến.",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       }
-      ],
-      "gloss": []
-     }
-    ],
-    "extra": []
-   },
-   "n": 7
-  },
-  {
-   "ts": "2026-12-19",
-   "day": "N677.html",
-   "track": "news",
-   "theme": "운동 후 부상",
-   "title": "13-yo girl hospitalized in Hanoi after being punished with 250 squats at school",
-   "u": "https://e.vnexpress.net/news/news/13-yo-girl-hospitalized-in-hanoi-after-being-punished-with-250-squats-at-school-5157677.html",
-   "cat": "사회",
-   "intro": "하노이에서 스쿼트 벌칙을 받은 학생이 심한 근육 손상으로 병원에 입원했습니다.",
-   "words": [
-    {
-     "vi": "bệnh viện",
-     "ko": "병원",
-     "kr_read": "벤 비엔",
-     "emoji": "🏥",
-     "en": "a hospital building with a red cross",
-     "tones": [
-      {
-       "syl": "bệnh",
-       "name": "nặng",
-       "ko": "짧고 무겁게",
-       "shape": "↓"
-      },
-      {
-       "syl": "viện",
-       "name": "nặng",
-       "ko": "짧고 무겁게",
-       "shape": "↓"
-      }
-     ],
-     "img": "n-benh-vien.webp"
-    },
-    {
-     "vi": "bác sĩ",
-     "ko": "의사",
-     "kr_read": "박 씨",
-     "emoji": "👨‍⚕️",
-     "en": "a doctor wearing a white coat and stethoscope",
-     "tones": [
-      {
-       "syl": "bác",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      },
-      {
-       "syl": "sĩ",
-       "name": "ngã",
-       "ko": "끊었다 올림",
-       "shape": "∿"
-      }
-     ],
-     "img": "n-bac-si.webp"
-    },
-    {
-     "vi": "chân",
-     "ko": "다리",
-     "kr_read": "쩐",
-     "emoji": "🦵",
-     "en": "a human leg",
-     "tones": [
-      {
-       "syl": "chân",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      }
-     ],
-     "img": "n-chan.webp"
-    },
-    {
-     "vi": "đau",
-     "ko": "아프다",
-     "kr_read": "다우",
-     "emoji": "",
-     "en": "",
-     "tones": [
-      {
-       "syl": "đau",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      }
-     ]
-    },
-    {
-     "vi": "mệt",
-     "ko": "피곤하다",
-     "kr_read": "멧",
-     "emoji": "",
-     "en": "",
-     "tones": [
-      {
-       "syl": "mệt",
-       "name": "nặng",
-       "ko": "짧고 무겁게",
-       "shape": "↓"
-      }
-     ]
-    },
-    {
-     "vi": "đi lại",
-     "ko": "걷다, 다니다",
-     "kr_read": "디 라이",
-     "emoji": "🚶",
-     "en": "a person walking slowly",
-     "tones": [
-      {
-       "syl": "đi",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      },
-      {
-       "syl": "lại",
-       "name": "nặng",
-       "ko": "짧고 무겁게",
-       "shape": "↓"
-      }
-     ],
-     "img": "n-di-lai.webp"
-    }
-   ],
-   "dialog": {
-    "title": "운동 후 부상",
-    "emoji": "📰",
-    "lines": [
-     {
-      "vi": "Chân em đau, đi lại khó quá.",
-      "ko": "다리가 아파서 걷기가 너무 힘들어요.",
-      "kr_read": "쩐 앰 다우 디 라이 코 꽈",
-      "who": "A",
-      "tones": [
-       {
-        "syl": "Chân",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "em",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "đau,",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "đi",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "lại",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       },
-       {
-        "syl": "khó",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "quá.",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       }
-      ],
-      "gloss": []
-     },
-     {
-      "vi": "Em đi bệnh viện khám ngay đi.",
-      "ko": "지금 바로 병원 가서 진료받아 봐요.",
-      "kr_read": "앰 디 벤 비엔 캄 응아이 디",
-      "who": "B",
-      "tones": [
-       {
-        "syl": "Em",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "đi",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "bệnh",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       },
-       {
-        "syl": "viện",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       },
-       {
-        "syl": "khám",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "ngay",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "đi.",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       }
-      ],
-      "gloss": []
-     }
-    ],
-    "extra": []
-   },
-   "n": 6
-  },
-  {
-   "ts": "2026-12-19",
-   "day": "N027.html",
-   "track": "news",
-   "theme": "안전 사고",
-   "title": "South Korean tourist slips off cliff-edge trail while taking photos in Vietnam",
-   "u": "https://e.vnexpress.net/news/news/south-korean-tourist-slips-off-cliff-edge-trail-while-taking-photos-in-vietnam-5158027.html",
-   "cat": "소식",
-   "intro": "한국인 관광객이 유적지에서 사진을 찍다 절벽 쪽으로 미끄러졌습니다. 수색 끝에 발견되어 병원으로 이송되었으며 다행히 의식은 있었습니다.",
-   "words": [
-    {
-     "vi": "cẩn thận",
-     "ko": "조심하다",
-     "kr_read": "껀 턴",
-     "emoji": "",
-     "en": "",
-     "tones": [
-      {
-       "syl": "cẩn",
-       "name": "hỏi",
-       "ko": "내렸다 올림",
-       "shape": "∨"
-      },
-      {
-       "syl": "thận",
-       "name": "nặng",
-       "ko": "짧고 무겁게",
-       "shape": "↓"
-      }
-     ]
-    },
-    {
-     "vi": "ngã",
-     "ko": "넘어지다",
-     "kr_read": "응아",
-     "emoji": "🤕",
-     "en": "a person falling down on the ground",
-     "tones": [
-      {
-       "syl": "ngã",
-       "name": "ngã",
-       "ko": "끊었다 올림",
-       "shape": "∿"
-      }
-     ],
-     "img": "n-nga.webp"
-    },
-    {
-     "vi": "chụp ảnh",
-     "ko": "사진을 찍다",
-     "kr_read": "쭙 아인",
-     "emoji": "📸",
-     "en": "a person taking a photo with a smartphone",
-     "tones": [
-      {
-       "syl": "chụp",
-       "name": "nặng",
-       "ko": "짧고 무겁게",
-       "shape": "↓"
-      },
-      {
-       "syl": "ảnh",
-       "name": "hỏi",
-       "ko": "내렸다 올림",
-       "shape": "∨"
-      }
-     ],
-     "img": "n-chup-anh.webp"
-    },
-    {
-     "vi": "bệnh viện",
-     "ko": "병원",
-     "kr_read": "벤 비엔",
-     "emoji": "🏥",
-     "en": "a modern hospital building with an ambulance",
-     "tones": [
-      {
-       "syl": "bệnh",
-       "name": "nặng",
-       "ko": "짧고 무겁게",
-       "shape": "↓"
-      },
-      {
-       "syl": "viện",
-       "name": "nặng",
-       "ko": "짧고 무겁게",
-       "shape": "↓"
-      }
-     ],
-     "img": "n-benh-vien.webp"
-    },
-    {
-     "vi": "nguy hiểm",
-     "ko": "위험하다",
-     "kr_read": "응우이 히엠",
-     "emoji": "",
-     "en": "",
-     "tones": [
-      {
-       "syl": "nguy",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      },
-      {
-       "syl": "hiểm",
-       "name": "hỏi",
-       "ko": "내렸다 올림",
-       "shape": "∨"
-      }
-     ]
-    },
-    {
-     "vi": "trượt chân",
-     "ko": "발을 헛디디다",
-     "kr_read": "쯔엇 쩐",
-     "emoji": "🦶",
-     "en": "a shoe slipping on a wet floor",
-     "tones": [
-      {
-       "syl": "trượt",
-       "name": "nặng",
-       "ko": "짧고 무겁게",
-       "shape": "↓"
-      },
-      {
-       "syl": "chân",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      }
-     ],
-     "img": "n-truot-chan.webp"
-    }
-   ],
-   "dialog": {
-    "title": "안전 사고",
-    "emoji": "📰",
-    "lines": [
-     {
-      "vi": "Anh có sao không?",
-      "ko": "괜찮으세요?",
-      "kr_read": "아인 꼬 싸오 콩",
-      "who": "A",
-      "tones": [
-       {
-        "syl": "Anh",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "có",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "sao",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "không?",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       }
-      ],
-      "gloss": []
-     },
-     {
-      "vi": "Tôi bị ngã, đau chân quá.",
-      "ko": "넘어져서 다리가 너무 아파요.",
-      "kr_read": "또이 비 응아 다우 쩐 꽈",
-      "who": "B",
-      "tones": [
-       {
-        "syl": "Tôi",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "bị",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       },
-       {
-        "syl": "ngã,",
-        "name": "ngã",
-        "ko": "끊었다 올림",
-        "shape": "∿"
-       },
-       {
-        "syl": "đau",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "chân",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "quá.",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       }
-      ],
-      "gloss": []
-     }
-    ],
-    "extra": []
-   },
-   "n": 5
-  },
-  {
-   "ts": "2026-12-19",
-   "day": "N758.html",
-   "track": "news",
-   "theme": "신공항 연기",
-   "title": "Days before its scheduled opening, Vietnam's Long Thanh airport may be pushed back to October 2027",
-   "u": "https://e.vnexpress.net/news/news/traffic/days-before-its-scheduled-opening-vietnam-s-long-thanh-airport-may-be-pushed-back-to-october-2027-5157758.html",
-   "cat": "소식",
-   "intro": "베트남 롱타인 신공항 개항 일정이 2027년 10월로 연기될 예정입니다.",
-   "words": [
-    {
-     "vi": "sân bay",
-     "ko": "공항",
-     "kr_read": "썬 바이",
-     "emoji": "✈️",
-     "en": "an airport terminal building",
-     "tones": [
-      {
-       "syl": "sân",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      },
-      {
-       "syl": "bay",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      }
-     ],
-     "img": "n-san-bay.webp"
-    },
-    {
-     "vi": "máy bay",
-     "ko": "비행기",
-     "kr_read": "마이 바이",
-     "emoji": "🛫",
-     "en": "an airplane flying in the sky",
-     "tones": [
-      {
-       "syl": "máy",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      },
-      {
-       "syl": "bay",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      }
-     ],
-     "img": "n-may-bay.webp"
-    },
-    {
-     "vi": "chuyến bay",
-     "ko": "항공편",
-     "kr_read": "쭈옌 바이",
-     "emoji": "🎫",
-     "en": "an airplane boarding pass",
-     "tones": [
-      {
-       "syl": "chuyến",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      },
-      {
-       "syl": "bay",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      }
-     ],
-     "img": "n-chuyen-bay.webp"
-    },
-    {
-     "vi": "khách",
-     "ko": "손님, 승객",
-     "kr_read": "칵",
-     "emoji": "🧳",
-     "en": "a passenger walking with luggage",
-     "tones": [
-      {
-       "syl": "khách",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      }
-     ],
-     "img": "n-khach.webp"
-    },
-    {
-     "vi": "chậm",
-     "ko": "늦다, 지연되다",
-     "kr_read": "쩜",
-     "emoji": "⏱️",
-     "en": "a wall clock showing delay",
-     "tones": [
-      {
-       "syl": "chậm",
-       "name": "nặng",
-       "ko": "짧고 무겁게",
-       "shape": "↓"
-      }
-     ],
-     "img": "n-cham.webp"
-    },
-    {
-     "vi": "mở cửa",
-     "ko": "개장하다, 문을 열다",
-     "kr_read": "머 끄어",
-     "emoji": "🚪",
-     "en": "an open door of a building",
-     "tones": [
-      {
-       "syl": "mở",
-       "name": "hỏi",
-       "ko": "내렸다 올림",
-       "shape": "∨"
-      },
-      {
-       "syl": "cửa",
-       "name": "hỏi",
-       "ko": "내렸다 올림",
-       "shape": "∨"
-      }
-     ],
-     "img": "n-mo-cua.webp"
-    }
-   ],
-   "dialog": {
-    "title": "신공항 연기",
-    "emoji": "📰",
-    "lines": [
-     {
-      "vi": "Sân bay mới mở cửa chưa?",
-      "ko": "새 공항 문 열었나요?",
-      "kr_read": "썬 바이 머이 머 끄어 쯔어",
-      "who": "A",
-      "tones": [
-       {
-        "syl": "Sân",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "bay",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "mới",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "mở",
-        "name": "hỏi",
-        "ko": "내렸다 올림",
-        "shape": "∨"
-       },
-       {
-        "syl": "cửa",
-        "name": "hỏi",
-        "ko": "내렸다 올림",
-        "shape": "∨"
-       },
-       {
-        "syl": "chưa?",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       }
-      ],
-      "gloss": []
-     },
-     {
-      "vi": "Chưa, việc xây dựng bị chậm.",
-      "ko": "아직이요, 공사가 늦어졌어요.",
-      "kr_read": "쯔어 비엑 써이 증 비 쩜",
-      "who": "B",
-      "tones": [
-       {
-        "syl": "Chưa,",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "việc",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       },
-       {
-        "syl": "xây",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "dựng",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       },
-       {
-        "syl": "bị",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       },
-       {
-        "syl": "chậm.",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       }
-      ],
-      "gloss": []
-     }
-    ],
-    "extra": []
-   },
-   "n": 4
-  },
-  {
-   "ts": "2026-12-19",
-   "day": "N949.html",
-   "track": "news",
-   "theme": "도로 공사",
-   "title": "Winding overpasses, glowing towers and elevated toll road planned for Ho Chi Minh City's southern gateway",
-   "u": "https://e.vnexpress.net/photo/traffic/winding-overpasses-glowing-towers-and-elevated-toll-road-planned-for-ho-chi-minh-citys-southern-gateway-5157949.html",
-   "cat": "소식",
-   "intro": "호치민시 남부 게이트웨이에 새로운 입체 교차로가 건설된다. 도로 확장과 고가도로 건설로 교통 체증이 해소될 예정이다.",
-   "words": [
-    {
-     "vi": "đường",
-     "ko": "도로",
-     "kr_read": "드엉",
-     "emoji": "🛣️",
-     "en": "a wide asphalt road",
-     "tones": [
-      {
-       "syl": "đường",
-       "name": "huyền",
-       "ko": "낮게 내려감",
-       "shape": "＼"
-      }
-     ],
-     "img": "n-duong.webp"
-    },
-    {
-     "vi": "xe",
-     "ko": "차",
-     "kr_read": "쌔",
-     "emoji": "🚗",
-     "en": "a passenger car on the street",
-     "tones": [
-      {
-       "syl": "xe",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      }
-     ],
-     "img": "n-xe.webp"
-    },
-    {
-     "vi": "đèn",
-     "ko": "불빛",
-     "kr_read": "댄",
-     "emoji": "💡",
-     "en": "a glowing street light",
-     "tones": [
-      {
-       "syl": "đèn",
-       "name": "huyền",
-       "ko": "낮게 내려감",
-       "shape": "＼"
-      }
-     ],
-     "img": "n-den.webp"
-    },
-    {
-     "vi": "cây",
-     "ko": "나무",
-     "kr_read": "꺼이",
-     "emoji": "🌳",
-     "en": "a green tree",
-     "tones": [
-      {
-       "syl": "cây",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      }
-     ],
-     "img": "n-cay.webp"
-    },
-    {
-     "vi": "cầu",
-     "ko": "다리",
-     "kr_read": "꺼우",
-     "emoji": "🌉",
-     "en": "a large bridge",
-     "tones": [
-      {
-       "syl": "cầu",
-       "name": "huyền",
-       "ko": "낮게 내려감",
-       "shape": "＼"
-      }
-     ],
-     "img": "n-cau.webp"
-    },
-    {
-     "vi": "giá",
-     "ko": "가격",
-     "kr_read": "자",
-     "emoji": "",
-     "en": "",
-     "tones": [
-      {
-       "syl": "giá",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      }
-     ]
-    }
-   ],
-   "dialog": {
-    "title": "도로 공사",
-    "emoji": "📰",
-    "lines": [
-     {
-      "vi": "Đường này có xe đi không?",
-      "ko": "이 도로에 차가 다닐 수 있나요?",
-      "kr_read": "드엉 나이 꼬 쌔 디 콩",
-      "who": "A",
-      "tones": [
-       {
-        "syl": "Đường",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       },
-       {
-        "syl": "này",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       },
-       {
-        "syl": "có",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "xe",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "đi",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "không?",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       }
-      ],
-      "gloss": []
-     },
-     {
-      "vi": "Có, xe chạy trên cầu mới.",
-      "ko": "네, 새 다리 위로 차가 다녀요.",
-      "kr_read": "꼬 쌔 짜이 쩬 꺼우 머이",
-      "who": "B",
-      "tones": [
-       {
-        "syl": "Có,",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "xe",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "chạy",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       },
-       {
-        "syl": "trên",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "cầu",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       },
-       {
-        "syl": "mới.",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       }
-      ],
-      "gloss": []
-     }
-    ],
-    "extra": []
-   },
-   "n": 3
-  },
-  {
-   "ts": "2026-12-19",
-   "day": "N285.html",
-   "track": "news",
-   "theme": "대학 전공 선택",
-   "title": "Business and engineering lead Vietnam's university major choices, mathematics among least favored",
-   "u": "https://e.vnexpress.net/news/news/education/business-and-engineering-lead-vietnam-s-university-major-choices-mathematics-among-least-favored-5157285.html",
-   "cat": "소식",
-   "intro": "베트남 대학에서 경영과 공학 전공이 가장 인기를 끌었습니다. 수학과 농업 등 일부 학과는 지원자 수가 적었습니다.",
-   "words": [
-    {
-     "vi": "đại học",
-     "ko": "대학교",
-     "kr_read": "다이 혹",
-     "emoji": "🏫",
-     "en": "a university building",
-     "tones": [
-      {
-       "syl": "đại",
-       "name": "nặng",
-       "ko": "짧고 무겁게",
-       "shape": "↓"
-      },
-      {
-       "syl": "học",
-       "name": "nặng",
-       "ko": "짧고 무겁게",
-       "shape": "↓"
-      }
-     ],
-     "img": "n-dai-hoc.webp"
-    },
-    {
-     "vi": "sinh viên",
-     "ko": "대학생",
-     "kr_read": "씬 비엔",
-     "emoji": "👨‍🎓",
-     "en": "a university student holding books",
-     "tones": [
-      {
-       "syl": "sinh",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      },
-      {
-       "syl": "viên",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      }
-     ],
-     "img": "n-sinh-vien.webp"
-    },
-    {
-     "vi": "kỹ thuật",
-     "ko": "기술/공학",
-     "kr_read": "끼 투엇",
-     "emoji": "⚙️",
-     "en": "a metal gear wheel",
-     "tones": [
-      {
-       "syl": "kỹ",
-       "name": "ngã",
-       "ko": "끊었다 올림",
-       "shape": "∿"
-      },
-      {
-       "syl": "thuật",
-       "name": "nặng",
-       "ko": "짧고 무겁게",
-       "shape": "↓"
-      }
-     ],
-     "img": "n-ky-thuat.webp"
-    },
-    {
-     "vi": "kinh tế",
-     "ko": "경영/경제",
-     "kr_read": "낀 떼",
-     "emoji": "📈",
-     "en": "a rising financial bar chart",
-     "tones": [
-      {
-       "syl": "kinh",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      },
-      {
-       "syl": "tế",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      }
-     ],
-     "img": "n-kinh-te.webp"
-    },
-    {
-     "vi": "máy tính",
-     "ko": "컴퓨터",
-     "kr_read": "마이 띤",
-     "emoji": "💻",
-     "en": "a laptop computer on a desk",
-     "tones": [
-      {
-       "syl": "máy",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      },
-      {
-       "syl": "tính",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      }
-     ],
-     "img": "n-may-tinh.webp"
-    },
-    {
-     "vi": "ngành",
-     "ko": "전공/학과",
-     "kr_read": "응아인",
-     "emoji": "",
-     "en": "",
-     "tones": [
-      {
-       "syl": "ngành",
-       "name": "huyền",
-       "ko": "낮게 내려감",
-       "shape": "＼"
-      }
-     ]
-    }
-   ],
-   "dialog": {
-    "title": "대학 전공 선택",
-    "emoji": "📰",
-    "lines": [
-     {
-      "vi": "Em học ngành gì ở đại học?",
-      "ko": "너 대학교에서 무슨 전공 했니?",
-      "kr_read": "앰 혹 응아인 지 어 다이 혹",
-      "who": "A",
-      "tones": [
-       {
-        "syl": "Em",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "học",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       },
-       {
-        "syl": "ngành",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       },
-       {
-        "syl": "gì",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       },
-       {
-        "syl": "ở",
-        "name": "hỏi",
-        "ko": "내렸다 올림",
-        "shape": "∨"
-       },
-       {
-        "syl": "đại",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       },
-       {
-        "syl": "học?",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       }
-      ],
-      "gloss": []
-     },
-     {
-      "vi": "Em học ngành kỹ thuật máy tính.",
-      "ko": "저 컴퓨터 공학 전공했어요.",
-      "kr_read": "앰 혹 응아인 끼 투엇 마이 띤",
-      "who": "B",
-      "tones": [
-       {
-        "syl": "Em",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "học",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       },
-       {
-        "syl": "ngành",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       },
-       {
-        "syl": "kỹ",
-        "name": "ngã",
-        "ko": "끊었다 올림",
-        "shape": "∿"
-       },
-       {
-        "syl": "thuật",
-        "name": "nặng",
-        "ko": "짧고 무겁게",
-        "shape": "↓"
-       },
-       {
-        "syl": "máy",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "tính.",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       }
-      ],
-      "gloss": []
-     }
-    ],
-    "extra": []
-   },
-   "n": 2
-  },
-  {
-   "ts": "2026-12-19",
-   "day": "N296.html",
-   "track": "news",
-   "theme": "공장 임금",
-   "title": "Vietnam labor productivity doubles, but earnings lag behind",
-   "u": "https://e.vnexpress.net/news/business/economy/vietnam-labor-productivity-doubles-but-earnings-lag-behind-5157296.html",
-   "cat": "소식",
-   "intro": "베트남 노동 생산성은 올랐지만 임금 상승은 이에 미치지 못함 전문가들은 생산성 향상을 위해 기술과 교육 투자가 필요하다고 함",
-   "words": [
-    {
-     "vi": "lương",
-     "ko": "월급",
-     "kr_read": "르엉",
-     "emoji": "💵",
-     "en": "a stack of cash money",
-     "tones": [
-      {
-       "syl": "lương",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      }
-     ],
-     "img": "n-luong.webp"
-    },
-    {
-     "vi": "công ty",
-     "ko": "회사",
-     "kr_read": "꽁 띠",
-     "emoji": "🏢",
-     "en": "a modern office building",
-     "tones": [
-      {
-       "syl": "công",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      },
-      {
-       "syl": "ty",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      }
-     ],
-     "img": "n-cong-ty.webp"
-    },
-    {
-     "vi": "nhà máy",
-     "ko": "공장",
-     "kr_read": "냐 마이",
-     "emoji": "🏭",
-     "en": "a factory with smokestacks",
-     "tones": [
-      {
-       "syl": "nhà",
-       "name": "huyền",
-       "ko": "낮게 내려감",
-       "shape": "＼"
-      },
-      {
-       "syl": "máy",
-       "name": "sắc",
-       "ko": "짧게 올라감",
-       "shape": "／"
-      }
-     ],
-     "img": "n-nha-may.webp"
-    },
-    {
-     "vi": "thợ",
-     "ko": "기술자",
-     "kr_read": "터",
-     "emoji": "👷",
-     "en": "a worker wearing a hard hat",
-     "tones": [
-      {
-       "syl": "thợ",
-       "name": "nặng",
-       "ko": "짧고 무겁게",
-       "shape": "↓"
-      }
-     ],
-     "img": "n-tho.webp"
-    },
-    {
-     "vi": "làm",
-     "ko": "일하다",
-     "kr_read": "람",
-     "emoji": "🛠️",
-     "en": "a hand holding a wrench",
-     "tones": [
-      {
-       "syl": "làm",
-       "name": "huyền",
-       "ko": "낮게 내려감",
-       "shape": "＼"
-      }
-     ],
-     "img": "n-lam.webp"
-    },
-    {
-     "vi": "tăng",
-     "ko": "오르다",
-     "kr_read": "땅",
-     "emoji": "📈",
-     "en": "a rising chart arrow",
-     "tones": [
-      {
-       "syl": "tăng",
-       "name": "ngang",
-       "ko": "평평하게 그대로",
-       "shape": "—"
-      }
-     ],
-     "img": "n-tang.webp"
-    }
-   ],
-   "dialog": {
-    "title": "공장 임금",
-    "emoji": "📰",
-    "lines": [
-     {
-      "vi": "Lương tháng này có tăng không?",
-      "ko": "이번 달 월급이 오르나요?",
-      "kr_read": "르엉 탕 나이 꼬 땅 콩",
-      "who": "A",
-      "tones": [
-       {
-        "syl": "Lương",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "tháng",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "này",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       },
-       {
-        "syl": "có",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "tăng",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "không?",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       }
-      ],
-      "gloss": []
-     },
-     {
-      "vi": "Có, công ty tăng lương rồi.",
-      "ko": "네, 회사가 월급을 올렸어요.",
-      "kr_read": "꼬 꽁 띠 땅 르엉 조이",
-      "who": "B",
-      "tones": [
-       {
-        "syl": "Có,",
-        "name": "sắc",
-        "ko": "짧게 올라감",
-        "shape": "／"
-       },
-       {
-        "syl": "công",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "ty",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "tăng",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "lương",
-        "name": "ngang",
-        "ko": "평평하게 그대로",
-        "shape": "—"
-       },
-       {
-        "syl": "rồi.",
-        "name": "huyền",
-        "ko": "낮게 내려감",
-        "shape": "＼"
-       }
-      ],
-      "gloss": []
-     }
-    ],
-    "extra": []
-   },
    "n": 1
   }
  ],
- "updated": "2026-12-26 10:39"
+ "updated": "2026-12-27 01:49"
 }
