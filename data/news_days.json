@@ -2,6 +2,478 @@
  "days": [
   {
    "ts": "2026-12-25",
+   "day": "N002.html",
+   "track": "news",
+   "theme": "일회용품 금지",
+   "title": "Vietnam considers banning single-use plastics at cafes, restaurants from end-2030",
+   "u": "https://e.vnexpress.net/news/business/economy/vietnam-considers-banning-single-use-plastics-at-cafes-restaurants-from-end-2030-5160002.html",
+   "cat": "문화·생활",
+   "intro": "베트남이 2030년 말부터 식당과 카페의 일회용 플라스틱 금지를 추진합니다. 쇼핑몰과 호텔 등에서도 일회용품 무상 제공이 금지될 예정입니다.",
+   "words": [
+    {
+     "vi": "đồ nhựa",
+     "ko": "플라스틱 용품",
+     "kr_read": "도 느어",
+     "emoji": "🥤",
+     "en": "plastic cups and packaging items",
+     "tones": [
+      {
+       "syl": "đồ",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "nhựa",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-do-nhua.webp"
+    },
+    {
+     "vi": "ống hút",
+     "ko": "빨대",
+     "kr_read": "옹 훗",
+     "emoji": "🥤",
+     "en": "a plastic drinking straw",
+     "tones": [
+      {
+       "syl": "ống",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "hút",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-ong-hut.webp"
+    },
+    {
+     "vi": "cốc",
+     "ko": "컵",
+     "kr_read": "꼭",
+     "emoji": "🥤",
+     "en": "a single cup",
+     "tones": [
+      {
+       "syl": "cốc",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-coc.webp"
+    },
+    {
+     "vi": "túi nilon",
+     "ko": "비닐봉지",
+     "kr_read": "뚜이 니 론",
+     "emoji": "🛍️",
+     "en": "a clear plastic shopping bag",
+     "tones": [
+      {
+       "syl": "túi",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "nilon",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-tui-nilon.webp"
+    },
+    {
+     "vi": "cà phê",
+     "ko": "커피",
+     "kr_read": "까 페",
+     "emoji": "☕",
+     "en": "a fresh cup of coffee",
+     "tones": [
+      {
+       "syl": "cà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "phê",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-ca-phe.webp"
+    },
+    {
+     "vi": "nhà hàng",
+     "ko": "식당",
+     "kr_read": "냐 항",
+     "emoji": "🍽️",
+     "en": "a modern restaurant entrance",
+     "tones": [
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "hàng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-nha-hang.webp"
+    }
+   ],
+   "dialog": {
+    "title": "일회용품 금지",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Cho tôi xin ống hút nhựa.",
+      "ko": "플라스틱 빨대 좀 주세요.",
+      "kr_read": "쪼 또이 씬 옹 훗 느어",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Cho",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "tôi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "xin",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "ống",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "hút",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "nhựa.",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Quán cấm dùng đồ nhựa rồi.",
+      "ko": "매장에서 플라스틱 사용이 금지되었어요.",
+      "kr_read": "꽌 껌 중 도 느어 조이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Quán",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "cấm",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "dùng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "đồ",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "nhựa",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "rồi.",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 98
+  },
+  {
+   "ts": "2026-12-25",
+   "day": "N124.html",
+   "track": "news",
+   "theme": "쌀 수입",
+   "title": "Five checks for importers sourcing halal rice from Vietnam",
+   "u": "https://e.vnexpress.net/news/business/five-checks-for-importers-sourcing-halal-rice-from-vietnam-5160124.html",
+   "cat": "소식",
+   "intro": "베트남 쌀을 수입할 때 할랄 인증을 확인해야 합니다. 공장, 품목, 유효기간 등을 꼼꼼히 점검해야 합니다.",
+   "words": [
+    {
+     "vi": "gạo",
+     "ko": "쌀",
+     "kr_read": "가오",
+     "emoji": "🍚",
+     "en": "a bowl of white rice on a table",
+     "tones": [
+      {
+       "syl": "gạo",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-gao.webp"
+    },
+    {
+     "vi": "nhà máy",
+     "ko": "공장",
+     "kr_read": "냐 마이",
+     "emoji": "🏭",
+     "en": "a large modern factory building",
+     "tones": [
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "máy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-nha-may.webp"
+    },
+    {
+     "vi": "kiểm tra",
+     "ko": "확인하다",
+     "kr_read": "끼엠 짜",
+     "emoji": "🔍",
+     "en": "a magnifying glass over a document",
+     "tones": [
+      {
+       "syl": "kiểm",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "tra",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-kiem-tra.webp"
+    },
+    {
+     "vi": "giấy",
+     "ko": "종이",
+     "kr_read": "저이",
+     "emoji": "📄",
+     "en": "a sheet of paper with text",
+     "tones": [
+      {
+       "syl": "giấy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-giay.webp"
+    },
+    {
+     "vi": "mua",
+     "ko": "사다",
+     "kr_read": "무어",
+     "emoji": "🛒",
+     "en": "a shopping cart in a store",
+     "tones": [
+      {
+       "syl": "mua",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-mua.webp"
+    },
+    {
+     "vi": "bán",
+     "ko": "팔다",
+     "kr_read": "반",
+     "emoji": "💰",
+     "en": "a cash register on a counter",
+     "tones": [
+      {
+       "syl": "bán",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-ban.webp"
+    }
+   ],
+   "dialog": {
+    "title": "쌀 수입",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Anh đã kiểm tra giấy nhà máy chưa?",
+      "ko": "공장 서류 확인하셨나요?",
+      "kr_read": "아인 다 끼엠 짜 저이 냐 마이 쯔어",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Anh",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "đã",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "kiểm",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "tra",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "giấy",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "nhà",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "máy",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "chưa?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Vâng, tôi kiểm tra rồi, đúng hết.",
+      "ko": "",
+      "kr_read": "벙 또이 끼엠 짜 조이 둥 헷",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Vâng,",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "tôi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "kiểm",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "tra",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "rồi,",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "đúng",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "hết.",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 97
+  },
+  {
+   "ts": "2026-12-25",
    "day": "Nno=44824",
    "track": "news",
    "theme": "비자 주의사항",
@@ -222,7 +694,7 @@
     ],
     "extra": []
    },
-   "n": 94
+   "n": 96
   },
   {
    "ts": "2026-12-25",
@@ -469,7 +941,7 @@
     ],
     "extra": []
    },
-   "n": 93
+   "n": 95
   },
   {
    "ts": "2026-12-25",
@@ -711,7 +1183,195 @@
     ],
     "extra": []
    },
-   "n": 92
+   "n": 94
+  },
+  {
+   "ts": "2026-12-25",
+   "day": "N129.html",
+   "track": "news",
+   "theme": "도시 풍경",
+   "title": "Everyday life in Ho Chi Minh City in the 1980s and 1990s through the lens",
+   "u": "https://e.vnexpress.net/photo/arts/everyday-life-in-ho-chi-minh-city-in-the-1980s-and-1990s-through-the-lens-5160129.html",
+   "cat": "소식",
+   "intro": "과거와 현재의 호치민시 모습을 담은 사진집이 출간되었습니다. 오래된 다리와 항구 등 호치민시의 옛 기억을 전하고 있습니다.",
+   "words": [
+    {
+     "vi": "nhà",
+     "ko": "집",
+     "kr_read": "냐",
+     "emoji": "🏠",
+     "en": "a small house",
+     "tones": [
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-nha.webp"
+    },
+    {
+     "vi": "đường",
+     "ko": "길",
+     "kr_read": "드엉",
+     "emoji": "🛣️",
+     "en": "a street",
+     "tones": [
+      {
+       "syl": "đường",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-duong.webp"
+    },
+    {
+     "vi": "cầu",
+     "ko": "다리",
+     "kr_read": "꺼우",
+     "emoji": "🌉",
+     "en": "a bridge",
+     "tones": [
+      {
+       "syl": "cầu",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-cau.webp"
+    },
+    {
+     "vi": "sông",
+     "ko": "강",
+     "kr_read": "쏭",
+     "emoji": "🌊",
+     "en": "a river",
+     "tones": [
+      {
+       "syl": "sông",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-song.webp"
+    },
+    {
+     "vi": "xe",
+     "ko": "차",
+     "kr_read": "쌔",
+     "emoji": "🚗",
+     "en": "a car",
+     "tones": [
+      {
+       "syl": "xe",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-xe.webp"
+    },
+    {
+     "vi": "chợ",
+     "ko": "시장",
+     "kr_read": "쩌",
+     "emoji": "🛒",
+     "en": "a traditional market",
+     "tones": [
+      {
+       "syl": "chợ",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-cho.webp"
+    }
+   ],
+   "dialog": {
+    "title": "도시 풍경",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Đường này có đông không?",
+      "ko": "이 길은 사람이 많나요?",
+      "kr_read": "드엉 나이 꼬 동 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Đường",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "đông",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Vâng, đường rất đông.",
+      "ko": "네, 길이 아주 많아요.",
+      "kr_read": "벙 드엉 젓 동",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Vâng,",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "đường",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "rất",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "đông.",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 93
   },
   {
    "ts": "2026-12-25",
@@ -953,7 +1613,7 @@
     ],
     "extra": []
    },
-   "n": 91
+   "n": 92
   },
   {
    "ts": "2026-12-24",
@@ -1225,7 +1885,7 @@
     ],
     "extra": []
    },
-   "n": 90
+   "n": 91
   },
   {
    "ts": "2026-12-24",
@@ -1471,7 +2131,7 @@
     ],
     "extra": []
    },
-   "n": 89
+   "n": 90
   },
   {
    "ts": "2026-12-24",
@@ -1661,6 +2321,235 @@
        },
        {
         "syl": "vui.",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 89
+  },
+  {
+   "ts": "2026-12-24",
+   "day": "Nno=44833",
+   "track": "news",
+   "theme": "출국금지 유예",
+   "title": "베트남, 세금 체납 ‘출국금지’ 2028년 6월까지 유예 ‘가닥’",
+   "u": "https://www.insidevina.com/news/articleView.html?idxno=44833",
+   "cat": "정치",
+   "intro": "베트남이 세금 체납자의 출국금지를 2028년 6월까지 유예할 예정입니다. 밀린 세금을 모두 내면 출국금지는 3~5분 내로 즉시 해제됩니다.",
+   "words": [
+    {
+     "vi": "thuế",
+     "ko": "세금",
+     "kr_read": "투에",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "thuế",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "xuất cảnh",
+     "ko": "출국하다",
+     "kr_read": "쑤엇 까인",
+     "emoji": "🛫",
+     "en": "an airplane taking off",
+     "tones": [
+      {
+       "syl": "xuất",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "cảnh",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-xuat-canh.webp"
+    },
+    {
+     "vi": "sân bay",
+     "ko": "공항",
+     "kr_read": "썬 바이",
+     "emoji": "✈️",
+     "en": "an airport terminal building",
+     "tones": [
+      {
+       "syl": "sân",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "bay",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-san-bay.webp"
+    },
+    {
+     "vi": "kiểm tra",
+     "ko": "확인하다",
+     "kr_read": "끼엠 짜",
+     "emoji": "🔍",
+     "en": "a magnifying glass checking a paper",
+     "tones": [
+      {
+       "syl": "kiểm",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "tra",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-kiem-tra.webp"
+    },
+    {
+     "vi": "thông báo",
+     "ko": "통지",
+     "kr_read": "통 바오",
+     "emoji": "📩",
+     "en": "a white notification envelope",
+     "tones": [
+      {
+       "syl": "thông",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "báo",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-thong-bao.webp"
+    },
+    {
+     "vi": "tài khoản",
+     "ko": "계정",
+     "kr_read": "따이 코안",
+     "emoji": "💳",
+     "en": "a plastic bank card",
+     "tones": [
+      {
+       "syl": "tài",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "khoản",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-tai-khoan.webp"
+    }
+   ],
+   "dialog": {
+    "title": "출국금지 유예",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Công ty đã nộp thuế chưa?",
+      "ko": "회사가 세금을 냈나요?",
+      "kr_read": "꽁 띠 다 놉 투에 쯔어",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Công",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "ty",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "đã",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "nộp",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "thuế",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "chưa?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Để tôi kiểm tra ngay.",
+      "ko": "제가 바로 확인해 볼게요.",
+      "kr_read": "데 또이 끼엠 짜 응아이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Để",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "tôi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "kiểm",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "tra",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "ngay.",
         "name": "ngang",
         "ko": "평평하게 그대로",
         "shape": "—"
@@ -17380,5 +18269,5 @@
    "n": 1
   }
  ],
- "updated": "2026-12-26 02:38"
+ "updated": "2026-12-26 10:39"
 }
