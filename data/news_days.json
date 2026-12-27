@@ -204,7 +204,7 @@
     ],
     "extra": []
    },
-   "n": 92
+   "n": 95
   },
   {
    "ts": "2026-12-26",
@@ -455,7 +455,407 @@
     ],
     "extra": []
    },
-   "n": 91
+   "n": 94
+  },
+  {
+   "ts": "2026-12-26",
+   "day": "N827.html",
+   "track": "news",
+   "theme": "장학금과 공부",
+   "title": "Vietnamese student wins $370,000 aid from US university with 8% acceptance rate",
+   "u": "https://e.vnexpress.net/news/news/education/vietnamese-student-wins-370-000-aid-from-us-university-with-8-acceptance-rate-5158827.html",
+   "cat": "사회",
+   "intro": "베트남 학생이 미국 대학에서 전액 장학금을 받았다. 어릴 때부터 기계를 좋아하던 학생이 합격했다.",
+   "words": [
+    {
+     "vi": "học",
+     "ko": "배우다",
+     "kr_read": "혹",
+     "emoji": "📚",
+     "en": "a stack of books",
+     "tones": [
+      {
+       "syl": "học",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-hoc.webp"
+    },
+    {
+     "vi": "bạn",
+     "ko": "친구",
+     "kr_read": "반",
+     "emoji": "👥",
+     "en": "two friends smiling together",
+     "tones": [
+      {
+       "syl": "bạn",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-ban.webp"
+    },
+    {
+     "vi": "nhà",
+     "ko": "집",
+     "kr_read": "냐",
+     "emoji": "🏠",
+     "en": "a simple house with a roof",
+     "tones": [
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-nha.webp"
+    },
+    {
+     "vi": "tiền",
+     "ko": "돈",
+     "kr_read": "띠엔",
+     "emoji": "💵",
+     "en": "paper money",
+     "tones": [
+      {
+       "syl": "tiền",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-tien.webp"
+    },
+    {
+     "vi": "xe",
+     "ko": "차",
+     "kr_read": "쌔",
+     "emoji": "🚗",
+     "en": "a car",
+     "tones": [
+      {
+       "syl": "xe",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-xe.webp"
+    },
+    {
+     "vi": "máy",
+     "ko": "기계",
+     "kr_read": "마이",
+     "emoji": "⚙️",
+     "en": "a metal machine part",
+     "tones": [
+      {
+       "syl": "máy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-may.webp"
+    }
+   ],
+   "dialog": {
+    "title": "장학금과 공부",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Bạn học máy ở đâu?",
+      "ko": "어디서 기계를 배우나요?",
+      "kr_read": "반 혹 마이 어 더우",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Bạn",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "học",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "máy",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "đâu?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Tôi học ở nhà máy.",
+      "ko": "저는 공장에서 배워요.",
+      "kr_read": "또이 혹 어 냐 마이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Tôi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "học",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "nhà",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "máy.",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 93
+  },
+  {
+   "ts": "2026-12-26",
+   "day": "N347.html",
+   "track": "news",
+   "theme": "대학생 AI 대회",
+   "title": "Da Nang university wins New Generation Students 2026 with sign language AI",
+   "u": "https://e.vnexpress.net/news/news/education/da-nang-university-wins-new-generation-students-2026-with-sign-language-ai-5160347.html",
+   "cat": "사회",
+   "intro": "다낭대 팀이 수화 AI로 대학생 경진대회에서 우승했다. AI 기술은 청각장애인과 고령자 등 사회적 약자를 돕는다.",
+   "words": [
+    {
+     "vi": "đội",
+     "ko": "팀",
+     "kr_read": "도이",
+     "emoji": "👥",
+     "en": "a group of people working together",
+     "tones": [
+      {
+       "syl": "đội",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-doi.webp"
+    },
+    {
+     "vi": "giải",
+     "ko": "상",
+     "kr_read": "자이",
+     "emoji": "🏆",
+     "en": "a gold trophy on a table",
+     "tones": [
+      {
+       "syl": "giải",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-giai.webp"
+    },
+    {
+     "vi": "máy",
+     "ko": "기계",
+     "kr_read": "마이",
+     "emoji": "💻",
+     "en": "a modern computer machine",
+     "tones": [
+      {
+       "syl": "máy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-may.webp"
+    },
+    {
+     "vi": "nước",
+     "ko": "물",
+     "kr_read": "느억",
+     "emoji": "💧",
+     "en": "a clear glass of water",
+     "tones": [
+      {
+       "syl": "nước",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-nuoc.webp"
+    },
+    {
+     "vi": "xe",
+     "ko": "차",
+     "kr_read": "쌔",
+     "emoji": "🚗",
+     "en": "a passenger car on the road",
+     "tones": [
+      {
+       "syl": "xe",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-xe.webp"
+    },
+    {
+     "vi": "lửa",
+     "ko": "불",
+     "kr_read": "르어",
+     "emoji": "🔥",
+     "en": "a bright red fire flame",
+     "tones": [
+      {
+       "syl": "lửa",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-lua.webp"
+    }
+   ],
+   "dialog": {
+    "title": "대학생 AI 대회",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Đội nào thắng giải năm nay?",
+      "ko": "올해 어떤 팀이 상을 받았나요?",
+      "kr_read": "도이 나오 탕 자이 남 나이",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Đội",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "nào",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "thắng",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "giải",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "năm",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nay?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Đội làm máy AI thắng giải.",
+      "ko": "AI 기계를 만든 팀이 상을 받았어요.",
+      "kr_read": "도이 람 마이 아이 탕 자이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Đội",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "làm",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "máy",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "AI",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "thắng",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "giải.",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 92
   },
   {
    "ts": "2026-12-25",
@@ -691,7 +1091,7 @@
     ],
     "extra": []
    },
-   "n": 90
+   "n": 91
   },
   {
    "ts": "2026-12-25",
@@ -927,7 +1327,7 @@
     ],
     "extra": []
    },
-   "n": 89
+   "n": 90
   },
   {
    "ts": "2026-12-25",
@@ -1151,7 +1551,7 @@
     ],
     "extra": []
    },
-   "n": 88
+   "n": 89
   },
   {
    "ts": "2026-12-25",
@@ -1398,7 +1798,7 @@
     ],
     "extra": []
    },
-   "n": 87
+   "n": 88
   },
   {
    "ts": "2026-12-25",
@@ -1640,7 +2040,7 @@
     ],
     "extra": []
    },
-   "n": 86
+   "n": 87
   },
   {
    "ts": "2026-12-25",
@@ -1821,6 +2221,206 @@
         "name": "ngang",
         "ko": "평평하게 그대로",
         "shape": "—"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 86
+  },
+  {
+   "ts": "2026-12-25",
+   "day": "N832.html",
+   "track": "news",
+   "theme": "농산물 수출",
+   "title": "Durian exports hit record $4.3B, with most going to China",
+   "u": "https://e.vnexpress.net/news/business/economy/durian-exports-hit-record-4-3b-with-most-going-to-china-5159832.html",
+   "cat": "문화·생활",
+   "intro": "베트남의 두리안 수출액이 43억 달러를 돌파하며 사상 최대를 기록했다. 중국이 최대 수출 시장이며 가격 경쟁력과 연중 수확이 주효했다.",
+   "words": [
+    {
+     "vi": "giá",
+     "ko": "가격",
+     "kr_read": "자",
+     "emoji": "💲",
+     "en": "a price tag with dollar sign",
+     "tones": [
+      {
+       "syl": "giá",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-gia.webp"
+    },
+    {
+     "vi": "chợ",
+     "ko": "시장",
+     "kr_read": "쩌",
+     "emoji": "🛒",
+     "en": "a busy outdoor market with fruits",
+     "tones": [
+      {
+       "syl": "chợ",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-cho.webp"
+    },
+    {
+     "vi": "xe",
+     "ko": "차",
+     "kr_read": "쌔",
+     "emoji": "🚚",
+     "en": "a transport truck loaded with boxes",
+     "tones": [
+      {
+       "syl": "xe",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-xe.webp"
+    },
+    {
+     "vi": "kho",
+     "ko": "창고",
+     "kr_read": "코",
+     "emoji": "🏭",
+     "en": "a large storage warehouse building",
+     "tones": [
+      {
+       "syl": "kho",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-kho.webp"
+    },
+    {
+     "vi": "đường",
+     "ko": "길",
+     "kr_read": "드엉",
+     "emoji": "🛣️",
+     "en": "a long paved road for trucks",
+     "tones": [
+      {
+       "syl": "đường",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-duong.webp"
+    },
+    {
+     "vi": "hàng",
+     "ko": "물건",
+     "kr_read": "항",
+     "emoji": "📦",
+     "en": "stacked cardboard shipping boxes",
+     "tones": [
+      {
+       "syl": "hàng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-hang.webp"
+    }
+   ],
+   "dialog": {
+    "title": "농산물 수출",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Hôm nay giá bán bao nhiêu?",
+      "ko": "오늘 판매 가격은 얼마인가요?",
+      "kr_read": "홈 나이 자 반 바오 니에우",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Hôm",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "giá",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "bán",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "bao",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nhiêu?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Hàng này giá rất tốt.",
+      "ko": "이 물건은 가격이 아주 좋아요.",
+      "kr_read": "항 나이 자 젓 똣",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Hàng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "giá",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "rất",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "tốt.",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
        }
       ],
       "gloss": []
@@ -16948,5 +17548,5 @@
    "n": 1
   }
  ],
- "updated": "2026-12-27 01:49"
+ "updated": "2026-12-27 10:09"
 }
