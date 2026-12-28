@@ -63479,23 +63479,23 @@
        "vi": "trả góp",
        "ko": "할부로 내다",
        "kr_read": "짜 곱",
-       "img": "w-1ed1b1d2a7.webp",
        "ex": {
         "vi": "Tôi mua máy giặt này trả góp trong sáu tháng.",
         "ko": "저는 이 세탁기를 6개월 할부로 샀어요."
-       }
+       },
+       "img": "w-1ed1b1d2a7.webp"
       },
       {
        "vi": "duy trì",
        "ko": "유지하다",
        "kr_read": "주이 찌",
-       "star": 1,
-       "weekly": true,
-       "img": "b-duy-tri.webp",
        "ex": {
         "vi": "Chúng ta cần duy trì sức khỏe tốt.",
         "ko": "우리는 좋은 건강을 유지해야 한다."
-       }
+       },
+       "img": "b-duy-tri.webp",
+       "star": 1,
+       "weekly": true
       },
       {
        "vi": "cân đối",
@@ -63643,12 +63643,12 @@
        "vi": "học kỳ",
        "ko": "학기",
        "kr_read": "혹 끼",
-       "weekly": true,
-       "img": "b-hoc-ky.webp",
        "ex": {
         "vi": "Học kỳ này có nhiều môn khó.",
         "ko": "이번 학기는 어려운 과목이 많다."
-       }
+       },
+       "img": "b-hoc-ky.webp",
+       "weekly": true
       },
       {
        "vi": "học thuộc",
@@ -63664,11 +63664,11 @@
        "vi": "máy giặt",
        "ko": "세탁기",
        "kr_read": "마이 잣",
-       "img": "may-giat.webp",
        "ex": {
         "vi": "Máy giặt này bị hỏng rồi.",
         "ko": "이 세탁기는 고장 났어요."
-       }
+       },
+       "img": "may-giat.webp"
       }
      ]
     },
@@ -63680,11 +63680,11 @@
        "vi": "khẩu trang",
        "ko": "마스크",
        "kr_read": "커우 짱",
-       "img": "w-715a6fb20e.webp",
        "ex": {
         "vi": "Khi bị cảm, bạn nên đeo khẩu trang.",
         "ko": "감기에 걸렸을 때는 마스크를 쓰는 게 좋아요."
-       }
+       },
+       "img": "w-715a6fb20e.webp"
       },
       {
        "vi": "sản phẩm",
@@ -63702,13 +63702,13 @@
        "vi": "bảo hành",
        "ko": "(제품을) 보증하다",
        "kr_read": "바오 하인",
-       "star": 3,
-       "weekly": true,
-       "img": "b-bao-hanh.webp",
        "ex": {
         "vi": "Máy này còn bảo hành một năm.",
         "ko": "이 기계는 아직 1년 보증이 남았습니다."
-       }
+       },
+       "img": "b-bao-hanh.webp",
+       "star": 3,
+       "weekly": true
       },
       {
        "vi": "tóc xoăn",
@@ -63746,11 +63746,11 @@
        "vi": "mềm",
        "ko": "부드럽다",
        "kr_read": "멤",
-       "img": "b-min.webp",
        "ex": {
         "vi": "Thịt này rất mềm.",
         "ko": "이 고기는 아주 부드러워요."
-       }
+       },
+       "img": "b-min.webp"
       },
       {
        "vi": "ngực",
@@ -63816,6 +63816,460 @@
        "img": "b-trung-thuc.webp",
        "star": 1,
        "weekly": true
+      }
+     ]
+    },
+    {
+     "title": "A반 12/28 단어 시험 (1/3)",
+     "sub": "",
+     "words": [
+      {
+       "vi": "lời",
+       "ko": "말, 용어",
+       "kr_read": "러이",
+       "ex": {
+        "vi": "một lời hứa",
+        "ko": "하나의 약속"
+       },
+       "img": "w-c9e2499cca.webp",
+       "star": 2,
+       "weekly": true
+      },
+      {
+       "vi": "rời",
+       "ko": "떠나다, 분리되다",
+       "kr_read": "저이",
+       "img": "w-8aba8bca5d.webp",
+       "ex": {
+        "vi": "Chúng tôi rời nhà lúc bảy giờ.",
+        "ko": "우리는 7시에 집을 떠났다."
+       }
+      },
+      {
+       "vi": "hoàn toàn",
+       "ko": "완전히",
+       "kr_read": "호안 또안",
+       "star": 1,
+       "weekly": true,
+       "img": "b-hoan-toan.webp",
+       "ex": {
+        "vi": "Tôi hoàn toàn đồng ý với bạn.",
+        "ko": "나는 너와 완전히 동의한다."
+       }
+      },
+      {
+       "vi": "phụ thuộc vào",
+       "ko": "~에 의존하다",
+       "kr_read": "푸 투옥 바오",
+       "weekly": true,
+       "img": "b-phu-thuoc-vao.webp",
+       "ex": {
+        "vi": "Kết quả phụ thuộc vào nỗ lực của bạn.",
+        "ko": "결과는 당신의 노력에 달려 있다."
+       }
+      },
+      {
+       "vi": "biến đổi",
+       "ko": "바꾸다, 변화하다",
+       "kr_read": "비엔 도이",
+       "star": 1,
+       "weekly": true,
+       "img": "b-bien-doi.webp",
+       "ex": {
+        "vi": "Khí hậu đang biến đổi nhanh chóng.",
+        "ko": "기후가 빠르게 변화하고 있다."
+       }
+      },
+      {
+       "vi": "chịu",
+       "ko": "견디다, 참다",
+       "kr_read": "찌우",
+       "ex": {
+        "vi": "Tôi không chịu được một số món ăn cay.",
+        "ko": "저는 몇몇 매운 음식을 못 견뎌요."
+       },
+       "img": "b-chiu.webp"
+      },
+      {
+       "vi": "so với",
+       "ko": "~와 비교해서",
+       "kr_read": "쏘 버이",
+       "ex": {
+        "vi": "So với đi bộ ban đêm, đi taxi an toàn hơn.",
+        "ko": "밤에 걷는 것과 비교하면 택시를 타는 것이 더 안전해요."
+       },
+       "img": "b-so-voi.webp",
+       "star": 3,
+       "weekly": true
+      },
+      {
+       "vi": "vặn",
+       "ko": "비틀다, 돌리다",
+       "kr_read": "반",
+       "ex": {
+        "vi": "Anh ấy vặn vòi nước.",
+        "ko": "그는 수도꼭지를 돌려요."
+       },
+       "img": "w-d823e022f3.webp"
+      },
+      {
+       "vi": "thợ",
+       "ko": "장인·기술자",
+       "kr_read": "터",
+       "img": "w-4e6156062b.webp",
+       "ex": {
+        "vi": "Anh ấy là thợ giỏi.",
+        "ko": "그는 솜씨 좋은 기술자예요."
+       }
+      },
+      {
+       "vi": "xã",
+       "ko": "마을, 읍, 사회",
+       "kr_read": "싸",
+       "star": 1,
+       "img": "w-11ef3dc5ea.webp",
+       "ex": {
+        "vi": "Anh ấy sống ở một xã nhỏ.",
+        "ko": "그는 작은 읍에 산다."
+       }
+      },
+      {
+       "vi": "nghiên cứu",
+       "ko": "연구하다",
+       "kr_read": "응이엔 끄우",
+       "ex": {
+        "vi": "Một nghiên cứu cho thấy nhiều người châu Á dùng mạng xã hội mỗi ngày.",
+        "ko": "한 연구에 따르면 많은 아시아 사람들이 매일 소셜 네트워크를 사용해요."
+       },
+       "img": "b-nghien-cuu.webp",
+       "star": 3,
+       "weekly": true
+      },
+      {
+       "vi": "kinh doanh",
+       "ko": "사업하다, 경영하다",
+       "kr_read": "낀 조아인",
+       "ex": {
+        "vi": "Anh ấy kinh doanh quán cà phê.",
+        "ko": "그는 카페를 운영해요."
+       },
+       "img": "b-kinh-doanh.webp",
+       "star": 3,
+       "weekly": true
+      },
+      {
+       "vi": "phân chia",
+       "ko": "나누다",
+       "kr_read": "펀 찌어",
+       "ex": {
+        "vi": "Họ phân chia công việc đều nhau.",
+        "ko": "그들은 일을 공평하게 나누었다."
+       },
+       "img": "b-phan-chia.webp",
+       "star": 1
+      },
+      {
+       "vi": "thường xuyên",
+       "ko": "자주, 늘",
+       "kr_read": "트엉 쑤옌",
+       "ex": {
+        "vi": "Bạn nên tập thể dục thường xuyên.",
+        "ko": "운동을 자주 하는 게 좋아요."
+       },
+       "img": "w-7aedd65335.webp",
+       "star": 1
+      }
+     ]
+    },
+    {
+     "title": "A반 12/28 단어 시험 (2/3)",
+     "sub": "",
+     "words": [
+      {
+       "vi": "chịu khó",
+       "ko": "부지런하다",
+       "kr_read": "찌우 코",
+       "star": 1,
+       "weekly": true,
+       "img": "b-chiu-kho.webp",
+       "ex": {
+        "vi": "Cô ấy rất chịu khó học tập.",
+        "ko": "그녀는 공부에 매우 부지런하다."
+       }
+      },
+      {
+       "vi": "nhu cầu",
+       "ko": "수요",
+       "kr_read": "뉴 꺼우",
+       "ex": {
+        "vi": "Nhu cầu du lịch đang tăng.",
+        "ko": "여행 수요가 늘고 있어요."
+       },
+       "img": "b-nhu-cau.webp",
+       "star": 1,
+       "weekly": true
+      },
+      {
+       "vi": "thuê",
+       "ko": "세내다·임대하다",
+       "kr_read": "투에",
+       "ex": {
+        "vi": "Cuối tuần sau, tôi thuê xe đạp đi chơi với Hoa.",
+        "ko": "다음 주말에 나는 자전거를 빌려서 호아와 놀러 가요."
+       },
+       "img": "b-thue.webp",
+       "star": 1,
+       "weekly": true
+      },
+      {
+       "vi": "đòi",
+       "ko": "요구하다",
+       "kr_read": "도이",
+       "ex": {
+        "vi": "Cuối cùng anh ấy đòi tôi trả thêm hai trăm nghìn.",
+        "ko": "결국 그는 저에게 20만 동을 더 내라고 요구했어요."
+       },
+       "img": "w-29a56a8de0.webp",
+       "star": 1,
+       "weekly": true
+      },
+      {
+       "vi": "nghỉ mát",
+       "ko": "휴양하다, 피서 가다",
+       "kr_read": "응이 맛",
+       "ex": {
+        "vi": "Gia đình tôi đi nghỉ mát ở Đà Lạt.",
+        "ko": "우리 가족은 달랏으로 피서를 갔다."
+       },
+       "img": "b-nghi-mat.webp"
+      },
+      {
+       "vi": "chào",
+       "ko": "안녕",
+       "kr_read": "짜오",
+       "ex": {
+        "vi": "Chào anh David.",
+        "ko": "안녕하세요, David 씨."
+       },
+       "img": "b-chao.webp"
+      },
+      {
+       "vi": "con cái",
+       "ko": "자녀",
+       "kr_read": "꼰 까이",
+       "ex": {
+        "vi": "Ông bà luôn muốn con cái sống vui vẻ.",
+        "ko": "조부모님은 늘 자녀가 즐겁게 살기를 바라세요."
+       },
+       "img": "w-94734eae8a.webp"
+      },
+      {
+       "vi": "thanh niên",
+       "ko": "청년",
+       "kr_read": "타인 니엔",
+       "ex": {
+        "vi": "Hùng hỏi một thanh niên bán hàng về đường đến bến xe.",
+        "ko": "흥은 가게의 한 청년에게 버스터미널 가는 길을 물었어요."
+       },
+       "img": "b-thanh-nien.webp",
+       "star": 1
+      },
+      {
+       "vi": "trưởng thành",
+       "ko": "성숙하다",
+       "kr_read": "쯔엉 타인",
+       "star": 3,
+       "weekly": true,
+       "img": "b-truong-thanh.webp",
+       "ex": {
+        "vi": "Con tôi đã trưởng thành nhiều.",
+        "ko": "제 아이가 많이 성숙해졌습니다."
+       }
+      },
+      {
+       "vi": "ổn định",
+       "ko": "안정적인",
+       "kr_read": "온 딘",
+       "ex": {
+        "vi": "Cả hai vợ chồng chú Hùng đều có thu nhập ổn định.",
+        "ko": "흥 아저씨 부부는 둘 다 안정된 수입이 있어요."
+       },
+       "img": "b-on-dinh.webp",
+       "weekly": true
+      },
+      {
+       "vi": "diễn viên",
+       "ko": "배우",
+       "kr_read": "지엔 비엔",
+       "ex": {
+        "vi": "Chị tôi là diễn viên.",
+        "ko": "우리 언니는 배우예요."
+       },
+       "img": "b-dien-vien.webp",
+       "weekly": true
+      },
+      {
+       "vi": "hướng dẫn",
+       "ko": "안내하다",
+       "kr_read": "흐엉 전",
+       "ex": {
+        "vi": "Chị Lan hướng dẫn khách đi thăm phố cổ Hà Nội.",
+        "ko": "란 씨는 손님에게 하노이 구시가지 관광을 안내해요."
+       },
+       "img": "b-huong-dan.webp",
+       "star": 3,
+       "weekly": true
+      },
+      {
+       "vi": "hướng dẫn viên",
+       "ko": "가이드",
+       "kr_read": "흐엉 전 비엔",
+       "img": "bo-7ac1042804.webp",
+       "ex": {
+        "vi": "hướng dẫn viên du lịch",
+        "ko": "관광 가이드"
+       }
+      }
+     ]
+    },
+    {
+     "title": "A반 12/28 단어 시험 (3/3)",
+     "sub": "",
+     "words": [
+      {
+       "vi": "trang phục",
+       "ko": "복장, 의상",
+       "kr_read": "짱 푹",
+       "ex": {
+        "vi": "Trang phục ở đây rất đẹp.",
+        "ko": "여기 의상이 아주 예뻐요."
+       },
+       "img": "b-trang-phuc.webp"
+      },
+      {
+       "vi": "máy móc",
+       "ko": "기계",
+       "kr_read": "마이 목",
+       "img": "may-moc.webp",
+       "ex": {
+        "vi": "Kiểm tra máy móc định kỳ để tránh sự cố.",
+        "ko": "고장을 방지하기 위해 기계를 정기적으로 점검하세요"
+       }
+      },
+      {
+       "vi": "đèn",
+       "ko": "전등, 불",
+       "kr_read": "댄",
+       "ex": {
+        "vi": "Tắt đèn ngủ nhé?",
+        "ko": "불 끄고 잘까?"
+       },
+       "img": "w-389b39d10f.webp",
+       "weekly": true
+      },
+      {
+       "vi": "thợ may",
+       "ko": "재단사",
+       "kr_read": "터 마이",
+       "ex": {
+        "vi": "Tôi nhờ thợ may sửa cái áo này.",
+        "ko": "저는 재단사에게 이 옷을 고쳐 달라고 부탁해요."
+       },
+       "img": "bo-2297e0a3dd.webp"
+      },
+      {
+       "vi": "công việc",
+       "ko": "일·업무",
+       "kr_read": "꽁 비엑",
+       "ex": {
+        "vi": "Dạo này công việc ở công ty rất nhiều.",
+        "ko": "요즘 회사 일이 아주 많아요."
+       },
+       "img": "b-cong-viec.webp",
+       "weekly": true
+      },
+      {
+       "vi": "đơn giản",
+       "ko": "간단한",
+       "kr_read": "던 잔",
+       "ex": {
+        "vi": "Cách làm món này rất đơn giản.",
+        "ko": "이 요리법은 매우 간단합니다."
+       },
+       "img": "b-don-gian.webp",
+       "star": 3,
+       "weekly": true
+      },
+      {
+       "vi": "giặt",
+       "ko": "빨래하다, 세탁하다",
+       "kr_read": "잣",
+       "ex": {
+        "vi": "Tôi giặt quần áo vào cuối tuần.",
+        "ko": "저는 주말에 빨래를 해요."
+       },
+       "img": "b-giat.webp"
+      },
+      {
+       "vi": "kiến thức",
+       "ko": "지식",
+       "kr_read": "끼엔 특",
+       "ex": {
+        "vi": "Đi du lịch giúp tôi thư giãn đầu óc và học thêm kiến thức bổ ích.",
+        "ko": "여행은 제가 머리를 식히고 유익한 지식을 더 배우도록 도와줘요."
+       },
+       "img": "b-kien-thuc.webp",
+       "star": 1
+      },
+      {
+       "vi": "sạch sẽ",
+       "ko": "깨끗하다",
+       "kr_read": "싹 쌔",
+       "ex": {
+        "vi": "Nhà cửa sạch sẽ.",
+        "ko": "집이 깨끗해요."
+       },
+       "img": "w-0990d1e0df.webp"
+      },
+      {
+       "vi": "người giúp việc",
+       "ko": "가사도우미",
+       "kr_read": "응으어이 줍 비엑",
+       "img": "bo-3a88961267.webp",
+       "ex": {
+        "vi": "Nhà tôi có người giúp việc.",
+        "ko": "우리 집에 가사도우미가 있어요."
+       }
+      },
+      {
+       "vi": "nhỏ",
+       "ko": "작은",
+       "kr_read": "뇨",
+       "ex": {
+        "vi": "Chị Mai làm giáo viên ở một trường nhỏ.",
+        "ko": "마이 씨는 작은 학교에서 교사로 일해요."
+       },
+       "img": "w-dbb7f546c7.webp"
+      },
+      {
+       "vi": "quạt",
+       "ko": "선풍기",
+       "kr_read": "꽛",
+       "ex": {
+        "vi": "Quạt này mát lắm.",
+        "ko": "이 선풍기는 매우 시원해요."
+       },
+       "img": "quat.webp"
+      },
+      {
+       "vi": "bán",
+       "ko": "팔다",
+       "kr_read": "반",
+       "ex": {
+        "vi": "Cửa hàng ở góc phố bán quần áo trẻ em và đồ chơi.",
+        "ko": "길모퉁이 가게는 아동복과 장난감을 팔아요."
+       },
+       "img": "d13-ban.webp"
       }
      ]
     }
