@@ -1,7 +1,7 @@
 /* 오프라인 캐시.
    앱 껍데기와 커리큘럼은 처음 열 때 통째로 받아두고,
    음성은 22MB나 되므로 한 번 재생한 것만 캐시에 남긴다 (데이터 요금 배려). */
-const V = 'vn-47109c45';
+const V = 'vn-3179d306';
 const SHELL = ['./', './index.html', './app.js', './pitch.js', './mouth.js', './pet.js', './judge.js', './style.css',
                './manifest.json', './icon.png',
                // 새 짜임(일곱 권)의 알맹이 — 이것이 없으면 비행기 모드에서 과정이 안 열린다
@@ -64,6 +64,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (!url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;   // 섀도잉 자료(/gybm/ — 큰 암호 소리 파일)는 이 캐시에 담지 않는다 (2026-12-28)
 
   // 음성·그림: 캐시에 있으면 캐시, 없으면 받아서 캐시에 넣는다.
   // (판번호가 바뀌면 캐시를 통째로 버리므로 옛 파일이 남을 일은 없다)

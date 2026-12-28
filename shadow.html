@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14532d">
+<title>섀도잉 · 짜오짜오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f4f6f1; --card:#ffffff; --ink:#1c2a22; --sub:#5d6b62; --line:#dfe6dd;
+  --green:#14532d; --green2:#1f7a45; --mint:#e3f1e7; --gold:#d99a1e; --cur:#fff4d6;
+  --vi:"Be Vietnam Pro","Noto Sans KR",system-ui,sans-serif;
+  --ko:"Noto Sans KR",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ko)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hide{display:none!important}
+
+/* 비밀번호 */
+#gate{min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--green)}
+#gate form{width:min(340px,100%);display:flex;flex-direction:column;gap:14px;text-align:center}
+#gate h1{margin:0 0 8px;color:#fff;font-size:34px;letter-spacing:.02em}
+#gate input{font:inherit;font-size:20px;padding:14px 16px;border-radius:12px;border:2px solid transparent;text-align:center;background:#fff}
+#gate button{font-size:18px;font-weight:700;padding:14px;border-radius:12px;background:var(--gold);color:#1c1405}
+#gate .err{color:#ffd9d0;min-height:1.4em;margin:0}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+.home{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;color:#fff;text-decoration:none}
+.home svg{width:24px;height:24px}
+#gate .home{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top))}
+#gate{position:relative}
+@media (hover:hover){ .home:hover{background:rgba(255,255,255,.14)} }
+@media (min-width:900px){ .home{width:48px;height:48px} .home svg{width:30px;height:30px} }
+/* 목록 */
+header{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;padding:14px 18px calc(14px);display:flex;align-items:center;gap:12px}
+header h1{margin:0;font-size:20px;flex:1}
+header.mid h1{text-align:center}
+main{max-width:680px;margin:0 auto;padding:8px 16px 60px}
+h2{font-size:15px;color:var(--sub);margin:22px 4px 8px;letter-spacing:.04em}
+.les{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.les .no{width:56px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-width:72px;padding:9px 12px;border-radius:10px;background:var(--card);border:1.5px solid var(--line);font-size:15px;font-weight:500}
+
+#tabs{display:flex;gap:8px;margin:14px 0 4px}
+.tab{flex:1;padding:12px 0;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-size:17px;font-weight:700;color:var(--sub)}
+.tab.on{background:var(--green);border-color:var(--green);color:#fff}
+@media (hover:hover){ .tab:not(.on):hover{border-color:var(--green2)} }
+@media (min-width:900px){ #tabs{max-width:520px;margin:14px auto 10px} .tab{font-size:20px;padding:12px 0} #books{grid-template-columns:repeat(3,1fr)!important;column-gap:28px!important} }
+/* 재생 */
+#play header{gap:6px}
+.back{width:40px;height:40px;display:grid;place-items:center;border-radius:10px}
+.back svg{width:24px;height:24px}
+#play h1 small{display:block;font-size:13px;font-weight:400;opacity:.8}
+.lines{display:flex;flex-direction:column;gap:6px}
+.ln{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:12px;background:var(--card);border:1.5px solid transparent}
+.ln .sp{font-size:13px;color:var(--green2);font-weight:700;margin-bottom:2px;font-family:var(--vi)}
+.ln .v{font-family:var(--vi);font-size:20px;line-height:1.45;font-weight:500}
+.ln .k{font-size:15px;color:var(--sub);margin-top:3px}
+.ln.nar{background:transparent}
+.ln.nar .v{font-size:16px;color:var(--sub);font-weight:400}
+.ln.cur{background:var(--cur);border-color:var(--gold)}
+.load{padding:40px;text-align:center;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.ctl{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.big{width:62px;height:62px;border-radius:50%;background:var(--green2);color:#fff;display:grid;place-items:center}
+.big svg{width:28px;height:28px}
+#play main{padding-bottom:110px}
+.ln.heard{background:#cdecd6;border-color:#9fd5b0}
+.ln.heard.cur{background:var(--cur);border-color:var(--gold)}
+.chip.full{background:#cdecd6;border-color:#9fd5b0}
+.chip.half{background:#ecf8ef;border-color:#cdecd6}
+.ln{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* PC — 큰 화면(강의실 컴퓨터·프로젝터) */
+@media (hover:hover){
+  .chip:hover{border-color:var(--green2)}
+  .ln:hover{border-color:#9fd5b0}
+  .back:hover{background:rgba(255,255,255,.14)}
+  .big:hover{filter:brightness(1.1)}
+}
+@media (min-width:900px){
+  header{padding:14px 28px}
+  header h1{font-size:26px}
+  #play h1 small{font-size:15px}
+  .back{width:48px;height:48px} .back svg{width:30px;height:30px}
+  #list main{max-width:1180px;padding:8px 32px 24px}
+  #books{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+  .book h2{font-size:20px;margin:6px 4px 2px}
+  .les{padding:5px 4px}
+  .les .no{width:64px;font-size:18px}
+  .chip{min-width:96px;padding:9px 16px;font-size:17px}
+  #play main{max-width:1000px;padding:20px 32px 140px}
+  .lines{gap:10px}
+  .ln{padding:18px 24px;border-radius:14px}
+  .ln .sp{font-size:16px;margin-bottom:4px}
+  .ln .v{font-size:30px;line-height:1.4}
+  .ln .k{font-size:20px;margin-top:6px}
+  .ctl{padding:14px}
+  .big{width:76px;height:76px} .big svg{width:34px;height:34px}
+  #gate h1{font-size:44px}
+}
+#play h1{text-align:center}
+.pbtn{width:40px;height:40px;flex:none;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center}
+.pbtn svg{width:22px;height:22px}
+.pbtn:disabled{opacity:.5}
+#play main{padding-bottom:40px}
+@media (hover:hover){ .pbtn:hover{background:var(--gold);color:#1c1405} }
+@media (min-width:900px){ .pbtn{width:48px;height:48px} .pbtn svg{width:26px;height:26px} #play main{padding-bottom:60px} }
+</style>
+</head>
+<body>
+
+<section id="gate">
+  <a class="home" href="./" aria-label="앱으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <form id="gf">
+    <h1>섀도잉</h1>
+    <input id="pw" type="password" inputmode="text" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호">
+    <button type="submit">들어가기</button>
+    <p class="err" id="err"></p>
+  </form>
+</section>
+
+<section id="list" class="hide">
+  <header class="mid"><a class="home" href="./" aria-label="앱으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><h1>섀도잉</h1><span class="home"></span></header>
+  <main>
+    <nav id="tabs"></nav>
+    <div id="books"></div>
+  </main>
+</section>
+
+<section id="play" class="hide">
+  <header>
+    <button class="back" id="back" aria-label="목록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1 id="pt"></h1>
+    <button class="pbtn" id="pp" aria-label="재생"></button>
+  </header>
+  <main>
+    <div class="lines" id="lines"></div>
+  </main>
+</section>
+
+<audio id="au" preload="auto"></audio>
+
+<script>
+const BASE='../gybm/';   // 자료(암호 파일)는 섀도잉 사이트 것을 그대로 쓴다 — 같은 주소(github.io)라 바로 불러진다
+const SALT_URL=BASE+'salt.txt', ITER=300000;
+const $=id=>document.getElementById(id);
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+const PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+let KEY=null, ITEMS=[], cur=null, urlCache={};
+const done=new Set(JSON.parse(localStorage.getItem('sd_done')||'[]'));
+const saveDone=()=>localStorage.setItem('sd_done',JSON.stringify([...done]));
+
+/* 한글 자판으로 친 글자 → 영문 자판 글자 */
+const KEYS={'ㄱ':'r','ㄲ':'R','ㄴ':'s','ㄷ':'e','ㄸ':'E','ㄹ':'f','ㅁ':'a','ㅂ':'q','ㅃ':'Q','ㅅ':'t','ㅆ':'T','ㅇ':'d','ㅈ':'w','ㅉ':'W','ㅊ':'c','ㅋ':'z','ㅌ':'x','ㅍ':'v','ㅎ':'g',
+ 'ㅏ':'k','ㅐ':'o','ㅑ':'i','ㅒ':'O','ㅓ':'j','ㅔ':'p','ㅕ':'u','ㅖ':'P','ㅗ':'h','ㅘ':'hk','ㅙ':'ho','ㅚ':'hl','ㅛ':'y','ㅜ':'n','ㅝ':'nj','ㅞ':'np','ㅟ':'nl','ㅠ':'b','ㅡ':'m','ㅢ':'ml','ㅣ':'l',
+ 'ㄳ':'rt','ㄵ':'sw','ㄶ':'sg','ㄺ':'fr','ㄻ':'fa','ㄼ':'fq','ㄽ':'ft','ㄾ':'fx','ㄿ':'fv','ㅀ':'fg','ㅄ':'qt'};
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+function toKeys(t){ let o=''; for(const ch of t){ const c=ch.charCodeAt(0);
+  if(c>=0xAC00&&c<=0xD7A3){ const k=c-0xAC00; o+=KEYS[CHO[Math.floor(k/588)]]+KEYS[JUNG[Math.floor(k%588/28)]]+(k%28?KEYS[JONG[k%28]]:''); }
+  else o+=KEYS[ch]||ch; } return o; }
+const b64=s=>Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0));
+async function deriveKey(pw){
+  const salt=b64(await (await fetch(SALT_URL,{cache:'no-store'})).text());
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);
+}
+async function dec(url){
+  const buf=new Uint8Array(await (await fetch(url)).arrayBuffer());
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},KEY,buf.slice(12));
+}
+async function enter(key){
+  KEY=key;
+  ITEMS=JSON.parse(new TextDecoder().decode(await dec(BASE+'d.bin')));
+  $('gate').classList.add('hide'); showList();
+}
+$('gf').onsubmit=async e=>{
+  e.preventDefault(); const pw=toKeys($('pw').value.trim()).toLowerCase(); if(!pw) return;
+  $('err').textContent='';
+  try{
+    const k=await deriveKey(pw); await enter(k);
+  }catch(_){
+    $('err').textContent='비밀번호가 틀렸어요';
+    $('gf').classList.remove('shake'); void $('gf').offsetWidth; $('gf').classList.add('shake');
+  }
+};
+localStorage.removeItem('sd_key');   // 들어갈 때마다 비밀번호
+
+const HEARD=JSON.parse(localStorage.getItem('sd_heard')||'{}');
+const heardOf=it=>new Set(HEARD[it.i]||[]);
+function addHeard(it,k){ const h=heardOf(it); h.add(k); HEARD[it.i]=[...h]; localStorage.setItem('sd_heard',JSON.stringify(HEARD)); }
+function delHeard(it,k){ const h=heardOf(it); h.delete(k); HEARD[it.i]=[...h]; localStorage.setItem('sd_heard',JSON.stringify(HEARD)); }
+function chipCls(it){ const n=heardOf(it).size, t=it.L.length; return n>=t?' full':(n*2>=t?' half':''); }
+const TYPES=[['ht','대화'],['bn','듣기'],['dk','읽기']];
+const tOf=it=>it.t||'ht';
+const name=it=>`${it.v}권 ${it.b}과 ${TYPES.find(t=>t[0]==tOf(it))[1]}${it.n||''}`;
+let TAB=localStorage.getItem('sd_tab')||'ht';
+// 12-24 대표님 지시: 1·2·3권 전부, 탭 = 대화·듣기·읽기
+const FROM={v:1,b:0,n:0};
+const shown=x=>x.v>FROM.v||(x.v==FROM.v&&(x.b>FROM.b||(x.b==FROM.b&&x.n>=FROM.n)));
+function showList(){
+  stop(); $('play').classList.add('hide'); $('list').classList.remove('hide');
+  $('tabs').innerHTML=TYPES.map(t=>`<button class="tab${t[0]==TAB?' on':''}" data-t="${t[0]}">${t[1]}</button>`).join('');
+  $('tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;localStorage.setItem('sd_tab',TAB);showList();});
+  let h='';
+  for(const v of [1,2,3]){
+    const own=ITEMS.filter(x=>x.v==v&&tOf(x)==TAB&&shown(x));
+    if(!own.length) continue;
+    h+=`<div class="book"><h2>${v}권</h2>`;
+    const bs=[...new Set(own.map(x=>x.b))].sort((a,b)=>a-b);
+    for(const b of bs){
+      h+=`<div class="les"><span class="no">${b}과</span><div class="chips">`;
+      for(const it of own.filter(x=>x.b==b).sort((a,b)=>(a.n||0)-(b.n||0))) h+=`<button class="chip${chipCls(it)}" data-i="${it.i}">${TYPES.find(t=>t[0]==TAB)[1]}${it.n||''}</button>`;
+      h+='</div></div>';
+    }
+    h+='</div>';
+  }
+  $('books').innerHTML=h;
+  $('books').querySelectorAll('.chip').forEach(c=>c.onclick=()=>open(ITEMS.find(x=>x.i==c.dataset.i)));
+  window.scrollTo(0,0);
+}
+$('back').onclick=()=>{history.state&&history.state.p?history.back():showList()};
+window.onpopstate=()=>{ if(!$('play').classList.contains('hide')) showList(); };
+
+/* 재생: 문장 하나(누름) 또는 전체(아래 단추) — 안내 말소리는 건너뜀 */
+const au=$('au'); let q=[], on=-1, tk=null;
+function setPP(){ $('pp').innerHTML=(q.length>1&&!au.paused)?PAUSE:PLAY; }
+function stop(){ au.pause(); q=[]; clearInterval(tk); mark(-1); setPP(); }
+function mark(i){ on=i; document.querySelectorAll('#lines .ln').forEach((b,j)=>b.classList.toggle('cur',j===i));
+  const el=document.querySelectorAll('#lines .ln')[i]; if(el&&q.length>1){ const r=el.getBoundingClientRect(); if(r.top<80||r.bottom>innerHeight-110) el.scrollIntoView({block:'center',behavior:'smooth'}); } }
+function run(list){
+  if(!au.src) return;
+  q=list; clearInterval(tk);
+  const go=()=>{ const i=q[0], l=cur.L[i]; au.currentTime=l.s; mark(i); return au.play(); };
+  go().then(()=>{
+    setPP();
+    tk=setInterval(()=>{
+      if(au.paused||!q.length){ return; }
+      const l=cur.L[q[0]];
+      if(au.currentTime>=l.e-0.02){
+        q.shift();
+        if(!q.length){ stop(); return; }
+        const nx=cur.L[q[0]];
+        if(Math.abs(nx.s-l.e)>0.05) au.currentTime=nx.s;   // 사이 안내 말 건너뜀
+        mark(q[0]);
+      }
+    },15);
+  });
+}
+async function open(it){
+  cur=it; stop();
+  history.pushState({p:1},'');
+  $('list').classList.add('hide'); $('play').classList.remove('hide');
+  $('pt').innerHTML=`${name(it)}${it.pg>0?`<small>책 ${it.pg}쪽</small>`:''}`;
+  const L=it.L;
+  const hd=heardOf(it);
+  $('lines').innerHTML=L.map((l,i)=>`<button class="ln${hd.has(i)?' heard':''}" data-i="${i}">${l.p?`<div class="sp">${l.p}</div>`:''}<div class="v">${l.v}</div>${l.k?`<div class="k">${l.k}</div>`:''}</button>`).join('');
+  $('lines').querySelectorAll('.ln').forEach(b=>{
+    let t=null, longed=false;
+    const clear=()=>{ clearTimeout(t); t=null; };
+    b.addEventListener('pointerdown',()=>{ longed=false; if(!b.classList.contains('heard')) return;
+      t=setTimeout(()=>{ longed=true; t=null; const i=+b.dataset.i; delHeard(cur,i); b.classList.remove('heard'); if(on===i) stop(); if(navigator.vibrate) navigator.vibrate(30); },600); });
+    ['pointerup','pointerleave','pointercancel'].forEach(e=>b.addEventListener(e,clear));
+    b.addEventListener('contextmenu',e=>e.preventDefault());
+    b.onclick=()=>{ if(longed){ longed=false; return; } const i=+b.dataset.i; addHeard(cur,i); b.classList.add('heard'); if(on===i&&!au.paused&&q.length===1){ stop(); return; } stop(); run([i]); };
+  });
+  window.scrollTo(0,0);
+  au.removeAttribute('src'); $('pp').disabled=true;
+  if(!urlCache[it.i]){
+    const raw=await dec(`${BASE}a/${String(it.i).padStart(2,'0')}.bin`);
+    urlCache[it.i]=URL.createObjectURL(new Blob([raw],{type:'audio/mp4'}));
+  }
+  if(cur!==it) return;
+  au.src=urlCache[it.i]; $('pp').disabled=false;
+}
+$('pp').onclick=()=>{
+  if(q.length>1&&!au.paused){ au.pause(); setPP(); return; }
+  if(q.length>1&&au.paused){ au.play(); setPP(); return; }
+  stop(); run(cur.L.map((_,i)=>i));
+};
+au.onended=()=>stop();
+setPP();
+document.addEventListener('keydown',e=>{
+  if($('play').classList.contains('hide')) return;
+  if(e.code==='Space'){ e.preventDefault(); $('pp').click(); }
+  else if(e.key==='Escape'){ $('back').click(); }
+});
+if(matchMedia('(hover:hover)').matches) $('pw').focus();
+</script>
+</body>
+</html>

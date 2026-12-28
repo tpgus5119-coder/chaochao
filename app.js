@@ -2947,6 +2947,7 @@ const HUB_ICO = {
   gram: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 11h10M4 16h7"/><path d="m15 19 5-5-2-2-5 5v2z"/></svg>',
   book: '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
   test: '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10l1.5 1.5 3-3M8.5 16h7"/></svg>',
+  shadow: '<svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.4"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.4"/></svg>',
   han: '<svg viewBox="0 0 24 24"><text x="12" y="17.5" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" stroke="none">漢</text></svg>',
 };
 let WOPEN = null;                                   // 단어 화면에서 펼쳐 둔 갈래
@@ -2986,7 +2987,8 @@ function studyHubEntry() {
   card(HUB_ICO.words, '단어', st.words, studyWordsEntry);       // 내 단어장은 단어 안으로 옮겼다 (대표님 지시 2026-09-30)
   card(HUB_ICO.gram, '문법', st.gram, studyGramEntry);
   card(HUB_ICO.book, '주간시험 범위', null, studyExamScope);     // 회차별 단어·문법 과 모음 (대표님 2026-10-26 — 10-01 에 뺀 '주간 시험' 칸과 달리 범위 과를 모은 길)
-  card(HUB_ICO.test, '단어 시험', null, () => dailyEntry('study'));   // 이름 '매일 단어 시험' → '단어 시험' (대표님 2026-10-01) · 22기 반 시험 — 학습에서는 카드로 학습만, 시험은 테스트 탭 (2026-09-30)
+  card(HUB_ICO.test, '단어 시험', null, () => dailyEntry('study'));
+  card(HUB_ICO.shadow, '섀도잉', null, () => { location.href = 'shadow.html'; });   // 수업 대화·듣기·읽기 따라 말하기 — 비밀번호 화면이 따로 있는 쪽(shadow.html, 대표님 2026-12-28 "섀도잉도 짜오짜오로 편입")   // 이름 '매일 단어 시험' → '단어 시험' (대표님 2026-10-01) · 22기 반 시험 — 학습에서는 카드로 학습만, 시험은 테스트 탭 (2026-09-30)
   /* '한자어 맞히기' 카드는 뺐다 (대표님 2026-10-02 "학습 탭에 한자어 맞히기가 왜 있냐") — hanQuizEntry 함수는 남겨 둠 */
   /* 학습 탭의 '주간 시험'은 뺐다 (대표님 2026-10-01: 주간 시험은 범위 낱말+문법의 종합이라 단어·문법에서 이미 배운다). 쓰기 연습은 테스트 탭 회차 화면으로 */
   show('sub', '학습', true);
