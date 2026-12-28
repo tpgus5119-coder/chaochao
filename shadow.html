@@ -175,22 +175,27 @@ async function dec(url){
   const buf=new Uint8Array(await (await fetch(url)).arrayBuffer());
   return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},KEY,buf.slice(12));
 }
-async function enter(key){
+const b64u=u=>btoa(String.fromCharCode(...u));
+async function enter(key,remember){
   KEY=key;
   ITEMS=JSON.parse(new TextDecoder().decode(await dec(BASE+'d.bin')));
+  if(remember) try{ localStorage.setItem('sd_key',b64u(new Uint8Array(await crypto.subtle.exportKey('raw',key)))); }catch(_){}
   $('gate').classList.add('hide'); showList();
 }
+/* 이 기기에서 한 번 맞게 입력했으면 다음부터는 묻지 않는다 (대표님 2026-12-28) — 비밀번호가 바뀌면 저장된 열쇠가 안 풀려서 다시 묻는다 */
+(async()=>{ const k=localStorage.getItem('sd_key'); if(!k) return;
+  try{ await enter(await crypto.subtle.importKey('raw',b64(k),'AES-GCM',true,['decrypt'])); }
+  catch(_){ localStorage.removeItem('sd_key'); KEY=null; } })();
 $('gf').onsubmit=async e=>{
   e.preventDefault(); const pw=toKeys($('pw').value.trim()).toLowerCase(); if(!pw) return;
   $('err').textContent='';
   try{
-    const k=await deriveKey(pw); await enter(k);
+    const k=await deriveKey(pw); await enter(k,true);
   }catch(_){
     $('err').textContent='비밀번호가 틀렸어요';
     $('gf').classList.remove('shake'); void $('gf').offsetWidth; $('gf').classList.add('shake');
   }
 };
-localStorage.removeItem('sd_key');   // 들어갈 때마다 비밀번호
 
 const HEARD=JSON.parse(localStorage.getItem('sd_heard')||'{}');
 const heardOf=it=>new Set(HEARD[it.i]||[]);
