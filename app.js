@@ -4601,6 +4601,7 @@ function testHubEntry(sub) {
     star: '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
     write: '<svg viewBox="0 0 24 24"><path d="m4 20 4-1 11-11-3-3L5 16z"/><path d="m14 7 3 3"/></svg>',
     tone: '<svg viewBox="0 0 24 24"><path d="M3 15c2.5 0 3-6 6-6s3.5 8 6 8 3-5 6-5"/></svg>',
+    ear: '<svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.4"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.4"/></svg>',
   };
   /* 부제 글줄은 뺐다 (대표님 지시 2026-09-27). 숫자(대기·단어 수)만 오른쪽 알약으로 */
   const row = (ico, t, n, fn, o) => {
@@ -4633,7 +4634,8 @@ function testHubEntry(sub) {
      틀리면 그 과 문법 카드로 가는 단추는 문장 테스트 안에 그대로 있다 */
   row(ICO.today, '복습', due, () => testReviewEntry(), { today: !!due });
   row(ICO.tone, '성조·모자', 0, startToneTest);      // 성조·모음 모자를 귀로 가리기 — 여남 목소리·틀리면 비교 듣기·단계 (2026-09-28, 모자 2026-09-29)
-  row(ICO.write, '문장', 0, () => testSents());       // 배운 단어 예문 + 끝낸 문법 과 예문 (2026-10-02 문법 테스트를 합침)
+  row(ICO.write, '문장', 0, () => testSents());
+  row(ICO.ear, '듣기', 0, testListen);       // 듣기만 따로 — 시험지 듣기 문항(모의고사 3~6) + 문장 듣고 뜻·조각 (대표님 2026-12-28 "듣기 테스트 다 만들어줘")       // 배운 단어 예문 + 끝낸 문법 과 예문 (2026-10-02 문법 테스트를 합침)
   row(ICO.pick, '단어 시험', 0, () => dailyEntry('test'));   // 22기 매일 단어 시험 — 실제 시험처럼 (2026-09-30)
   row(ICO.pick, '주간 시험', 0, weeklyEntry);   // 회차별(범위별) 모의시험 — 실제 반 시험 짜임 (2026-09-28)
   show('exam', '테스트', true);
@@ -12120,6 +12122,43 @@ function fxQ(x) {                                       // 시험지 문항 하�
   if (x.k === 'speak') return { w: { vi: x.ask, ko: '', nograde: true, fx: x }, mode: 'fx', sec: x.sec, opts: [] };                      // D2 그림·D3 상황 말하기
   return { w, mode: 'fx', sec: x.sec, opts: [] };
 }
+/* ── 듣기 테스트 (대표님 2026-12-28 "듣기 테스트 다 만들어줘") ──
+   메뉴: 문장 듣고 뜻 고르기 · 듣고 만들기(조각) — 문장 테스트의 듣기 꼴 그대로 / 그림 맞다·틀리다 · 맞는 그림 · 듣고 답 고르기 · 듣고 빈칸 쓰기 — 모의고사 3~6(주간시험)의 'A 듣기' 문항 600개를 섞어 쓴다
+   시험 화면(실제 시험처럼 두 번 들려줌·속도 칩·답은 끝에)과 같고, 끝나면 맞힌 수·틀린 문제 다시 보기/다시 풀기. 푼 것은 실력 분석 '듣기'에 쌓인다(건너뛴 것은 뺌). 시험 기록·이어 풀기에는 안 넣는다. */
+const LT_TYPES = { tf: '그림 맞다·틀리다', pick: '맞는 그림 고르기', choice: '듣고 답 고르기', type: '듣고 빈칸 쓰기' };
+function testListen() {
+  const b = $('#examBody'); b.textContent = '';
+  b.append(qnPicker());
+  const mk = (t, fn) => { const x = el('button', 'bigmenu'); x.append(el('b', null, esc(tr(t)))); x.onclick = () => { dive(testListen); fn(); }; b.append(x); };
+  mk('문장 듣고 뜻 고르기', () => testSents('listen'));
+  mk('듣고 만들기', () => testSents('puzzle_vi'));
+  Object.entries(LT_TYPES).forEach(([k, t]) => mk(t, () => startListenTest(k)));
+  mk('섞어서', () => startListenTest('mix'));
+  show('exam', tr('듣기'), true);
+}
+function startListenTest(kind) {
+  const keys = Object.keys(FIXED_EXAMS).filter(k => /^m[3-6]_/.test(k)).sort(() => Math.random() - .5).slice(0, 8);
+  const N = qN(), types = kind === 'mix' ? Object.keys(LT_TYPES) : [kind];
+  Promise.all(keys.map(k => FIXED[k] ? FIXED[k] : fetch(FIXED_EXAMS[k].file, { cache: 'no-cache' }).then(r => r.json()).then(j => (FIXED[k] = j)))).then(() => {
+    const seen = new Set(), by = {};
+    keys.forEach(k => FIXED[k].q.forEach(x => {
+      if (!/^A/.test(x.sec || '') || !types.includes(x.k) || !x.audio) return;
+      const id = x.k + '|' + x.audio + '|' + (x.prompt || ''); if (seen.has(id)) return; seen.add(id);
+      (by[x.k] = by[x.k] || []).push(x);
+    }));
+    types.forEach(t => { by[t] = (by[t] || []).sort(() => Math.random() - .5); });
+    const take = {}; let left = N, more = true;                 // 종류마다 고르게 한 문제씩 돌려 가며 N개
+    while (left > 0 && more) { more = false; for (const t of types) { if (left > 0 && (by[t] || []).length > (take[t] || 0)) { take[t] = (take[t] || 0) + 1; left--; more = true; } } }
+    const picked = types.flatMap(t => (by[t] || []).slice(0, take[t] || 0));       // 시험지처럼 종류별로 묶어서 낸다
+    if (!picked.length) { popup(tr('시험지를 불러오지 못했습니다')); return; }
+    EXAM_SPD = EXAM_REAL_SPD;
+    SBOX = 'bsrs';
+    const L = picked.map(fxQ);
+    Q = { list: L, i: 0, ok: 0, day: null, total: L.length, early: true, opt: {}, exam: true, blind: true, round: 0, exam1: true, fixed: keys[0], retry: true, rtitle: tr('듣기'), lt: 1 };
+    drawQuiz();
+    show('quiz', tr('듣기'), true);
+  }).catch(() => popup(tr('시험지를 불러오지 못했습니다')));
+}
 /* 틀린 문제만 그대로 다시 풀기 (대표님 2026-10-25) — 시험 때와 같은 화면·같은 채점, 시계 없음.
    문항마다 [내 답·정답] 단추로 지난번 낸 답과 실제 답을 본다(_orig). 이 판은 이어 풀기 저장·오답 현황·시험 기록에 넣지 않는다 */
 function startRetry(list, title) {
@@ -12781,7 +12820,8 @@ function finishWeekly() {
   r.append(tb);
   if (Q.retry) {                                         // 틀린 문제 다시 풀기 결과 — 기록에 안 넣고, 또 틀린 것만 다시
     r.textContent = '';
-    r.append(el('div', 'n', ok + ' / ' + tot), el('div', null, tr('틀린 문제') + ' · ' + tr('다시 풀기')));
+    if (Q.lt && !Q._ltSaved) { Q._ltSaved = 1; const done = Q.list.filter(q => q._ans && !q._skip); S.stats.earAll = (S.stats.earAll || 0) + done.length; S.stats.earOk = (S.stats.earOk || 0) + done.filter(q => q._ok).length; save(); }   // 듣기 테스트 — 푼 것만 실력 분석 '듣기'에 (건너뛴 것은 뺀다)
+    r.append(el('div', 'n', ok + ' / ' + tot), el('div', null, Q.lt ? tr('듣기 테스트') : tr('틀린 문제') + ' · ' + tr('다시 풀기')));
     examWrongList(r, Q.list);
     const back0 = (() => { const qb = $('#quizBody'), tt = $('#title').textContent, Qr = Q; return () => { Q = Qr; qb.textContent = ''; qb.append(r); $('#quizFill').style.width = '100%'; show('quiz', tt, true); }; })();
     r.append(examTools(Q.list, Q.rtitle, back0));
