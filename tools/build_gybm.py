@@ -127,8 +127,18 @@ if oj.exists():
     for w in O.get("gramwords", []):
         _index_word(w)
 
+_STOP = {"không", "cho", "là", "có", "và", "của", "để", "được", "bị", "rất", "nhiều", "những", "các", "này", "đó", "một", "đã", "sẽ", "đang", "với", "ở", "thì", "mà", "nên", "khi", "lại", "ra", "vào", "lên", "đi", "đến", "về", "cái", "tờ", "bộ", "tự", "nền", "tính", "thay", "bỏ", "con", "chiếc", "quyển", "cuốn", "người", "việc", "sự", "nỗi", "niềm", "kết thúc", "học", "chơi", "hình"}
+def part_img(vi):
+    """붙은 낱말(시내버스)은 구성 낱말(버스)의 그림을 같이 쓴다 — 그림 하나를 여러 낱말이 나눠 쓴다 (대표님 2026-12-29). 긴 조각부터 찾는다."""
+    t = key(vi).split()
+    for n in range(len(t) - 1, 0, -1):
+        for i in range(len(t) - n + 1):
+            part = " ".join(t[i:i + n])
+            if part in _STOP: continue
+            if part in img_by_vi: return img_by_vi[part]
+    return None
 def find_reuse_img(vi, ko):
-    return img_by_vi.get(key(vi)) or img_by_ko.get(kko(ko)) or wname(ko)
+    return img_by_vi.get(key(vi)) or img_by_ko.get(kko(ko)) or wname(ko) or part_img(vi)
 
 kr_cache = {}
 def kr_of(vi):

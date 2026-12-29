@@ -7,9 +7,10 @@ document.addEventListener('gesturestart', e => e.preventDefault());
 
 /* ---------- 저장 ---------- */
 const KEY = 'vnstudy.v2';
-const S = Object.assign({ voice: 'f', region: 'n', kr: 'show', wspd: .8, pgm: 'word', done: {}, srs: {},
+const S = Object.assign({ voice: 'm', region: 'n', kr: 'show', wspd: .8, pgm: 'word', done: {}, srs: {},
                           qbank: {}, act: {}, stats: {} },
   JSON.parse(localStorage.getItem(KEY) || '{}'));
+S.voice = 'm';                       // 여자 목소리는 뺐다 — 남자만 (대표님 2026-12-29)
 
 /* 화면 말은 무조건 한국어다 (대표님 지시, 2026-09-12) — 이 앱은 한국인 전용.
    베트남인용은 나중에 별개 앱으로 그대로 복붙해서 그쪽만 vi로 고정한다.
@@ -2877,7 +2878,7 @@ const NAV = [];                      // 뒤로가기 발자국 (홈에 오면 �
 const dive = fn => { NAV.push(fn); if (NAV.length > 40) NAV.splice(0, NAV.length - 40); };   // 뒤로가기 발자국은 40까지 — 홈에 안 가면 끝없이 쌓여 지난 화면을 붙든 채 무거워졌다 (2026-10-24)
 function topBtns() {
   const need = SNDV.includes(CURV);
-  $('#voice').hidden = !need;
+  $('#voice').hidden = true;                      // 목소리 고르기 단추 없음 — 남자 고정 (2026-12-29)
   $('#wxnow').hidden = CURV !== 'home';          // 첫 화면에서만
 }
 
