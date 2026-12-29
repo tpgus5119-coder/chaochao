@@ -1560,7 +1560,7 @@ function pairPopup(vi, info) {
 }
 
 /* 대화 전체를 순서대로 재생한다 */
-async function playSeq(list, rows) {
+async function playSeq(list, rows, voices) {
   const view = 'learn';
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
@@ -1569,7 +1569,7 @@ async function playSeq(list, rows) {
     const h = AIDX[t];
     if (!h) continue;
     audio.pause();
-    audio.src = `audio/${voiceDir()}/n/${h}.mp3`;
+    audio.src = `audio/${(voices && voices[i]) || voiceDir()}/n/${h}.mp3`;       // 대화는 A 여자 · B 남자 (대표님 2026-12-29)
     audio.defaultPlaybackRate = audio.playbackRate = rate();
     audio.currentTime = 0;
     await new Promise(res => {
@@ -10633,7 +10633,7 @@ function drawCard() {
     const p = pic(x, 'pic'); if (p) c.append(p);
     const lineEls = [];
     const all = el('button', 'primary', '▶ 대화 전체 듣기');
-    all.onclick = () => playSeq(x.lines.map(l => l.vi), lineEls);
+    all.onclick = () => playSeq(x.lines.map(l => l.vi), lineEls, x.lines.map(l => l.who === 'A' ? 'f' : 'm'));
     c.append(all);
 
     x.lines.forEach(l => {
@@ -10652,7 +10652,7 @@ function drawCard() {
       const tmap0 = {};
       (l.tones || []).forEach(t => { tmap0[t.syl.toLowerCase().replace(/[.,!?;:'"]/g, '')] = t; });
       lrow.append(tapLine(l.vi, 'lvi', { dict, tones: tmap0 }));
-      const bt = iconBtn('slow', '듣기', () => play(l.vi, false));
+      const bt = iconBtn('slow', '듣기', () => play(l.vi, false, l.who === 'A' ? 'f' : 'm'));
       bt.classList.remove('slow'); bt.classList.add('playi');
       bt.innerHTML = ICON.play;
       lrow.append(bt, bs);
