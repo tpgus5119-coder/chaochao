@@ -14190,7 +14190,7 @@ function ttPick() {
   ranked.forEach(o => { if (others.length < lv - 1 && !others.includes(o)) others.push(o); });
   const opts = m === 't' ? [ans, ...others].sort((a, b) => SIB_T.indexOf(a[1]) - SIB_T.indexOf(b[1]))
                          : [ans, ...others].sort((a, b) => fam.indexOf(a) - fam.indexOf(b));   // 묶음 차례 = 모음 → 성조
-  return { ans, opts, dir: Math.random() < .5 ? 'f' : 'm' };
+  return { ans, opts, dir: 'm' };
 }
 function drawToneTest() {
   const body = $('#toneBody');
