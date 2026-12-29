@@ -1,7 +1,7 @@
 /* 오프라인 캐시.
    앱 껍데기와 커리큘럼은 처음 열 때 통째로 받아두고,
    음성은 22MB나 되므로 한 번 재생한 것만 캐시에 남긴다 (데이터 요금 배려). */
-const V = 'vn-397c0dd3';
+const V = 'vn-0be81769';
 const SHELL = ['./', './index.html', './app.js', './pitch.js', './mouth.js', './pet.js', './judge.js', './style.css',
                './manifest.json', './icon.png',
                // 새 짜임(일곱 권)의 알맹이 — 이것이 없으면 비행기 모드에서 과정이 안 열린다
@@ -48,7 +48,8 @@ const STALE_SND = [
   'f/n/00b1d469d44a.mp3', 'f/n/10fb98ed08db.mp3', 'f/n/17526bb8904b.mp3', 'f/n/2649369ff8a6.mp3', 'f/n/2bd5e1da7f20.mp3', 'f/n/2d5c01b43040.mp3', 'f/n/2feb5cf75fe3.mp3', 'f/n/35c2865a14e7.mp3', 'f/n/37653c9d0884.mp3', 'f/n/419555c94c0c.mp3', 'f/n/4e833db45f0b.mp3', 'f/n/537a3243218f.mp3', 'f/n/55a927e13ba8.mp3', 'f/n/777583abef98.mp3', 'f/n/77d191bf0e56.mp3', 'f/n/7b203ebbf99e.mp3', 'f/n/7e900cff0f17.mp3', 'f/n/81bad86c3bba.mp3', 'f/n/8253ca0af5ac.mp3', 'f/n/82c6e4994d6c.mp3', 'f/n/8d84fb5fda7b.mp3', 'f/n/b249df37b9ad.mp3', 'f/n/c64944c09563.mp3', 'f/n/cb19d6d7dcc7.mp3', 'f/n/ce264e1ab490.mp3', 'f/n/cfefafd9ae98.mp3', 'f/n/d31d5def1853.mp3', 'f/n/eb555c2788fa.mp3', 'f/n/f9c1e5312fb4.mp3', 'f/n/fe84e35787cb.mp3', 'f/n/fecaaebb081e.mp3', 'm/n/736098c22e8e.mp3', 'm/n/77a5042e460f.mp3', 'm/n/90e6c8a4d07f.mp3', 'm/n/f3edff9cc2d6.mp3',
   'f/n/88212e16aec1.mp3', 'm/n/88212e16aec1.mp3',
   'f/n/0c78691eb5ef.mp3', 'f/n/3451d5d035a8.mp3', 'f/n/35a5407272bd.mp3', 'f/n/44d08baf28c3.mp3', 'f/n/472a4ffacf92.mp3', 'f/n/47c8ecaf55c6.mp3', 'f/n/4f2aeda63f0d.mp3', 'f/n/6cc5b19c2970.mp3', 'f/n/73982d916522.mp3', 'f/n/7cfc8297a90a.mp3', 'f/n/83a70b6608e4.mp3', 'f/n/8b476b23ddf5.mp3', 'f/n/9fbc2e2e0f09.mp3', 'f/n/a7fda5b63f7b.mp3', 'f/n/c0876f026cb5.mp3', 'f/n/c0d52f24ed76.mp3', 'f/n/d7d0e4d685f1.mp3', 'f/n/dc33191ebeaa.mp3', 'f/n/df6245c308b3.mp3', 'f/n/e2e0f783903a.mp3', 'f/n/e7ac2251f28f.mp3', 'm/n/3451d5d035a8.mp3', 'm/n/44d08baf28c3.mp3', 'm/n/472a4ffacf92.mp3', 'm/n/47c8ecaf55c6.mp3', 'm/n/4f2aeda63f0d.mp3', 'm/n/73982d916522.mp3', 'm/n/7cfc8297a90a.mp3', 'm/n/83a70b6608e4.mp3', 'm/n/8b476b23ddf5.mp3', 'm/n/9fbc2e2e0f09.mp3', 'm/n/a7fda5b63f7b.mp3', 'm/n/c0876f026cb5.mp3', 'm/n/c0d52f24ed76.mp3', 'm/n/d7d0e4d685f1.mp3', 'm/n/dc33191ebeaa.mp3', 'm/n/df6245c308b3.mp3', 'm/n/e2e0f783903a.mp3', 'm/n/e7ac2251f28f.mp3',
-  'f/n/096807e87773.mp3', 'm/n/096807e87773.mp3'];
+  'f/n/096807e87773.mp3', 'm/n/096807e87773.mp3',
+  'f/n/2e4790562711.mp3', 'f/n/827d63dcec64.mp3', 'f/n/8479fb3789b2.mp3', 'f/n/8ec9dc3da04e.mp3', 'f/n/92ae133357c5.mp3', 'f/n/b16144db9f68.mp3', 'f/n/c090165ad2cf.mp3', 'f/n/c16d3d01b103.mp3', 'f/n/c1774826f9d8.mp3', 'f/n/e98c364cbaf9.mp3', 'm/n/2e4790562711.mp3', 'm/n/8479fb3789b2.mp3', 'm/n/8ec9dc3da04e.mp3', 'm/n/92ae133357c5.mp3', 'm/n/b16144db9f68.mp3', 'm/n/c090165ad2cf.mp3', 'm/n/c16d3d01b103.mp3', 'm/n/c1774826f9d8.mp3', 'm/n/e961a513b17d.mp3', 'm/n/e98c364cbaf9.mp3'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

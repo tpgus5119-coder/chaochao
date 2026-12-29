@@ -15,6 +15,8 @@ sys.path.insert(0, str(R / "tools"))
 import vi_kr
 from gram_main_data1 import BOOK as B1
 from gram_main_data2 import BOOK as B2
+from gram_main_data3 import BOOK as B3
+from gram_main_data4 import BOOK as B4
 
 nfc = lambda s: unicodedata.normalize("NFC", s)
 k12 = lambda t: hashlib.sha1(t.encode()).hexdigest()[:12]
@@ -30,7 +32,7 @@ def kr_of(vi, south=False):
 def all_texts():
     """소리가 있어야 하는 글: 예문 문장 · 문장 안 낱말(눌러 듣기, 소문자) · 핵심 낱말. 읽을 수 있는 글자만."""
     texts = []
-    for B in (B1, B2):
+    for B in (B1, B2, B3, B4):
         for ch in B["bai"]:
             for p in ch["g"]:
                 for e in p["ex"]:
@@ -48,7 +50,7 @@ def build():
     keep = [b for b in g["books"] if not b["book"].startswith(PREFIX)]
     bad = []
     books = []
-    for B in (B1, B2):
+    for B in (B1, B2, B3, B4):
         bai = []
         for ch in B["bai"]:
             gs = []

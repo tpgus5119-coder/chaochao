@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="짜오짜오">
 <meta name="mobile-web-app-capable" content="yes">
 <title>짜오짜오 — 베트남어</title>
-<link rel="stylesheet" href="style.css?v=397c0dd3">
+<link rel="stylesheet" href="style.css?v=0be81769">
 </head>
 <body>
 
@@ -154,10 +154,57 @@
   </button>
 </nav>
 
-<script src="pitch.js?v=397c0dd3"></script>
-<script src="mouth.js?v=397c0dd3"></script>
-<script src="judge.js?v=397c0dd3"></script>
-<script src="pet.js?v=397c0dd3"></script>
-<script src="app.js?v=397c0dd3"></script>
+<script type="text/gate" src="pitch.js?v=0be81769"></script>
+<script type="text/gate" src="mouth.js?v=0be81769"></script>
+<script type="text/gate" src="judge.js?v=0be81769"></script>
+<script type="text/gate" src="pet.js?v=0be81769"></script>
+<script type="text/gate" src="app.js?v=0be81769"></script>
+<script>
+/* 암호 문 — 링크를 받은 사람만 (대표님 2026-12-29). 암호는 해시로만 둔다. 한글 자판으로 쳐도(효ㅠㅡ22) 대소문자 상관없이 같은 암호로 본다 */
+(function () {
+  var HASH = "5c1ca24d77c455b87c0b9e361f9e6ae651d5fbae265e88250a6f0e807be140fe", KEY = "gate_ok";
+  var CH = "rRseEfaqQtTdwWczxvg", VW = ["k","o","i","O","j","p","u","P","h","hk","ho","hl","y","n","nj","np","nl","b","m","ml","l"],
+      FN = ["","r","rr","rt","s","sw","sg","e","f","fr","fa","fq","ft","fx","fv","fg","a","q","qt","t","tt","d","w","c","z","x","v","g"],
+      CJ = {"ㄱ":"r","ㄲ":"R","ㄴ":"s","ㄷ":"e","ㄸ":"E","ㄹ":"f","ㅁ":"a","ㅂ":"q","ㅃ":"Q","ㅅ":"t","ㅆ":"T","ㅇ":"d","ㅈ":"w","ㅉ":"W","ㅊ":"c","ㅋ":"z","ㅌ":"x","ㅍ":"v","ㅎ":"g",
+            "ㅏ":"k","ㅐ":"o","ㅑ":"i","ㅒ":"O","ㅓ":"j","ㅔ":"p","ㅕ":"u","ㅖ":"P","ㅗ":"h","ㅛ":"y","ㅜ":"n","ㅠ":"b","ㅡ":"m","ㅣ":"l"};
+  function norm(t) {
+    var o = "";
+    for (var ch of String(t).trim()) {
+      var c = ch.charCodeAt(0);
+      if (c >= 0xAC00 && c <= 0xD7A3) { c -= 0xAC00; o += CH[Math.floor(c / 588)] + VW[Math.floor(c % 588 / 28)] + FN[c % 28]; }
+      else o += CJ[ch] || ch;
+    }
+    return o.toLowerCase();
+  }
+  function sha(t) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) {
+      return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+    });
+  }
+  function start() {
+    var list = document.querySelectorAll('script[type="text/gate"]'), i = 0;
+    (function next() {
+      if (i >= list.length) return;
+      var s = document.createElement("script"); s.src = list[i++].getAttribute("src"); s.onload = s.onerror = next; document.body.appendChild(s);
+    })();
+  }
+  function ask() {
+    var d = document.createElement("div");
+    d.style.cssText = "position:fixed;inset:0;z-index:99999;background:#0f1115;display:flex;align-items:center;justify-content:center";
+    d.innerHTML = '<form style="display:flex;gap:8px"><input type="password" autocomplete="off" placeholder="암호" style="font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid #444;background:#1b1e25;color:#fff;width:170px;outline:none"><button style="font-size:18px;padding:12px 18px;border-radius:12px;border:0;background:#3b82f6;color:#fff">확인</button></form>';
+    document.body.appendChild(d);
+    var inp = d.querySelector("input"); inp.focus();
+    d.querySelector("form").onsubmit = function (e) {
+      e.preventDefault();
+      sha(norm(inp.value)).then(function (h) {
+        if (h === HASH) { try { localStorage.setItem(KEY, h); } catch (x) {} d.remove(); start(); }
+        else { inp.style.borderColor = "#ef4444"; inp.value = ""; }
+      });
+    };
+  }
+  var ok = false; try { ok = localStorage.getItem(KEY) === HASH; } catch (x) {}
+  if (ok) start(); else ask();
+})();
+</script>
 </body>
 </html>
