@@ -2310,8 +2310,11 @@ header > #face:not([hidden]) ~ #goMe{margin-left:0}
 .acchead .accsub{font-size:14px; color:var(--dim); display:block; margin-top:2px}
 .accpill{font-size:13px; font-weight:700; color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, var(--card,#fff)); border-radius:999px; padding:3px 10px; white-space:nowrap}
 .accchev{width:24px; height:24px; flex:0 0 24px; fill:none; stroke:var(--dim); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:transform .15s}
-.acc.open .accchev{transform:rotate(180deg)}
+.acc.open>.acchead .accchev{transform:rotate(180deg)}
 .accbody{border-top:1px solid var(--line,#dadde1); padding:14px 12px 18px}
+.accnest .acc{margin-bottom:8px; background:var(--bg,#f6f7f9)}
+.accnest .acchead{min-height:56px; padding:12px 14px}
+.accnest .acchead b{font-size:16px}
 
 /* 테스트 허브 — 스티치 시안(아이콘·제목·부제·화살, 오늘 복습 강조) */
 .hubcard.today{border:2px solid var(--accent); padding:15px}

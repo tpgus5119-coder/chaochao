@@ -137,8 +137,9 @@ def part_img(vi):
             if part in _STOP: continue
             if part in img_by_vi: return img_by_vi[part]
     return None
+MANUAL = json.load(open(pathlib.Path(__file__).with_name("img_manual_main34.json"), encoding="utf-8"))   # 눈으로 본 그림 재사용(뜻이 같은 것) — 3·4권 새 낱말
 def find_reuse_img(vi, ko):
-    return img_by_vi.get(key(vi)) or img_by_ko.get(kko(ko)) or wname(ko) or part_img(vi)
+    return MANUAL.get(nfc(vi).lower()) or img_by_vi.get(key(vi)) or img_by_ko.get(kko(ko)) or wname(ko) or part_img(vi)
 
 kr_cache = {}
 def kr_of(vi):

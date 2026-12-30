@@ -2943,7 +2943,7 @@ const HUB_ICO = {
   shadow: '<svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.4"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.4"/></svg>',
   han: '<svg viewBox="0 0 24 24"><text x="12" y="17.5" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" stroke="none">漢</text></svg>',
 };
-let WOPEN = null;                                   // 단어 화면에서 펼쳐 둔 갈래
+let WOPEN = null, WVOL = null, WCH = null;                                   // 단어 화면에서 펼쳐 둔 갈래
 let GOPEN = null;                                   // 문법 화면에서 펼쳐 둔 책
 let ANA_OPEN = null;                                // 실력 분석에서 펼쳐 둔 영역
 /* 영역을 눌러 펼치는 세부 분석은 잠시 뺐다 — 기록은 그대로 쌓이고, true 로 바꾸면 다시 보인다 */
@@ -2957,7 +2957,7 @@ function studyStats() {
     wa++; if (S.done['J0.' + ti + '.' + ci + '.' + li]) wd++; }))));
   if (GYBM) GYBM.forEach(src => src.lessons.forEach((l, li) => { wa++; if (bdone()[gybmKey(src.key, li)]) wd++; }));
   let gd = 0, ga = 0;
-  if (GRAM) GRAM.books.forEach((bk, bi) => bk.bai.forEach((x, ni) => { ga++; if (S.done[gkey(bi, ni)]) gd++; }));
+  if (GRAM) GRAM.books.forEach((bk, bi) => bk.bai.forEach((x, ni) => { if (x.ng || !(x.g || []).length) return; ga++; if (S.done[gkey(bi, ni)]) gd++; }));
   return { basic, words: [wd, wa], gram: [gd, ga] };
 }
 function studyHubEntry() {
@@ -3065,7 +3065,11 @@ function accRow(host, o, open, onToggle, scroll) {
   if (open) {
     const body = el('div', 'accbody');
     box.append(body);
-    if (o.nodes) {
+    if (o.groups) {
+      const sub = el('div', 'accnest');
+      body.append(sub);
+      o.groups.forEach(g => accRow(sub, g, g.open, g.toggle, scroll));
+    } else if (o.nodes) {
       const list = el('div', 'ulist');
       body.append(list);
       renderRoadmap(list, o.nodes, null, { freeNav: true, noScroll: !scroll });
@@ -3116,13 +3120,36 @@ function studyWordsEntry(scroll) {
   [['main', '교재']].forEach(([key, title]) => {   // '선배 단어 시험 자료' 칸은 지웠다 — 일상·직무에 섞여 들어간 낱말은 그대로
     const src = GYBM && GYBM.find(s => s.key === key);
     if (!src) { rows.push({ key, title, sub: '', done: 0, all: 0, nodes: null }); return; }
-    const nodes = src.lessons.map((l, li) => ({ key: gybmKey(key, li), title: (key === 'main' && chLabel(l.title) ? chLabel(l.title) + ' · ' : '') + l.title,   // 과 번호
+    const mk = (l, li) => ({ key: gybmKey(key, li), title: l.title.split(' · ').slice(1).join(' · ') || l.title,
       sub: (l.sub ? l.sub + ' · ' : '') + l.words.length + tr('단어') + (l.words.some(isCore) ? ' · ' + tr('핵심') + ' ' + l.words.filter(isCore).length : ''),
-      rel: key === 'main' ? tlinkMain(l.title) : '',   // 관련 일상 주제
-      num: li + 1, done: !!bdone()[gybmKey(key, li)],
-      fn: () => { SBOX = 'bsrs'; dive(back); startLearn({ theme: l.title, day: gybmKey(key, li), basic: 1, words: l.words }); } }));
-    rows.push({ key, title, sub: src.lessons.length + tr('레슨') + ' · ' + src.lessons.reduce((a, l) => a + l.words.length, 0).toLocaleString('ko-KR') + tr('단어'),
-      done: nodes.filter(x => x.done).length, all: nodes.length, nodes });
+      rel: tlinkMain(l.title), num: li + 1, done: !!bdone()[gybmKey(key, li)],
+      fn: () => { SBOX = 'bsrs'; dive(back); startLearn({ theme: l.title, day: gybmKey(key, li), basic: 1, words: l.words }); } });
+    if (!TBCH) { rows.push({ key, title, sub: '', done: 0, all: 0, nodes: null }); return; }
+    /* 교재 → 1~4권 → 챕터(과) → 낱말 묶음(1부·2부…). 1·2권은 과 번호(TBCH), 3·4권은 책 차례(복습 둘 뒤에 다음 권) */
+    const vols = {}; let v34 = 3, c34 = 0, lastB = null, ons = 0;
+    src.lessons.forEach((l, li) => {
+      const base = chBase(l.title), k = chKeyOf(l.title);
+      let vol, ck, cname;
+      if (k) { [vol, ck] = k.split('-'); cname = TBCH.ch[k].t; }
+      else {
+        if (base !== lastB) { c34++; if (/^Ôn tập/.test(base)) ons++; }
+        vol = v34; ck = c34; cname = base;
+        lastB = base;
+      }
+      (vols[vol] = vols[vol] || {})[ck] = vols[vol][ck] || { name: cname, ls: [] };
+      vols[vol][ck].ls.push([l, li]);
+      if (!k && /^Ôn tập/.test(base) && ons % 2 === 0 && src.lessons[li + 1] && chBase(src.lessons[li + 1].title) !== base) { v34++; c34 = 0; lastB = null; }
+    });
+    const groups = Object.keys(vols).sort((x, y) => x - y).map(vn => {
+      const chs = Object.keys(vols[vn]).sort((x, y) => x - y).map(cn => {
+        const c = vols[vn][cn], nodes = c.ls.map(([l, li], i) => ({ ...mk(l, li), num: i + 1 }));
+        return { key: 'main' + vn + '-' + cn, title: cn + tr('과') + ' · ' + c.name, done: nodes.filter(x => x.done).length, all: nodes.length, nodes,
+          open: WCH === vn + '-' + cn, toggle: () => { WCH = WCH === vn + '-' + cn ? null : vn + '-' + cn; studyWordsEntry(true); } };
+      });
+      return { key: 'main' + vn, title: vn + tr('권'), done: chs.reduce((a, c) => a + c.done, 0), all: chs.reduce((a, c) => a + c.all, 0), groups: chs,
+        open: WVOL === vn, toggle: () => { WVOL = WVOL === vn ? null : vn; WCH = null; studyWordsEntry(true); } };
+    });
+    rows.push({ key, title, sub: src.lessons.length + tr('레슨'), done: groups.reduce((a, g) => a + g.done, 0), all: groups.reduce((a, g) => a + g.all, 0), groups });
   });
   // 처음엔 다 접혀 있다 — 갈래를 눌러야 그 안이 보인다
   /* 내 단어장 카드는 홈(베트남 기사 위)으로 옮겼다 */
@@ -3206,6 +3233,7 @@ function studyExamScope(scroll) {
 function studyGramEntry(scroll) {
   const b = $('#subBody'); b.textContent = '';
   const back = () => studyGramEntry();
+  const toggle = k => () => { GOPEN = GOPEN === k ? null : k; studyGramEntry(true); };
   if (!GRAM) {
     b.append(el('p', 'lede', tr('불러오는 중…')));
     show('sub', '문법', true);
@@ -3214,48 +3242,23 @@ function studyGramEntry(scroll) {
       .catch(() => { b.textContent = ''; b.append(el('p', 'lede', tr('불러오지 못했습니다'))); });
     return;
   }
-  /* 두 눈으로 본다.
-     46과는 그대로(열쇠 'H과'·진도 안 깨짐). 같은 과를 두 갈래로 늘어놓는다 — 한 과가 여러 묶음에 들어갈 수 있다.
-     ① 수준별: 초급 = 메인 1권에서 온 과 + 줌 수업 과 + 17과(ở đâu·đi đâu, 2권 2과) + 사이드 기초에서만 온 필수 과(14·18·20·23).
-        대표님이 든 문법이 전부 들어간다 — có…không 5·19, phải không 5, ở đâu 17, gì 4·5, ai 5, đều 28, đã 10·11, đi/về 18·21, nào 5·15, mấy/bao nhiêu 8·15, của 4.
-        중급 = 나머지(메인 2권·사이드 중급). 안에서는 46과의 원래 차례(쉬운 것부터).
-     ② 교재별: 메인 1권(src 3) · 메인 2권(4) · 사이드 기초(0 = Tiếng Việt Cơ sở 2) · 사이드 중급 1(1 = Nâng cao 1) · 사이드 중급 2(2 = Nâng cao 2) · 줌 수업(5), 그 책의 과 차례.
-        메인 보조(B1~B3)의 문형 6개는 4·5과 안에 있으나 책 번호가 없어 따로 묶지 못한다. */
-  const bk = GRAM.books[0];
-  const BK = [[3, '메인 1권', '메인 교재 1권'], [4, '메인 2권', '메인 교재 2권'], [6, '메인 보조', 'VSL1 B1~B3'], [0, '사이드 기초', 'Tiếng Việt Cơ sở 2'], [1, '사이드 중급 1', 'Tiếng Việt Nâng cao 1'], [2, '사이드 중급 2', 'Tiếng Việt Nâng cao 2'], [5, '줌 수업', '줌 수업 자료']];
-  const BKN = { 3: '1권', 4: '2권', 6: '보조 B', 0: '기초', 1: '중급 1', 2: '중급 2', 5: '줌' };   // 6 = 메인 보조 VSL1 B1(6-0)·B2(6-1)·B3(6-2)
-  const ESS = { 14: 1, 17: 1, 18: 1, 20: 1, 23: 1 };
-  const units = bk.bai.map((x, ni) => {
-    if (x.ng) return null;                              // 문법이 아닌 과(1·2과) — 기본기·일상으로 옮김
-    const ch = {};
-    (x.src || []).forEach(t => { const [b2, c] = t.split('-').map(Number); if (ch[b2] === undefined || c < ch[b2]) ch[b2] = c; });   // 책마다 첫 과
-    const lv = ch[3] !== undefined || ch[5] !== undefined || ESS[x.no] ? '초급' : '중급';
-    const fb = [3, 4, 6, 5, 0, 1, 2].find(b2 => ch[b2] !== undefined);
-    const from = fb !== undefined ? BKN[fb] + ' ' + (ch[fb] + 1) + tr('과') : '';
-    return { ni, x, ch, lv, from };
-  }).filter(Boolean);
-  const node = (u, from) => ({ key: gkey(0, u.ni), title: u.x.t, sub: (from ? from + ' · ' : '') + (u.x.g || []).length + tr('개 문법'),
-    done: !!S.done[gkey(0, u.ni)], fn: () => { dive(back); startGram(0, u.ni); } });
-  const row = (key, title, sub, us, fromOf) => {
-    const nodes = us.map((u, i) => Object.assign(node(u, fromOf(u)), { num: i + 1 }));
-    return { key, title, sub: us.length + tr('과') + (sub ? ' · ' + sub : ''), done: nodes.filter(n => n.done).length, all: nodes.length, nodes };
-  };
-  const toggle = k => () => { GOPEN = GOPEN === k ? null : k; studyGramEntry(true); };
-  /* 자주 쓰는 순서.
-     예스24 판매량 1·2위 GO! 독학·NEW 가장 쉬운 독학 첫걸음과 착! 붙는·한 번에 끝내는 첫걸음·회화 핵심패턴 233·문법 마스터에서
-     그 문법이 처음 나오는 과가 이른 것부터 — 근거는 tools/grammar_order/순서.tsv. 과 열쇠(gkey)는 그대로라 진도는 안 깨진다. 출처 글은 뺐다 */
-  /* 단계 재배치: 근거는 tools/grammar_order/순서.tsv (핵심패턴 233 번호·첫걸음 책 과·듀오링고 단원) */
-  const GSTAGE = [['1단계', '처음 말하기', [2, 3, 4, 7, 6, 8, 12, 13, 5]], ['2단계', '때·일상·할 수 있다·왜', [9, 10, 22, 11, 16, 17, 18, 19, 14, 28, 26, 15]],
-                  ['3단계', '부탁·비교·말투', [45, 20, 21, 25, 39, 32, 33, 23, 27, 37, 38, 24, 30, 40, 41]], ['4단계', '더 자연스럽게', [29, 31, 46, 34, 35, 36, 42, 43, 44]]];   // 46 = 47과 갈수록·~해지다
-  const byNi = {}; units.forEach(u => { byNi[u.ni] = u; });
-  let num = 0;
-  GSTAGE.forEach(([k, sub, nis]) => {
-    const us = nis.map(n => byNi[n]).filter(Boolean);
-    const nodes = us.map(u => Object.assign(node(u, ''), { num: ++num }));
-    accRow(b, { key: k, title: tr(k), sub: us.length + tr('과') + ' · ' + tr(sub), done: nodes.filter(n => n.done).length, all: nodes.length, nodes }, GOPEN === k, toggle(k), scroll);
+  /* 교재 순서 (대표님 2026-12-30 "모든 문법은 반드시 교재 순서대로"):
+     메인 교재 1~4권은 과 차례 그대로, 그 뒤에 교재 밖(사이드·줌)과 묶인 종합 문법을 처음 나오는 교재 위치 순으로. 과 열쇠(gkey)는 그대로라 진도는 안 깨진다 */
+  [1, 2, 3, 4].forEach(bi => {
+    const mb = GRAM.books[bi]; if (!mb) return;
+    const nodes = [];
+    mb.bai.forEach((x, ni) => {
+      if (x.ng || !(x.g || []).length) return;
+      const k = gkey(bi, ni);
+      nodes.push({ key: k, title: x.no + tr('과') + ' · ' + x.t, sub: (x.g || []).length + tr('개 문법'), num: nodes.length + 1,
+                   done: !!S.done[k], fn: () => { dive(back); startGram(bi, ni); } });
+    });
+    accRow(b, { key: 'gb' + bi, title: bi + tr('권'), done: nodes.filter(n => n.done).length, all: nodes.length, nodes }, GOPEN === 'gb' + bi, toggle('gb' + bi), scroll);
   });
-  /* 교재별 묶음은 넣지 않는다 —
-     과별 문법 지도(data/_gram_ch.json)는 주간 시험 범위·문장 테스트 범위에만 쓴다 */
+  const node = u => ({ key: gkey(0, u.ni), title: u.x.t, sub: (u.m ? (u.m - 2) + tr('권') + ' ' + (u.ch[u.m] + 1) + tr('과') + ' · ' : '') + (u.x.g || []).length + tr('개 문법'),
+    done: !!S.done[gkey(0, u.ni)], fn: () => { dive(back); startGram(0, u.ni); } });
+  const rnodes = gramRest().map((u, i) => Object.assign(node(u), { num: i + 1 }));
+  accRow(b, { key: 'gall', title: tr('종합 문법'), done: rnodes.filter(n => n.done).length, all: rnodes.length, nodes: rnodes }, GOPEN === 'gall', toggle('gall'), scroll);
   show('sub', '문법', true);
 }
 /* 과정 자료(order.json)가 있어야 하는 문 — 없으면 받아 온 뒤 연다 */
@@ -7495,8 +7498,17 @@ function noteTrack(d) {
   else if (typeof d.day === 'string' && (d.day[0] === 'G' || d.day[0] === 'P')) t = 'gram';
   if (t && S.lastTrack !== t) { S.lastTrack = t; save(); }
 }
-/* 문법 화면(GSTAGE)과 같은 차례 — 단계 재배치·47과 추가에 맞춤. GSTAGE 를 고치면 여기도 같이 */
-const GRAM_ORD = [2, 3, 4, 7, 6, 8, 12, 13, 5, 9, 10, 22, 11, 16, 17, 18, 19, 14, 28, 26, 15, 45, 20, 21, 25, 39, 32, 33, 23, 27, 37, 38, 24, 30, 40, 41, 29, 31, 46, 34, 35, 36, 42, 43, 44];
+/* 종합 문법 화면 차례 — 처음 나오는 메인 교재 위치(1권→2권) 순, 교재 밖(사이드 기초·중급·줌)은 그 뒤. 문법 화면과 '다음 세트'가 같은 함수를 쓴다 */
+function gramRest() {
+  return GRAM.books[0].bai.map((x, ni) => {
+    if (x.ng) return null;
+    const ch = {};
+    (x.src || []).forEach(t => { const [b2, c] = t.split('-').map(Number); if (ch[b2] === undefined || c < ch[b2]) ch[b2] = c; });
+    const m = [3, 4].find(v => ch[v] !== undefined);
+    const pos = m !== undefined ? (m - 3) * 100 + ch[m] : 1e6 + (ch[0] !== undefined ? ch[0] : ch[1] !== undefined ? 100 + ch[1] : ch[2] !== undefined ? 200 + ch[2] : 300 + (ch[5] || 0));
+    return { ni, x, ch, m, pos };
+  }).filter(Boolean).sort((p, q) => p.pos - q.pos || p.ni - q.ni);
+}
 /* 방금 끝낸 세트의 **바로 다음** 세트 — 같은 갈래·같은 차례에서 하나 뒤. 마지막이면 없음(null). */
 function nextAfter(d) {
   const k = d && d.day;
@@ -7521,8 +7533,8 @@ function nextAfter(d) {
     return l ? { d: { theme: l.title, day: gybmKey(src.key, ni), basic: 1, words: l.words }, name: l.title, kind: src.label, box: 'bsrs' } : null;
   }
   if (/^H\d+$/.test(k) && GRAM) {
-    const i = GRAM_ORD.indexOf(+k.slice(1));
-    for (const ni of i >= 0 ? GRAM_ORD.slice(i + 1) : []) { const b = GRAM.books[0].bai[ni]; if (b && !b.ng) return { gram: [0, ni], name: b.t, kind: '문법' }; }
+    const ord = gramRest().map(u => u.ni), i = ord.indexOf(+k.slice(1));
+    for (const ni of i >= 0 ? ord.slice(i + 1) : []) { const b = GRAM.books[0].bai[ni]; if (b && !b.ng) return { gram: [0, ni], name: b.t, kind: '문법' }; }
   }
   return null;
 }
