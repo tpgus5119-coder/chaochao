@@ -891,6 +891,8 @@ function slowBuf(url, rate) {
   return SLOWA.cache.get(key);
 }
 function slowStop() { if (SLOWA.src) { try { SLOWA.src.stop(); } catch (e) { } SLOWA.src = null; } }
+/* 느린 소리를 못 만들 때(소리 길이 안 열림·풀기 실패) — 무음으로 두지 않고 audio 요소가 낼 수 있는 가장 느린 속도 0.5배로 올려 소리와 입 움직임이 함께 나게 한다 */
+function slowFallback() { audio.muted = false; audio.defaultPlaybackRate = .5; audio.playbackRate = .5; }
 function slowSync() {                                  // audio 요소 상태에 맞춰 느린 소리를 켜고 끈다
   const tok = ++SLOWA.tok; slowStop();
   const rate = audio.playbackRate, url = audio.src;
@@ -898,10 +900,10 @@ function slowSync() {                                  // audio 요소 상태에
   audio.muted = true;
   slowBuf(url, rate).then(buf => {
     if (tok !== SLOWA.tok || audio.paused || audio.src !== url) return;
-    if (SLOWA.ctx.state !== 'running') { audio.muted = false; return; }   // 느린 소리 길이 안 열렸으면 원래 소리라도 (무음보다 낫다)
+    if (SLOWA.ctx.state !== 'running') { slowFallback(); return; }   // 느린 소리 길이 안 열렸으면 0.5배(들리는 가장 느린 속도)로 (2026-12-30)
     const s = SLOWA.ctx.createBufferSource(); s.buffer = buf; s.connect(SLOWA.ctx.destination);
     s.start(0, Math.min(audio.currentTime / rate, buf.duration)); SLOWA.src = s;
-  }).catch(() => { audio.muted = false; });          // 못 늘이면 그냥 원래 소리로
+  }).catch(() => { slowFallback(); });          // 못 늘이면 0.5배로 (크롬·사파리는 0.5배 아래 audio 요소 소리를 끈다)
 }
 ['play', 'ratechange', 'seeked'].forEach(ev => audio.addEventListener(ev, () => { if (!audio.paused) slowSync(); else if (ev === 'ratechange' && audio.playbackRate >= .5) audio.muted = false; }));
 /* 끝까지 다 튼 것(ended)에는 느린 소리를 끊지 않는다 — 늘인 소리는 받아 푸는 만큼(0.1~0.3초) 늦게 시작해 끝소리(ăn 의 n)가 잘렸다 (2026-11-25) */
