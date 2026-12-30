@@ -10151,6 +10151,11 @@ function drawRelLinks() {
   });
 }
 function drawCard() {
+  /* 카드만 끝까지 넘겨도(마지막 카드에 닿으면) 그 세트를 끝낸 것으로 적는다 — 확인 문제를 안 풀어도 체크·배운 단어에 오른다 */
+  if (L && L.day && L.day.basic && !L.day.share && !L.day.gram && !L.day.know && !L.news && !L.cult && L.items.length && L.i >= L.items.length - 1) {
+    const bk = L.day.senior ? (S.sdone = S.sdone || {}) : (S.bdone = S.bdone || {});
+    if (!bk[L.day.day]) { bk[L.day.day] = now(); (L.day.also || []).forEach(k => { (S.bdone = S.bdone || {})[k] = now(); }); touchToday(); save(); }
+  }
   spdResetFor('L:' + (L && L.day ? L.day.day : '') + ':' + (L ? L.i : ''));
   resetRec();
   inkClear();                                  // 카드를 넘기면 앞 카드에 쓴 글씨는 바로 지운다
@@ -13750,6 +13755,13 @@ function finishQuiz() {
     cloudSave(true);                       // 복습을 마쳤으니 서버에도 남긴다 (버튼 없이 자동)
   }
   const n = Q.ok, t = Q.total - sk;                            // 넘긴 문제는 분모에서 뺀다 — 푼 것만 성적이다
+  /* 세트는 결과가 뜨는 순간 끝난 것으로 적는다 — 전에는 '오늘 완료' 단추를 눌러야만 적혀서, 단추 없이 나가면 40단어를 풀고도 체크·배운 단어·실력 그래프에 안 올랐다 */
+  if (Q.day && !Q.day.dialog && !Q.marked) {
+    Q.marked = 1;
+    (Q.day.senior ? (S.sdone = S.sdone || {}) : Q.day.basic ? (S.bdone = S.bdone || {}) : S.done)[Q.day.day] = now();
+    (Q.day.also || []).forEach(k => { (S.bdone = S.bdone || {})[k] = now(); });
+    addSetSentences(Q.day.words); touchToday(); save(); cloudSave(true);
+  }
   const again = Q.list.length - Q.total;
   const r = el('div', 'result');
   if (n === t && t > 0 && !sk) {   // 다 맞힌 날은 축하가 있어야 한다 (넘긴 게 있으면 '다' 맞힌 게 아니다)
@@ -13787,9 +13799,10 @@ function finishQuiz() {
   b.style.marginTop = '24px';
   b.onclick = () => {
     if (hasDlg) { startDialog(Q.day); return; }
-    if (Q.day) { (Q.day.senior ? (S.sdone = S.sdone || {}) : Q.day.basic ? (S.bdone = S.bdone || {}) : S.done)[Q.day.day] = now();
-                 (Q.day.also || []).forEach(k => { (S.bdone = S.bdone || {})[k] = now(); });   // 합친 단어 시험 한 세트 — 예전 세 세트 열쇠 모두 끝냄
-                 addSetSentences(Q.day.words);           // 그 과 예문 3개를 문장 문제로
+    if (Q.day) { if (!Q.marked) {
+                   (Q.day.senior ? (S.sdone = S.sdone || {}) : Q.day.basic ? (S.bdone = S.bdone || {}) : S.done)[Q.day.day] = now();
+                   (Q.day.also || []).forEach(k => { (S.bdone = S.bdone || {})[k] = now(); });   // 합친 단어 시험 한 세트 — 예전 세 세트 열쇠 모두 끝냄
+                   addSetSentences(Q.day.words); }       // 그 과 예문 3개를 문장 문제로
                  touchToday(); save();
                  r.textContent = ''; r.append(el('div', 'n', tr('세트 완료'))); afterSetBtns(r, Q.day); return; }   // 다음 세트 · 목록으로
     if (backTo) { if (NAV.length && NAV[NAV.length - 1] === backTo) NAV.pop(); backTo(); return; }
