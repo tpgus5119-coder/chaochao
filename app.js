@@ -880,7 +880,7 @@ function wsola(x, sr, rate) {                        // 높낮이 그대로 길�
 function slowBuf(url, rate) {
   const key = url + '|' + rate;
   if (!SLOWA.cache.has(key)) {
-    if (SLOWA.cache.size > 30) SLOWA.cache.delete(SLOWA.cache.keys().next().value);
+    if (SLOWA.cache.size > 8) SLOWA.cache.delete(SLOWA.cache.keys().next().value);
     SLOWA.cache.set(key, fetch(url).then(r => r.arrayBuffer()).then(b => slowCtx().decodeAudioData(b)).then(ab => {
       const ch = ab.numberOfChannels, n = ab.length, m = new Float32Array(n);
       for (let c = 0; c < ch; c++) { const d = ab.getChannelData(c); for (let i = 0; i < n; i++) m[i] += d[i] / ch; }
