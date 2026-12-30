@@ -1,4 +1,4 @@
-/* judge.js — 발음 판정 2: **소리 비교** (2026-09-27 저녁. 대표님: "chào 인데 học 이라고 말할 수도 있잖아. 발음 측정을 안 하고 높낮이만 재면 안 되지").
+/* judge.js — 발음 판정 2: **소리 비교**.
    폰 음성 인식이 없거나(홈 화면 앱·아이폰) 답을 안 줄 때 쓴다. 전부 폰 안에서 돈다 — 서버 없음.
    방법: 내 녹음과 원어민 녹음을 MFCC(소리의 모양을 25ms 마다 12개 수로 적은 것)로 바꾸고, DTW(말 빠르기 차이를 맞춰 가며 거리를 재는 법)로
    견준다. 목표 단어 하나만 재면 '얼마나 가까운가'의 기준이 없으므로, 헷갈리는 짝·다른 단어 몇 개를 같이 재서 **목표가 가장 가까우면 O**,
@@ -124,7 +124,7 @@ async function jgNative(h) {
   }
   return out;
 }
-/* 미리 데우기 — 녹음을 시작할 때 후보 원어민 소리를 받아 MFCC 까지 만들어 둔다(대표님 지적 2026-09-28: 인식이 느리다). 그러면 녹음이 끝난 뒤엔 내 소리만 계산하면 된다 */
+/* 미리 데우기 — 녹음을 시작할 때 후보 원어민 소리를 받아 MFCC 까지 만들어 둔다. 그러면 녹음이 끝난 뒤엔 내 소리만 계산하면 된다 */
 async function jgPrepare(cands) {
   try { await Promise.all((cands || []).map(c => jgNative(c.h))); } catch (e) { }
 }
@@ -141,7 +141,7 @@ async function soundJudge(target, blobUrl, cands) {
   }
   if (!(target in dist)) return null;
   /* 성조만 다른 짝(chào·cháo·chảo)은 소리 모양이 거의 같아 여기서는 못 가린다 — 그건 높낮이 곡선 몫이므로 '다른 단어'에서 뺀다.
-     실측(2026-09-27, 여성 원어민 소리를 남성 원어민 기준과 견줌): chào→cao 12.46·chào 12.99(4% 차), học→học 11.8·다음 14.7, bạn→bạn 11.4·다음 15.7.
+     실측: chào→cao 12.46·chào 12.99(4% 차), học→học 11.8·다음 14.7, bạn→bạn 11.4·다음 15.7.
      그래서 8% 안이면 같은 것으로 본다 — 큰 차이(chào↔học)는 잡고 미세한 차이(chào↔cao)는 봐준다. */
   const base = v => (typeof stripTone === 'function' ? stripTone(v.toLowerCase()) : v.toLowerCase());
   const others = Object.entries(dist).filter(([v]) => v !== target && base(v) !== base(target));

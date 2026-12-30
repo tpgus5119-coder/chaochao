@@ -10,14 +10,14 @@ const KEY = 'vnstudy.v2';
 const S = Object.assign({ voice: 'm', region: 'n', kr: 'show', wspd: .8, pgm: 'word', done: {}, srs: {},
                           qbank: {}, act: {}, stats: {} },
   JSON.parse(localStorage.getItem(KEY) || '{}'));
-S.voice = 'm';                       // 여자 목소리는 뺐다 — 남자만 (대표님 2026-12-29)
+S.voice = 'm';                       // 여자 목소리는 뺐다 — 남자만
 
-/* 화면 말은 무조건 한국어다 (대표님 지시, 2026-09-12) — 이 앱은 한국인 전용.
+/* 화면 말은 무조건 한국어다 — 이 앱은 한국인 전용.
    베트남인용은 나중에 별개 앱으로 그대로 복붙해서 그쪽만 vi로 고정한다.
    전에는 폰 언어로 짐작해 골랐지만(베트남어 폰이면 vi) 이제는 고를 사람 자체가 없다. */
 if (S.ui !== 'ko') { S.ui = 'ko'; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
 let saveWarned = false;
-/* 저장은 0.4초씩 모아 한 번 (2026-10-24 대표님 "오래 사용하면 느려진다, 똥폰에서") — 전엔 문제 하나·누를 때마다 기록 전체(S)를 통째로 글로 바꿔 썼다.
+/* 저장은 0.4초씩 모아 한 번 — 전엔 문제 하나·누를 때마다 기록 전체(S)를 통째로 글로 바꿔 썼다.
    오래 쓸수록 S 가 커져 느린 폰에서 매번 멈칫했다. 앱을 숨기거나 닫을 때는 바로 쓴다(saveNow) */
 let SAVE_T = 0, NOSAVE = false;
 function save() {
@@ -29,7 +29,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && SAV
 window.addEventListener('pagehide', () => { if (SAVE_T) { clearTimeout(SAVE_T); SAVE_T = 0; saveNow(); } });
 function saveNow() {
   if (NOSAVE) return;
-  try { if (S.stats) dayTally(); } catch (e) { }              // 하루 집계 (2026-09-30 밤) — 계수기가 는 만큼을 오늘 칸에
+  try { if (S.stats) dayTally(); } catch (e) { }              // 하루 집계 — 계수기가 는 만큼을 오늘 칸에
   try {
     localStorage.setItem(KEY, JSON.stringify(S));
   } catch (e) {
@@ -39,8 +39,8 @@ function saveNow() {
       alert('이 브라우저에서는 진도가 저장되지 않습니다.\n시크릿 모드를 끄거나 다른 브라우저로 열어 주세요.\n(학습은 그대로 하실 수 있습니다)');
     }
   }
-  if (typeof cloudTouch === 'function') cloudTouch();   // 2026-09-30: 바뀌면 올린다(20초 뒤·3분에 한 번) — 아래 옛 결정은 이것으로 바꿨다
-  /* 서버 백업은 여기서 하지 않는다 (대표님 결정 2026-09-27: 챕터를 끝냈을 때만).
+  if (typeof cloudTouch === 'function') cloudTouch();   // 바뀌면 올린다(20초 뒤·3분에 한 번) — 아래 옛 결정은 이것으로 바꿨다
+  /* 서버 백업은 여기서 하지 않는다.
      전에는 폰에 적을 때마다 8초 뒤 서버에도 올려서 20분 공부에 50번쯤 썼다 — KV 무료 한도(하루 1,000번)를
      40명이면 넘긴다. 이제 세트 끝(finishDay 앞)·복습 끝·진도 초기화·앱을 켤 때 하루 한 번(renderHome)만 올린다. */
 }
@@ -57,10 +57,10 @@ if (location.hash.startsWith('#k=')) {
   save();
   history.replaceState(null, '', location.pathname + location.search);
 }
-/* 공유 링크 #s=… (대표님 2026-10-08: 내 단어장 묶음을 카드 학습·쇼츠로 공유 — 받은 사람은 로그인 없이 딱 그 화면만, 카드 뒤엔 문제까지).
+/* 공유 링크 #s=….
    내용은 {t: 이름, m: 'cards'|'shorts', w: [낱말 열쇠…]} 를 base64url 로 — 서버 없이 주소에 다 담긴다. 해시는 지우지 않는다(다시 열어도 그 화면) */
-let SHARE = null, SHAREBAR = null;   // SHAREBAR: 공유 카드 상자 안 우측 위 단추 줄의 글자 맞추기 (2026-10-08 밤, 상자 안으로 2026-10-13 밤)
-/* 묶음 글 부호화 (2026-10-08 "링크 좀 짧게"): [2][이름 길이][이름 UTF-8][낱말마다 FNV-1a 32비트 해시 4바이트] → base64url. 낱말 56개가 1,100자 → 300자쯤.
+let SHARE = null, SHAREBAR = null;   // SHAREBAR: 공유 카드 상자 안 우측 위 단추 줄의 글자 맞추기
+/* 묶음 글 부호화: [2][이름 길이][이름 UTF-8][낱말마다 FNV-1a 32비트 해시 4바이트] → base64url. 낱말 56개가 1,100자 → 300자쯤.
    옛 링크(JSON)는 첫 글자가 '{' 라 그대로 읽는다. 해시는 받는 쪽이 앱 낱말 전체(일상·직무·교재)를 돌며 되찾는다 */
 const fnv32 = str => { let h = 0x811c9dc5; for (const c of new TextEncoder().encode(U_NFC(str).toLowerCase())) { h ^= c; h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; };
 const U_NFC = t => String(t || '').normalize('NFC').trim();
@@ -71,8 +71,8 @@ function shareEncode(title, words) {
   words.forEach(w => { const h = fnv32(w.vi); out.push((h >>> 24) & 255, (h >>> 16) & 255, (h >>> 8) & 255, h & 255); });
   return b64u(Uint8Array.from(out));
 }
-function shareEncodeExam(key) { const kb = new TextEncoder().encode(String(key || '').slice(0, 30)); return b64u(Uint8Array.from([4, kb.length, ...kb])); }   // 주간시험 시험지(모의고사) 한 벌 [4][열쇠 길이][열쇠] (대표님 2026-10-11 "공유 기능 없냐")
-function shareEncodeTest(key) { const kb = new TextEncoder().encode(String(key || '').slice(0, 30)); return b64u(Uint8Array.from([3, kb.length, ...kb])); }   // 단어 시험 한 벌 [3][열쇠 길이][열쇠] (2026-10-08 밤)
+function shareEncodeExam(key) { const kb = new TextEncoder().encode(String(key || '').slice(0, 30)); return b64u(Uint8Array.from([4, kb.length, ...kb])); }   // 주간시험 시험지(모의고사) 한 벌 [4][열쇠 길이][열쇠]
+function shareEncodeTest(key) { const kb = new TextEncoder().encode(String(key || '').slice(0, 30)); return b64u(Uint8Array.from([3, kb.length, ...kb])); }   // 단어 시험 한 벌 [3][열쇠 길이][열쇠]
 function shareDecode(str) {
   const bytes = unb64u(str);
   if (bytes[0] === 0x7B) { const j = JSON.parse(new TextDecoder().decode(bytes)); return j && Array.isArray(j.w) ? j : null; }   // 옛 JSON 링크
@@ -86,7 +86,7 @@ function shareDecode(str) {
 if (location.hash.startsWith('#s=')) { try { SHARE = shareDecode(location.hash.slice(3)); } catch (e) { SHARE = null; } }
 else { const sid = new URLSearchParams(location.search).get('s'); if (sid && /^[a-z0-9]{4,12}$/.test(sid)) SHARE = { id: sid }; }   // 서버 짧은 링크 ?s=표 — 묶음 글은 열 때 받는다
 /* 이미 열려 있는 앱에 공유 링크가 들어오면(주소창에 붙여 넣기·열린 탭에서 링크 탭) 페이지가 다시 뜨지 않고 주소 뒷부분만 바뀐다 —
-   그러면 공유 화면이 안 나온다 (대표님 2026-10-08 "링크 눌러도 첫 화면이 나온다"). 주소가 바뀌면 다시 띄워 처음부터 읽는다 */
+   그러면 공유 화면이 안 나온다. 주소가 바뀌면 다시 띄워 처음부터 읽는다 */
 window.addEventListener('hashchange', () => { if (location.hash.startsWith('#s=') || SHARE) location.reload(); });
 
 const DAY = 864e5;
@@ -97,8 +97,8 @@ const now = () => Date.now();
 let ALL = [], AIDX = {}, DRILL = [], VDRILL = [], EAR = {};
 /* 녹음 찾기 — 대소문자 안 가린다. 문장 첫 단어(Đây, Bạn...)은 대문자로 들어오는데
    녹음은 소문자 표제어로만 있어서, 이 한 곳을 통하지 않으면 문장마다 첫 단어만
-   기기 목소리로 나서 "목소리가 섞인다"가 된다(2026-09-09 원인 확정). */
-/* 같은 말의 다른 표기를 한 열쇠로 (2026-09-29, 대표님: "quản lý 마지막 y 대신 i 로 해도 된다는데? 반영 가능한 것 모두")
+   기기 목소리로 나서 "목소리가 섞인다"가 된다. */
+/* 같은 말의 다른 표기를 한 열쇠로
    ① 성조 자리 두 꼴(hoà/hòa·thuý/thúy) ② 자음 뒤 끝소리 i/y(lý/lí·kỹ/kĩ·sỹ/sĩ·Mỹ/Mĩ·quý/quí —
    교육부 결정 1989/2018/QĐ-BGDĐT 가 자음 뒤는 i 로 정했지만 y 표기도 널리 쓰여 둘 다 통한다).
    음절마다 성조 부호를 떼어 끝에 번호로 붙이므로 성조 자리가 달라도 같은 열쇠다.
@@ -112,7 +112,7 @@ function viCanon(s) {
     return (VI_ONSET_Y.test(base) ? base.slice(0, -1) + 'i' : base) + (t || '');
   }).join(' ');
 }
-/* 쳐서 쓴 답 견주기 — viCanon 에 더해 숫자와 글자 사이 띄어쓰기는 안 따진다(4giờ = 4 giờ, 30 % = 30%) (오류 보고 2026-10-12 "숫자와 글자 사이 띄어쓰기는 안 해도 맞게") */
+/* 쳐서 쓴 답 견주기 — viCanon 에 더해 숫자와 글자 사이 띄어쓰기는 안 따진다(4giờ = 4 giờ, 30 % = 30%) */
 function ansCanon(s) { return viCanon(String(s || '').normalize('NFC').replace(/(\d)(?=\p{L})/gu, '$1 ').replace(/(\p{L})(?=\d)/gu, '$1 ').replace(/\s+%/g, '%')); }
 /* 열쇠 → 실제 표제어 색인 (자료 하나마다 한 번만 만든다) */
 const CANON_IX = new WeakMap();
@@ -577,7 +577,7 @@ const UIVI = {
   '선배': 'Khoá trước', '과': ' bài', '끝낸 과': 'Bài đã xong',
   '강': ' buổi', '과정': 'Khoá học', '전체 보기': 'Xem toàn bộ', '핵심만': 'Chỉ phần cốt lõi',
   '핵심': 'Cốt lõi', '기본기 · 문법': 'Nền tảng · Ngữ pháp',
-  // 2026-09-28 밤: 문제 수 · 핵심 통일 · 한자·외래어 뿌리
+  // 문제 수 · 핵심 통일 · 한자·외래어 뿌리
   '문제 수': 'Số câu', '핵심 단어 N개 — 찾는 말을 입력하면 전체에서 찾습니다': 'N từ cốt lõi — nhập từ cần tìm để tìm trong toàn bộ',
   'GYBM 단어 N개 · 핵심 = 교재 단어장·선배 시험·주간 시험에 나온 단어': 'N từ GYBM · Cốt lõi = từ trong bảng từ giáo trình, đề thi khoá trước và thi tuần',
   '옛 한자어': 'Từ Hán cổ', '옛 한자음 섞임': 'Có âm Hán cổ', '한자음': 'Âm Hán Việt',
@@ -648,7 +648,7 @@ const UIVI = {
   '세 번 맞히면 쉽니다. 틀리면 되돌아옵니다.':
     'Đúng ba lần thì từ đó nghỉ. Sai thì quay lại.',
   '복습': 'Ôn tập',
-  /* 2026-08-31 화면말 검수(ui_audit)에서 빠져 있던 넷 — 베트남 분 화면에 한국어가 그대로 떴다.
+  /* 화면말 검수(ui_audit)에서 빠져 있던 넷 — 베트남 분 화면에 한국어가 그대로 떴다.
      '무엇을 배우시겠습니까?' 는 베트남 분이 앱에서 **맨 처음 보는 문장**이다.
      ui_audit 이 남기는 '나중에 설정에서 바꿀 수 있습니다 ·' 하나는 **일부러 안 넣는다** —
      그 줄은 언어를 아직 안 고른 화면이라 한국어와 베트남어를 나란히 쓴다(app.js:2394). */
@@ -675,7 +675,7 @@ const UIVI = {
   '녹음': 'Ghi âm', '듣기 속도': 'Tốc độ nghe', '재생 위치': 'Vị trí phát', '멈춤': 'Tạm dừng', '재생': 'Phát', '닫기': 'Đóng',
   '이 단어와 헷갈리는 짝이 없습니다.': 'Từ này không có từ dễ nhầm.',
   '유의어': 'Đồng nghĩa', '반의어': 'Trái nghĩa', '뜻이 비슷함': 'Nghĩa gần giống', '뜻이 반대': 'Nghĩa ngược lại', '따라가는 것': 'Hiển thị', '입모양': 'Khẩu hình', '그림': 'Hình',
-  /* 탈퇴 · 순위 · 가입 화면 (2026-08-29 대표님 지시) */
+  /* 탈퇴 · 순위 · 가입 화면 */
   '내 말 (화면에 나올 말)':
     'Ngôn ngữ của tôi (hiện trên màn hình)',
   '탈퇴':
@@ -792,26 +792,26 @@ const trackName = d => (typeof d.day === 'string' ? '' : d.track === 'work' ? '�
 /* 아이폰 사파리는 '사용자가 방금 누른 것'이 아니면 새 Audio 재생을 막는다.
    그래서 Audio 하나를 만들어 두고 주소만 바꿔 쓴다. 한 번 허락되면 그 뒤로는 계속 난다. */
 const audio = new Audio();
-/* 재생 속도 — 대표님 지시 (2026-09-01): "모든 tts 소리 속도 1배속과 0.7배속 정도로
+/* 재생 속도 — 대표님 지시: "모든 tts 소리 속도 1배속과 0.7배속 정도로
    다 해줘. 재생 가능하도록." 느린 소리를 **따로 만들지 않는다.** playbackRate 는
    높낮이를 지켜 주므로 성조가 안 뭉개지고, 파일이 한 벌이면 저장소도 반이다
    (전에 느린 파일 16,000개로 1GB에 닿았던 적이 있다). */
 const rate = () => Number(S.rate || 0.8);
 const myVoice = new Audio();          // 내가 녹음한 것 재생용 (따로 둔다)
-/* 아주 느리게(0.4·0.2배) 틀어도 높낮이(성조)는 그대로 — 브라우저 기본값이지만 옛 사파리는 접두어가 필요하다 (2026-09-27) */
+/* 아주 느리게(0.4·0.2배) 틀어도 높낮이(성조)는 그대로 — 브라우저 기본값이지만 옛 사파리는 접두어가 필요하다 */
 [audio, myVoice].forEach(a => { try { a.preservesPitch = true; a.webkitPreservesPitch = true; a.mozPreservesPitch = true; } catch (e) { } });
 
-/* 목소리(여/남) 에 따른 소리 폴더. 남부는 완전히 없앴다(대표님 지시, 2026-09-09). */
+/* 목소리(여/남) 에 따른 소리 폴더. 남부는 완전히 없앴다. */
 const voiceDir = () => S.voice;
 
 /* 느린 소리 — 파일이 있으면 그것을, 없으면 **보통 소리를 늘려서** 들려준다.
    늘리기(playbackRate)는 높낮이를 지켜 주므로 성조가 뭉개지지 않는다.
    느린 파일만 16,000개라 저장소가 1GB에 가까워졌다 — 앞으로 늘 것은 늘리기로 받는다. */
-/* 소리 내기. **고른 목소리 말고 다른 목소리로 바꿔 틀지 않는다** (대표님 지시, 2026-08-30):
+/* 소리 내기. **고른 목소리 말고 다른 목소리로 바꿔 틀지 않는다**:
    "남부 남자로 선택된 상태라면 예문의 단어도 모두 남부 남자가 해야지."
    전에는 남부 파일이 없으면 북부 녹음으로 슬쩍 바꿔 틀었다 — 그래서 남녀·남북이 섞여 들렸다.
    이제 남부 파일이 없으면 기기 목소리로 낸다(성별은 맞춘다). 없는 소리는 내지 않는다. */
-/* ── 재생 위치 하나로 묶기 (대표님 지시 2026-09-24·25: 소리·높낮이·입모양·그림을 한꺼번에) ──
+/* ── 재생 위치 하나로 묶기 ──
    audio.currentTime 하나를 시계로 삼아, 화면에 떠 있는 '보기'(높낮이 그래프 위 단어, 입모양)들이
    자기 단어가 지금 재생 중일 때만 그 시각에 맞춰 움직인다. 보기는 PB.views 에 등록하고,
    화면에서 사라지면(root.isConnected=false) 알아서 빠진다. */
@@ -832,7 +832,7 @@ function pbTick() {
   PB.raf = (playing || mine) ? requestAnimationFrame(pbTick) : 0;
 }
 audio.addEventListener('play', () => { if (!PB.raf) PB.raf = requestAnimationFrame(pbTick); });
-/* 아주 느린 소리 (대표님 2026-10-29 "맥북 크롬에서 입모양 눌러도 재생 자체가 안 된다") — 크롬·사파리는 audio 요소를 0.5배보다 느리게 틀면 소리를 끈다
+/* 아주 느린 소리 — 크롬·사파리는 audio 요소를 0.5배보다 느리게 틀면 소리를 끈다
    (크롬 audio_renderer_algorithm: 0.5~4배 밖은 무음). 그래서 0.5배 아래(입모양·그래프 0.1배, 듣기 속도 0.4·0.2배)는
    audio 요소를 소리 없이 시계로만 돌리고(입모양·그래프가 그대로 따라감), 같은 파일을 받아 높낮이를 지킨 채 늘인 소리(WSOLA)를 Web Audio 로 같이 튼다 */
 const SLOWA = { ctx: null, src: null, cache: new Map(), tok: 0 };
@@ -842,7 +842,7 @@ function slowCtx() {
   return SLOWA.ctx;
 }
 addEventListener('pointerdown', () => { try { slowCtx(); } catch (e) { } }, true);   // 누를 때 깨워 둔다 (사파리는 누름 안에서만 소리를 연다)
-/* 아이폰에서 입모양·그래프(0.1배)를 눌러도 소리가 안 나던 것 (대표님 2026-11-25 "발음카드 입모양 누르면 재생 안 됨, 정면 측면 모두"):
+/* 아이폰에서 입모양·그래프(0.1배)를 눌러도 소리가 안 나던 것:
    ① 아이폰은 무음 스위치를 켜 두면 Web Audio 소리를 끈다(audio 요소는 그대로 남) — 느린 소리만 Web Audio 라 그것만 안 났다.
       소리 세션을 '재생(playback)'으로 두면 무음 스위치와 무관하게 난다(사파리 16.4+ navigator.audioSession).
    ② 사파리는 pointerdown 을 '누름'으로 안 칠 때가 있다 — 손을 뗄 때(touchend·click)도 깨우고, 처음 한 번은 빈 소리를 틀어 길을 연다 */
@@ -900,13 +900,13 @@ function slowSync() {                                  // audio 요소 상태에
   audio.muted = true;
   slowBuf(url, rate).then(buf => {
     if (tok !== SLOWA.tok || audio.paused || audio.src !== url) return;
-    if (SLOWA.ctx.state !== 'running') { slowFallback(); return; }   // 느린 소리 길이 안 열렸으면 0.5배(들리는 가장 느린 속도)로 (2026-12-30)
+    if (SLOWA.ctx.state !== 'running') { slowFallback(); return; }   // 느린 소리 길이 안 열렸으면 0.5배(들리는 가장 느린 속도)로
     const s = SLOWA.ctx.createBufferSource(); s.buffer = buf; s.connect(SLOWA.ctx.destination);
     s.start(0, Math.min(audio.currentTime / rate, buf.duration)); SLOWA.src = s;
   }).catch(() => { slowFallback(); });          // 못 늘이면 0.5배로 (크롬·사파리는 0.5배 아래 audio 요소 소리를 끈다)
 }
 ['play', 'ratechange', 'seeked'].forEach(ev => audio.addEventListener(ev, () => { if (!audio.paused) slowSync(); else if (ev === 'ratechange' && audio.playbackRate >= .5) audio.muted = false; }));
-/* 끝까지 다 튼 것(ended)에는 느린 소리를 끊지 않는다 — 늘인 소리는 받아 푸는 만큼(0.1~0.3초) 늦게 시작해 끝소리(ăn 의 n)가 잘렸다 (2026-11-25) */
+/* 끝까지 다 튼 것(ended)에는 느린 소리를 끊지 않는다 — 늘인 소리는 받아 푸는 만큼(0.1~0.3초) 늦게 시작해 끝소리(ăn 의 n)가 잘렸다 */
 const audioAtEnd = () => audio.ended || (audio.duration > 0 && audio.currentTime >= audio.duration - .02);
 ['pause', 'ended', 'emptied', 'seeking'].forEach(ev => audio.addEventListener(ev, () => { if ((ev === 'pause' || ev === 'ended') && audioAtEnd()) return; SLOWA.tok++; slowStop(); }));
 audio.addEventListener('ended', () => { PB.hold = null; });
@@ -916,7 +916,7 @@ myVoice.addEventListener('play', () => { if (!PB.raf) PB.raf = requestAnimationF
 
 function play(text, slow, dir, spd) {
   /* 대소문자 구분 없이 찾는다 — 문장 첫머리라 대문자로 들어온 단어(Đây, Bạn...)도
-     소문자 표제어 녹음을 그대로 쓴다(2026-09-09, 위 tapLine 주석 참고). */
+     소문자 표제어 녹음을 그대로 쓴다. */
   const h = AIDX[text] || AIDX[text.toLowerCase()];
   const d = dir || voiceDir();
   if (!h) { speakVi(text, false, spd ? spd : (slow ? rate() * .7 : 0), S.voice); return; }
@@ -924,21 +924,20 @@ function play(text, slow, dir, spd) {
   PB.hold = null;
   PB.spdSrc = spd ? `audio/${d}/n/${h}.mp3` : null;      // 단어 카드의 속도 단추(0.6·0.8·1배)로 튼 소리인가
   audio.onerror = null;
-  /* 조금 느리게 튼다 (대표님 지시 2026-08-31) — 원어민 속도가 초보에겐 빠르다.
+  /* 조금 느리게 튼다 — 원어민 속도가 초보에겐 빠르다.
      playbackRate 는 높낮이를 지켜 주므로 성조가 뭉개지지 않는다. */
-  /* **느리게 단추가 실제로 느려지게 한다** (대표님 지시 2026-09-03:
-     "원래 속도로 재생하는 버튼과, 좀 느리게 재생하는 버튼을 만들어 주라").
+  /* **느리게 단추가 실제로 느려지게 한다**.
      전에는 slow 를 받아 놓고 쓰지 않아 두 단추가 같은 속도로 났다.
      설정에서 고른 속도를 바탕으로, 느리게는 거기서 한 번 더 늦춘다. */
-  /* **순서가 진짜 원인이었다** (대표님 지적, 2026-09-09: "0.8배속인데 존나 빠르게 느껴짐").
+  /* **순서가 진짜 원인이었다**.
      src 를 나중에 넣으면 브라우저(특히 아이폰 사파리)가 새 소리를 불러오면서
      playbackRate 를 조용히 1배로 되돌린다 — 그래서 설정을 0.8로 바꿔도 실제로는
      계속 1배로 나고 있었다. 이 파일 다른 다섯 곳(예: 8783줄)은 이미 src 먼저였는데
      제일 많이 쓰이는 이 자리만 거꾸로였다. 순서만 바꾼다. */
   { const u = new URL(`audio/${d}/n/${h}.mp3`, location.href).href;
-    if (audio.src !== u || audio.readyState < 2) audio.src = u; }         // 이미 물고 있는 같은 소리면 그대로 (warmSnd 가 미리 물려 둔 것 — 2026-10-08 밤 "예문 누르면 바로")
+    if (audio.src !== u || audio.readyState < 2) audio.src = u; }         // 이미 물고 있는 같은 소리면 그대로
   const r = spd ? spd : (slow ? Math.max(.5, rate() * .7) : rate());
-  /* 그래프를 누르면 **무조건 0.2배** (대표님 지시 2026-09-29) — 사파리는 새 소리를 불러오면서 속도를 기본값(1배)으로
+  /* 그래프를 누르면 **무조건 0.2배** — 사파리는 새 소리를 불러오면서 속도를 기본값(1배)으로
      되돌리는 일이 있다. 기본 속도(defaultPlaybackRate)까지 같이 넣고, 소리가 실제로 시작되면 한 번 더 맞춘다 */
   audio.defaultPlaybackRate = r;
   audio.playbackRate = r;
@@ -948,10 +947,10 @@ function play(text, slow, dir, spd) {
   audio.currentTime = 0;
   audio.play().catch(() => { });
 }
-/* 소리 미리 받기 (2026-09-28 밤, 대표님: "단어 누르면 소리가 바로 나오게 — 재생 시작이 늦다. 속도 말고").
+/* 소리 미리 받기.
    누를 때 받기 시작하면 인터넷 왕복만큼 늦다 → 화면에 낱말이 뜨는 순간 그 소리를 미리 받아 둔다(서비스 워커 캐시에 남는다).
    같은 파일은 한 번만. 폰 TTS(녹음 없는 낱말)는 첫 터치 때 소리 없이 한 번 깨워 둔다 — 첫 호출이 씹혀 0.45초 늦던 것 */
-/* 예문 소리를 재생 요소에 **미리 물려 두기** (2026-10-08 밤, 대표님 "예문 누르면 왜 바로 시작 안 하냐"): 캐시에 있어도 src 를 새로 넣으면
+/* 예문 소리를 재생 요소에 **미리 물려 두기**: 캐시에 있어도 src 를 새로 넣으면
    불러오고 푸는 데 0.3초쯤 걸린다(실측 319ms). 같은 src 를 다시 틀면 10~30ms. 그래서 카드의 낱말 소리가 끝난 뒤(아무것도 안 날 때) 예문 파일을 넣어 둔다 */
 let WARM = null;
 function warmSnd(text) {
@@ -968,7 +967,7 @@ function prefetchSnd(texts) {
   setTimeout(() => (texts || []).forEach(t => {
     const raw = String(t || '').trim(), s = raw.replace(/[,.!?;:"“”‘’'()]/g, '').trim();
     if (!s) return;
-    const h = AIDX[raw] || AIDX[raw.toLowerCase()] || AIDX[s] || AIDX[s.toLowerCase()];   // 문장(물음표·마침표 포함)도 찾는다 (2026-10-08 밤) — 전에는 떼고만 찾아 예문을 한 번도 미리 못 받았다
+    const h = AIDX[raw] || AIDX[raw.toLowerCase()] || AIDX[s] || AIDX[s.toLowerCase()];   // 문장(물음표·마침표 포함)도 찾는다 — 전에는 떼고만 찾아 예문을 한 번도 미리 못 받았다
     if (!h) return;
     const url = `audio/${voiceDir()}/n/${h}.mp3`;
     if (PREF.has(url)) return;
@@ -992,11 +991,9 @@ function playMine() {
    소리는 짧고 작게(0.2초), 진동은 안드로이드에서만 울린다.
    이 함수는 앱 안의 모든 퀴즈 종류(단어 맞추기·성조·타이핑·문형 등, 18곳)가
    정답 판정 직후 공통으로 부른다 — 그래서 정답 세리머니를 여기 한 곳에만 붙이면
-   어떤 퀴즈에서 풀든 똑같이 나온다(대표님 지시, 2026-09-15: "xp 마스코트 세레머니를
-   하나로 합쳐줘. 화려하기보다는 그래도 절제되지 않게" — 아이콘+글 한 덩어리로,
-   화면을 다 덮는 컨페티는 안 쓰고 짧게 뜨고 사라지는 배지 하나로 절충한다). */
+   어떤 퀴즈에서 풀든 똑같이 나온다. */
 function fxTone(ok) {
-  if (typeof Q !== 'undefined' && Q && Q.blind && Q._answered) return;   // 실제 시험처럼 — 맞았는지 소리로도 알리지 않는다 (2026-09-30)
+  if (typeof Q !== 'undefined' && Q && Q.blind && Q._answered) return;   // 실제 시험처럼 — 맞았는지 소리로도 알리지 않는다
   try {
     const c = getCtx(), t = c.currentTime;
     if (ok) [880, 1318].forEach((f, i) => {
@@ -1022,13 +1019,13 @@ function fxTone(ok) {
 /* 연속 정답 — 이 세션(새로고침 전까지) 동안만 센다. 저장 안 함 —
    진짜 실력 지표(S.stats)와 섞이면 안 되는, 그저 지금 흥이 오르고 있다는 표시일 뿐. */
 let FX_STREAK = 0;
-/* 보석 — 대표님 지시(2026-09-15): "하트보석 시스템은 좋아. 게임느낌도잇어야한다.
+/* 보석 — 대표님 지시: "하트보석 시스템은 좋아. 게임느낌도잇어야한다.
    재밋어야해... 화려하기보다는 그래도 절제되지 않게... 너무 듀오링고를 카피해서
    짝퉁 느낌이 나면 안된다." 목숨(하트)처럼 막는 장치는 안 둔다 — 이 앱은 실전
    시험 준비용이라, 틀렸다고 더 못 풀게 막으면 공부가 아니라 훼방이 된다.
    대신 보석은 순전히 보상(맞힐 때마다 쌓이는 것)이라 안전하다 — 정답 판정이
    모이는 이 한 곳(celebrate)에서만 주면 18곳 호출부를 하나도 안 건드려도 된다. */
-/* 콤보 → 동 (대표님 지시 2026-09-27 밤: "6연속 정답 팝업 좋아. 콤보처럼. 맞출수록·콤보가 클수록 동 더"). 다이아몬드(보석)는 뺐다.
+/* 콤보 → 동. 다이아몬드(보석)는 뺐다.
    맞힐 때마다 1동, 3연속부터 2동, 5연속 3동, 10연속 5동, 20연속 8동. 돈은 짜오 상점에서 쓴다. */
 const comboGain = n => n >= 20 ? 8 : n >= 10 ? 5 : n >= 5 ? 3 : n >= 3 ? 2 : 1;
 function celebrate(ok) {
@@ -1070,7 +1067,7 @@ function bigWord(vi, tones, onTap) {
   const b = el('button', 'bigw');
   b.type = 'button';
   /* 성조 정보가 없는 단어(GYBM 메인·서브·줌·선배 단어 7천여 개)은 **글자에서 성조를 읽어** 화살표를 그린다.
-     전에는 전부 'ngang'(평평)으로 그려서 chào·đến·này 같은 단어도 평평한 화살표가 붙었다(2026-09-24 발견). */
+     전에는 전부 'ngang'(평평)으로 그려서 chào·đến·này 같은 단어도 평평한 화살표가 붙었다. */
   const list = (tones || []).length ? tones : vi.split(' ').map(sy => ({ syl: sy, name: sibToneOf(sy) }));
   list.forEach(t => {
     const u = el('span', 'bwsyl ' + t.name);
@@ -1106,14 +1103,14 @@ function toneRow(tones, small) {
 }
 
 /* ---------- 헷갈리는 짝 ----------
-   대표님 제안(2026-09-24): 단어 하나를 볼 때 ① 성조만 다른 단어 ② o·ô·ơ 처럼 글자 모양이 조금 다른
-   단어도 같이 본다. 자료는 data/sib.json(옛 짝 파일은 2026-10-13 정리 때 뺐다).
-   뜻은 앱 안 단어와 사전(영어 위키단어·한국어기초사전 겹침 → 눈 검수)에서만 가져온다 — 근거가 없는 짝은 화면에 올리지 않는다(2026-09-26, tools/apply_sib_meanings.py).
+   대표님 제안: 단어 하나를 볼 때 ① 성조만 다른 단어 ② o·ô·ơ 처럼 글자 모양이 조금 다른
+   단어도 같이 본다. 자료는 data/sib.json.
+   뜻은 앱 안 단어와 사전(영어 위키단어·한국어기초사전 겹침 → 눈 검수)에서만 가져온다 — 근거가 없는 짝은 화면에 올리지 않는다.
    처음 배울 때 관련 단어를 한꺼번에 외우면 오히려 헷갈린다는 연구(의미 군집)가 많아서, 단어 카드에서는
    접어 두고 퀴즈에서 틀렸을 때만 펼쳐 보여 준다. */
 let SIB = null, SIBP = null;
 /* 낱말 뜻 찾기 — 여러 자료를 차례로: 앱 낱말(DICT) → 뜻 목록(_senses, 흔한 차례) → 짝 사전(sib.json 한국어 뜻) → 참고 사전(_dict_ko, 검수본) */
-/* 카드 뜻 — 수업 자료(기본기·일상·직무·교재·선배·22기)에 있는 낱말의 뜻. 사전 줄·짝 팝업·문장 낱말 팝업이 모두 이것을 첫 뜻으로 쓴다 (대표님 2026-10-15 "하나로 통일") */
+/* 카드 뜻 — 수업 자료(기본기·일상·직무·교재·선배·22기)에 있는 낱말의 뜻. 사전 줄·짝 팝업·문장 낱말 팝업이 모두 이것을 첫 뜻으로 쓴다 */
 function koCard(vi) {
   try { const k = String(vi || '').trim().toLowerCase(); const d = dictBuild(); const hit = Array.isArray(d) && d.find(x => String(x.vi).toLowerCase() === k || (toneAlt(k) !== k && String(x.vi).toLowerCase() === toneAlt(k))); return (hit && hit.cko) || ''; } catch (e) { return ''; }
 }
@@ -1127,7 +1124,7 @@ async function meaningOf(vi) {
     try { const s = await sibLoad(); const w = s && s.w && s.w[k]; if (w && w.k) return w.k; } catch (e) { }
     try { if (!DKO) DKO = await fetch('data/_dict_ko.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})); const e = DKO[k]; if (e) return Array.isArray(e) ? e.join(' · ') : String(e); } catch (e) { }
   }
-  /* 다른 표기(quản lí/quản lý·hoà/hòa)로 한 번 더 — 같은 차례로 (2026-09-29) */
+  /* 다른 표기(quản lí/quản lý·hoà/hòa)로 한 번 더 — 같은 차례로 */
   try { const d = dictBuild(); const c = viCanon(k0); const hit = Array.isArray(d) && d.find(x => !x.ref && viCanon(x.vi) === c); if (hit && hit.ko) return hit.ko; } catch (e) { }
   try { await sensesLoad(); const k = canonFind(SENSES, k0); if (k && SENSES[k].length) return SENSES[k].join(' · '); } catch (e) { }
   try { const s = await sibLoad(); const k = s && canonFind(s.w, k0); if (k && s.w[k].k) return s.w[k].k; } catch (e) { }
@@ -1135,7 +1132,7 @@ async function meaningOf(vi) {
   return '';
 }
 /* 성조 표시 자리 두 가지 — 옛 꼴 hòa·tòa·khỏe·thúy 와 새 꼴 hoà·toà·khoẻ·thuý 는 같은 말이다.
-   음절 끝의 oa·oe·uy 에서 성조 자리를 바꿔 본다 (자료마다 섞여 있어 한쪽으로만 찾으면 뜻이 안 나온다, 2026-09-28 밤) */
+   음절 끝의 oa·oe·uy 에서 성조 자리를 바꿔 본다 */
 const TONE_ALT = (() => {
   const m = {}, t = ['̀', '́', '̉', '̃', '̣'];
   ['oa', 'oe', 'uy'].forEach(p => t.forEach(c => {
@@ -1147,7 +1144,7 @@ const TONE_ALT = (() => {
 const TONE_ALT_RE = new RegExp('(' + Object.keys(TONE_ALT).join('|') + ')(?![a-zà-ỹđ])', 'g');
 const toneAlt = s => String(s).replace(TONE_ALT_RE, x => TONE_ALT[x]);
 let DKO = null, DKH = null;          // 참고 사전 뜻 · 표제어 대문자 꼴 (소문자 열쇠 → 원래 꼴)
-/* 사전 한 벌 (2026-10-01, 대표님: "위키는 그대로 — 품사·모든 뜻·차례 그대로·유의어·반의어·영어로도 검색") — data/_dict_full.json
+/* 사전 한 벌 — data/_dict_full.json
    {소문자 표제어: {h 표제어, p [품사 표시], s [한국어 뜻], y [유의어], a [반의어], v 다른 표기의 원래 꼴, k 위키 밖 굳은 말}} (tools/dict_full/merge_full.py) */
 let DFULL = null, KO2VI = null;     // KO2VI = 한국어 → 베트남어 (국립국어원 한국어기초사전 대역, data/_ko2vi.json)
 /* 품사가 같은 뜻끼리 묶어 한 줄 글로: "[명] 탁자 · 판 · [동] 의논하다" — 사전 목록 줄과 검색에 쓴다 */
@@ -1164,14 +1161,14 @@ function dfullBox(e, back) {
     const p = e.p[i] || '';
     if (p !== last || !ol) {
       const g = el('div', 'dfg');
-      /* 원문(옛 무료 사전 FVDP)에 품사가 없어 우리가 판정한 것은 점선 테두리로 (tools/dict_pos, 2026-10-01) */
+      /* 원문(옛 무료 사전 FVDP)에 품사가 없어 우리가 판정한 것은 점선 테두리로 */
       if (p) { const ps = el('span', 'dfpos' + ((e.pj || []).includes(i) ? ' pj' : ''), esc(p)); if ((e.pj || []).includes(i)) ps.title = tr('원문에 품사가 없어 판정한 것'); g.append(ps); }
       ol = el('ol', 'dfol'); g.append(ol); box.append(g); last = p;
     }
-    /* [보충] — 위키에 없던 흔한 뜻(nhạc nhẹ 경음악). 수업 자료·국립국어원 한국어기초사전 대역에서 찾아 클로드가 검사해 넣은 것(tools/dict_sup, 2026-10-01) */
+    /* [보충] — 위키에 없던 흔한 뜻(nhạc nhẹ 경음악). 수업 자료·국립국어원 한국어기초사전 대역에서 찾아 클로드가 검사해 넣은 것 */
     ol.append(el('li', null, esc(t) + ((e.b || []).includes(i) ? ' <small class="dfsup">' + tr('보충') + '</small>' : '')));
   });
-  // 유의어·반의어 줄은 '헷갈리는 짝'으로 옮겼다 (대표님 2026-10-01 밤 "유의어와 반의어는 헷갈리는 짝에 넣는 게 좋을 것 같은데?") — dictRel()
+  // 유의어·반의어 줄은 '헷갈리는 짝'으로 옮겼다 — dictRel()
   if (e.v) box.append(el('div', 'dfnote', tr('다른 표기') + ': ' + esc(e.v)));
   return box;
 }
@@ -1191,13 +1188,13 @@ const sibToneOf = s => {
 /* 성조 부호 자리만 다른 표기(hòa/hoà)는 같은 단어로 본다 */
 const sibKey = s => stripTone(s) + '|' + sibToneOf(s);
 const sibBase = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
-/* 비슷한 소리·모양 단어 (대표님 지시 2026-09-27: "o·u·d 만 넣지 말고 비슷한 건 다" · 2026-10-13: "tr-th, b-v 등등 모양 비슷한 것 모두 — 성조 같고 다르고 모두") —
+/* 비슷한 소리·모양 단어 —
    음절을 [첫 자음][모음][받침]+성조로 쪼개어, 한 부분만 헷갈리기 쉬운 짝으로 바꿔 본다. 바꾼 결과가 sib.json 에 있는 진짜 음절일 때만 보여 준다.
    짝의 범주는 **규칙**으로 정한다(보기만 넣지 않는다):
      ① 글자 하나만 다른 것 — 한 글자를 더하거나 빼거나 바꿈: t·th·tr, c·ch, n·nh·ng, g·gh·gi, ng·ngh, p·ph, ch·kh·nh·th·ph·gh(h 앞 글자만 다름), m·n·ng·nh(받침)…
      ② 생김새가 비슷한 글자를 바꾼 것 — b·d·p, d·đ, m·n, n·h, b·h, i·y, o·ô·ơ, a·ă·â, u·ư, e·ê
      ③ 소리가 같거나 비슷해 헷갈리는 것 — 북부에서 같은 소리 d·gi·r, s·x, ch·tr, c·k·qu, g·gh, ng·ngh / 학습자가 헷갈리는 t·th, đ·d·t, b·v, l·n, kh·h·k, n·ng·nh, o·u, e·a·i, 같은 자리 받침 m·p, n·t, ng·c, nh·ch
-   성조는 같은 것을 앞에, 다른 것을 뒤에 보인다(2026-10-13 전엔 같은 성조만). */
+   성조는 같은 것을 앞에, 다른 것을 뒤에 보인다. */
 const SIB_SYL = /^(ngh|ng|nh|ph|th|tr|ch|gh|gi|kh|qu|[bcdđghklmnpqrstvx])?([aăâeêioôơuưy]+)(ch|c|ng|nh|n|m|p|t)?$/;
 function sibParse(s) {
   const m = SIB_SYL.exec(stripTone(s.toLowerCase()));
@@ -1259,7 +1256,7 @@ function sibNear(s, exclude) {
   return out;
 }
 /* 단어의 음절마다 짝(가족)을 찾는다 — 자기 말고 짝이 하나라도 있는 음절만 돌려준다.
-   가족 셋(대표님 지시 2026-09-27: 모양 비슷한 것·성조 다른 것 다 넣는다):
+   가족 셋:
      tone  글자는 같고 성조만 다름(ma·mà·má…)        shape 성조는 같고 모음·đ 모양만 다름(mua·mưa)
      skel  글자 뼈대(부호 뺀 글자)가 같은 나머지 전부(mua·mùa·mưa·múa·mừa…) — 위 둘에 안 든 것만 따로 보여 준다 */
 /* 여러 음절 낱말 — 성조·모자·đ 를 다 뗀 뼈대가 같은 다른 낱말들 (data/sib.json g, tools/sib_more.py). 자기 자신이 맨 앞 */
@@ -1282,7 +1279,7 @@ function sibFams(vi) {
     const b0 = sibBase(s);
     const nr = sibNear(s, x => sibBase(x) === b0);          // 글자 뼈대가 같은 것(위 세 가족)은 빼고, 다른 글자로 바뀐 것만
     const has = a => (a.length ? a : null);
-    /* 성조·모자를 한 칸에 (대표님 2026-10-18 "초보자 입장에서는 모자랑 성조랑 똑같음 — 다 보여 줘") — 성조만 다른 것(같은 글자) 먼저, 그다음 모자가 다른 것 */
+    /* 성조·모자를 한 칸에 — 성조만 다른 것(같은 글자) 먼저, 그다음 모자가 다른 것 */
     const all = [...(tf || []), ...(sf || []).filter(x => !inT.has(x)), ...rest];
     const allU = [...new Set(all)];
     if (allU.length && !allU.includes(s)) allU.unshift(s);
@@ -1302,7 +1299,7 @@ function dictGloss(w) {
   const i = e.p.findIndex(p => cap ? p === '고유' : p !== '고유');
   return i < 0 ? '' : e.s[i];
 }
-/* 사전(위키) 유의어·반의어를 '헷갈리는 짝'에 보이는 것은 **껐다** (2026-10-02). 위키의 {{syn}}·{{ant}} 는 뜻 하나에 붙는데 우리 자료(src.json y·a)는
+/* 사전(위키) 유의어·반의어를 '헷갈리는 짝'에 보이는 것은 **껐다**. 위키의 {{syn}}·{{ant}} 는 뜻 하나에 붙는데 우리 자료(src.json y·a)는
    표제어 단위로 합쳐 받아, 다른 뜻·다른 낱말(동형어)의 짝이 섞였다 — chim(새) 유의어에 비속어, ông(할아버지) 유의어에 vì(왜냐하면), tủ(장)↔phủ(덮다).
    앱 낱말 3,738 가운데 이 자료로 짝이 더해지던 146개를 다 보니 대부분 틀렸다. 뜻별로 다시 뽑아 검수하기 전까지는 검수된 짝(data/sib.json)만 보인다 */
 const DICT_REL_ON = false;
@@ -1327,7 +1324,7 @@ function sibDiff(syl, cur) {
   let q = 0; while (q < ta.length - p && q < tb.length - p && ta[ta.length - 1 - q] === tb[tb.length - 1 - q]) q++;
   return a.map((ch, i) => i >= p && i < a.length - q ? '<u class="dif">' + esc(ch) + '</u>' : esc(ch)).join('');
 }
-/* 짝 한 줄: 단어 · 뜻(한국어, 없으면 이 음절이 든 예) · ▶ — 영어 뜻은 화면에 안 올린다(대표님 지시) */
+/* 짝 한 줄: 단어 · 뜻(한국어, 없으면 이 음절이 든 예) · ▶ — 영어 뜻은 화면에 안 올린다 */
 /* 유의어·반의어 짝의 '그 짝으로 쓰인 뜻' — ① 짝 자료의 뜻 번호(SIB.w[짝].m[지금 낱말], tools/rel_* 판정) ② 없으면 짝의 뜻 가운데 지금 보는 뜻(PAIR_SEL_KO)과 겹치는 것
    ③ 그래도 없으면 '' (카드 뜻으로). ba 의 첫 뜻은 '셋'이지만 bố 의 유의어로는 2번 '아빠(남부)' 다 */
 let PAIR_SEL_KO = '';
@@ -1353,23 +1350,22 @@ function pairRow(word, cur, mode) {
   w.append(el('b', null, (mode === 'shape' || mode === 'sim') && word !== cur ? sibDiff(word, cur) : esc(word)));
   if (one) w.append(el('i', null, toneArrow(tn)));
   const m = el('span', 'pmn');
-  const cko = (PAIR_CUR && PAIR_CUR.w === word && PAIR_CUR.ko) || (mode === 'rel' && relSense(word, cur)) || koCard(word);   // 유의어·반의어 줄은 **짝지어진 뜻**(대표님 2026-10-24 "bố 의 유의어 ba 에 뜻이 3 으로 나오면 안 되지 — 전부"). 아니면 카드 뜻 먼저 — 짝 자료의 뜻(w0.k)과 달라 세 곳이 어긋났다 (2026-10-15)
+  const cko = (PAIR_CUR && PAIR_CUR.w === word && PAIR_CUR.ko) || (mode === 'rel' && relSense(word, cur)) || koCard(word);   // 유의어·반의어 줄은 **짝지어진 뜻**. 아니면 카드 뜻 먼저 — 짝 자료의 뜻(w0.k)과 달라 세 곳이 어긋났다
   if (cko) m.append(el('span', 'pko', esc(cko)));
   else if (w0.k) m.append(el('span', 'pko', esc(w0.k)));
   else if (w0.x) m.append(el('span', 'pko no', tr('예') + ' <b>' + esc(w0.x[0]) + '</b> ' + esc(w0.x[1] || '')));
   else if (dictGloss(word)) m.append(el('span', 'pko', esc(dictGloss(word))));   // 사전 유의어·반의어(짝 자료 밖) — 사전 첫 뜻
-  // 성조 이름(ngang · 평평하게 …) 글은 뺐다 (대표님 지시 2026-09-27 밤) — 화살표만
-  /* 낱말을 누르면 그 낱말의 카드로 (대표님 지시 2026-09-30: "헷갈리는 짝 팝업에서 단어 누르면 그 단어 카드로") — 뒤로 가면 원래 화면 */
+  /* 낱말을 누르면 그 낱말의 카드로 — 뒤로 가면 원래 화면 */
   w.classList.add('tapword'); w.title = tr('이 낱말 카드로');
   w.onclick = () => pairToCard(word);
   r.append(w, m);
-  /* 소리 단추는 **늘** 있다 (대표님 지시 2026-09-27: 짝 단어 모두 TTS). 우리 소리 파일이 있으면 그것을, 아직 없으면 기기 목소리로 */
+  /* 소리 단추는 **늘** 있다. 우리 소리 파일이 있으면 그것을, 아직 없으면 기기 목소리로 */
   const b = iconBtn('play', tr('듣기'), () => key ? play(key, false, null, pairSpd()) : speakVi(word, false, pairSpd()));
   b.classList.add('playi');
   r.append(b);
   return r;
 }
-/* 짝 목록의 낱말 → 그 낱말 카드 (2026-09-30). 사전이 아는 낱말이면 사전 항목(뜻·발음·파트) 그대로, 모르면 짝 자료의 뜻만으로 카드를 연다.
+/* 짝 목록의 낱말 → 그 낱말 카드. 사전이 아는 낱말이면 사전 항목(뜻·발음·파트) 그대로, 모르면 짝 자료의 뜻만으로 카드를 연다.
    뒤로 가기: 카드에서 왔으면 그 카드로(L 을 되돌려 다시 그림), 문제 풀이에서 왔으면 다음 문제로(답한 문제를 다시 그리면 두 번 채점될 수 있다),
    그 밖은 보통 뒤로 가기와 같다. 팝업은 닫는다. */
 async function pairToCard(word) {
@@ -1447,7 +1443,7 @@ function pairPanel(vi, opt) {
     };
     const draw = () => {
       body.textContent = '';
-      { const ss0 = SENSES && SENSES[vi.toLowerCase().trim()];        // 고른 뜻을 아래 짝 줄의 이 낱말 뜻에도 (오류 보고 2026-11-01 họ: 친척을 골라도 기본 뜻이 남았다)
+      { const ss0 = SENSES && SENSES[vi.toLowerCase().trim()];        // 고른 뜻을 아래 짝 줄의 이 낱말 뜻에도
         if (ss0 && ss0.length > 1) { if (sel == null) sel = senseDefault(vi, o.ko, lk0) || 1; PAIR_CUR = { w: vi.toLowerCase().trim(), ko: ss0[sel - 1] || '' }; } else PAIR_CUR = null; }
       if (!o.bare) {                               // 카드 안에 펼친 짝 목록에도 제 속도 토글 (팝업은 머리에 있다)
         const sp = el('div', 'pspdrow');
@@ -1455,10 +1451,10 @@ function pairPanel(vi, opt) {
         body.append(sp);
       }
       if (rel) {                                   // 동의어·반의어는 눌린 단어 전체 기준 — 음절 고르기와 상관없이 늘 위에
-        /* **뜻별로** (대표님 지시 2026-09-28 밤: "같은 단어라도 어떤 뜻에 포커싱되어 있냐에 따라 동의어·반의어가 달라진다").
+        /* **뜻별로**.
            rel.m = {짝: 뜻 번호} (tools/rel_sense/뜻별_짝.tsv, 클로드 판정). 지금 보는 뜻(o.ko)의 짝을 맨 위에 굵은 뜻 이름과 함께,
            나머지는 뜻 이름 밑에 나눠 보인다. 판정이 없는 낱말은 예전처럼 한 줄로 */
-        /* **고른 뜻 하나만** (대표님 지시 2026-09-28: "헷갈리는 짝 팝업에서 뜻을 고르면 그 뜻 기준으로 동의어·반의어") —
+        /* **고른 뜻 하나만** —
            rel.m = {짝: 뜻 번호} (tools/rel_sense·tools/sense_review, 클로드 판정). 처음엔 이 수업의 기본 뜻. 뜻 목록이 없는 낱말은 예전처럼 한 줄로 */
         const ss = rel.m && SENSES && SENSES[vi.toLowerCase().trim()];
         if (!ss) {
@@ -1478,7 +1474,7 @@ function pairPanel(vi, opt) {
           if (ant.length) body.append(section('반의어', '뜻이 반대', ant, vi.toLowerCase().trim(), 'rel'));
         }
       }
-      /* 사전의 유의어·반의어 (2026-10-01 밤) — 위키는 뜻별로 나뉘어 있지 않아 '뜻 구분 없음'으로 따로 */
+      /* 사전의 유의어·반의어 — 위키는 뜻별로 나뉘어 있지 않아 '뜻 구분 없음'으로 따로 */
       if (drel) {
         if (drel.s.length) body.append(section('유의어', rel ? '사전, 뜻 구분 없음' : '뜻이 비슷함', drel.s, vi.toLowerCase().trim(), 'rel'));
         if (drel.a.length) body.append(section('반의어', rel ? '사전, 뜻 구분 없음' : '뜻이 반대', drel.a, vi.toLowerCase().trim(), 'rel'));
@@ -1521,7 +1517,7 @@ function pairPanel(vi, opt) {
   return wrap;
 }
 
-/* 단어를 누르면 **팝업**으로 헷갈리는 짝을 보여 준다 (대표님 지시 2026-09-26) — 단어 면·발음 면 똑같이. */
+/* 단어를 누르면 **팝업**으로 헷갈리는 짝을 보여 준다 — 단어 면·발음 면 똑같이. */
 function pairPopup(vi, info) {
   const inf = info || {};
   const back = el('div', 'modalback');
@@ -1529,7 +1525,7 @@ function pairPopup(vi, info) {
   const hd = el('div', 'pairpophd');
   hd.append(el('b', null, esc(vi)));
   if (inf.kr) hd.append(el('span', 'pkr', '[' + esc(inf.kr) + ']'));
-  /* 재생 단추 + **짝 전용 속도**(카드 속도와 별개 — 대표님 지시 2026-09-27; 기본 0.8배 — 2026-09-29 밤) */
+  /* 재생 단추 + **짝 전용 속도** */
   const pl = iconBtn('play', tr('듣기'), () => { const k = recKey(vi); k ? play(k, false, null, pairSpd()) : speakVi(vi, false, pairSpd()); });
   pl.classList.add('playi');
   const grp = el('span', 'pspd');
@@ -1538,8 +1534,8 @@ function pairPopup(vi, info) {
   box.append(hd);
   const lk = inf.lk !== undefined ? inf.lk : curLessonKey();       // 이 팝업이 열린 수업 — 기본 뜻을 고르는 데 쓴다
   let panelApi = null;
-  if (inf.ko) { const pk = el('div', 'pairpopko', esc(inf.ko)); box.append(pk); sensePick(pk, vi, inf.ko, lk, i => { if (panelApi) panelApi.setSense(i); }, { dict: inf.dict, dfe: inf.dict && DFULL && DFULL[String(vi).trim().toLowerCase()] }); rootPills(pk, { vi, ko: inf.ko }); }   // 뜻 여러 개 — 골라서 짝 바꾸기 (2026-09-28) · 한자·외래어 뿌리
-  { const so = southOf(vi); if (so) box.append(southLine(so)); }   // 남부 말이면 북부 말도 (2026-09-29)
+  if (inf.ko) { const pk = el('div', 'pairpopko', esc(inf.ko)); box.append(pk); sensePick(pk, vi, inf.ko, lk, i => { if (panelApi) panelApi.setSense(i); }, { dict: inf.dict, dfe: inf.dict && DFULL && DFULL[String(vi).trim().toLowerCase()] }); rootPills(pk, { vi, ko: inf.ko }); }   // 뜻 여러 개 — 골라서 짝 바꾸기 · 한자·외래어 뿌리
+  { const so = southOf(vi); if (so) box.append(southLine(so)); }   // 남부 말이면 북부 말도
   const sub = el('div', 'pairpopsub', tr('헷갈리는 짝'));
   const body = el('div', 'pairpopbody');
   const ok = el('button', 'primary big', tr('닫기'));
@@ -1547,7 +1543,7 @@ function pairPopup(vi, info) {
   const close = () => { const w = body.firstChild; if (w) w._seq = false; back.remove(); };
   ok.onclick = close;
   box.append(sub, body, ok);
-  // 팝업이 떠 있는 채로도 오류를 보낼 수 있게 (대표님 지시 2026-09-27) — 짝 단어가 보고에 같이 붙는다
+  // 팝업이 떠 있는 채로도 오류를 보낼 수 있게 — 짝 단어가 보고에 같이 붙는다
   const rp = el('button', 'ghost sm bugsm', '⚑ ' + tr('이 화면 오류 보고'));
   rp.type = 'button'; rp.onclick = () => bugReport({ pair: vi });
   box.append(rp);
@@ -1557,7 +1553,7 @@ function pairPopup(vi, info) {
   sibLoad().then(() => {
     if (!SIB) { body.append(el('div', 'pnote', tr('불러오지 못했습니다'))); return; }
     if (!sibFams(vi).length && !sibRel(vi) && !dictRel(vi) && !sibWhole(vi)) { body.append(el('div', 'pnote', tr('이 단어와 헷갈리는 짝이 없습니다.'))); return; }
-    body.append(pairPanel(vi, { bare: true, ko: inf.ko, lk, api: a => { panelApi = a; } }));   // 골라진 뜻(처음엔 기본 뜻)의 동의어·반의어만 (2026-09-28)
+    body.append(pairPanel(vi, { bare: true, ko: inf.ko, lk, api: a => { panelApi = a; } }));   // 골라진 뜻(처음엔 기본 뜻)의 동의어·반의어만
   });
 }
 
@@ -1571,7 +1567,7 @@ async function playSeq(list, rows, voices) {
     const h = AIDX[t];
     if (!h) continue;
     audio.pause();
-    audio.src = `audio/${(voices && voices[i]) || voiceDir()}/n/${h}.mp3`;       // 대화는 A 여자 · B 남자 (대표님 2026-12-29)
+    audio.src = `audio/${(voices && voices[i]) || voiceDir()}/n/${h}.mp3`;       // 대화는 A 여자 · B 남자
     audio.defaultPlaybackRate = audio.playbackRate = rate();
     audio.currentTime = 0;
     await new Promise(res => {
@@ -1591,18 +1587,18 @@ async function playSeq(list, rows, voices) {
    그리고 남이 읽어주는 걸 듣는 것보다 '내가 말한 것'이 더 잘 남는다(운동 정보 + 자기참조).
    자동 채점은 하지 않는다 — 성조 채점은 지금 기술로 못 믿는다. 나란히 듣고 사람이 판단한다. */
 let REC = { stream: null, mr: null, url: null, key: null, localHeard: null, sr: null };
-const HAND_AI = false;   // 손글씨 AI 채점 기능 제외 (대표님 지시 2026-09-08) — 손글씨 연습·자가채점은 그대로 둔다
-/* 발음 판정을 폰 안(브라우저 내장 음성인식)에서 먼저 시도한다 (대표님 지시 2026-09-08).
+const HAND_AI = false;   // 손글씨 AI 채점 기능 제외 — 손글씨 연습·자가채점은 그대로 둔다
+/* 발음 판정을 폰 안(브라우저 내장 음성인식)에서 먼저 시도한다.
    구글 제미나이 호출을 아예 없애는 게 아니라 — 브라우저가 못 알아들으면(지원 안 하거나 결과가 비면)
    그때만 기존 제미나이 방식으로 넘어간다. 아직 실제 폰에서 검증 전이라 폴백을 반드시 남겨둔다. */
 const SRClass = window.SpeechRecognition || window.webkitSpeechRecognition;
-/* 실제 폰 테스트에서 "인식이 안 된다"고 나온 원인을 찾았다(2026-09-09):
+/* 실제 폰 테스트에서 "인식이 안 된다"고 나온 원인을 찾았다:
    음성인식 결과(onresult)는 stop() 을 부른다고 바로 오지 않고 조금 뒤에 이벤트로 온다.
    그런데 녹음이 끝나자마자(REC.localHeard 를) 바로 읽어버려서 늘 비어 있었다 —
    **결과를 기다리지 않고 확인한 것**이 진짜 원인이다. 그래서 startLocalASR()이
    "결과가 오면(또는 최대 4초 안에) 끝나는 약속(Promise)"을 REC.localDone 에 남기고,
    판정하는 쪽(aiListen 등)이 그 약속을 기다린 뒤에 REC.localHeard 를 읽도록 고쳤다. */
-/* 빠르고 정확하게 (대표님 지시 2026-09-28 밤: "인식 속도 빠르고 정확도 높게, 무료로") — 폰 내장 인식만 쓴다(무료).
+/* 빠르고 정확하게 — 폰 내장 인식만 쓴다(무료).
    ① 전에는 '2초 기다림'을 녹음 **시작**부터 셌다. 녹음은 말이 끝나고 0.66초 뒤 저절로 멈추는데(liveRec),
       폰 인식의 답은 멈춘 **뒤** 0.3~1.5초에 온다 → 답이 오기 전에 기다림이 끝나 소리 비교(덜 정확)로 넘어갔다.
       이제 기다림은 녹음이 **끝난 때**부터 센다(stopLocalASR). 녹음 시작부터는 먹통 방지용 넉넉한 한도만.
@@ -1611,7 +1607,7 @@ const SRClass = window.SpeechRecognition || window.webkitSpeechRecognition;
 const ASR_AFTER_STOP = 2500;
 function startLocalASR() {
   REC.localHeard = null; REC.localErr = null; REC.localAlts = [];
-  /* 왜 실패했는지를 반드시 남긴다(2026-09-27 저녁, 대표님: "높낮이는 O·X 가 되는데 발음은 표시가 안 된다").
+  /* 왜 실패했는지를 반드시 남긴다.
      전에는 결과가 없으면 아무 말 없이 '…' 만 남았다 — 폰에서 무엇이 잘못됐는지 알 길이 없었다. */
   if (!SRClass) { REC.localErr = 'unsupported'; REC.localDone = Promise.resolve(); REC.localFinish = null; return; }
   REC.localDone = new Promise(resolve => {
@@ -1713,7 +1709,7 @@ function resetRec() {
 }
 
 /* 마이크는 다 쓰면 반드시 놓아준다. 안 놓으면 폰에 녹음 표시가 계속 뜬다. */
-/* 마이크 — 녹음이 끝나도 90초는 잡고 있는다(다음 녹음 때 '허용?'을 또 묻지 않게, 대표님 지시 2026-09-27 밤). 화면을 떠나거나 앱이 숨으면 바로 놓는다 */
+/* 마이크 — 녹음이 끝나도 90초는 잡고 있는다. 화면을 떠나거나 앱이 숨으면 바로 놓는다 */
 let MIC_T = 0;
 function releaseMic(force) {
   clearTimeout(MIC_T);
@@ -1726,7 +1722,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) relea
 
 const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
 
-/* 녹음 중에는 화면 전체를 큰 빨간 테두리로 천천히 반짝인다 (대표님 2026-10-11 "녹음되고 있다는 표시로") — 녹음기 시작·끝에 맞춰 body.recording */
+/* 녹음 중에는 화면 전체를 큰 빨간 테두리로 천천히 반짝인다 — 녹음기 시작·끝에 맞춰 body.recording */
 function recGlow(mr) {
   document.body.classList.add('recording');                 // 녹음기는 만든 바로 다음에 켠다(네 곳 모두) — 'start' 사건은 늦거나 안 오는 기기가 있다
   const off = () => document.body.classList.remove('recording');
@@ -1735,7 +1731,6 @@ function recGlow(mr) {
 }
 async function toggleRec(text, btn, box) {
   if (REC.mr && REC.mr.state === 'recording') { REC.mr.stop(); return; }
-  // '녹음은 어디에 남나요' 안내창은 뺐다 (대표님 지시 2026-09-28). 녹음은 서버로 가지 않고 폰 안에서만 잠깐 쓴다는 사실은 그대로다
   try {
     if (!REC.stream) REC.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   } catch (e) {
@@ -1762,7 +1757,7 @@ async function toggleRec(text, btn, box) {
   mr.onstop = e => { kill(); oldStop(e); };
   startLocalASR();                     // 녹음 시작과 동시에 폰 음성인식도 같이 켠다
   mr.start();
-  REC.cands = null;                    // 소리 비교 후보를 미리 만들고 원어민 소리를 데워 둔다 — 녹음이 끝나면 바로 견준다 (2026-09-28)
+  REC.cands = null;                    // 소리 비교 후보를 미리 만들고 원어민 소리를 데워 둔다 — 녹음이 끝나면 바로 견준다
   if (typeof soundJudge === 'function') sibLoad().catch(() => { }).then(() => { const c = jgCands(text); if (c) { REC.cands = c; jgPrepare(c); } });
   btn.dataset.on = '1';
   btn.classList.add('rec-on');       // 이름은 그대로, 녹음 중은 색으로만 알린다
@@ -1774,7 +1769,7 @@ async function toggleRec(text, btn, box) {
    말하는 동안 음높이가 그려진다. 끝나고 나서야 보는 것보다, 말하면서 보는 쪽이
    자기 소리를 고치는 데 낫다. 45ms 창으로 60ms마다 한 점 — 폰에서도 가볍다.
    함께 하는 일: 남은 시간 표시 · **폰을 입 가까이 대라**는 안내 · 너무 작으면 알려 주기. */
-const RECSEC = t => { const s = String(t || '').trim(), n = s.split(/\s+/).length; return /[.?!]$/.test(s) || n >= 4 ? 10 : n > 1 ? 7 : 3.5; };   // 문장 10초(대표님 2026-10-11 "문장 말하기 10초로") · 두세 음절 낱말 7초 · 한 음절 3.5초
+const RECSEC = t => { const s = String(t || '').trim(), n = s.split(/\s+/).length; return /[.?!]$/.test(s) || n >= 4 ? 10 : n > 1 ? 7 : 3.5; };   // 문장 10초 · 두세 음절 낱말 7초 · 한 음절 3.5초
 
 function liveRec(box, stream, secs, onStop) {
   /* 녹음은 **화면 전체**로 알린다. 작은 상자 안에서 하니 사람들이
@@ -1793,7 +1788,7 @@ function liveRec(box, stream, secs, onStop) {
   const tip = el('div', 'livetip', '<b>폰을 입 가까이</b> 대고 또박또박 말하세요');
   const hint = el('div', 'rechint', '다 말했으면 <b>가운데 빨간 네모</b>를 누르세요');
   wrap.append(head, stop, cv, tip, hint);
-  /* 화면 전체 녹음 표시(빨간 네모)는 띄우지 않는다 (대표님 2026-10-09 "빨간 녹음 버튼 화면에 안 보여도 된다 — 말하기 버튼이 빨갛게 천천히 반짝이게만").
+  /* 화면 전체 녹음 표시(빨간 네모)는 띄우지 않는다.
      소리 크기·말이 끝났나는 그대로 재서 다 말하면 저절로 멈춘다. 멈추고 싶으면 반짝이는 말하기 단추를 한 번 더 누른다 */
 
   const ctx = getCtx();
@@ -1840,7 +1835,7 @@ function liveRec(box, stream, secs, onStop) {
     if (rms < 0.012) { pts.push(null); quiet++; }
     else { quiet = 0; spoke = true; pts.push(PITCH.yin(buf, ctx.sampleRate) || null); }
     if (quiet === 25 && !spoke) tip.innerHTML = '<b>소리가 잘 안 들립니다</b> — 폰을 더 가까이 대고 조금 크게';
-    /* **말이 끝나면 바로 멈춘다** (대표님 지적: 인식이 느리다, 2026-08-29).
+    /* **말이 끝나면 바로 멈춘다**.
        전에는 단어도 무조건 3.5초, 문장은 7초를 채웠다. 0.8초 만에 말하고도
        2.7초를 멍하니 기다린 것이다 — 그 기다림이 곧 '느리다'였다.
        한 번이라도 소리를 낸 뒤 0.66초(11틱 × 60ms) 조용하면 끝낸 것으로 본다.
@@ -1853,8 +1848,8 @@ function liveRec(box, stream, secs, onStop) {
                  try { src.disconnect(); } catch (e) { } };
 }
 
-/* 원어민 소리를 고른 속도로, 내 소리와 순서대로/겹쳐서 듣는다 (대표님 지시 2026-09-27) */
-/* 원어민→나 듣기. both=true 면 **겹쳐서** — 두 소리가 '들리기 시작하는 순간'을 정확히 맞춘다 (대표님 지시 2026-09-27).
+/* 원어민 소리를 고른 속도로, 내 소리와 순서대로/겹쳐서 듣는다 */
+/* 원어민→나 듣기. both=true 면 **겹쳐서** — 두 소리가 '들리기 시작하는 순간'을 정확히 맞춘다.
    내 녹음은 말하기 전 빈 시간이 제각각이라 그냥 둘을 같이 틀면 원어민이 먼저 들린다.
    그래서 둘 다 미리 불러 두고, 각자 소리가 시작되는 자리(PITCH.analyze 의 s)로 옮겨 놓은 뒤 한 틱에 함께 튼다(overlayPlay). */
 function nativeThenMine(text, both) {
@@ -1973,21 +1968,21 @@ async function recToWav(blobUrl) {
 async function aiListen(text, blobUrl, box) {
   try {
     // 오직 폰(브라우저 내장 음성인식)으로만 판정한다 — 구글(제미나이) 호출은 절대 하지 않는다
-    // (대표님 지시 2026-09-08). 결과가 이벤트로 늦게 오므로 반드시 먼저 기다린다(2026-09-09 수정).
-    const soundP = soundFallback(text, blobUrl).catch(() => null);   // 폰 인식을 기다리는 동안 소리 비교도 같이 돌린다 (2026-09-28: 느리다는 지적)
+    //. 결과가 이벤트로 늦게 오므로 반드시 먼저 기다린다.
+    const soundP = soundFallback(text, blobUrl).catch(() => null);   // 폰 인식을 기다리는 동안 소리 비교도 같이 돌린다
     if (REC.localDone) await REC.localDone;
-    if (!REC.localHeard) {                       // 폰 인식이 답을 안 줬다 → 소리 비교로 (2026-09-27 저녁)
+    if (!REC.localHeard) {                       // 폰 인식이 답을 안 줬다 → 소리 비교로
       verdict(box, 0, null, '발음', '소리를 견주는 중…');
       const r = await soundP;
       if (r && r.ok !== null) {
         S.stats.pronAll = (S.stats.pronAll || 0) + 1; if (r.ok) S.stats.pronOk = (S.stats.pronOk || 0) + 1; if (!r.ok && r.heard) noteLetters(text, r.heard, 'ltrs');
-        bump('pj', 'snd', r.ok); if (CURV !== 'quiz') bump('md', 'card', r.ok); save();   // 판정 방식별 · 카드에서 한 말하기 (2026-10-02)
+        bump('pj', 'snd', r.ok); if (CURV !== 'quiz') bump('md', 'card', r.ok); save();   // 판정 방식별 · 카드에서 한 말하기
         verdict(box, 0, r.ok, '발음', (r.ok ? '알아들었습니다' : esc(r.heard) + ' 처럼 들립니다 (목표 ' + esc(text) + ')') + ' <small>(소리 비교)</small>');
         heardLine(box, { letters: r.heard || (r.ok ? text : '') });
         if (!r.ok) box.append(el('div', 'fixtip', '↳ ' + sayTip(text, r.heard)));
         return;
       }
-      bump('pj', 'none', false); save();                // 폰도 소리 비교도 판정 못 함 — 점수에는 안 넣고 횟수만 (2026-10-02)
+      bump('pj', 'none', false); save();                // 폰도 소리 비교도 판정 못 함 — 점수에는 안 넣고 횟수만
       verdict(box, 0, null, '발음', r && r.why ? r.why : asrFailText()); return;
     }
     const { heard, ok, pick } = judgeLocalHeard(text, REC.localHeard);
@@ -1995,8 +1990,8 @@ async function aiListen(text, blobUrl, box) {
     if (ok !== null) {
       S.stats.pronAll = (S.stats.pronAll || 0) + 1;
       if (ok) S.stats.pronOk = (S.stats.pronOk || 0) + 1;
-      if (!ok && heard) noteLetters(text, heard, 'ltrs');          // 말하기 글자별 (2026-09-30 밤)
-      bump('pj', 'asr', ok); if (CURV !== 'quiz') bump('md', 'card', ok);   // 판정 방식별 · 카드에서 한 말하기 (2026-10-02)
+      if (!ok && heard) noteLetters(text, heard, 'ltrs');          // 말하기 글자별
+      bump('pj', 'asr', ok); if (CURV !== 'quiz') bump('md', 'card', ok);   // 판정 방식별 · 카드에서 한 말하기
       save();
     }
     // 받아쓰기일 때는 **성조 부호를 떼고** 보여준다. AI는 실제로 낸 높낮이가 아니라
@@ -2010,8 +2005,7 @@ async function aiListen(text, blobUrl, box) {
   } catch (e) { verdict(box, 0, null, '발음', '판정 중에 오류가 났습니다 <small>(' + esc(String(e && e.message || e).slice(0, 60)) + ')</small>'); }
 }
 
-/* '들린 말' 한 줄 — 발음(폰 인식이 알아들은 글자)과 높낮이(곡선이 가린 성조 무리)를 합친다 (대표님 물음 2026-09-28 밤:
-   "내가 말한 것을 성조까지 인식해서 단어로 보여 줄 수 있냐, 두 파트를 합쳐 최종 어떤 단어·성조로 들렸는지").
+/* '들린 말' 한 줄 — 발음(폰 인식이 알아들은 글자)과 높낮이(곡선이 가린 성조 무리)를 합친다.
    · 글자는 폰 인식 것에서 성조 부호를 뗀다 — 폰 인식은 실제 높낮이가 아니라 '있는 낱말'로 부호를 채우기 때문
    · 성조는 곡선이 가린 무리(내려감 = ngang·huyền·nặng / 올라감 = sắc / 내렸다 올라감 = hỏi·ngã) 안에서 **실제로 있는 음절**만 후보로 보인다
      (여섯 성조를 곡선만으로 가르면 58% 라 못 믿는다 — 세 무리는 87%, pitch.js 실측). 한 음절 낱말만 성조를 합친다 */
@@ -2042,8 +2036,8 @@ function verdict(box, i, ok, name, sub) {
     '<span class="vmark">' + (ok === null ? '—' : ok ? 'O' : 'X') + '</span>' +
     '<span class="vsub">' + sub + '</span>';
   sayCredit(box);
-  if (box.onVerdict) box.onVerdict(i, ok);            // 말하기 테스트가 판정을 받아 채점한다 (2026-09-27 밤)
-  for (let n = box; n; n = n.parentElement) if (n.onJudge) { n.onJudge(i, ok, name, sub); break; }   // 시험 말하기(2번 기회) — 발음(said)·높낮이(cmpbox) 판정을 다 받는다 (2026-10-09)
+  if (box.onVerdict) box.onVerdict(i, ok);            // 말하기 테스트가 판정을 받아 채점한다
+  for (let n = box; n; n = n.parentElement) if (n.onJudge) { n.onJudge(i, ok, name, sub); break; }   // 시험 말하기(2번 기회) — 발음(said)·높낮이(cmpbox) 판정을 다 받는다
 }
 
 /* 따라 말하기 점수 — **발음과 높낮이가 둘 다 O 일 때만** 준다 (사용자 지시).
@@ -2062,7 +2056,7 @@ function sayCredit(box) {
 }
 
 /* 예/아니오 확인 창. 브라우저 confirm() 은 **홈 화면에 설치한 PWA 에서 막히는 폰이 있다** —
-   그러면 아무 일도 안 일어난다(대표님: "동아리 탈퇴 버튼 작동 안 한다", 2026-08-30).
+   그러면 아무 일도 안 일어난다.
    그래서 앱이 그리는 창으로 바꾼다. 답을 Promise 로 돌려준다. */
 function askYN(html, yes, danger) {
   return new Promise(res => {
@@ -2095,7 +2089,7 @@ function popup(html) {
 }
 
 /* 원어민 높낮이 곡선 + 내 녹음 결과 자리. 버튼은 밖에 두고 여기는 그림만 맡는다.
-   2026-09-25 #7: 곡선 위에 **단어가 직접** 얹혀서, 소리가 재생되는 동안 높낮이를 따라 위아래로 움직인다
+   #7: 곡선 위에 **단어가 직접** 얹혀서, 소리가 재생되는 동안 높낮이를 따라 위아래로 움직인다
    (위쪽 단어 표시는 그대로). 재생 중이 아닐 때는 출발점에 서 있다. 단어를 누르면 소리가 난다. */
 function pitchStage(text, nat) {
   const NSs = 'http://www.w3.org/2000/svg';
@@ -2152,7 +2146,7 @@ function pitchStage(text, nat) {
     clip.setAttribute('width', playing ? q[0].toFixed(1) : 0);
   };
   place(t0, false);
-  gW.onclick = () => play(text, false, null, SLOW_TAP);   // 그래프를 누르면 SLOW_TAP(0.1배) 고정 (대표님 지시 2026-09-29 밤 0.2배 → 2026-10-14 0.1배)
+  gW.onclick = () => play(text, false, null, SLOW_TAP);   // 그래프를 누르면 SLOW_TAP(0.1배) 고정
   gW.style.cursor = 'pointer';
   pbAdd({ root: box, update(playing) {
     if (pbLive(h, playing)) place(clamp(audio.currentTime, t0, t0 + span), true);
@@ -2175,7 +2169,7 @@ function curveArea(text, box) {
   return wrap;
 }
 
-/* 하나뿐인 높낮이 그래프 (대표님 지시 2026-09-27: "두 그래프를 하나로 합치자").
+/* 하나뿐인 높낮이 그래프.
    · 원어민 곡선(회색)에 단어(또는 입·그림)이 소리를 따라 위아래로 움직인다.
    · 말하기(녹음)를 하면 내 곡선(파랑)이 **같은 그래프에 겹쳐** 나오고, 내 소리를 들을 때는 내 곡선 위를 따라간다.
    · 원어민 소리와 내 소리를 **겹쳐서** 들으면 두 표지가 동시에 움직인다.
@@ -2185,13 +2179,13 @@ function pitchGraph(text, opt) {
   const W = 300, PAD = 12, PADL = 34;                 // 왼쪽은 계이름 눈금 자리
   const h = AIDX[text] || AIDX[text.toLowerCase()];
   const wrap = el('div', 'pgwrap');
-  const box = el('div', 'pgraph curvebox' + (o.big ? ' big' : ''));   // big: 발음 면 — 세로를 크게, 따라가는 입도 크게 (대표님 2026-10-07)
+  const box = el('div', 'pgraph curvebox' + (o.big ? ' big' : ''));   // big: 발음 면 — 세로를 크게, 따라가는 입도 크게
   const svgHost = el('div', 'pgsvg');
   const mkN = el('div', 'pgmk mouth'), mkM = el('div', 'pgmk me mouth');
   mkM.hidden = true;
   box.append(svgHost, mkN, mkM);
   wrap.append(box);
-  /* 따라가는 표지는 **입모양 하나**(대표님 지시 2026-09-27: 단어·그림 고르기 없앰). '원어민 소리 높낮이' 같은 글도 없다.
+  /* 따라가는 표지는 **입모양 하나**. '원어민 소리 높낮이' 같은 글도 없다.
      왼쪽 눈금은 계이름 — 원어민 목소리의 중앙값(nat.med Hz)을 기준으로 반음 곡선을 실제 음높이로 되돌려 도·레·미로 적는다. */
   let nat = null, mine = null, built = false, mouths = [];
   const G = o.big ? { H: 236, TOP: 82 } : { H: 158, TOP: 66 };
@@ -2284,7 +2278,7 @@ function pitchGraph(text, opt) {
     const tN = nLive ? clamp(audio.currentTime, seriesN.t0, seriesN.t0 + seriesN.span) : seriesN.t0;
     const a = Math.max(0, nat.t0 - .06), b = Math.min(nat.total, nat.t0 + seriesN.span + .05);
     /* 이 낱말 소리가 아닐 때(예문·다른 낱말 재생 중)는 입을 **처음 모양에 둔다** — 전에는 재생 시각만 보고 입을 움직여
-       예문을 누르면 아래 그래프의 입이 따라 움직였다(대표님 지적 2026-09-29: "예문 클릭할 때 아래의 입모양 움직이지 말라") */
+       예문을 누르면 아래 그래프의 입이 따라 움직였다 */
     const q = place(mkN, 0, seriesN, tN, nLive, nLive ? (audio.currentTime - a) / ((b - a) || 1) : 0);
     if (clN) clN.setAttribute('width', nLive ? q[0].toFixed(1) : 0);
     if (seriesM) {
@@ -2299,7 +2293,7 @@ function pitchGraph(text, opt) {
     } else mkM.hidden = true;
   }
 
-  /* 녹음 끝 알림 — 그래프마다 window 에 듣기를 달면 녹음을 안 하는 한 안 풀려 지난 카드 그래프가 메모리에 쌓였다(2026-10-24 '오래 쓰면 느려짐').
+  /* 녹음 끝 알림 — 그래프마다 window 에 듣기를 달면 녹음을 안 하는 한 안 풀려 지난 카드 그래프가 메모리에 쌓였다.
      이제 REC_VIEWS 한 곳에 두고, 새 그래프를 달 때 화면에서 사라진 것을 치운다 */
   for (const v of REC_VIEWS) if (!v.box.isConnected) REC_VIEWS.delete(v);
   REC_VIEWS.add({ box, on: ev => { if (ev.detail !== text) return; mine = (REC.key === text && REC.mine) ? REC.mine : null; draw(); update(false, false); } });
@@ -2308,27 +2302,27 @@ function pitchGraph(text, opt) {
     nat = n;
     if (!nat || !nat.raw || nat.raw.length < 5) { wrap.hidden = true; return; }
     draw(); update(false, false);
-    /* 그래프(따라가는 입모양 포함) 어디를 눌러도 **0.2배 고정** (대표님 지시 2026-09-28: "발음이 너무 빨라 입모양도 너무 빠름").
+    /* 그래프(따라가는 입모양 포함) 어디를 눌러도 **0.2배 고정**.
        위 [▶ 듣기]는 고른 속도 그대로다. */
     box.classList.add('slowtap');
     box.onclick = () => play(text, false, null, SLOW_TAP);
-    /* '그래프를 누르면 아주 느리게(0.2배)' 안내 글은 뺐다 (대표님 2026-10-07) */
+    /* '그래프를 누르면 아주 느리게(0.2배)' 안내 글은 뺐다 */
   });
   pbAdd({ root: wrap, update });
   return wrap;
 }
 
-/* 듣기 속도 — 1·0.8·0.6·0.4·0.2배 (대표님 지시 2026-09-27, 0.4·0.2 추가). 고른 값은 저장하고, 단어 카드·예문·'원어민 듣기'가 모두 같은 값을 쓴다. */
+/* 듣기 속도 — 1·0.8·0.6·0.4·0.2배. 고른 값은 저장하고, 단어 카드·예문·'원어민 듣기'가 모두 같은 값을 쓴다. */
 const SPDS = [1, .8, .6, .4, .2];
-const EXAM_SPDS = [1, .8, .7, .6, .4, .2];   // 시험지 칩에는 0.7배도 — 실제 시험 녹음 속도(아래 EXAM_REAL_SPD) 가 그 사이라서 (2026-10-13 밤)
-const SLOW_TAP = .25;                 // 그래프·입모양 그림을 누르면 이 속도로 (2026-09-28 0.2배 → 2026-10-14 대표님 "정면·측면 발음 0.2배는 빠르다, 0.1배 고정")
+const EXAM_SPDS = [1, .8, .7, .6, .4, .2];   // 시험지 칩에는 0.7배도 — 실제 시험 녹음 속도(아래 EXAM_REAL_SPD) 가 그 사이라서
+const SLOW_TAP = .25;                 // 그래프·입모양 그림을 누르면 이 속도로
 const spdOf = () => SPDS.includes(Number(S.wspd)) ? Number(S.wspd) : .8;
-/* 카드가 바뀌면 듣기(단어·예문) 속도는 다시 0.8배 (대표님 지시 2026-09-30: "0.4로 재생하고 다음 카드로 넘겼어도 0.8, 뒤로 가서 다시 재생해도 0.8").
+/* 카드가 바뀌면 듣기(단어·예문) 속도는 다시 0.8배.
    한 카드 안에서 고른 속도는 그 카드에서만 산다. 그래프·입모양 상자를 누르면 0.1배(SLOW_TAP)는 그대로 */
 let SPD_CARD = null;
 function spdResetFor(id) { if (id !== SPD_CARD) { SPD_CARD = id; S.wspd = .8; } }
 const spdLab = v => v + '배';
-/* 속도 칩 — 누르면 1배·0.8배·0.6배 목록이 내려오고 **바로 고른다**(대표님 지시 2026-09-27: 1배에서 0.6배로도 한 번에).
+/* 속도 칩 — 누르면 1배·0.8배·0.6배 목록이 내려오고 **바로 고른다**.
    .lgrp 가 overflow:hidden 이라 목록은 화면 맨 위 층(body)에 띄우고 칩 자리에 맞춘다. */
 let SPDMENU = null;
 function spdMenuClose() { if (SPDMENU) { SPDMENU.remove(); SPDMENU = null; } document.querySelectorAll('.spdchip.open').forEach(x => x.classList.remove('open')); }
@@ -2337,13 +2331,13 @@ function spdSet(v) {
   document.querySelectorAll('.spdchip').forEach(x => { x.title = tr('듣기 속도') + ' ' + spdLab(v); x.setAttribute('aria-label', tr('듣기 속도') + ' ' + spdLab(v)); });
   if (PB.spdSrc && audio.src.endsWith(PB.spdSrc) && !audio.paused) audio.playbackRate = v;   // 듣는 중이면 바로 바꾼다
 }
-/* 헷갈리는 짝은 **제 속도**를 따로 둔다 (대표님 지시 2026-09-27: "별개로 속도 조절"). 기본은 0.8배(2026-09-29 밤 "디폴트값은 0.8로. 모두 고정"). 카드의 듣기 속도(S.wspd)와 무관하다. */
-const pairSpd = () => SPDS.includes(Number(S.pspd)) ? Number(S.pspd) : .8;   // 기본 0.8배 (대표님 지시 2026-09-29 밤: "디폴트값은 0.8로. 모두 고정" — 전에는 1배)
+/* 헷갈리는 짝은 **제 속도**를 따로 둔다. 기본은 0.8배. 카드의 듣기 속도(S.wspd)와 무관하다. */
+const pairSpd = () => SPDS.includes(Number(S.pspd)) ? Number(S.pspd) : .8;   // 기본 0.8배
 function pairSpdSet(v) { S.pspd = v; save(); document.querySelectorAll('.spdchip.pair').forEach(x => { x.title = tr('짝 듣기 속도') + ' ' + spdLab(v); }); }
-/* 시험지(실제 시험지·모의고사) 듣기는 **1배가 기본** (대표님 2026-10-06 "모의고사는 실전 같은 거니까 1배속을 디폴트로, 마찬가지로 속도 조절") —
+/* 시험지(실제 시험지·모의고사) 듣기는 **1배가 기본** —
    시험을 시작할 때 1배로 돌아가고, 시험 안에서 고른 속도는 그 시험이 끝날 때까지만 산다(저장 안 함). 카드 듣기 속도(0.8 기본)와 따로 */
 let EXAM_SPD = 1;
-/* 모의고사는 **실제 시험 녹음 속도**로 튼다 (대표님 2026-10-13 밤 "모의고사와 실제 시험이 최대한 비슷하도록 — 말하기 속도 등 다"):
+/* 모의고사는 **실제 시험 녹음 속도**로 튼다:
    실제 2차 주간시험 녹음(Whisper 낱말 시각으로 잰 92덩어리) 중앙값 2.6음절/초, 우리 edge-tts 소리(모의 3 듣기 문장 여·남 20개) 3.6음절/초 → 0.72배. 따로 느린 소리를 만들지 않고 playbackRate 로(높낮이 유지).
    일일 시험(dtest)은 그대로 1배 */
 const EXAM_REAL_SPD = .7;
@@ -2399,7 +2393,7 @@ function listenGroup(fn, opt) {
   g.append(b, spdChip(ex ? { exam: true } : undefined));
   return g;
 }
-/* 테스트·시험지의 듣기·말하기 단추는 **단어 카드와 같은 모양**으로 (대표님 2026-10-06 "모두 단어 카드와 동일하게 — 최대한 통일성"):
+/* 테스트·시험지의 듣기·말하기 단추는 **단어 카드와 같은 모양**으로:
    듣기 = listenGroup([▶ 듣기][▾], 속도 칩은 카드 속도·시험지는 시험 속도), 말하기 = recBtn(빨간 테두리 🎙 말하기). 전에는 파란 큰 단추·아이콘 단추였다 */
 function playAt(t, spd, dir) {
   if (typeof Q !== 'undefined' && Q && Q.blind && Q._answered && CURV === 'quiz') return;   // 시험 중 답한 뒤 정답 소리를 안 들려준다 (sound 과 같음)
@@ -2413,7 +2407,7 @@ function recBtn(text, box) {
   return mic;
 }
 
-/* 단어 밑 단추 줄 — [▶ 듣기 0.8배] [🔴 말하기] (대표님 지시 2026-09-26·27). 뜻 바로 아래, 단어 면·발음 면 같은 자리.
+/* 단어 밑 단추 줄 — [▶ 듣기 0.8배] [🔴 말하기]. 뜻 바로 아래, 단어 면·발음 면 같은 자리.
    box: 말하기(녹음) 결과가 뜨는 자리 — 원어민→나 순서대로 듣기·겹쳐서 듣기와 발음·높낮이 판정. */
 function wordControls(text, box) {
   const row = el('div', 'wctl');
@@ -2430,10 +2424,8 @@ function wordControls(text, box) {
   return row;
 }
 
-/* 재생 막대 — 끌어서 원하는 자리로 옮긴다 (대표님 지시 2026-09-26). 왼쪽에 ▶/⏸ 단추 (대표님 2026-10-07: 발음 면에서 [듣기][말하기] 줄을
-   빼고 막대 왼쪽에 재생·멈춤을, 오른쪽의 초 표시는 없앰). ▶ 는 고른 속도(S.wspd)로 처음부터, 멈춘 자리가 있으면 거기서 이어서.
-   막대의 처음·끝은 **소리가 실제로 들리는 구간**이다(2026-09-27: 파일 뒤에 1초 안팎 무음이 붙어 있어서
-   소리가 끝난 뒤에도 막대가 계속 갔다). 끌면 입모양·높낮이 그래프도 그 자리에 멈춘다(PB.hold). */
+/* 재생 막대 — 끌어서 원하는 자리로 옮긴다. 왼쪽에 ▶/⏸ 단추. ▶ 는 고른 속도(S.wspd)로 처음부터, 멈춘 자리가 있으면 거기서 이어서.
+   막대의 처음·끝은 **소리가 실제로 들리는 구간**이다. 끌면 입모양·높낮이 그래프도 그 자리에 멈춘다(PB.hold). */
 function playBar(text) {
   const h = AIDX[text] || AIDX[text.toLowerCase()];
   const wrap = el('div', 'pbar');
@@ -2459,7 +2451,7 @@ function playBar(text) {
   };
   let span = null, dur0 = 0, drag = false, resume = false;
   const url = () => `audio/${voiceDir()}/n/${h}.mp3`;
-  /* 끌면 소리가 따라온다 (대표님 지시 2026-09-27: 천천히 끌면 천천히 들리게) —
+  /* 끌면 소리가 따라온다 —
      손가락이 지나는 자리마다 원음 90ms 조각을 원래 높이 그대로 낸다(DJ 스크럽처럼). 조각 사이 간격이 곧 끄는 빠르기다. */
   let buf = null, bufUrl = '', lastT = -1, lastAt = 0;
   const bufLoad = () => {
@@ -2526,7 +2518,7 @@ function playBar(text) {
   return wrap;
 }
 
-/* 소리 나는 철자 칠해 가기 (대표님 지시 2026-10-07 "글자 소리나는 철자 묶음 칠해가기 · 그 아래에 발음도 같이").
+/* 소리 나는 철자 칠해 가기.
    위 줄은 낱말 — 소리(음소)마다 그 소리를 적는 철자 묶음(th · ỉnh · ng …)이 그 소리가 나는 동안 왼쪽부터 차오른다.
    아래 줄은 한글 발음 — 베트남어 한 음절이 나는 동안 그 음절의 한글 덩어리(틴 · 토앙)가 고르게 차오른다
    (한글 자모와 베트남 철자는 1:1 이 아니라 음절 안에서는 시간 비례). 둘은 같은 시계(t, 0~1)를 본다.
@@ -2601,7 +2593,7 @@ function singRow(text, kr) {
   return api;
 }
 
-/* 자유 녹음 — 시험지 말하기(그림·상황)용. 견줄 글이 없으니 녹음해 다시 듣기만 한다(최대 20초, 서버로 안 감) (2026-10-07) */
+/* 자유 녹음 — 시험지 말하기(그림·상황)용. 견줄 글이 없으니 녹음해 다시 듣기만 한다(최대 20초, 서버로 안 감) */
 async function freeRec(btn, box) {
   if (REC.mr && REC.mr.state === 'recording') { REC.mr.stop(); return; }
   try { if (!REC.stream) REC.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
@@ -2623,23 +2615,23 @@ async function freeRec(btn, box) {
   setTimeout(() => { if (mr.state === 'recording') mr.stop(); }, secs * 1000);
 }
 
-/* 입모양 2D — 정면 입술(왼쪽)과 옆 단면(오른쪽: 혀·입천장·연구개·콧길·성대) (대표님 지시 2026-09-25 #6, 09-26 배치·글자 정리).
+/* 입모양 2D — 정면 입술(왼쪽)과 옆 단면(오른쪽: 혀·입천장·연구개·콧길·성대).
    소리(audio)와 같은 시계로 움직인다(PB). 재생은 단어 아래의 [듣기] 단추와 재생 막대(playBar)가 맡는다 — 이 그림에는 단추를 두지 않는다.
    그림의 세부 좌표는 **모식도**다 — 베트남어 전용 MRI·초음파 자료가 없어 범주(혀 높이·앞뒤·둥글기, 닿는 곳)만 근거가 있다.
-   화면에는 '모식도'·'숨기기'·'이름표' 같은 글을 두지 않는다(대표님 지시 09-26). */
+   화면에는 '모식도'·'숨기기'·'이름표' 같은 글을 두지 않는다. */
 function mouthPanel(text, opt) {
   const wrap = el('div', 'mouthbox' + (opt && opt.word ? ' big' : ''));
   if (typeof MOUTH === 'undefined') return wrap;
   /* 발음 면(opt.word): 상자 맨 위에 낱말과 한글 발음 — 소리를 따라 왼쪽부터 칠해진다(singRow). 그림은 폭을 꽉 채운다(big) */
   const sing = opt && opt.word ? singRow(text, opt.kr) : null;
   if (sing) wrap.append(sing.root);
-  /* 정면을 크게, 옆 단면은 단추로 (대표님 물음 2026-09-27 "옆모습이 크게 도움이 되나?").
+  /* 정면을 크게, 옆 단면은 단추로.
      혀 자리가 갈리는 소리(ư·ơ·â·ng·nh·đ·tr·r·kh)에서만 옆 단면이 값어치가 있어 기본은 정면, 고른 쪽은 저장(S.mview). */
   const sw = el('div', 'mouthsw');
   const body = el('div', 'mouthsvg');
   const cap = el('div', 'mouthcap');
   wrap.append(sw, body, cap);
-  /* 발음 면(big)은 **정면과 옆 단면을 위아래로 둘 다 크게** (대표님 2026-10-08 "폰이 세로로 기니까 정면·측면을 최대화해 위아래로") — [정면|옆 단면] 단추 없음.
+  /* 발음 면(big)은 **정면과 옆 단면을 위아래로 둘 다 크게** — [정면|옆 단면] 단추 없음.
      정면 틀은 입술이 최대로 벌어지는 범위(입술 바깥선 실측 x 50~267 · y 54~228)만 보여 입술이 1.27배 크다.
      다른 곳(기본기 글자 카드 등)은 전처럼 정면 하나 + [정면|옆 단면] 단추. */
   let M, MS = null;
@@ -2659,16 +2651,16 @@ function mouthPanel(text, opt) {
     [['front', '정면'], ['side', '옆 단면']].forEach(([v, lab]) => {
       const b = el('button', 'ghost sm', tr(lab)); b.type = 'button'; b.dataset.v = v; b.onclick = () => setV(v); sw.append(b);
     });
-    /* '혀 투명' 단추는 뺐다 (대표님 2026-10-02) */
+    /* '혀 투명' 단추는 뺐다 */
     setV(S.mview === 'side' ? 'side' : 'front');
   }
   M.setWord(text); if (MS) MS.setWord(text);
   const atBoth = t => { const id = M.at(t); if (MS) MS.at(t); return id; };
-  /* 세 축 막대(수치)는 뺐다 (대표님 2026-10-02 "발음 그림 밑에 수치로 어느 정도 벌리는지 표시해 주는 것은 빼") — 그림 자체를 크게 과장해 보인다 */
-  body.classList.add('slowtap');                     // 입모양 그림을 눌러도 0.2배 고정 (2026-09-28)
+  /* 세 축 막대(수치)는 뺐다 — 그림 자체를 크게 과장해 보인다 */
+  body.classList.add('slowtap');                     // 입모양 그림을 눌러도 0.2배 고정
   body.onclick = () => play(text, false, null, SLOW_TAP);
   const capOf = id => { const q = MOUTH.SI[id]; return q ? `<b>${q.sp}</b> [${q.ipa}] · ${q.tg} · ${q.pl}` : ''; };
-  const idle = () => { const id = atBoth(M.vowelT()); cap.innerHTML = capOf(id); if (sing) sing.at(null); };   // 멈춰 있을 때 — 입을 다문 그림 대신 첫 모음의 입 (2026-10-02)
+  const idle = () => { const id = atBoth(M.vowelT()); cap.innerHTML = capOf(id); if (sing) sing.at(null); };   // 멈춰 있을 때 — 입을 다문 그림 대신 첫 모음의 입
   idle();
   const h = AIDX[text] || AIDX[text.toLowerCase()];
   let nat = null, lastId = '';
@@ -2731,7 +2723,7 @@ async function nativeCurve(text) {
   if (!h) return (nativeCache[key] = null);
   try {
     /* 느린 판은 더 두지 않는다 ('느리게 듣기'를 없앴고 저장소가 1GB 에 닿았다).
-       보통 소리로도 높낮이 곡선은 그려진다 (2026-08-30). */
+       보통 소리로도 높낮이 곡선은 그려진다. */
     const r = await fetch(`audio/${voiceDir()}/n/${h}.mp3`);
     const c = await PITCH.analyze(await r.arrayBuffer(), getCtx());
     return (nativeCache[key] = c);
@@ -2797,7 +2789,7 @@ async function showTone(text, blobUrl, box, hostBox) {
   const j = want && PITCH.judge(mine, want);
   { const c = j && j.v !== 'unsure' ? j.fam : null; if (c && text.trim().split(/\s+/).length === 1) sibLoad().then(() => heardLine(host, { fam: c })); }
   if (!j) { verdict(host, 1, null, '높낮이', '이번엔 높낮이를 못 읽었습니다'); return; }
-  /* 성조 판정을 분석에 쌓는다 (2026-10-02 대표님 "말하기 세부 — 소리 인식을 잘 못하던데 방해 아님?") — 폰 음성 인식과 상관없이 앱이 직접 잰 높낮이.
+  /* 성조 판정을 분석에 쌓는다 — 폰 음성 인식과 상관없이 앱이 직접 잰 높낮이.
      목표 무리(flat·rise·dip)마다 맞음/다르게 들림. '못 가리겠음'은 점수에 안 넣고 stone_u 에 따로 센다 */
   if (j.v === 'unsure') bump('stone_u', want, false); else bump('stone', want, j.v === 'ok');
   save();
@@ -2872,21 +2864,21 @@ function sayTip(target, heard) {
 /* ---------- 화면 ---------- */
 const VIEWS = ['home', 'learn', 'quiz', 'tone', 'award', 'rules', 'type', 'speak', 'course', 'write', 'news', 'wx', 'week', 'nick', 'sub', 'exam'];
 /* 위 여남 토글은 소리가 나는 화면에서만 보여준다 — 나머지에선 자리만 차지한다.
-   북부/남부 토글은 없앴다(대표님 지시, 2026-09-09) — 버튼 자체를 index.html에서 지웠다. */
+   북부/남부 토글은 없앴다 — 버튼 자체를 index.html에서 지웠다. */
 const SNDV = ['learn', 'quiz', 'tone', 'speak', 'type', 'write'];
 let CURV = 'home';
-let FACE = null;                     // 단어 카드가 열려 있을 때 [단어|발음] 넘기는 함수 — 머리띠 #face 가 부른다 (2026-09-27)
+let FACE = null;                     // 단어 카드가 열려 있을 때 [단어|발음] 넘기는 함수 — 머리띠 #face 가 부른다
 const NAV = [];                      // 뒤로가기 발자국 (홈에 오면 비운다)
-const dive = fn => { NAV.push(fn); if (NAV.length > 40) NAV.splice(0, NAV.length - 40); };   // 뒤로가기 발자국은 40까지 — 홈에 안 가면 끝없이 쌓여 지난 화면을 붙든 채 무거워졌다 (2026-10-24)
+const dive = fn => { NAV.push(fn); if (NAV.length > 40) NAV.splice(0, NAV.length - 40); };   // 뒤로가기 발자국은 40까지 — 홈에 안 가면 끝없이 쌓여 지난 화면을 붙든 채 무거워졌다
 function topBtns() {
   const need = SNDV.includes(CURV);
-  $('#voice').hidden = true;                      // 목소리 고르기 단추 없음 — 남자 고정 (2026-12-29)
+  $('#voice').hidden = true;                      // 목소리 고르기 단추 없음 — 남자 고정
   $('#wxnow').hidden = CURV !== 'home';          // 첫 화면에서만
 }
 
 /* ---------- 아래 탭 막대 ----------
-   처음엔(2026-09-08) 목록류 화면에서만 켰다. 그런데 학습 중에 다른 데로 못 갔다 —
-   대표님 지시(2026-09-09): "항상 화면 하단에는 버튼 4개가 표시되도록, 학습하는
+   처음엔 목록류 화면에서만 켰다. 그런데 학습 중에 다른 데로 못 갔다 —
+   대표님 지시: "항상 화면 하단에는 버튼 4개가 표시되도록, 학습하는
    중에도 언제든 이동할 수 있도록." 이제 어느 화면에서든 늘 켜 둔다. 자판·채팅
    입력칸처럼 화면 아래에 붙박이가 있는 화면은 그 붙박이를 탭 막대 위로 올렸다
    (style.css의 --tabbar-h, .chatin/.tonebar 참고). */
@@ -2897,14 +2889,12 @@ function syncTabBar() {
   document.body.classList.add('has-tabbar');
   $$('#tabbar .tabbtn').forEach(b => b.classList.toggle('on', b.dataset.tab === ACTIVE_TAB));
 }
-/* 아래 탭 4개 (2026-09-08 홈 재설계 지시): 하루5분·학습·시험·내 정보.
+/* 아래 탭 4개: 하루5분·학습·시험·내 정보.
    기존 기능(startLearn·courseEntry·reviewMenu·vlptEntry·renderAwards)을 그대로 잇는다 —
    화면을 새로 짜는 게 아니라 들어가는 문만 새로 낸다. */
-/* 홈 ≠ 하루5분 (대표님 지시, 2026-09-12: "홈버튼 누르면 스티치가 디자인해준 화면을
-   보여주라고, 하루5분을 보여주지말고"). 홈 단추·탭은 renderHome()(스티치 대시보드)을
-   그대로 쓴다. 앱을 처음 켤 때만 dailyFlowEntry()(하루5분)로 바로 들어간다
-   (10241번 줄, 2026-09-09 지시는 그대로 유지) — 그 둘은 이제 서로 다른 문이다. */
-/* 2026-09-27 대표님 지시: 아래 단추는 [홈][학습][테스트] + 넷째(미정 — 정하실 때까지 '사전').
+/* 홈 ≠ 하루5분. 홈 단추·탭은 renderHome()(스티치 대시보드)을
+   그대로 쓴다. 앱을 처음 켤 때만 dailyFlowEntry()(하루5분)로 바로 들어간다 — 그 둘은 이제 서로 다른 문이다. */
+/* 대표님 지시: 아래 단추는 [홈][학습][테스트] + 넷째(미정 — 정하실 때까지 '사전').
    하루5분 탭은 뺐다 — 홈의 [오늘 학습 시작하기]가 같은 문(dailyFlowEntry → startLearn)이다. */
 const TAB_ACTIONS = { home: renderHome, study: studyHubEntry, test: testHubEntry, dict: () => { NAV.length = 0; dictEntry(); } };
 $$('#tabbar .tabbtn').forEach(b => b.onclick = () => {
@@ -2917,7 +2907,7 @@ $$('#tabbar .tabbtn').forEach(b => b.onclick = () => {
    레슨을 다시 돌려준다(끝난 게 아니니까). */
 function dailyFlowEntry() {
   /* 과정이 아직 안 왔으면 — 앱을 막 켰을 때는 늘 COURSE 가 비어 있으니, 받아 온 뒤
-     이 함수를 다시 불러 바로 오늘 학습으로 들어간다(2026-09-09 지시).
+     이 함수를 다시 불러 바로 오늘 학습으로 들어간다.
      단, 그사이 사용자가 다른 탭(홈 등)으로 넘어갔으면 다시 끼어들지 않는다 —
      ACTIVE_TAB 이 여전히 'daily'일 때만 재시도한다. */
   if (!COURSE) {
@@ -2934,12 +2924,12 @@ function dailyFlowEntry() {
 /* 학습 — 회화/시험 대비/복습 세 갈래로 보낸다. 각 화면은 이미 있는 걸 그대로 쓴다
    (courseEntry·reviewMenu 중복 금지). '시험 대비 전용 학습'은 아직 콘텐츠가 없어
    준비 중이라고 정직하게 말한다 — 되는 척 안 한다. */
-/* 학습 탭 (대표님 지시 2026-09-27) — 네 카드를 한 화면에 늘어놓는다 (기본기·단어·문법·내 단어장).
+/* 학습 탭 — 네 카드를 한 화면에 늘어놓는다 (기본기·단어·문법·내 단어장).
    2-1 기본기: 자음(P3) · 모음(P1) · 성조(P2) · 타이핑(자판 치는 법은 그 안에 접힘) — 09-27 낮 지시로 재편
    2-2 단어: 일상(회화 일차) · 직무(8갈래) · 교재(메인 교재) · 단어시험(선배) · 수업 단어(22기 A·B반 회차 순)
    2-3 문법: 책마다 한 줄 — 기초 · 중급 1·2 · 메인 교재 1·2권 · 줌 수업
    화면을 새로 짜지 않고 **있는 문**(startLearn·renderDays·drawJob·drawGybmLessons·startGram)만 잇는다. */
-/* 2026-09-27 저녁, 대표님: "학습에서 크게 기본·단어·문법으로 나눠야지. 거기 들어가서 챕터 보이게".
+/* 녁, 대표님: "학습에서 크게 기본·단어·문법으로 나눠야지. 거기 들어가서 챕터 보이게".
    스티치(Stitch MCP, 프로젝트 'TOPIK Duolingo for Vietnam', 디자인 시스템 'Functional Clarity') 시안 두 장을 그대로 옮겼다:
    ① 학습 허브 = 큰 카드 셋(아이콘·제목 22px·부제·8px 진도 막대·'끝냄 n/N')
    ② 단어 = 갈래 다섯 줄이 접혔다 펼쳐지는 아코디언, 펼치면 그 갈래의 챕터가 길(로드맵)로 보인다.
@@ -2956,7 +2946,7 @@ const HUB_ICO = {
 let WOPEN = null;                                   // 단어 화면에서 펼쳐 둔 갈래
 let GOPEN = null;                                   // 문법 화면에서 펼쳐 둔 책
 let ANA_OPEN = null;                                // 실력 분석에서 펼쳐 둔 영역
-/* 영역을 눌러 펼치는 세부 분석은 잠시 뺐다 (대표님 2026-10-02 "일단은 세부적인 성적 분석은 빼 봐") — 기록은 그대로 쌓이고, true 로 바꾸면 다시 보인다 */
+/* 영역을 눌러 펼치는 세부 분석은 잠시 뺐다 — 기록은 그대로 쌓이고, true 로 바꾸면 다시 보인다 */
 const ANA_DETAIL = false;
 function studyStats() {
   const basicKeys = [...BASIC_ORDER, 'TYPE'];          // 자음 · 모음 · 겹모음 · 받침 · 성조 · 헷갈리는 소리 · 타이핑(24판을 끝내면 끝냄)
@@ -2975,7 +2965,7 @@ function studyHubEntry() {
   const b = $('#subBody');
   b.textContent = '';
   const st = studyStats();
-  /* 부제 글줄은 뺐다 (대표님 지시 2026-09-27: "학습과 테스트에 있는 소제목 글자들 모두 없애") — 제목·진행 막대·숫자만 */
+  /* 부제 글줄은 뺐다 — 제목·진행 막대·숫자만 */
   const card = (ico, t, prog, fn) => {
     const c = el('button', 'hubcard');
     const [done, all] = prog || [0, 0];
@@ -2983,17 +2973,17 @@ function studyHubEntry() {
     c.innerHTML = `<span class="hubico">${ico}</span><span class="hubbody"><b class="hubt">${esc(tr(t))}</b>` +
       (prog ? `<span class="hubprog"><i class="hubbar"><i style="width:${done ? Math.max(3, pct) : 0}%"></i></i><small>${done}/${all}</small></span>` : '') +
       `</span><svg class="hubchev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>`;
-    c.onclick = () => { dive(studyHubEntry); WOPEN = null; GOPEN = null; XOPEN = null; fn(); };   // 들어갈 때 토글은 모두 닫힌 채로 (대표님 지시 2026-09-30: "토글 열려 있지 마라")
+    c.onclick = () => { dive(studyHubEntry); WOPEN = null; GOPEN = null; XOPEN = null; fn(); };   // 들어갈 때 토글은 모두 닫힌 채로
     b.append(c);
   };
   card(HUB_ICO.basic, '기본기', st.basic, studyBasicsEntry);
-  card(HUB_ICO.words, '단어', st.words, studyWordsEntry);       // 내 단어장은 단어 안으로 옮겼다 (대표님 지시 2026-09-30)
+  card(HUB_ICO.words, '단어', st.words, studyWordsEntry);       // 내 단어장은 단어 안으로 옮겼다
   card(HUB_ICO.gram, '문법', st.gram, studyGramEntry);
-  card(HUB_ICO.book, '주간시험 범위', null, studyExamScope);     // 회차별 단어·문법 과 모음 (대표님 2026-10-26 — 10-01 에 뺀 '주간 시험' 칸과 달리 범위 과를 모은 길)
+  card(HUB_ICO.book, '주간시험 범위', null, studyExamScope);     // 회차별 단어·문법 과 모음
   card(HUB_ICO.test, '단어 시험', null, () => dailyEntry('study'));
-  card(HUB_ICO.shadow, '섀도잉', null, () => { location.href = 'shadow.html'; });   // 수업 대화·듣기·읽기 따라 말하기 — 비밀번호 화면이 따로 있는 쪽(shadow.html, 대표님 2026-12-28 "섀도잉도 짜오짜오로 편입")   // 이름 '매일 단어 시험' → '단어 시험' (대표님 2026-10-01) · 22기 반 시험 — 학습에서는 카드로 학습만, 시험은 테스트 탭 (2026-09-30)
-  /* '한자어 맞히기' 카드는 뺐다 (대표님 2026-10-02 "학습 탭에 한자어 맞히기가 왜 있냐") — hanQuizEntry 함수는 남겨 둠 */
-  /* 학습 탭의 '주간 시험'은 뺐다 (대표님 2026-10-01: 주간 시험은 범위 낱말+문법의 종합이라 단어·문법에서 이미 배운다). 쓰기 연습은 테스트 탭 회차 화면으로 */
+  card(HUB_ICO.shadow, '섀도잉', null, () => { location.href = 'shadow.html'; });   // 수업 대화·듣기·읽기 따라 말하기 — 비밀번호 화면이 따로 있는 쪽   // 이름 '매일 단어 시험' → '단어 시험' · 22기 반 시험 — 학습에서는 카드로 학습만, 시험은 테스트 탭
+  /* '한자어 맞히기' 카드는 뺐다 — hanQuizEntry 함수는 남겨 둠 */
+  /* 학습 탭의 '주간 시험'은 뺐다. 쓰기 연습은 테스트 탭 회차 화면으로 */
   show('sub', '학습', true);
   // 자료가 아직 안 왔으면 받아서 이 화면을 다시 그린다 (진도 숫자가 채워진다). 다른 데로 갔으면 건드리지 않는다.
   const still = () => CURV === 'sub' && $('#title').textContent === tr('학습');
@@ -3039,17 +3029,17 @@ function hanQuiz(pane, pool) {
   };
   draw();
 }
-/* 기본기 — 자음 · 모음 · 성조 · 타이핑, 단추 넷 (대표님 지시 2026-09-27).
+/* 기본기 — 자음 · 모음 · 성조 · 타이핑, 단추 넷.
    · 차례의 근거: 자음(첫소리) → 모음(가운뎃소리) → 성조(음절 전체에 얹힘) — 베트남 초등 국어(Tiếng Việt 1)가
      음절을 가르치는 차례(âm đầu → vần → thanh)와 같다. 타이핑은 셋을 다 알아야 칠 수 있으니 맨 뒤.
    · '자판 치는 법'은 타이핑 연습 안(맨 위 접힘 표)으로 넣었고, '성조 듣고 가르기'·'모음 듣고 가르기'는
      성조·모음 챕터의 끝(귀로 구별하기)과 같은 것이라 뺐다. 손글씨는 테스트로 옮겼다. */
-/* 2026-09-28 대표님 지시 "모든 모음과 자음이 나오게 · 뒤에 뭐만 올 수 있다 · 같거나 비슷한 소리" → 겹모음(P4)·받침(P5)·헷갈리는 소리(P6) 추가.
+/* 대표님 지시 "모든 모음과 자음이 나오게 · 뒤에 뭐만 올 수 있다 · 같거나 비슷한 소리" → 겹모음(P4)·받침(P5)·헷갈리는 소리(P6) 추가.
    차례: 첫소리 → 모음 → 겹모음 → 받침(모음을 알아야 연습됨) → 성조 → 헷갈리는 소리. 자료 원본은 tools/build_basics.py */
-/* 2026-09-29 대표님 지시 "i와 y의 차이 · 각 모음 위의 모자·성조 · gio 같은 결합 — 관련된 모든 것 / 숫자 읽는 규칙 자세하게 / 긴 글을 나누는 기준(학문적으로)"
+/* 대표님 지시 "i와 y의 차이 · 각 모음 위의 모자·성조 · gio 같은 결합 — 관련된 모든 것 / 숫자 읽는 규칙 자세하게 / 긴 글을 나누는 기준(학문적으로)"
    → 철자·성조 부호 규칙(P7)·숫자 읽기(P8)·끊어 읽기(P9). 숫자·끊어 읽기 카드는 입모양 대신 규칙이 주인공이라 입모양 판을 안 그린다(x.nomouth). */
-const BASIC_ORDER = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10'];   // P10 한자어 읽기 (2026-10-18)
-//   // 모음 → 성조 → 자음 → 겹모음 → 받침 → … (2026-10-07 검증: Tiếng Việt 1 은 모음 a 로 시작해 성조 다섯을 첫 2주 안에 다 가르침 — 전의 '첫소리→운→성조'는 음절 짜임이지 단원 차례가 아니었다)
+const BASIC_ORDER = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10'];   // P10 한자어 읽기
+//   // 모음 → 성조 → 자음 → 겹모음 → 받침 → …
 function studyBasicsEntry() {
   const b = $('#subBody'); b.textContent = '';
   const back = () => studyBasicsEntry();
@@ -3068,7 +3058,7 @@ function accRow(host, o, open, onToggle, scroll) {
   const box = el('div', 'acc' + (open ? ' open' : ''));
   const head = el('button', 'acchead');
   head.type = 'button';
-  head.innerHTML = `<span class="acctxt"><b>${esc(tr(o.title))}</b></span>` +      // 부제 글줄은 뺐다 (2026-09-27)
+  head.innerHTML = `<span class="acctxt"><b>${esc(tr(o.title))}</b></span>` +      // 부제 글줄은 뺐다
     `<span class="accpill">${o.done}/${o.all}</span><svg class="accchev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>`;
   head.onclick = onToggle;
   box.append(head);
@@ -3079,14 +3069,14 @@ function accRow(host, o, open, onToggle, scroll) {
       const list = el('div', 'ulist');
       body.append(list);
       renderRoadmap(list, o.nodes, null, { freeNav: true, noScroll: !scroll });
-      const nx = list.querySelector('.ubtn:not(.done)');            // 다음 할 것 표시 + 그 자리로 (2026-09-27 밤)
+      const nx = list.querySelector('.ubtn:not(.done)');            // 다음 할 것 표시 + 그 자리로
       if (nx) { nx.classList.add('next'); if (scroll) setTimeout(() => { try { nx.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { } }, 60); }
     } else body.append(el('p', 'note', tr(o.note || '불러오는 중…')));
   }
   host.append(box);
 }
 /* 단어 — 다섯 갈래 아코디언, 펼치면 챕터가 길로 */
-/* 교재 과 ↔ 일상 주제 (대표님 지시 2026-09-29: "메인교재 4단원은 직업과 장소 — 일상에 직업·장소 챕터가 있으면 관련 챕터 표시").
+/* 교재 과 ↔ 일상 주제.
    data/topic_links.json = { main: { 교재 과 제목: { book: '1권 4과', topic, days: [일상 주제 이름…] } } } — 목록의 작은 줄에 서로 적는다 */
 let TLINK = null, TLINK_P = null;
 function tlinkLoad(fn) {
@@ -3098,7 +3088,7 @@ const tlinkMain = title => { const x = TLINK && TLINK[String(title).split(' · '
 function studyWordsEntry(scroll) {
   const b = $('#subBody'); b.textContent = '';
   const back = () => studyWordsEntry();
-  const still = () => CURV === 'sub' && $('#title').textContent === tr('단어');   // 탭 상태(ACTIVE_TAB)는 안 본다 — 다른 길로 들어와도 자료가 오면 다시 그려야 한다 (2026-09-28 무한 로딩 원인)
+  const still = () => CURV === 'sub' && $('#title').textContent === tr('단어');   // 탭 상태(ACTIVE_TAB)는 안 본다 — 다른 길로 들어와도 자료가 오면 다시 그려야 한다
   if (!TLINK) tlinkLoad(() => { if (still()) studyWordsEntry(true); });
   if (!TBCH) tbchLoad().then(() => { if (still() && TBCH) studyWordsEntry(true); });
   const rows = [];
@@ -3106,7 +3096,7 @@ function studyWordsEntry(scroll) {
   const days = ALL.filter(d => typeof d.day === 'number' && !d.track).sort((x, y) => (x.n || 0) - (y.n || 0));
   rows.push({ key: 'days', title: '일상', sub: days.length + tr('일차') + ' · ' + days.reduce((a, d) => a + (d.words || []).length, 0) + tr('단어'),
     done: days.filter(d => S.done[d.day]).length, all: days.length,
-    nodes: days.map((d, i) => ({ key: d.day, title: d.theme, rel: '', num: i + 1,   // '교재 1권 1과' 작은 줄은 뺐다 (대표님 2026-10-02)
+    nodes: days.map((d, i) => ({ key: d.day, title: d.theme, rel: '', num: i + 1,   // '교재 1권 1과' 작은 줄은 뺐다
                                  done: !!S.done[d.day],
                                  fn: () => { SBOX = 'srs'; dive(back); startLearn(d); } })) });
   // ② 직무 — 갈래별 레슨 전부를 한 길로 (갈래 이름 · 레슨 이름)
@@ -3122,20 +3112,20 @@ function studyWordsEntry(scroll) {
       done: nodes.filter(x => x.done).length, all: nodes.length, nodes });
   } else rows.push({ key: 'job', title: '직무', sub: '8갈래', done: 0, all: 0, nodes: null });
   // ③④⑤ 교재 · 단어시험 · 수업 단어
-  /* 22기 단어 시험 자료는 테스트 → 매일 단어 시험으로 옮겼다 (대표님 결정 2026-09-30: 같은 자료로 들어가는 문이 둘이면 헷갈린다). 복습 창고(bsrs)·지난 진도는 그대로 */
-  [['main', '교재']].forEach(([key, title]) => {   // '선배 단어 시험 자료' 칸은 지웠다 (대표님 2026-10-03 "선배 단어 완전 삭제") — 일상·직무에 섞여 들어간 낱말은 그대로
+  /* 22기 단어 시험 자료는 테스트 → 매일 단어 시험으로 옮겼다. 복습 창고(bsrs)·지난 진도는 그대로 */
+  [['main', '교재']].forEach(([key, title]) => {   // '선배 단어 시험 자료' 칸은 지웠다 — 일상·직무에 섞여 들어간 낱말은 그대로
     const src = GYBM && GYBM.find(s => s.key === key);
     if (!src) { rows.push({ key, title, sub: '', done: 0, all: 0, nodes: null }); return; }
-    const nodes = src.lessons.map((l, li) => ({ key: gybmKey(key, li), title: (key === 'main' && chLabel(l.title) ? chLabel(l.title) + ' · ' : '') + l.title,   // 과 번호 (대표님 2026-10-26)
+    const nodes = src.lessons.map((l, li) => ({ key: gybmKey(key, li), title: (key === 'main' && chLabel(l.title) ? chLabel(l.title) + ' · ' : '') + l.title,   // 과 번호
       sub: (l.sub ? l.sub + ' · ' : '') + l.words.length + tr('단어') + (l.words.some(isCore) ? ' · ' + tr('핵심') + ' ' + l.words.filter(isCore).length : ''),
-      rel: key === 'main' ? tlinkMain(l.title) : '',   // 관련 일상 주제 (2026-09-29)
+      rel: key === 'main' ? tlinkMain(l.title) : '',   // 관련 일상 주제
       num: li + 1, done: !!bdone()[gybmKey(key, li)],
       fn: () => { SBOX = 'bsrs'; dive(back); startLearn({ theme: l.title, day: gybmKey(key, li), basic: 1, words: l.words }); } }));
     rows.push({ key, title, sub: src.lessons.length + tr('레슨') + ' · ' + src.lessons.reduce((a, l) => a + l.words.length, 0).toLocaleString('ko-KR') + tr('단어'),
       done: nodes.filter(x => x.done).length, all: nodes.length, nodes });
   });
-  // 처음엔 다 접혀 있다 — 갈래를 눌러야 그 안이 보인다 (대표님 지시 2026-09-27)
-  /* 내 단어장 카드는 홈(베트남 기사 위)으로 옮겼다 (대표님 2026-10-08) */
+  // 처음엔 다 접혀 있다 — 갈래를 눌러야 그 안이 보인다
+  /* 내 단어장 카드는 홈(베트남 기사 위)으로 옮겼다 */
   rows.forEach(r => accRow(b, r, WOPEN === r.key, () => { WOPEN = WOPEN === r.key ? null : r.key; studyWordsEntry(true); }, scroll));
   show('sub', '단어', true);
   if (!COURSE) withCourse(() => { if (still()) studyWordsEntry(); });
@@ -3150,7 +3140,7 @@ function studyWordsEntry(scroll) {
     }, 8000);
   }
 }
-/* 교재 과 번호·과 문법·주간시험 범위 (data/textbook_ch.json — tools/exam_scope/build.py, 대표님 2026-10-26) */
+/* 교재 과 번호·과 문법·주간시험 범위 */
 let TBCH = null, TBCH_P = null, XOPEN = null;
 function tbchLoad() {
   if (TBCH) return Promise.resolve();
@@ -3176,7 +3166,7 @@ function gramCardOf(id) {
   const t = GTOK && GTOK.find(z => z.id === id), b = t && GRAM && GRAM.books[0].bai[t.li];
   return b && !b.ng ? b.g.find(z => z.t === t.t) : null;
 }
-/* 주간시험 범위 — 회차마다 그 범위 교재 과의 단어·문법을 모은다 (대표님 2026-10-26 "각 주간시험 회차별로 어떤 단어와 어떤 문법을 공부해야 하는지 — 학습 탭에, 단어와 문법 챕터를 모아줘").
+/* 주간시험 범위 — 회차마다 그 범위 교재 과의 단어·문법을 모은다.
    단어는 그 과 낱말 레슨(1부·2부…)을 한 판으로, 문법은 교재 문법 상자에 해당하는 앱 문법 카드를 한 판으로. 3회는 10과 나이 비교·쌤 10과 비교(bằng·như)까지 */
 function studyExamScope(scroll) {
   const b = $('#subBody'); b.textContent = '';
@@ -3202,7 +3192,7 @@ function studyExamScope(scroll) {
     const W = wordsOf(ks), Gs = gramsOf(ks, r.extra);
     nodes.push({ key: 'XW:' + r.n, title: tr('단어 전체'), sub: W.length + tr('단어'), done: wDone(ks), fn: learnW('XW:' + r.n, nm + ' · ' + tr('단어'), W) });
     nodes.push({ key: 'XG:' + r.n, title: tr('문법 전체'), sub: Gs.length + tr('개 문법'), done: false, fn: learnG('XG:' + r.n, nm + ' · ' + tr('문법'), Gs) });
-    const gSeen = new Set();                              // 한 회차 안에서 같은 문법 카드는 처음 나온 과에만 (대표님 2026-10-26 "중복되는 건 하나로 합쳐")
+    const gSeen = new Set();                              // 한 회차 안에서 같은 문법 카드는 처음 나온 과에만
     ks.forEach((k, i) => {
       const lab = chLabelK(k) + ' · ' + TBCH.ch[k].t, w = wordsOf([k]), g = gramsOf([k], i === ks.length - 1 ? r.extra : []).filter(z => !gSeen.has(z) && gSeen.add(z));
       if (w.length) nodes.push({ key: 'XW:' + k, title: tr('단어') + ' · ' + lab, sub: w.length + tr('단어'), done: wDone([k]), fn: learnW('XW:' + k, lab, w) });
@@ -3224,16 +3214,16 @@ function studyGramEntry(scroll) {
       .catch(() => { b.textContent = ''; b.append(el('p', 'lede', tr('불러오지 못했습니다'))); });
     return;
   }
-  /* 두 눈으로 본다 (대표님 지시 2026-09-30 밤: "메인교재·사이드자료·줌 수업 자료가 문법 파트의 교재 파트가 되어야 한다. 내가 말한 문법은 초반에 다").
+  /* 두 눈으로 본다.
      46과는 그대로(열쇠 'H과'·진도 안 깨짐). 같은 과를 두 갈래로 늘어놓는다 — 한 과가 여러 묶음에 들어갈 수 있다.
      ① 수준별: 초급 = 메인 1권에서 온 과 + 줌 수업 과 + 17과(ở đâu·đi đâu, 2권 2과) + 사이드 기초에서만 온 필수 과(14·18·20·23).
-        대표님이 든 문법이 전부 들어간다 — có…không 5·19, phải không 5, ở đâu 17, gì 4·5, ai 5, đều 28, đã 10·11, đi/về 18·21, nào 5·15, mấy/bao nhiêu 8·15, của 4(2026-09-30 새로).
+        대표님이 든 문법이 전부 들어간다 — có…không 5·19, phải không 5, ở đâu 17, gì 4·5, ai 5, đều 28, đã 10·11, đi/về 18·21, nào 5·15, mấy/bao nhiêu 8·15, của 4.
         중급 = 나머지(메인 2권·사이드 중급). 안에서는 46과의 원래 차례(쉬운 것부터).
      ② 교재별: 메인 1권(src 3) · 메인 2권(4) · 사이드 기초(0 = Tiếng Việt Cơ sở 2) · 사이드 중급 1(1 = Nâng cao 1) · 사이드 중급 2(2 = Nâng cao 2) · 줌 수업(5), 그 책의 과 차례.
         메인 보조(B1~B3)의 문형 6개는 4·5과 안에 있으나 책 번호가 없어 따로 묶지 못한다. */
   const bk = GRAM.books[0];
   const BK = [[3, '메인 1권', '메인 교재 1권'], [4, '메인 2권', '메인 교재 2권'], [6, '메인 보조', 'VSL1 B1~B3'], [0, '사이드 기초', 'Tiếng Việt Cơ sở 2'], [1, '사이드 중급 1', 'Tiếng Việt Nâng cao 1'], [2, '사이드 중급 2', 'Tiếng Việt Nâng cao 2'], [5, '줌 수업', '줌 수업 자료']];
-  const BKN = { 3: '1권', 4: '2권', 6: '보조 B', 0: '기초', 1: '중급 1', 2: '중급 2', 5: '줌' };   // 6 = 메인 보조 VSL1 B1(6-0)·B2(6-1)·B3(6-2) (2026-09-30)
+  const BKN = { 3: '1권', 4: '2권', 6: '보조 B', 0: '기초', 1: '중급 1', 2: '중급 2', 5: '줌' };   // 6 = 메인 보조 VSL1 B1(6-0)·B2(6-1)·B3(6-2)
   const ESS = { 14: 1, 17: 1, 18: 1, 20: 1, 23: 1 };
   const units = bk.bai.map((x, ni) => {
     if (x.ng) return null;                              // 문법이 아닌 과(1·2과) — 기본기·일상으로 옮김
@@ -3251,12 +3241,12 @@ function studyGramEntry(scroll) {
     return { key, title, sub: us.length + tr('과') + (sub ? ' · ' + sub : ''), done: nodes.filter(n => n.done).length, all: nodes.length, nodes };
   };
   const toggle = k => () => { GOPEN = GOPEN === k ? null : k; studyGramEntry(true); };
-  /* 자주 쓰는 순서 (대표님 2026-10-01 "출처로 구분하지 말고 자주 쓰이는 순서로 — 시중 베스트셀러·스테디셀러 참고").
+  /* 자주 쓰는 순서.
      예스24 판매량 1·2위 GO! 독학·NEW 가장 쉬운 독학 첫걸음과 착! 붙는·한 번에 끝내는 첫걸음·회화 핵심패턴 233·문법 마스터에서
      그 문법이 처음 나오는 과가 이른 것부터 — 근거는 tools/grammar_order/순서.tsv. 과 열쇠(gkey)는 그대로라 진도는 안 깨진다. 출처 글은 뺐다 */
-  /* 단계 재배치 (2026-10-07, 대표님 "현업 — 베스트셀러·스테디셀러 교재와 어플 — 을 참고해 근거를 가지고"): 근거는 tools/grammar_order/순서.tsv (핵심패턴 233 번호·첫걸음 책 과·듀오링고 단원) */
+  /* 단계 재배치: 근거는 tools/grammar_order/순서.tsv (핵심패턴 233 번호·첫걸음 책 과·듀오링고 단원) */
   const GSTAGE = [['1단계', '처음 말하기', [2, 3, 4, 7, 6, 8, 12, 13, 5]], ['2단계', '때·일상·할 수 있다·왜', [9, 10, 22, 11, 16, 17, 18, 19, 14, 28, 26, 15]],
-                  ['3단계', '부탁·비교·말투', [45, 20, 21, 25, 39, 32, 33, 23, 27, 37, 38, 24, 30, 40, 41]], ['4단계', '더 자연스럽게', [29, 31, 46, 34, 35, 36, 42, 43, 44]]];   // 46 = 47과 갈수록·~해지다 (33과에서 쪼갬, 2026-10-07)
+                  ['3단계', '부탁·비교·말투', [45, 20, 21, 25, 39, 32, 33, 23, 27, 37, 38, 24, 30, 40, 41]], ['4단계', '더 자연스럽게', [29, 31, 46, 34, 35, 36, 42, 43, 44]]];   // 46 = 47과 갈수록·~해지다
   const byNi = {}; units.forEach(u => { byNi[u.ni] = u; });
   let num = 0;
   GSTAGE.forEach(([k, sub, nis]) => {
@@ -3264,7 +3254,7 @@ function studyGramEntry(scroll) {
     const nodes = us.map(u => Object.assign(node(u, ''), { num: ++num }));
     accRow(b, { key: k, title: tr(k), sub: us.length + tr('과') + ' · ' + tr(sub), done: nodes.filter(n => n.done).length, all: nodes.length, nodes }, GOPEN === k, toggle(k), scroll);
   });
-  /* 교재별 묶음은 넣지 않는다 (대표님 2026-10-01 "출처로 구분하지 말고 자주 쓰이는 순서로" · 2026-10-06 "문법 파트에 교재별 구분 하지 말라니까") —
+  /* 교재별 묶음은 넣지 않는다 —
      과별 문법 지도(data/_gram_ch.json)는 주간 시험 범위·문장 테스트 범위에만 쓴다 */
   show('sub', '문법', true);
 }
@@ -3278,7 +3268,7 @@ function drawGramBook(bi) {
   const bk = GRAM.books[bi];
   const list = $('#dayList'); list.textContent = '';
   const nodes = bk.bai.map((x, ni) => {
-    if (x.ng) return null;                              // 문법이 아닌 과는 목록에서 뺀다 (2026-09-30)
+    if (x.ng) return null;                              // 문법이 아닌 과는 목록에서 뺀다
     const k = gkey(bi, ni);
     return { key: k, title: x.t, sub: x.no + tr('과') + ' · ' + (x.g || []).length + tr('개 문법'), num: ni + 1,
              done: !!S.done[k], fn: () => { dive(() => drawGramBook(bi)); startGram(bi, ni); } };
@@ -3315,7 +3305,7 @@ function drawWxNow() {
   }
 }
 setInterval(() => { if (CURV === 'home') drawWxNow(); }, 60e3);
-/* 지금 무엇을 공부·시험하는지 — 머리띠 한 줄 (대표님 지시 2026-09-28 밤: "학습·테스트 중 최상단에 챕터 번호와 제목. 예: 단어-교재-1 chào em …").
+/* 지금 무엇을 공부·시험하는지 — 머리띠 한 줄.
    길면 3초 쉬었다가 천천히 옆으로 흘러 잘린 글자를 보여 주고, 끝에서 잠깐 멈춘 뒤 처음 자리로 돌아와 다시 3초 쉰다.
    '움직임 줄이기' 설정이면 흐르지 않고 말줄임(…)으로 둔다 */
 var LCRUMB = '', CRUMB_ANIM = null;          // var — 앱이 켜지는 도중 show() 가 이 줄보다 먼저 불려도 멈추지 않게
@@ -3372,7 +3362,7 @@ function show(v, title, canBack) {
   if (v === 'home') { NAV.length = 0; SBOX = 'srs'; }   // 홈에 서면 복습 창고는 늘 하루 5분 것
 
   audio.pause(); myVoice.pause();               // 넘어가면 재생 중이던 소리도 멈춘다
-  /* 첫 화면 소리 살리기 (대표님 2026-10-05 "테스트 첫 화면 나올 때 그 단어(문장)도 소리 나라") — 문제·카드는 화면을 그리면서 autoSay 를 부르고
+  /* 첫 화면 소리 살리기 — 문제·카드는 화면을 그리면서 autoSay 를 부르고
      그 **뒤에** show 가 불려, 위 pause 가 방금 튼 첫 소리를 끊었다. 방금(0.6초 안) 자동 재생을 부탁한 것이 있으면 다시 튼다 */
   if (AS_PEND && Date.now() - AS_PEND.t < 600) { const vi = AS_PEND.vi, sp = AS_PEND.spd; AS_PEND = null; setTimeout(() => { autoSay(vi, sp); AS_PEND = null; }, 0); }
   resetRec();
@@ -3384,16 +3374,15 @@ function show(v, title, canBack) {
     : v === 'quiz' ? (ACTIVE_TAB === 'test' ? tr('테스트') + '-' + tr(title) : LCRUMB ? LCRUMB + ' · ' + tr(title) : tr(title)) : '');
   $('#back').hidden = !canBack;
   if (v !== 'learn') { $('#face').hidden = true; FACE = null; }
-  if (INK_VIEWS.includes(v)) inkSetup();                          // 손글씨 겹쳐 쓰기 (2026-09-28 밤) — 학습·테스트(시험 포함) 화면 모두 (대표님 2026-10-12)
+  if (INK_VIEWS.includes(v)) inkSetup();                          // 손글씨 겹쳐 쓰기 — 학습·테스트(시험 포함) 화면 모두
   if (INK.btn) { INK.btn.hidden = !INK_VIEWS.includes(v) || v === 'quiz'; if (v !== CURV) { inkFinger(false); inkClear(); } }   // 다른 화면으로 옮기면 끄고 지운다 · 테스트(quiz)는 문제 줄의 ✎ 단추(qpen)
-  /* 머리띠의 홈 단추는 뺐다 (대표님 지시 2026-09-27) — 아래 탭의 [홈]이 어디서든 한 번에 나가는 길이다. */
+  /* 머리띠의 홈 단추는 뺐다 — 아래 탭의 [홈]이 어디서든 한 번에 나가는 길이다. */
   if (window.cardArrows) setTimeout(window.cardArrows, 0);   // 좌우 넘김 단추는 학습 화면에서만
   CURV = v;
   if (v === 'home') ACTIVE_TAB = 'home';
   topBtns();
-  if (SHARE) { $('#top').hidden = true; document.body.classList.add('sharemode'); if (INK.btn) INK.btn.hidden = true; }   // 공유로 받은 화면엔 머리띠·손글씨 단추도 없다 — 카드(쇼츠)만 (대표님 2026-10-08)
-  /* 카드·테스트 화면에서는 아래 탭 4개를 숨긴다 (대표님 지시 2026-09-30: "하단은 손이 자주 가서 실수로 눌러 학습 중에 빠져나가는 일이 비일비재할 것" —
-     나가는 길은 머리띠의 [‹ 뒤로] 하나뿐). 진도는 세트를 끝내야 확정되므로 실수로 나가면 그 세트가 날아간다. */
+  if (SHARE) { $('#top').hidden = true; document.body.classList.add('sharemode'); if (INK.btn) INK.btn.hidden = true; }   // 공유로 받은 화면엔 머리띠·손글씨 단추도 없다 — 카드(쇼츠)만
+  /* 카드·테스트 화면에서는 아래 탭 4개를 숨긴다. 진도는 세트를 끝내야 확정되므로 실수로 나가면 그 세트가 날아간다. */
   if (v === 'learn' || v === 'quiz') { $('#tabbar').hidden = true; document.body.classList.remove('has-tabbar'); }
   else syncTabBar();
   window.scrollTo(0, 0);
@@ -3445,7 +3434,7 @@ function weekDots() {
    숫자를 눈에 보이게 그린다. 다만 표본이 적으면 그리지 않는다 —
    10문제로 "약점"을 말하면 그건 분석이 아니라 점(占)이다. */
 const NEED = 10;                       // 이만큼 풀어야 판정한다
-/* 막대는 **한 문제만 풀어도** 그린다 (대표님 지시, 2026-08-30):
+/* 막대는 **한 문제만 풀어도** 그린다:
    "6/10 이런 식으로 남은 문제 표시 지워. 1문제만 했어도 바로 그래프."
    오른쪽에는 **맞은 수 / 푼 수**. 아무것도 안 했으면 막대 없이 '아직'만. */
 function bars(rows) {
@@ -3476,8 +3465,8 @@ function bars(rows) {
   });
   return box;
 }
-/* ── 분석 v2 (대표님 지시 2026-09-30 밤: "분석은 우리 앱의 핵심. 가로 막대 하나 말고 항목별로 기간별 변화. 말하기를 자세히 보면 성조별·글자별. 시간 축까지. 더 성장할 피드백") ──
-   재료는 S.stats.day[날짜] (dayTally — 2026-09-30 부터 쌓인다). 7일·4주·12주는 그 날들의 합, '전체'는 누적 계수기 그대로.
+/* ── 분석 v2 ──
+   재료는 S.stats.day[날짜]. 7일·4주·12주는 그 날들의 합, '전체'는 누적 계수기 그대로.
    영역마다: 정답률 · 앞 같은 기간과 견준 ▲▼(둘 다 5문제 넘을 때) · 12주 주별 정답률 작은 선 · 누르면 갈래별(문제 유형·성조·글자·오답 종류·간격·밀림).
    처방은 글로 끝내지 않고 단추로 바로 그 훈련을 연다. 10문제 미만이면 판정하지 않는 원칙(NEED)은 그대로. */
 const PERIODS = [['week', '7일', 7], ['m1', '4주', 28], ['m3', '12주', 84], ['all', '전체', 0]];
@@ -3532,7 +3521,7 @@ const gramName = k => /^\d+$/.test(k) ? (k + tr('과') + (GRAM ? ' ' + ((GRAM.bo
 const TN_NM = { 'ngang': '평평', 'huyền': '내려감', 'sắc': '올라감', 'hỏi': '내렸다올림', 'ngã': '끊었다올림', 'nặng': '짧고무겁게' };
 const tnName = k => (TN_NM[k] || k) + ' ' + toneArrow(k);
 const stoneName = k => ({ flat: '평평·내려감·짧고무겁게', rise: '올라감', dip: '내렸다 올림' })[k] || k;   // pitch.js 세 무리 (ngang·huyền·nặng / sắc / hỏi·ngã)
-/* ── 시안 A·B (대표님 2026-10-02 "a,b") ──
+/* ── 시안 A·B ──
    A 성장: 이 기간 문제 정답률(+앞 기간 대비) · 12주 주별 정답률 선 · 외운 낱말(+이 기간에 늘어난 수) · 최근 7일 공부한 날 · 약한 곳 하나와 바로 가기.
    B 영역 비교: 다섯 영역 오각형(이 기간 vs 앞 기간) — 그 밑 영역별 막대는 원래 목록. 10문제 미만인 영역은 오각형에서 0 으로 두고 점선 표시 */
 function anaSummary(host, ps, mode) {
@@ -3580,10 +3569,10 @@ function renderAnalysis(host, mode) {
   const ps = periodStats(mode), cur = ps.cur, prev = ps.prev;
   const firstDay = Object.keys((S.stats && S.stats.day) || {}).sort()[0];
 
-  anaSummary(host, ps, mode);                               // 시안 A 성장 (2026-10-02)
+  anaSummary(host, ps, mode);                               // 시안 A 성장
   const avg = {};                                           // 다른 사람들의 평균 (받아 오면 채운다)
   host.append(el('p', 'anasec', tr('영역별') + ' <span>' + (ANA_DETAIL ? tr('누르면 자세히 · 작은 선은 12주 흐름') : tr('작은 선은 12주 흐름')) + '</span>'));
-  anaRadar(host, cur, prev);                                // 시안 B 영역 비교 오각형 (2026-10-02)
+  anaRadar(host, cur, prev);                                // 시안 B 영역 비교 오각형
   const list = el('div', 'analist'); host.append(list);
   const detail = (sb, x) => {
     const d = el('div', 'anadetail');
@@ -3594,7 +3583,7 @@ function renderAnalysis(host, mode) {
     };
     if (sb !== 'memo') put(tr('문제 유형별'), boxRows(cur, 'md', k => MODE_NM[k] || k, k => MODE_SUBJ[k] === sb));
     if (sb === 'say') {
-      /* 말하기 세부 (2026-10-02): 성조는 폰 음성 인식이 아니라 앱이 잰 높낮이 곡선 판정으로. 소리로 실제 갈리는 세 무리로만 가린다(pitch.js — 원어민 실측 87%).
+      /* 말하기 세부: 성조는 폰 음성 인식이 아니라 앱이 잰 높낮이 곡선 판정으로. 소리로 실제 갈리는 세 무리로만 가린다(pitch.js — 원어민 실측 87%).
          예전 '성조별'은 '폰이 낱말을 알아들었나'를 첫 음절 성조로 나눈 것이라 성조 점수가 아니었다 */
       const und = boxRows(cur, 'stone_u', k => k).reduce((a, r) => a + r[2], 0);
       put(tr('성조 — 높낮이 곡선 판정'), boxRows(cur, 'stone', stoneName), tr('원어민 본보기와 곡선 모양을 견줍니다. 평평·내려감·짧고무겁게는 소리로 거의 같아 한 무리로 봅니다.') + (und ? ' ' + tr('못 가리겠다고 한 N번은 넣지 않았습니다.').replace('N', und) : ''));
@@ -3631,7 +3620,7 @@ function renderAnalysis(host, mode) {
       list.append(row);
       if (ANA_DETAIL && ANA_OPEN === sb) list.append(detail(sb, x));
     });
-    /* 문장 (2026-09-30, 대표님 "문장 학습 분석도 필요하지?") — 낱말이 아니라 **문장 문제**만: 조각 배열·문장 뜻 고르기·빈칸·받아쓰기·문법 문제.
+    /* 문장 — 낱말이 아니라 **문장 문제**만: 조각 배열·문장 뜻 고르기·빈칸·받아쓰기·문법 문제.
        다섯 영역과 겹쳐 세지만(문장 조각은 쓰기에도 든다) 문장만 따로 모아 보는 줄이다. 세부는 문제 유형별 · 쓰인 문법별 */
     const c = pctOf(cur, 'sentOk', 'sentAll'), p = prev ? pctOf(prev, 'sentOk', 'sentAll') : null;
     const row = el('button', 'anarow' + (ANA_OPEN === 'sent' ? ' open' : '')); row.type = 'button';
@@ -3665,10 +3654,10 @@ function renderAnalysis(host, mode) {
   const dl = el('button', 'ghost', '분석 결과 그림으로 저장'); dl.style.width = '100%'; dl.style.marginBottom = '14px';
   dl.onclick = () => analysisCard(mode === 'all' ? 'all' : 'week'); host.append(dl);
 }
-/* 처방 — 분석만 하고 끝내지 않는다. 단추를 누르면 바로 그 훈련 (2026-09-30 밤) */
+/* 처방 — 분석만 하고 끝내지 않는다. 단추를 누르면 바로 그 훈련 */
 function renderRx(host, cur, prev) {
   const rows = SUBJ.map(x => Object.assign({ name: x.k, sb: SUBJ_KEY[x.k], tip: x.tip }, pctOf(cur, x.ok, x.all), { prev: prev ? pctOf(prev, x.ok, x.all) : null }))
-    .concat([Object.assign({ name: '문장', sb: 'sent', tip: '낱말을 문장 차례로 쓰고, 문장 뜻을 알아보기' }, pctOf(cur, 'sentOk', 'sentAll'), { prev: prev ? pctOf(prev, 'sentOk', 'sentAll') : null })]);   // 문장 줄도 처방 대상 (2026-09-30)
+    .concat([Object.assign({ name: '문장', sb: 'sent', tip: '낱말을 문장 차례로 쓰고, 문장 뜻을 알아보기' }, pctOf(cur, 'sentOk', 'sentAll'), { prev: prev ? pctOf(prev, 'sentOk', 'sentAll') : null })]);   // 문장 줄도 처방 대상
   const ok = rows.filter(r => r.n >= NEED);
   const lines = [], btns = [];
   const btn = (t, fn) => { const b = el('button', 'ghost sm anabtn', t); b.type = 'button'; b.onclick = fn; btns.push(b); };
@@ -3709,7 +3698,7 @@ function renderRx(host, cur, prev) {
   if (worst.sb === 'sent') btn(tr('문장 연습'), () => testSents());
   else if (SUBJ_SKILL[worst.sb]) btn(tr('N 훈련 20문제').replace('N', worst.name), () => { const ws = pool20(); if (ws.length) startQuiz(ws, null, 20, true, { skill: SUBJ_SKILL[worst.sb] }); else popup(tr('아직 배운 단어가 없습니다')); });
   else btn(tr('복습 시작'), () => startQuiz(null, null));
-  const tn = (worst.sb === 'say' ? boxRows(cur, 'stone', stoneName) : boxRows(cur, 'tn_' + worst.sb, tnName)).filter(t => t[2] >= NEED);   // 말하기는 높낮이 곡선 판정 (2026-10-02)
+  const tn = (worst.sb === 'say' ? boxRows(cur, 'stone', stoneName) : boxRows(cur, 'tn_' + worst.sb, tnName)).filter(t => t[2] >= NEED);   // 말하기는 높낮이 곡선 판정
   if (tn.length && tn[0][1] < 70) { lines.push(`· ${esc(worst.name)}${tr('에서 성조는')} <b>${esc(tn[0][0])}</b>${tr('이')} ${tn[0][1]}%${tr('로 가장 약합니다 — 기본기 성조에서 그 소리만 골라 들어 보세요.')}`); btn(tr('성조 훈련'), () => startTone()); }
   const gw = boxRows(cur, 'gr', gramName).filter(r => r[2] >= 5 && r[1] < 70);   // 문장 속에서 약한 문법 (5문제 넘은 것만)
   if (gw.length) {
@@ -3734,7 +3723,7 @@ function renderRx(host, cur, prev) {
 /* 분석 결과를 그림 한 장으로 — 폰 갤러리에 저장하거나 단톡방에 보낼 수 있다 */
 async function analysisCard(mode) {
   const subj = analysisData(mode).filter(x => x.n >= 10);
-  /* 성조 이름 옆에 **높낮이 화살표**를 붙인다 (대표님 지시, 2026-08-30) —
+  /* 성조 이름 옆에 **높낮이 화살표**를 붙인다 —
      '내렸다올림' 같은 말보다 그림이 빠르다. 카드에서 쓰는 것과 같은 그림이다. */
   const TN = { 'ngang': '평평', 'huyền': '내려감', 'sắc': '올라감',
                'hỏi': '내렸다올림', 'ngã': '끊었다올림', 'nặng': '짧고무겁게' };
@@ -3768,7 +3757,6 @@ async function analysisCard(mode) {
     y += 18;
   };
   drawBars('과목별 정답률', subj.map(v => [v.name, v.pct]));
-  // 성조별 정답률은 뺐다 (2026-09-27 저녁)
   if (subj.length) {
     const worst = subj.reduce((a, v) => v.pct < a.pct ? v : a);
     x.fillStyle = '#8b93a7'; x.font = '20px sans-serif';
@@ -3795,21 +3783,21 @@ async function analysisCard(mode) {
 /* ── 진도 서버 저장 ──────────────────────────────────────────
    로그인한 사람만. 하루 한 번 + 세트를 끝낼 때 올린다.
    서버 쓰기 한도(무료 1,000/일)를 아끼려고 그 이상은 안 올린다. */
-const PROGKEYS = ['done', 'srs', 'ssrs', 'bsrs', 'star', 'folders', 'act', 'stats', 'shield', 'shieldWk', 'nat', 'learn', 'region', 'nick', 'cr', 'pet', 'petName',   // 돈(cr)·짜오 살림(pet)도 같이 (2026-09-27 저녁)   // 실전·GYBM 창고와 별표도 같이 올린다 (2026-09-27)
-  /* 2026-09-29 (대표님 "아이패드와 폰에서 진도 연동 안되는듯"): 실전·GYBM 과를 끝낸 기록(sdone·bdone)이
+const PROGKEYS = ['done', 'srs', 'ssrs', 'bsrs', 'star', 'folders', 'act', 'stats', 'shield', 'shieldWk', 'nat', 'learn', 'region', 'nick', 'cr', 'pet', 'petName',   // 돈(cr)·짜오 살림(pet)도 같이   // 실전·GYBM 창고와 별표도 같이 올린다
+  /* 실전·GYBM 과를 끝낸 기록(sdone·bdone)이
      여기 빠져 있어서 폰에서 끝낸 GYBM 과가 아이패드에 **한 번도** 가지 않았다. 시험 성적·문항 창고·성조 테스트도 같이. */
   'sdone', 'bdone', 'kbank', 'qbank', 'exam', 'anchor', 'vlpt', 'tt', 'kday', 'revDay', 'lastTrack',
-  'score',   // 실제 반 시험 점수 (2026-09-29)
-  'daily',   // 매일 단어 시험 최고점·지난 결과 (2026-09-30)
-  'resume', 'wx'];  // 시험 이어서 하기 · 모의고사 오답 현황 — 같은 아이디면 기기끼리 이어지게 (대표님 2026-10-12)
-/* 진도 서버 맞추기 (2026-09-29 다시 짬).
+  'score',   // 실제 반 시험 점수
+  'daily',   // 매일 단어 시험 최고점·지난 결과
+  'resume', 'wx'];  // 시험 이어서 하기 · 모의고사 오답 현황 — 같은 아이디면 기기끼리 이어지게
+/* 진도 서버 맞추기.
    예전에는 서버에서 **받는 것이 로그인하는 순간 한 번뿐**이었다 — 폰과 아이패드가 둘 다 로그인된 채로 쓰면
    서로의 진도를 영영 못 받았고, 올릴 때는 나중에 올린 기기가 서버 것을 통째로 덮었다(앞 기기 진도가 사라짐).
    이제
    · 앱을 켤 때와 다시 앞으로 올 때 서버 것을 받아 본다 (읽기는 무료 한도가 넉넉하다 — 하루 10만)
    · 이 기기에 올리지 않은 공부가 없으면 서버 것을 그대로 받고, 있으면 **둘을 합친다**(mergeProg)
    · 올리기 전에도 먼저 받아서 합친다 — 그래야 남의 기기 진도를 덮지 않는다
-   · 올리는 때는 전과 같다: 세트 끝·복습 끝·진도 초기화·하루 첫 화면 (대표님 결정 2026-09-27, 쓰기 한도 1,000/일)
+   · 올리는 때는 전과 같다: 세트 끝·복습 끝·진도 초기화·하루 첫 화면
    S.cloudSeen = 마지막으로 맞춘 서버 판의 시각(서버가 준 at), S.cloudHash = 그때 진도의 지문. */
 const progData = () => { const d = {}; PROGKEYS.forEach(k => { if (S[k] !== undefined) d[k] = S[k]; }); return d; };
 function progHash(d) {                      // 진도 지문 — 바뀌었는지만 보면 되므로 짧은 수 하나
@@ -3818,7 +3806,7 @@ function progHash(d) {                      // 진도 지문 — 바뀌었는지
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
   return (h >>> 0).toString(36) + '.' + s.length;
 }
-/* 별표·폴더 합치기 (2026-10-08 밤 사고 뒤) — 두 기기 것의 **합집합**. 지운 것이 다른 기기에서 되살아날 수는 있지만, 통째로 사라지는 것보다 낫다.
+/* 별표·폴더 합치기 — 두 기기 것의 **합집합**. 지운 것이 다른 기기에서 되살아날 수는 있지만, 통째로 사라지는 것보다 낫다.
    별표: 같은 낱말은 서버(R) 기록을 둔다. 폴더: 같은 id 는 낱말 합집합(이름은 이 기기 것), 한쪽에만 있는 폴더는 그대로. */
 function mergeStar(a, b) {
   const o = Object.assign({}, b || {});
@@ -3884,7 +3872,7 @@ function mergeProg(L, R) {
       }
       case 'folders': out[k] = mergeFolders(a, b); break;
       case 'resume': out[k] = byKey(a, b, (x, y) => ((y && y.t) || 0) > ((x && x.t) || 0) ? y : x); break;   // 시험지마다 나중에 손댄 기기 것 — 끝낸 시험은 {done, t} 표시라 되살아나지 않는다
-      case 'wx': out[k] = byKey(a, b, mergeWx); break;   // 폴더는 합집합 (2026-10-08 밤 — 전에는 이 기기 것이 이겨 서버 폴더가 통째로 사라졌다)
+      case 'wx': out[k] = byKey(a, b, mergeWx); break;   // 폴더는 합집합
       default: out[k] = a;                  // 별명·말씨·국적 같은 설정은 지금 손에 든 기기 것
     }
   }
@@ -3904,10 +3892,10 @@ function cloudSync(push, overwrite) {
       if (j.data && srvAt > (S.cloudSeen || 0)) {            // 다른 기기가 그 뒤에 올린 것이 있다
         const dirty = progHash(progData()) !== S.cloudHash;
         const got = dirty ? mergeProg(progData(), j.data) : Object.assign({}, j.data);
-        /* 별표·폴더는 바뀐 게 없어 서버 것을 그대로 받을 때도 **합친다** — 서버가 다른 기기의 옛 진도로 덮였을 때 이 기기 것까지 잃지 않게 (2026-10-08 밤 사고) */
+        /* 별표·폴더는 바뀐 게 없어 서버 것을 그대로 받을 때도 **합친다** — 서버가 다른 기기의 옛 진도로 덮였을 때 이 기기 것까지 잃지 않게 */
         got.star = mergeStar(S.star, j.data.star); got.folders = mergeFolders(S.folders, j.data.folders);
         PROGKEYS.forEach(k => { if (got[k] !== undefined) S[k] = got[k]; });
-        starFromFolders();                                       // 합쳐 온 폴더 낱말도 별표 (2026-10-12)
+        starFromFolders();                                       // 합쳐 온 폴더 낱말도 별표
         tallyReset();                                            // 받아 합친 것은 내가 오늘 한 게 아니다 — 집계 기준만 새로
         S.cloudSeen = srvAt;
         S.cloudHash = progHash(j.data);                        // 서버 판의 지문
@@ -3923,14 +3911,14 @@ function cloudSync(push, overwrite) {
     }
     return changed;
   })().then(v => { if (S.cloudErr) { delete S.cloudErr; save(); } cloudLastPush = Date.now(); return v; })
-    .catch(e => {                                                   // 2026-09-30: 조용히 삼키지 않는다 — 내 정보에 보이고, 로그인이 끊긴 것이면 한 번 알린다
+    .catch(e => {                                                   // 조용히 삼키지 않는다 — 내 정보에 보이고, 로그인이 끊긴 것이면 한 번 알린다
       S.cloudErr = { m: String((e && e.message) || e), at: Date.now() }; cloudErrAt = Date.now(); save();
       if (/로그인/.test(S.cloudErr.m) && !cloudWarned) { cloudWarned = true; popup('<b>서버 진도와 맞추지 못했습니다.</b><br>다른 기기에서 비밀번호를 바꿨으면 이 기기도 로그아웃 뒤 다시 로그인해 주세요.'); }
       return false;
     }).finally(() => { cloudBusy = null; });
   return cloudBusy;
 }
-/* 진도가 바뀔 때마다 올린다 (대표님 2026-09-30 "폰·노트북·아이패드 진도 통합이 안 되어 있다") —
+/* 진도가 바뀔 때마다 올린다 —
    전에는 세트 끝·복습 끝·하루 한 번만 올려서, 그 사이에 한 것(복습 답·별표·기본기·문항 창고)은 다른 기기로 가지 않았다.
    조용해진 뒤 20초에 올리고, 3분에 한 번을 넘지 않는다(KV 쓰기 한도). 앱이 뒤로 가면(다른 앱·화면 끄기) 바로 올린다. */
 let cloudTimer = null, cloudLastPush = 0, cloudErrAt = 0, cloudWarned = false;
@@ -3959,7 +3947,7 @@ function cloudPull() {
   });
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { cloudFlush(); return; }                          // 다른 앱으로 가기 전에 올린다 (2026-09-30)
+  if (document.hidden) { cloudFlush(); return; }                          // 다른 앱으로 가기 전에 올린다
   if (Date.now() - cloudPulled > 30e3) cloudPull();                       // 다른 기기에서 하고 돌아온 경우
 });
 /* 로그인 직후 — 이 기기에 공부한 것이 없으면 서버 것을 받고, 있으면 합쳐서 다시 올린다 */
@@ -3980,8 +3968,8 @@ async function cloudLoad() {
   if (!j.data) return false;
   const st0 = S.star, fo0 = S.folders;
   PROGKEYS.forEach(k => { if (j.data[k] !== undefined) S[k] = j.data[k]; });
-  S.star = mergeStar(st0, j.data.star); S.folders = mergeFolders(fo0, j.data.folders);   // 손님으로 담아 둔 별표·폴더도 잃지 않는다 (2026-10-08 밤)
-  starFromFolders();                                                                     // 폴더 낱말은 별표 (2026-10-12)
+  S.star = mergeStar(st0, j.data.star); S.folders = mergeFolders(fo0, j.data.folders);   // 손님으로 담아 둔 별표·폴더도 잃지 않는다
+  starFromFolders();                                                                     // 폴더 낱말은 별표
   tallyReset();
   S.cloudSeen = j.at || Date.now(); S.cloudHash = progHash(j.data);   // 합쳐서 서버에 없는 것이 생겼으면 다음 저장 때 올라간다
   save();
@@ -3993,10 +3981,10 @@ async function cloudLoad() {
    이메일이 없어서 비밀번호를 잊으면 되찾을 길이 없다 — 화면에 그대로 밝힌다.
    서버에는 비밀번호의 으깬 값(해시)만 남는다. */
 async function quitForm() {
-  /* 대표님 2026-09-30: "탈퇴한다고 하면 '정말 탈퇴하시겠습니까?' 네/아니요만, 바로 탈퇴". 까닭 묻기·비밀번호 다시 받기는 뺐다.
+  /* 대표님 "탈퇴한다고 하면 '정말 탈퇴하시겠습니까?' 네/아니요만, 바로 탈퇴". 까닭 묻기·비밀번호 다시 받기는 뺐다.
      서버 v18 은 로그인 증표(tok)로 지운다. 옛 서버(v17 이하)면 비밀번호를 한 번 묻는다. 같은 아이디는 지운 뒤 다시 쓸 수 있다(서버가 계정 열쇠를 지운다) */
   if (!await askYN(tr('정말 탈퇴하시겠습니까?'), tr('네'), true)) return;
-  const bye = () => { NOSAVE = true; if (SAVE_T) { clearTimeout(SAVE_T); SAVE_T = 0; } try { localStorage.removeItem('vnstudy.prog.' + S.acct.id); } catch (e) { } localStorage.removeItem('vnstudy.v2'); location.reload(); };   // 미뤄 둔 저장이 지운 기록을 되살리지 않게 (2026-10-24)
+  const bye = () => { NOSAVE = true; if (SAVE_T) { clearTimeout(SAVE_T); SAVE_T = 0; } try { localStorage.removeItem('vnstudy.prog.' + S.acct.id); } catch (e) { } localStorage.removeItem('vnstudy.v2'); location.reload(); };   // 미뤄 둔 저장이 지운 기록을 되살리지 않게
   try {
     const j = await cCall({ act: 'quit', id: S.acct.id, tok: S.acct.tok });
     if (j && j.error && /비밀번호/.test(j.error)) throw new Error('pw');
@@ -4020,11 +4008,11 @@ async function quitForm() {
   show('sub', tr('탈퇴'), true);
 }
 
-/* 구글·페이스북 로그인은 없앴다 (대표님 지시 2026-09-29: "구글 이런 거 없애고 그냥 아이디와 비번만").
-   2026-09-30 대표님: "그냥 아이디 비번 치고 들어가도록. 비번 제한 없음. 아이디도 자유, 아이디가 곧 닉네임" →
+/* 구글·페이스북 로그인은 없앴다.
+   대표님: "그냥 아이디 비번 치고 들어가도록. 비번 제한 없음. 아이디도 자유, 아이디가 곧 닉네임" →
    별명 칸을 없애고 **아이디 = 별명**(순위·동아리에 보이는 이름). 아이디는 한글·영문 어느 글자든 1~20자, 비밀번호는 길이 제한 없음(1자 이상).
    비밀번호 찾기 질문은 가입 때 **안 물어도 된다**(비워 두면 건너뜀, 내 정보에서 나중에 정할 수 있다). 옛 서버(v16)는 아이디 영문 4~20자·비밀번호 8자를 요구하므로 그 오류가 그대로 보인다 → 워커 v17 을 올려야 한다. */
-/* 아이디마다 진도가 따로 (대표님 2026-09-30: "같은 기기에서 다른 아이디로 로그인했는데 왜 진도가 같냐") —
+/* 아이디마다 진도가 따로 —
    다른 아이디로 들어오면 이 기기의 진도는 앞 아이디 이름으로 따로 재워 두고(localStorage 'vnstudy.prog.<아이디>'), 새 아이디는 빈 진도에서 서버 것을 받는다.
    앞 아이디로 다시 들어오면 재워 둔 것을 깨워 서버와 합친다. 아이디 없이(손님으로) 공부한 진도는 처음 들어오는 아이디의 것이 된다. */
 function acctSwitch(newId) {
@@ -4083,14 +4071,14 @@ function acctForm(gate, mode) {
         S.uid = j.uid;
         S.nick = j.nick || i;                       // 별명이 없던 옛 계정은 아이디를 별명으로
       }
-      acctSwitch(i.toLowerCase());                  // 다른 아이디면 이 기기의 진도를 따로 재우고 빈 진도로 (2026-09-30)
+      acctSwitch(i.toLowerCase());                  // 다른 아이디면 이 기기의 진도를 따로 재우고 빈 진도로
       S.acct = { id: i.toLowerCase(), tok: j.tok || '' }; delete S.cloudErr; save();
       if (act === 'login' && j.hasProg) {
-        // 서버에 진도가 있다 — 새 기기라면 그대로 받고, 이미 공부한 기기라면 **둘을 합친다** (2026-09-29:
+        // 서버에 진도가 있다 — 새 기기라면 그대로 받고, 이미 공부한 기기라면 **둘을 합친다** (
         // 전에는 '덮어쓸까요?'를 물었다 — 어느 쪽을 골라도 한쪽 기기의 공부가 사라졌다)
         await loginPull();
       }
-      ACTIVE_TAB = 'home'; renderHome();             // 가입·로그인 뒤 첫 화면은 홈, 팝업 없이 (대표님 2026-09-30)
+      ACTIVE_TAB = 'home'; renderHome();             // 가입·로그인 뒤 첫 화면은 홈, 팝업 없이
     } catch (e) { oops(e.message || '안 됐습니다'); }
   };
   const bs = el('div');
@@ -4100,7 +4088,7 @@ function acctForm(gate, mode) {
   bs.append(main);
   if (mode === 'login') b.append(id, pw, err, bs);
   else {
-    b.append(id, pw, qBox, err, bs);          // 설명 글은 뺐다 (대표님 2026-09-30) — 순위·동아리는 이미 없는 것
+    b.append(id, pw, qBox, err, bs);          // 설명 글은 뺐다 — 순위·동아리는 이미 없는 것
   }
   // 두 화면 사이를 오가는 문
   const sw = el('button', 'ghost');
@@ -4108,7 +4096,6 @@ function acctForm(gate, mode) {
   sw.textContent = mode === 'login' ? tr('처음이세요? 가입하기') : tr('이미 계정이 있어요 — 로그인');
   sw.onclick = () => acctForm(gate, mode === 'login' ? 'signup' : 'login');
   b.append(sw);
-  // '나중에 둘러보기'는 없앴다 (대표님 지시, 2026-09-12) — 로그인 전에는 다른 화면으로 못 나간다.
   if (mode === 'login') {
     const forgot = el('button', 'ghost sm', tr('비밀번호를 잊으셨나요?'));
     forgot.style.width = '100%'; forgot.style.marginTop = '8px';
@@ -4116,7 +4103,7 @@ function acctForm(gate, mode) {
     b.append(forgot);
   }
   show('sub', mode === 'login' ? tr('로그인') : tr('회원가입'), !gate);
-  /* 로그인 관문 화면에서는 다른 데로 못 나가야 한다 (대표님 지시, 2026-09-12).
+  /* 로그인 관문 화면에서는 다른 데로 못 나가야 한다.
      show()가 늘 아래 탭 막대를 켜므로, 관문일 때는 그 뒤에 다시 잠근다. */
   if (gate) { $('#tabbar').hidden = true; }
 }
@@ -4172,7 +4159,7 @@ function setqForm(next, first) {
   show('sub', tr('비밀번호 찾기 질문'), true);
 }
 
-/* 비밀번호 찾기 — 아이디 → 질문 → 답과 새 비밀번호 (대표님 지시 2026-09-29).
+/* 비밀번호 찾기 — 아이디 → 질문 → 답과 새 비밀번호.
    **원래 비밀번호는 보여 줄 수 없다** — 서버에도 되돌릴 수 없는 으깬 값(해시)만 있다. 그래서 답이 맞으면 새로 정한다.
    틀린 답은 아이디마다 하루 5번까지(서버가 센다). 예전의 이메일 링크 방식은 쓰지 않는다. */
 function forgotForm(gate) {
@@ -4250,15 +4237,14 @@ function resetPwForm(token) {
    그러면 ①지금 무엇을 고를 수 있는지 안 보이고 ②원하는 값까지 여러 번 눌러야 했다.
    이제 값을 모두 늘어놓고 **누른 것이 곧 선택**이다 (사용자 지시). */
 
-/* 내 정보 — 계정 · 이름 · 알림 · 하루 분량 순서 (대표님 지시, 2026-09-12).
+/* 내 정보 — 계정 · 이름 · 알림 · 하루 분량 순서.
    소리 속도·화면 언어 칸은 없앴다 — 소리는 항상 0.8배속, 화면은 항상 한국어라
    고를 게 없다. 연속·누적 학습일도 홈에 이미 있어 여기선 뺐다(중복 금지). */
-/* 내 정보 — 스티치 시안 '내 정보 (프로필 & 설정)'(2026-09-27 저녁)대로:
+/* 내 정보 — 스티치 시안 '내 정보 (프로필 & 설정)'대로:
    프로필 카드(머리글자 동그라미·이름·계정·[바꾸기]) → 통계 타일 셋 → 하루 분량 → 설정 목록 카드(줄 사이 선) → 로그아웃 · 탈퇴하기 글자 단추 + 판번호 */
-function renderAwards() { renderHome(); }   // 내 정보 화면은 홈에 녹였다 (2026-09-27 오후)
+function renderAwards() { renderHome(); }   // 내 정보 화면은 홈에 녹였다
 
-/* 진도 초기화 — 배운 것·복습 창고·별표·통계를 모두 비운다. 로그인돼 있으면 서버 진도도 빈 것으로 덮는다
-   (대표님 지시 2026-09-27: "tpgus5119 아이디의 진도 리셋"). 별명·계정·설정(목소리·하루 분량·알림)은 남긴다. */
+/* 진도 초기화 — 배운 것·복습 창고·별표·통계를 모두 비운다. 로그인돼 있으면 서버 진도도 빈 것으로 덮는다. 별명·계정·설정(목소리·하루 분량·알림)은 남긴다. */
 async function resetProgress() {
   if (!await askYN(tr('<b>진도를 모두 지울까요?</b><br>배운 세트·복습 창고·별표·통계가 비워집니다. 되돌릴 수 없습니다.'), '지우기', true)) return;
   ['done', 'srs', 'ssrs', 'bsrs', 'star', 'act', 'stats', 'shield', 'shieldWk', 'nat', 'cr', 'pet', 'miss', 'revDay', 'revSeen', 'cloudAt'].forEach(k => { delete S[k]; });
@@ -4269,9 +4255,9 @@ async function resetProgress() {
   setTimeout(() => location.reload(), 900);
 }
 
-/* 업적 전체 목록 — 홈에서는 요약만 보이고, 여기서 다 본다 (대표님 지시, 2026-09-12). */
+/* 업적 전체 목록 — 홈에서는 요약만 보이고, 여기서 다 본다. */
 
-/* 실력 분석 전체 — 홈 카드는 뺐다. 여기서만 본다 (대표님 지시, 2026-09-12). */
+/* 실력 분석 전체 — 홈 카드는 뺐다. 여기서만 본다. */
 function renderAnalysisPage() {
   const b = $('#subBody');
   b.textContent = '';
@@ -4279,7 +4265,7 @@ function renderAnalysisPage() {
   show('sub', '실력 분석', true);
 }
 
-/* 이번 주 며칠 공부했는지(요일 동그라미)는 뺐다 (대표님 지시, 2026-09-12) —
+/* 이번 주 며칠 공부했는지(요일 동그라미)는 뺐다 —
    맨 위 '연속 학습' 배지와 같은 정보를 두 번 보여주는 것이었다.
    여기는 이제 '배운/외운/끝낸' 숫자와 업적 요약만 보여준다. */
 
@@ -4308,7 +4294,7 @@ const SUBJ = [
   { k: '쓰기', ok: 'spellOk', all: 'spellAll', tip: '받아쓰기·타이핑으로 철자 맞히기' },
   { k: '암기', ok: 'qOk', all: 'qAll', tip: '배운 것이 얼마나 남아 있는가 (전체 정답률)' },
 ];
-/* 외운 낱말 = 세 복습 창고(일상 srs · 실전 ssrs · 교재·선배·22기 bsrs)에서 2단계 넘은 것 (2026-10-02: 전에는 일상 창고만 세서 교재로 공부하면 0) */
+/* 외운 낱말 = 세 복습 창고(일상 srs · 실전 ssrs · 교재·선배·22기 bsrs)에서 2단계 넘은 것 */
 const memoCount = () => ['srs', 'ssrs', 'bsrs'].reduce((a, k) => a + Object.values(S[k] || {}).filter(v => v.lv >= 2).length, 0);
 function snapshot() {
   const t = S.stats || {};
@@ -4335,7 +4321,7 @@ function snapshot() {
    많이 누른 사람이 이기는 순위는 실력 순위가 아니다.
 
    과목이 하나도 10문제를 못 넘으면 점수를 내지 않는다(0) — 못 잰 것을 재었다고 하지 않는다. */
-/* 되살림(2026-09-28 밤): 09-27 죽은 코드 정리 때 지웠으나 부르는 곳이 남아 있었다 — weekReport 는 새 주 첫 실행(월요일)에서, skillScore 는 실력 분석에서. 월요일에 앱이 안 켜진 원인. */
+/* 되살림: 09-27 죽은 코드 정리 때 지웠으나 부르는 곳이 남아 있었다 — weekReport 는 새 주 첫 실행(월요일)에서, skillScore 는 실력 분석에서. 월요일에 앱이 안 켜진 원인. */
 /* ---------- 실력 점수 ----------
    순위와 실력 분석이 따로 놀면 안 된다. 순위는 분석에서 나와야 한다.
    그래서 점수를 지어내지 않고 **분석이 이미 재고 있는 두 가지만** 쓴다.
@@ -4373,7 +4359,7 @@ function weekReport(base) {
   r.solved = solved;
   return r;
 }
-/* 되살림(2026-09-28 밤) — 09-27 정리 때 지워졌지만 실력 분석(순위 보내기)과 AI 호출이 아직 부른다 */
+/* 되살림 — 09-27 정리 때 지워졌지만 실력 분석(순위 보내기)과 AI 호출이 아직 부른다 */
 const onAppKey = () => !S.gkey && !!PROXY;
 const weekCredits = () => (credits().wk || {})[weekKey()] || 0;
 /* 한 달 점수 — 최근 주에 더 무게를 준다(MONTH_W 는 아래 동 계산 쪽에 그대로 있다) */
@@ -4428,7 +4414,7 @@ function showWeek(rep) {
 
   const go = el('button', 'primary big', '이번 주 시작하기');
   go.style.width = '100%'; go.style.marginTop = '18px';
-  go.onclick = () => { S.wk = { k: weekKey(), base: snapshot() }; save(); ACTIVE_TAB = 'home'; if (!reopenLast()) renderHome(); };   // 성적표 다음은 홈 (2026-09-27) — 풀던 시험이 있으면 그 화면 (2026-10-13 밤)
+  go.onclick = () => { S.wk = { k: weekKey(), base: snapshot() }; save(); ACTIVE_TAB = 'home'; if (!reopenLast()) renderHome(); };   // 성적표 다음은 홈 — 풀던 시험이 있으면 그 화면
   b.append(go);
   show('week', '주간 성적표', false);
 }
@@ -4442,7 +4428,7 @@ function showWeek(rep) {
    두 말을 나란히 적는다. 아직 아무것도 못 읽는 사람이 고르는 자리라서,
    글자를 못 읽어도 자기 나라 말을 알아보고 누를 수 있어야 한다. */
 function askLearn() {
-  // 이 앱은 한국인이 베트남어를 배우는 전용 앱으로 고정한다(2026-09-07 대표님 지시 —
+  // 이 앱은 한국인이 베트남어를 배우는 전용 앱으로 고정한다(대표님 지시 —
   // 완전히 별개의 앱으로 분리, 언어 선택 화면 자체를 없앤다). 예전엔 여기서 한국어/
   // 베트남어 중 골랐지만, 이제 고를 게 없으므로 그냥 바로 시작한다.
   S.learn = 'vi';
@@ -4472,7 +4458,7 @@ function askNick() {
     try {
       await cCall({ act: 'nick' });
     } catch (e) {
-      /* 서버에 **못 닿은 것**과 별명이 **겹친 것**은 다르다 (2026-08-30 검수).
+      /* 서버에 **못 닿은 것**과 별명이 **겹친 것**은 다르다.
          전에는 둘을 한 덩어리로 묶어 'Failed to fetch' 를 그대로 보여 주고 가입을 막았다 —
          인터넷이 잠깐 끊기면 앱에 아예 못 들어갔다. 못 닿았으면 그냥 들여보낸다. */
       const msg = String(e && e.message || '');
@@ -4553,18 +4539,18 @@ function drawKoHome() {
   plan.append(note);
 }
 
-/* 이 앱은 한국인이 베트남어를 배우는 전용 앱으로 고정한다(2026-09-07 대표님 지시).
+/* 이 앱은 한국인이 베트남어를 배우는 전용 앱으로 고정한다.
    베트남인용 한국어 코스는 별개의 앱(저장소)으로 완전히 분리됐다. 아래 한국어 코스
    코드(MENUS_KO, 시험 엔진, drawKoHome 등)는 이 분기 때문에 전부 도달 불가능한
    죽은 코드다 — 다음 정리 때 통째로 들어내기 쉽도록 일부러 그대로 남겨 두었다. */
 const learnKo = () => false;
 
 const MENUS_VI = {          // 한국인이 베트남어를 배운다 (지금까지의 앱)
-  /* 첫 화면은 **누르면 바로 그것**이 나와야 한다 (대표님 지시, 2026-08-30).
+  /* 첫 화면은 **누르면 바로 그것**이 나와야 한다.
      '학습'을 누르면 하위 메뉴 없이 곧장 권 목록이 뜬다.
      기본기·문법·문화는 첫 화면에서 뺐다 — 학습(1권)과 문화 단추 안에 이미 있다.
      대화 108·핵심만도 뺐다: 단어는 학습으로 합쳤고, 갈래가 늘면 어디로 가야 할지 흐려진다. */
-  /* 첫 화면 차례 (대표님 지시, 2026-08-30):
+  /* 첫 화면 차례:
        학습 – 복습 – 단어장 – 문화 – 순위 – 사용법
      기사는 문화 안으로 넣었다 — 읽는 자리끼리 모은다. */
   day:   { name: '학습', items: () => [['보기', courseEntry]] },
@@ -4581,12 +4567,11 @@ const MENUS_VI = {          // 한국인이 베트남어를 배운다 (지금까
                                       ['오늘의 기사', showNewsLearn]] },
 };
 
-/* 시험 탭 입구 — 학습 탭과 같은 갈래(회화·GYBM)로 보낸다 (대표님 지시,
-   2026-09-16: "시험탭내부도 회화, gybm, 공인인증시험. 이런식으로 학습탭과 동일하게").
-   2026-09-25 대표님 지시로 공인인증시험(VLPT 모의고사) 갈래는 통째로 뺐다.
+/* 시험 탭 입구 — 학습 탭과 같은 갈래(회화·GYBM)로 보낸다.
+   대표님 지시로 공인인증시험(VLPT 모의고사) 갈래는 통째로 뺐다.
    회화·GYBM은 아직 시험 콘텐츠가 없어 준비 중이라고 정직하게 말한다 — 단어만 먼저
    업데이트하고 시험 문항은 나중에 만들라는 지시라 여기서 지어내지 않는다. */
-/* 테스트 탭 (대표님 지시 2026-09-27) — 네 문.
+/* 테스트 탭 — 네 문.
    3-1 오늘 복습: 간격 반복(1·3·7·14·30·60일 — 강성태식 복습 주기와 같은 원리)으로 오늘 때가 된 단어를
        **카드로 쭉 훑고 → 바로 테스트**. 창고는 셋(하루5분·실전·GYBM)이라 섞지 않고 각각 문을 낸다.
    3-2 배운 단어 전체: 지금까지 배운 모든 단어를 랜덤으로 (20·50·전부). 맞고 틀림은 단어마다 제 창고에 쌓인다.
@@ -4596,7 +4581,7 @@ function testHubEntry(sub) {
   SBOX = 'srs';
   const b = $('#examBody');
   b.textContent = '';
-  /* 스티치 시안 '테스트'(2026-09-27 저녁): 아이콘 + 20px 제목 + 부제 + 오른쪽 화살, 오늘 복습은 파란 테두리·'오늘' 알약·'카드 → 테스트 → 결과' 칩 */
+  /* 스티치 시안 '테스트': 아이콘 + 20px 제목 + 부제 + 오른쪽 화살, 오늘 복습은 파란 테두리·'오늘' 알약·'카드 → 테스트 → 결과' 칩 */
   const ICO = {
     today: '<svg viewBox="0 0 24 24"><path d="M12 3 4 6.5v5c0 4.6 3.4 8.4 8 9.5 4.6-1.1 8-4.9 8-9.5v-5z"/><path d="m9 12 2 2 4-4"/></svg>',
     all: '<svg viewBox="0 0 24 24"><path d="M4 7h4l3 5-3 5H4M20 7h-4l-3 5 3 5h4"/><path d="m17 5 3 2-3 2M17 15l3 2-3 2"/></svg>',
@@ -4606,7 +4591,7 @@ function testHubEntry(sub) {
     tone: '<svg viewBox="0 0 24 24"><path d="M3 15c2.5 0 3-6 6-6s3.5 8 6 8 3-5 6-5"/></svg>',
     ear: '<svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.4"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.4"/></svg>',
   };
-  /* 부제 글줄은 뺐다 (대표님 지시 2026-09-27). 숫자(대기·단어 수)만 오른쪽 알약으로 */
+  /* 부제 글줄은 뺐다. 숫자(대기·단어 수)만 오른쪽 알약으로 */
   const row = (ico, t, n, fn, o) => {
     o = o || {};
     const c = el('button', 'hubcard' + (o.today ? ' today' : '') + (o.dis ? ' off' : ''));
@@ -4617,7 +4602,7 @@ function testHubEntry(sub) {
     else c.onclick = () => { dive(sub === 'review' ? testReviewEntry : testHubEntry); fn(); };
     b.append(c);
   };
-  if (sub === 'review') {                               // 복습 갈래 안 (2026-09-30)
+  if (sub === 'review') {                               // 복습 갈래 안
     const due0 = dueCount(), pool0 = learnedPool(), stars0 = Object.keys(starOf()).length;
     b.append(qnPicker());
     row(ICO.today, '오늘 복습', due0, () => testToday(), { today: true, dis: !due0 });
@@ -4627,20 +4612,18 @@ function testHubEntry(sub) {
     show('exam', tr('복습'), true);
     return;
   }
-  /* 오늘 복습은 **하나** — 세 창고(하루5분·실전·GYBM)의 오늘 단어를 한 판에 모은다 (대표님 지시 2026-09-27:
-     "gybm단어 오늘 복습, 이거는 뭐냐"). 단어마다 제 창고에 채점이 쌓인다(boxOf). */
+  /* 오늘 복습은 **하나** — 세 창고(하루5분·실전·GYBM)의 오늘 단어를 한 판에 모은다. 단어마다 제 창고에 채점이 쌓인다(boxOf). */
   const due = dueCount();
   const pool = learnedPool();
-  b.append(qnPicker());                                   // 문제 수 10·20·30 — 학습 뒤 확인 문제와 같은 값 (2026-09-28 밤)
-  /* 다섯 갈래: 복습(오늘 복습·배운 단어 전체·내 단어장·선택 복습) · 성조·모자 · 문장 · 단어 시험(매일) · 주간 시험.
-     (2026-10-02 대표님 "문장이란 단어와 문법의 조합") 문법 테스트는 문장 테스트로 합쳤다 — 재료(끝낸 문법 과 예문)와 '문법 고르기' 문제,
+  b.append(qnPicker());                                   // 문제 수 10·20·30 — 학습 뒤 확인 문제와 같은 값
+  /* 다섯 갈래: 복습(오늘 복습·배운 단어 전체·내 단어장·선택 복습) · 성조·모자 · 문장 · 단어 시험(매일) · 주간 시험. 문법 테스트는 문장 테스트로 합쳤다 — 재료(끝낸 문법 과 예문)와 '문법 고르기' 문제,
      틀리면 그 과 문법 카드로 가는 단추는 문장 테스트 안에 그대로 있다 */
   row(ICO.today, '복습', due, () => testReviewEntry(), { today: !!due });
-  row(ICO.tone, '성조·모자', 0, startToneTest);      // 성조·모음 모자를 귀로 가리기 — 여남 목소리·틀리면 비교 듣기·단계 (2026-09-28, 모자 2026-09-29)
+  row(ICO.tone, '성조·모자', 0, startToneTest);      // 성조·모음 모자를 귀로 가리기 — 여남 목소리·틀리면 비교 듣기·단계
   row(ICO.write, '문장', 0, () => testSents());
-  row(ICO.ear, '듣기', 0, testListen);       // 듣기만 따로 — 시험지 듣기 문항(모의고사 3~6) + 문장 듣고 뜻·조각 (대표님 2026-12-28 "듣기 테스트 다 만들어줘")       // 배운 단어 예문 + 끝낸 문법 과 예문 (2026-10-02 문법 테스트를 합침)
-  row(ICO.pick, '단어 시험', 0, () => dailyEntry('test'));   // 22기 매일 단어 시험 — 실제 시험처럼 (2026-09-30)
-  row(ICO.pick, '주간 시험', 0, weeklyEntry);   // 회차별(범위별) 모의시험 — 실제 반 시험 짜임 (2026-09-28)
+  row(ICO.ear, '듣기', 0, testListen);       // 듣기만 따로 — 시험지 듣기 문항(모의고사 3~6) + 문장 듣고 뜻·조각       // 배운 단어 예문 + 끝낸 문법 과 예문
+  row(ICO.pick, '단어 시험', 0, () => dailyEntry('test'));   // 22기 매일 단어 시험 — 실제 시험처럼
+  row(ICO.pick, '주간 시험', 0, weeklyEntry);   // 회차별(범위별) 모의시험 — 실제 반 시험 짜임
   show('exam', '테스트', true);
   if (!COURSE) withCourse(() => { if (ACTIVE_TAB === 'test' && CURV === 'exam' && $('#title').textContent === tr('테스트')) testHubEntry(); });
   if (!GYBM) gybmBuild(() => { if (ACTIVE_TAB === 'test' && CURV === 'exam' && $('#title').textContent === tr('테스트')) testHubEntry(); });
@@ -4648,7 +4631,7 @@ function testHubEntry(sub) {
 /* 카드로 쭉 → [이제 테스트 시작] → 같은 단어로 문제 */
 function testReviewEntry() { testHubEntry('review'); }
 function cardsThenQuiz(words, title, o) {
-  const ws = (words || []).slice(0, qN());          // 카드도 문제 수만큼만 — 카드 50장 보고 문제는 20개면 어긋난다 (2026-09-28 밤)
+  const ws = (words || []).slice(0, qN());          // 카드도 문제 수만큼만 — 카드 50장 보고 문제는 20개면 어긋난다
   if (!ws.length) { popup(tr('복습할 단어가 없습니다')); return; }
   flashRun(ws, title, { next: () => startQuiz(ws, null, ws.length, !!(o && o.early), (o && o.opt) || {}) });
 }
@@ -4690,9 +4673,9 @@ function learnedPool() {
 function testAllLearned(pool) {
   pool = pool || learnedPool();
   const b = $('#examBody'); b.textContent = '';
-  b.append(el('p', 'lede', pool.length + tr('단어')));   // 설명 글자 뺌 (대표님 2026-10-09 네 번째 지적 — 이름과 숫자만)
+  b.append(el('p', 'lede', pool.length + tr('단어')));   // 설명 글자 뺌
   const boxOf = {}; pool.forEach(w => { boxOf[w.vi] = w._box; });
-  const ns = [10, 20, 30].filter(n => n <= pool.length);          // 학습 뒤 확인 문제와 같은 10·20·30 (2026-09-28 밤)
+  const ns = [10, 20, 30].filter(n => n <= pool.length);          // 학습 뒤 확인 문제와 같은 10·20·30
   if (!ns.length) ns.push(pool.length);
   ns.forEach(n => {
     const btn = el('button', 'bigmenu', n + tr('문제'));
@@ -4706,7 +4689,7 @@ function testAllLearned(pool) {
   });
   show('exam', '배운 단어 전체', true);
 }
-/* 테스트 탭의 문장·문법 (대표님 물음 2026-09-28 밤: "테스트에 문법 테스트와 문장 테스트도 넣을까?" → 넣음).
+/* 테스트 탭의 문장·문법.
    둘 다 고른 문제 수(qN)만큼. 배운 것만 낸다 — 안 배운 것을 풀면 복습이 아니라 시험이다 */
 function learnedSents() {
   const out = [], seen = new Set();
@@ -4718,18 +4701,17 @@ function learnedSents() {
   learnedPool().forEach(w => { const e = w.ex; if (e && e.vi && e.ko && e.vi.split(/\s+/).length >= 3) put(e, false); });   // 배운 단어의 예문 — 창고에는 안 넣는다
   return out.filter(x => x.ko);
 }
-/* 대답 만들기 (대표님 2026-10-06 "문장을 보고 대답을 작성하는 테스트") — 교재 대화에서 '물음 → 대답' 짝을 뽑아,
+/* 대답 만들기 — 교재 대화에서 '물음 → 대답' 짝을 뽑아,
    물음을 보여 주고(누르면 소리) 그 대답을 조각으로 만든다. 범위: 교재(메인) 과 가운데 한 세트라도 끝낸 과까지(최소 1과). 대답은 3~9낱말 */
 function testSents(mode) {
-  /* 문장 = 단어 학습의 연장 (대표님 2026-09-30: "학습은 단어로 하고, 테스트에서 문장을 만드는 것까지") — 배운 낱말의 예문으로 문장을 **만든다**.
-     (2026-10-02 대표님 "문장이란 단어와 문법의 조합 — 문장 테스트와 문법 테스트가 따로 있어야 하나?") → 문법 테스트를 여기로 합쳤다:
+  /* 문장 = 단어 학습의 연장 — 배운 낱말의 예문으로 문장을 **만든다**. → 문법 테스트를 여기로 합쳤다:
      재료 = 배운 낱말의 예문 + 끝낸 문법 과의 예문. 문제 꼴에 '문법 고르기'(이 문장에 쓰인 문형은?)를 더했고,
      문법 과 예문을 틀리면 '○과 문법 카드' 단추가 뜬다(nextBtn). 조각 배열·쳐서 쓰기·듣고 조각·뜻 고르기는 buildQuestions 의 forced 로 */
   if (!GRAM) { gramEnsure(() => testSents(mode)); return; }
   if (!GTOK) { gramTokLoad().then(() => testSents(mode)); return; }
   const gsents = learnedGramSents();
   const seen = new Set(gsents.map(x => x.vi));
-  /* 문장은 **끝낸 문법 과의 문형으로만 된 것** (대표님 2026-10-06 "문장 테스트의 문장들이 유저의 문법 학습 순서와 매치가 안 되지?") —
+  /* 문장은 **끝낸 문법 과의 문형으로만 된 것** —
      배운 낱말의 예문이라도 아직 안 배운 문형(예: nếu … thì)이 들어 있으면 뺀다. 문법 과를 하나도 안 끝냈으면 문형이 하나도 안 잡히는 문장만 남는다 */
   const okIds = knownGramIds();
   const all0 = [...learnedSents().filter(x => !seen.has(x.vi)), ...gsents];
@@ -4738,10 +4720,8 @@ function testSents(mode) {
   if (!mode) {
     const b = $('#examBody'); b.textContent = '';
     b.append(qnPicker());
-    const mk = (t, meta, m) => { const x = el('button', 'bigmenu'); x.append(el('b', null, esc(tr(t)))); x.onclick = () => { dive(() => testSents()); testSents(m); }; b.append(x); };   // 범위 글·문제 꼴 설명은 뺌 (대표님 2026-10-09) — 이름만
+    const mk = (t, meta, m) => { const x = el('button', 'bigmenu'); x.append(el('b', null, esc(tr(t)))); x.onclick = () => { dive(() => testSents()); testSents(m); }; b.append(x); };   // 범위 글·문제 꼴 설명은 뺌 — 이름만
     mk('문장 만들기', '뜻을 보고 조각을 차례대로 눌러 문장을 만든다', 'puzzle');
-    // '뜻 보고 쓰기'(자판으로 치기)는 뺐다 — 대표님 2026-10-06 "직접 쓰면 너무 어렵다, 단어 블록을 조립하도록"
-    // '대답 만들기'(교재 대화 물음→대답)는 뺐다 — 교재 대화 전문(realbook.json)을 공개에 두지 않는다 (2026-12-01 대표님 "아예 올리지마")
     mk('듣고 만들기', '문장을 듣고 조각으로 만든다', 'puzzle_vi');
     mk('뜻 고르기', '문장을 읽고 뜻을 고른다', 'read');
     if (gsents.length) mk('문법 고르기', '문장에 쓰인 문형을 고른다 (끝낸 문법 과)', 'gpat');
@@ -4774,7 +4754,7 @@ function testSents(mode) {
   drawQuiz();
   show('quiz', tr('문장'), true);
 }
-/* 문형 알아보기 (2026-10-06, 대표님 "메인 교재에 녹아 있는 문법도 모두 앱에 · 주간 시험 범위에 맞는 문법 · 문장 테스트를 문법 학습 순서에 맞게"):
+/* 문형 알아보기:
    data/_gram_tok.json = 문형마다 문장에서 알아보는 정규식(tools/gram_tok/규칙.tsv → build.py, 예문으로 검산), data/_gram_ch.json = 메인 교재 권-과 → 그 과 대화·문법 상자에 나오는 문형.
    gramDetect(문장) → 문형 id(과.번) 목록. 글자·소리처럼 늘 아는 문형(always)은 안 센다 */
 let GTOK = null, GCH = null, GCH_BOOKS = [], GTOK_P = null;
@@ -4806,7 +4786,7 @@ function learnedGram() {
   }));
   return out;
 }
-/* 끝낸 문법 과의 예문 — 문형(gk·gt)과 과 자리(gbi·gni)를 단다. 문장 테스트가 쓴다 (2026-10-02, 문법 테스트를 문장으로 합침) */
+/* 끝낸 문법 과의 예문 — 문형(gk·gt)과 과 자리(gbi·gni)를 단다. 문장 테스트가 쓴다 */
 function learnedGramSents() {
   const out = [], seen = new Set();
   if (!GRAM) return out;
@@ -4818,7 +4798,7 @@ function learnedGramSents() {
 }
 function testPickEntry() {
   const b = $('#examBody'); b.textContent = '';
-  /* 부제 글줄 없이 제목만 (2026-09-27). 내 단어장은 테스트 첫 화면으로 올렸다 */
+  /* 부제 글줄 없이 제목만. 내 단어장은 테스트 첫 화면으로 올렸다 */
   const row = (t, n, fn, dis) => {
     const btn = el('button', 'bigmenu');
     btn.append(el('b', null, esc(tr(t)) + (n ? ' <span class="mbadge">' + n + '</span>' : '')));
@@ -4828,7 +4808,7 @@ function testPickEntry() {
   };
   const miss = missWords('word');
   row('오답 노트', miss.length, () => { S.revSeen = 1; save(); startQuiz(miss.slice(0, 20), null, null, true); }, !miss.length);
-  // 갈래 이름만 (대표님 지시 2026-09-27 저녁: '일차 고르기·레슨 고르기' 같은 꼬리 글 없이). 어느 갈래든 모든 과를 자유롭게 고른다
+  // 갈래 이름만. 어느 갈래든 모든 과를 자유롭게 고른다
   row('일상', 0, () => pickUnits('days'));
   row('직무', 0, () => withCourse(() => pickUnits('job')));
   row('교재', 0, () => gybmBuild(() => pickUnits('main')));
@@ -4880,7 +4860,7 @@ function pickUnits(kind) {
 }
 /* 가장 마지막에 끝낸 세트 — 일차·회화 레슨·직무 레슨·GYBM 레슨 가운데 끝낸 시각이 가장 늦은 것 */
 
-/* ── 베트남어 능력시험(VLPT) 모의고사 (2026-09-08 대표님 지시) ──
+/* ── 베트남어 능력시험(VLPT) 모의고사 ──
    VLPT(Vietnamese Language Proficiency Test)는 하노이 국립대(VNU-USSH)가 운영하는
    실제 공인 시험이다(CEFR A1~C2). 여기 문항은 그 형식을 따라 **우리가 직접 만든
    연습 문제**다 — 실제 기출문제가 아니다(사이트 exam 소개 문구와 같은 원칙).
@@ -4966,7 +4946,7 @@ const MENUS_KO = {          // 베트남 사람이 한국어를 배운다
   book:   { name: '단어장', items: () => [['보기', wordbookEntry]] },
 };
 
-/* '더 공부할 곳'을 뺐다 (2026-08-29, 사용자 지시).
+/* '더 공부할 곳'을 뺐다.
    무료였을 때는 "우리 앱 + 공식 무료 자료"를 한 묶음으로 안내하는 것이 이점이었다.
    유료로 가면 그 논리가 사라진다 — 돈을 받으면서 남의 무료 자료로 보내는 꼴이다.
    지운 것이 아니라 접은 것이다. 되살리려면 git 이력에 그대로 있다. */
@@ -5178,7 +5158,7 @@ function drawGramCard(i) {
   });
   b.append(card);
 
-  /* '‹ 이전 / 다음 ›' 단추를 뺐다 (대표님 지시) — **밀어서 넘긴다.**
+  /* '‹ 이전 / 다음 ›' 단추를 뺐다 — **밀어서 넘긴다.**
      맨 끝 장에서만 '목록으로'를 남긴다. 안 그러면 나갈 길이 없다. */
   swipeNav(b, () => i > 0 && drawGramCard(i - 1), () => i < KGDATA.length - 1 && drawGramCard(i + 1));
   if (i === KGDATA.length - 1) {
@@ -5254,7 +5234,7 @@ function drawBasicCard(i) {
   });
   b.append(card);
 
-  /* '‹ 이전 / 다음 ›' 단추를 뺐다 (대표님 지시) — **밀어서 넘긴다.**
+  /* '‹ 이전 / 다음 ›' 단추를 뺐다 — **밀어서 넘긴다.**
      맨 끝 장에서만 '목록으로'를 남긴다. 안 그러면 나갈 길이 없다. */
   swipeNav(b, () => i > 0 && drawBasicCard(i - 1), () => i < KBDATA.length - 1 && drawBasicCard(i + 1));
   if (i === KBDATA.length - 1) {
@@ -5433,7 +5413,7 @@ function drawCultureCard(i) {
   });
   b.append(card);
 
-  /* '‹ 이전 / 다음 ›' 단추를 뺐다 (대표님 지시) — **밀어서 넘긴다.**
+  /* '‹ 이전 / 다음 ›' 단추를 뺐다 — **밀어서 넘긴다.**
      맨 끝 장에서만 '목록으로'를 남긴다. 안 그러면 나갈 길이 없다. */
   swipeNav(b, () => i > 0 && drawCultureCard(i - 1), () => i < KCDATA.length - 1 && drawCultureCard(i + 1));
   if (i === KCDATA.length - 1) {
@@ -5627,7 +5607,7 @@ function drawDayCard(i) {
     b.append(mcard);
   }
 
-  /* '‹ 이전 / 다음 ›' 을 뺐다 (대표님 지시) — **밀어서 넘긴다.** */
+  /* '‹ 이전 / 다음 ›' 을 뺐다 — **밀어서 넘긴다.** */
   const qz = el('button', 'primary big', '✍️ ' + tr('오늘 확인 문제'));
   qz.style.width = '100%'; qz.style.marginTop = '6px';
   qz.onclick = () => startExam(koDayQuiz(d));
@@ -6868,7 +6848,7 @@ function sysSpeakKo(text) {
   try {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'ko-KR';
-    /* 한국어 폰 목소리도 **고른 목소리(남·여)** 로 (대표님 지시 2026-09-29: "모든 tts") — 이름으로 남녀를 찾고, 없으면 높낮이로 흉내 낸다(speakVi 와 같은 방법) */
+    /* 한국어 폰 목소리도 **고른 목소리(남·여)** 로 — 이름으로 남녀를 찾고, 없으면 높낮이로 흉내 낸다(speakVi 와 같은 방법) */
     const male = S.voice === 'm';
     const ks = (VOICES || []).filter(v => (v.lang || '').toLowerCase().startsWith('ko'));
     const pick = ks.find(v => (male ? /male|minsu|injoon|jinho|hyunsu|_m\b|-m\b/i : /female|yuna|sora|sunhi|seoyeon|jimin|_f\b|-f\b/i).test(v.name || ''));
@@ -6896,7 +6876,7 @@ function renderMenu(id) {
 /* ---------- 홈 ---------- */
 /* 단어 창고 — 옛 days.json 것 + **새 과정(일곱 권)** 것.
    복습·오답노트·문장 속 단어 풀이가 모두 이 창고를 본다.
-   과정 단어가 여기 없으면 복습 카드가 빈칸으로 뜬다(2026-08-30). */
+   과정 단어가 여기 없으면 복습 카드가 빈칸으로 뜬다. */
 let CWORDS = [];
 const allWords = () => ALL.flatMap(d => d.words || []).concat(CWORDS);
 /* 끝낸 세트의 대화 문장 — 복습에서 단어와 같이 다룬다 */
@@ -6906,7 +6886,7 @@ const lessonSents = () => [...(typeof RULES === 'undefined' ? [] : RULES),
                            ...(typeof GRAMMAR === 'undefined' ? [] : GRAMMAR)]
   .flatMap(r => (r.cards || []).map(c => ({ vi: c.vi, ko: c.ko, kr_read: c.kr, tones: c.tones, sent: true })));
 const seniorItems = () => SENIOR ? SENIOR.words.map(w => ({ vi: w[0], ko: w[1], imp: !!(w[2] & 1) })) : [];
-/* 단어의 예문을 문장 항목으로 (2026-09-28 대표님 지시 "문장 테스트 ㄱㄱ"): days.json 에 대화(dialog)가 없어 문장 문제가 한 번도 안 나오고 있었다.
+/* 단어의 예문을 문장 항목으로: days.json 에 대화(dialog)가 없어 문장 문제가 한 번도 안 나오고 있었다.
    세트를 끝내면 그 과 예문 가운데 소리 있는 것 3개가 복습 창고에 문장으로 들어가고, 문장 문제(듣고 뜻·말하기·따라 말하기·퍼즐 셋)로 나온다 */
 let EXSENTS = null;
 function exSents() {
@@ -6930,8 +6910,7 @@ const findItem = vi => (SBOX === 'ssrs' ? seniorItems().find(w => w.vi === vi) :
    진도(S.done)도 따로 둔다(S.sdone·S.bdone) — 안 그러면 '오늘 몇 강 했나'가 부풀어 순위까지 어긋난다. */
 let SBOX = 'srs';
 const srsBox = () => (S[SBOX] = S[SBOX] || {});
-/* 오답노트도 창고별이다. 한 통에 담으면 하루 5분 오답노트에 실전/기초단어가 섞인다
-   — 대표님 지시(복습은 섞이지 않게)가 여기까지 걸린다. */
+/* 오답노트도 창고별이다. 한 통에 담으면 하루 5분 오답노트에 실전/기초단어가 섞인다 */
 const missBox = () => {
   const k = SBOX === 'ssrs' ? 'smiss' : SBOX === 'bsrs' ? 'bmiss' : 'miss';
   return (S.stats[k] = S.stats[k] || {});
@@ -6965,7 +6944,7 @@ function upcoming(n) {
 }
 const nextDay = () => upcoming(1)[0] || null;
 
-/* **새 과정(order.json)** 에서 아직 안 끝낸 레슨을 차례로 낸다 (2026-08-30).
+/* **새 과정(order.json)** 에서 아직 안 끝낸 레슨을 차례로 낸다.
    첫 화면이 옛 days.json 을 보느라 '일상 Day 3 · 직무 Day 3' 같은 지난 판 이름을 띄웠다.
    차례: 1권 문법 → 일상과 직무를 번갈아. 직무는 **고른 갈래만** (안 골랐으면 다 본다). */
 function courseQueue(n) {
@@ -6974,7 +6953,7 @@ function courseQueue(n) {
   // 일상 쪽은 order.json 에 아직 kind:'life' 권이 없다 — COURSE(lifeVols)만 보면
   // 여기 배열이 늘 비어서 하루5분이 직무만 낸다. 옛 days.json(ALL)을 그대로 쓴다 —
   // drawCourse()의 '일상 단어' 줄(재생목록 renderDays())과 **같은 자료·같은
-  // 완료 열쇠(S.done[d.day])**를 써야 진도가 두 군데로 안 갈린다 (2026-09-09).
+  // 완료 열쇠(S.done[d.day])**를 써야 진도가 두 군데로 안 갈린다.
   const lifeDays = ALL.filter(d => typeof d.day === 'number' && !d.track && visibleDay(d))
     .sort((a, b) => (a.n || 0) - (b.n || 0));
   let nd = 0;
@@ -7009,10 +6988,8 @@ function courseQueue(n) {
    '지금' 칸을 누르면 하는 일은 홈 일정판의 '오늘 학습' 칸과 **같아야** 한다(중복 금지) —
    그래서 그 손잡이(curFn)를 만들어 준 dailyFlowEntry() 에서 그대로 받아 쓴다.
    opt.freeNav=true 면 잠그지 않고 전부 눌러도 된다 — GYBM 챕터처럼 실제 수업 진도를
-   따라가야 해서 앱이 순서를 강제하면 안 되는 경우다(대표님 지시, 2026-09-22: "길따라
-   올라가듯이 선택하면서" 두오링고 지도를 GYBM에도 적용). 이때 🔒 대신 과 번호(nd.num)를 보여준다. */
-/* 챕터 목록 — **단추를 늘어놓는다** (대표님 지시 2026-09-27: "길 가는 것처럼 보이는 컨셉은 없애자.
-   그냥 버튼 눌러서 할 수 있도록"). 옛 이름(renderRoadmap)은 부르는 데가 많아 그대로 두고 속만 바꿨다.
+   따라가야 해서 앱이 순서를 강제하면 안 되는 경우다. 이때 🔒 대신 과 번호(nd.num)를 보여준다. */
+/* 챕터 목록 — **단추를 늘어놓는다**. 옛 이름(renderRoadmap)은 부르는 데가 많아 그대로 두고 속만 바꿨다.
    줄마다 번호 · 제목 · 끝냈으면 ✓. 부제 글줄은 그리지 않는다. 어느 과든 눌러 들어간다. */
 function renderRoadmap(host, nodes, curKey, opt) {
   host.textContent = '';
@@ -7022,7 +6999,7 @@ function renderRoadmap(host, nodes, curKey, opt) {
     const row = el('button', 'ubtn' + (nd.done ? ' done' : ''));
     row.type = 'button'; if (nd.key != null) row.dataset.key = nd.key;
     row.append(el('span', 'unum', nd.num != null ? String(nd.num) : String(i + 1)));
-    if (!/^\d+$/.test(String(nd.title || '').trim())) row.append(el('span', 'utitle', esc(nd.title) + (nd.rel ? '<small class="urel">' + esc(nd.rel) + '</small>' : '')));   // 선배 자료처럼 숫자만인 제목은 번호로만 (2026-09-27 밤) · 관련 과 한 줄 (2026-09-29)
+    if (!/^\d+$/.test(String(nd.title || '').trim())) row.append(el('span', 'utitle', esc(nd.title) + (nd.rel ? '<small class="urel">' + esc(nd.rel) + '</small>' : '')));   // 선배 자료처럼 숫자만인 제목은 번호로만 · 관련 과 한 줄
     row.append(el('span', 'ust', nd.done ? '✓' : '›'));
     if (nd.fn) row.onclick = nd.fn;
     host.append(row);
@@ -7036,13 +7013,13 @@ function roadInList(list, nodes, opt) {
   const box = el('div', 'ulist');
   li.append(box); list.append(li);
   renderRoadmap(box, nodes, null, { freeNav: true });
-  /* 다음 할 것(첫 미완)을 표시하고 그 자리로 굴린다 (대표님 지시 2026-09-27 밤: "방금 학습한 것과 다음 학습할 쪽이 바로 보이도록") */
+  /* 다음 할 것(첫 미완)을 표시하고 그 자리로 굴린다 */
   const o = opt || {};
   const tgt = o.focusKey ? box.querySelector('[data-key="' + String(o.focusKey).replace(/"/g, '') + '"]') : box.querySelector('.ubtn:not(.done)');
   if (tgt && o.focus !== false) { tgt.classList.add('next'); setTimeout(() => { try { tgt.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { } }, 60); }
 }
 
-/* ---------- 홈 (대표님 지시 2026-09-27: 딱 세 덩이) ----------
+/* ---------- 홈 ----------
    ① 인사 + 연속 학습  ② 키우는 앵무 '짜오'  ③ [오늘 학습][오늘 복습]
    왜 이 차례인가 — 첫 화면의 근거:
    · 연속 학습일을 맨 위에: 듀오링고가 그렇게 한다. 손실 회피(Kahneman & Tversky 1979) — 쌓아 둔 것을 잃기 싫어 돌아온다.
@@ -7072,7 +7049,7 @@ const petCount = () => new Set(['srs', 'ssrs', 'bsrs'].flatMap(k => Object.keys(
 function petStage(n) { let i = 0; PET_STAGES.forEach((st, k) => { if (n >= st.n) i = k; }); return i; }
 /* 짜오가 할 말 — **배운 단어로만** 된 문장(예문·대화 문장 가운데 모든 단어를 배운 것). 없으면 배운 단어 하나. */
 const petTok = t => t.toLowerCase().replace(/[.,!?;:…"“”'()]/g, ' ').split(/\s+/).filter(Boolean);
-/* 짜오 말 만들기 — 배운 단어만으로 (대표님 지시 2026-09-27 밤: "배운 단어를 조합해 문장을 만들어도 된다. 시내+버스를 배웠으면 시내버스도").
+/* 짜오 말 만들기 — 배운 단어만으로.
    차례: ① 배운 단어로만 된 예문·대화 문장(petSay) ② 없으면 배운 단어를 문법 틀에 넣은 짧은 문장 ③ 그것도 안 되면 배운 단어 둘 나열("나 먹다").
    품사는 data/_pos.json(영어 위키낱말사전 첫 품사). 틀: 나+동사+명사(Tôi ăn cơm) · 나+형용사(Tôi vui) · 명사+này+형용사 · 나+동사 · 나 thích 명사 · 나 muốn 동사.
    합성어: 배운 두 단어를 붙인 것이 앱 단어면(xe + buýt = xe buýt) 명사로 쓴다. 한국어 뜻은 단어 뜻을 우리말 어순(주어 목적어 서술어)으로 나열한 것이라 매끈하지 않다. */
@@ -7115,7 +7092,7 @@ function petSay(learned) {
   const push = (vi, ko) => { const tk = vi ? petTok(vi) : []; if (tk.length >= 2 && tk.every(t => learned.has(t))) pool.push({ vi, ko }); };
   allWords().forEach(w => { if (w.ex && w.ex.vi) push(w.ex.vi, w.ex.ko); });
   allSents().forEach(x => push(x.vi, x.ko));
-  if (!pool.length) {                                   // 통째로 배운 문장이 없으면 배운 단어로 짧은 문장을 만든다 (2026-09-27 밤)
+  if (!pool.length) {                                   // 통째로 배운 문장이 없으면 배운 단어로 짧은 문장을 만든다
     const whole = new Set(['srs', 'ssrs', 'bsrs'].flatMap(k => Object.keys(S[k] || {}).map(v => v.toLowerCase())));
     if (!GVOC) glossAll('a');                            // GVOC(단어→뜻)를 채운다
     if (!POS) posLoad().then(() => { if (!$('#home').hidden) renderHome(); });
@@ -7130,10 +7107,10 @@ function petSay(learned) {
   S.petLast = pick.vi; save();
   return pick;
 }
-/* 앵무 그림은 pet.js 의 petSvg(stage, 종, 옵션) 이 그린다 (2026-09-27 저녁 — 종별 뼈대 하나·부위별 움직임). */
+/* 앵무 그림은 pet.js 의 petSvg(stage, 종, 옵션) 이 그린다. */
 function homeGreet() {
   const g = el('div', 'hgreet');
-  const top = el('div', 'htop');                          // 인사와 연속·누적을 한 줄에 (대표님 지시 2026-09-30: "불필요한 공간 낭비 말자")
+  const top = el('div', 'htop');                          // 인사와 연속·누적을 한 줄에
   top.append(el('div', 'hname', tr('반갑습니다, ') + esc(S.nick || tr('학습자')) + tr('님')));
   const dots = weekDots();
   const row = el('div', 'hstreak');
@@ -7151,7 +7128,7 @@ function homeGreet() {
   g.append(wk);
   return g;
 }
-/* 지금까지 얼마나 배웠나 — 단어·외운 단어·세트 막대 (대표님 지시 2026-09-27 오후) */
+/* 지금까지 얼마나 배웠나 — 단어·외운 단어·세트 막대 */
 function homeProgress() {
   const box = el('div', 'hprog');
   box.append(el('div', 'hsttl', tr('지금까지')));
@@ -7171,7 +7148,7 @@ function homeProgress() {
   line(tr('끝낸 세트'), st.words[0], st.words[1]);
   return box;
 }
-/* 실력 분석 — 홈에 바로 보인다(누적 다섯 영역). 자세한 것은 › (대표님 지시: 토글로 가리지 말 것) */
+/* 실력 분석 — 홈에 바로 보인다(누적 다섯 영역). 자세한 것은 › */
 function homeSkills() {
   const box = el('div', 'hskill');
   const hd = el('button', 'hsttl go'); hd.type = 'button'; hd.append(el('span', null, tr('실력 분석')), el('span', 'parrow', '›'));
@@ -7181,9 +7158,9 @@ function homeSkills() {
   box.append(bars(subj.map(x => [x.name, x.pct === null ? 0 : x.pct, x.n, undefined, null, x.ok])));
   return box;
 }
-/* 베트남 기사 — 실력 분석 밑 (대표님 2026-10-01: "누르면 최근 5일 날짜 버튼 → 누르면 카드뉴스 그대로").
+/* 베트남 기사 — 실력 분석 밑.
    카드뉴스 그림(img/card/<날짜>-<n>-{1,2}.webp, tools/card_news.py)이 실제로 있는 날만 센다 — 만들지 못한 날(9/27·9/29)은 빈 화면이 되니까. */
-/* 내 단어장 — 베트남 기사 위 (대표님 2026-10-08 "내 단어장을 학습 탭에서 빼라. 홈의 베트남 기사 위에 넣어라") */
+/* 내 단어장 — 베트남 기사 위 */
 function homeWordbook() {
   const box = el('div', 'hskill');
   const hd = el('button', 'hsttl go'); hd.type = 'button'; hd.append(el('span', null, tr('내 단어장')), el('span', 'parrow', '›'));
@@ -7200,7 +7177,7 @@ function homeNews() {
   box.append(hd);
   return box;
 }
-/* 카드 그림 번호 — 구울 때 자료에 적은 d.card 를 쓴다(2026-10-19). 목록 자리로 세면 news-bot 이 주제순으로
+/* 카드 그림 번호 — 구울 때 자료에 적은 d.card 를 쓴다. 목록 자리로 세면 news-bot 이 주제순으로
    다시 정렬하고 학습 세트를 끼워 넣을 때 그림과 '기사 보러가기' 주소가 엉뚱한 기사에 붙었다.
    그날 card 가 하나라도 있으면 card 없는 항목(학습 세트)은 카드가 없다. 옛 날짜는 예전처럼 자리로 센다 */
 const cardNo = (d, i, list) => list.some(x => x.card) ? d.card : i + 1;
@@ -7227,7 +7204,7 @@ async function newsDatesEntry() {
     b.append(btn);
   });
 }
-/* 그날 카드뉴스 — 단어 카드처럼 한 장씩 옆으로 넘긴다 (대표님 2026-10-01 "단어카드처럼 옆으로 넘기는 형태 — 어플에 통일감").
+/* 그날 카드뉴스 — 단어 카드처럼 한 장씩 옆으로 넘긴다.
    화면 양옆 붙박이 ‹ › 단추(.pagearrow, 단어 카드와 같은 것) + 손가락·마우스로 밀기 + 화살표 키. 밑에 '3 / 20'.
    그 날 기사들의 카드(기사마다 두 장)를 차례로 잇는다. 그림이 없는 장은 미리 걸러 뺀다. 그림은 길게 누르면 폰에 저장된다 */
 async function newsDayCards(ts, list) {
@@ -7286,9 +7263,9 @@ async function newsDayCards(ts, list) {
   b.append(head, frame, pos, link, prev, next);
   draw();
 }
-/* ---------- 짜오 살림 — 돈(동)·먹이·둥지·알 상점 (대표님 지시 2026-09-27 저녁) ----------
+/* ---------- 짜오 살림 — 돈(동)·먹이·둥지·알 상점 ----------
    돈 = 기존 점수 창고(credits: earn/spend. 값의 근거는 tools/pricing.py · docs/scoring-basis.md). 화면 이름만 '동'(đồng).
-   먹이 = 베트남 과일(단어 하나씩). 배부름 재기는 뺐다(대표님: "배부름 없애도 될 듯") — 먹이면 먹고 웃고 그 과일 이름을 말한다.
+   먹이 = 베트남 과일(단어 하나씩). 배부름 재기는 뺐다 — 먹이면 먹고 웃고 그 과일 이름을 말한다.
    둥지 = 키우는 새 여러 마리. 처음 알은 왕관앵무(여섯 종 중 가장 작다). 다른 알은 상점에서 동으로 산다(클수록 비싸다, 청금강=홍금강).
    새마다 자라는 기준은 **그 알을 얻은 뒤 배운 단어 수** — 첫 새는 0부터. 먹이는 기분만 바꾼다. 배움이 아닌 것으로 자라면 안 된다. */
 const PET_FOOD = [
@@ -7331,7 +7308,7 @@ const COIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy
 const coinPill = () => el('span', 'petcoin', COIN_SVG + credits().bal.toLocaleString('ko-KR') + tr('동'));
 const sheetClose = (back, box) => { const no = el('button', 'ghost', tr('닫기')); no.type = 'button'; no.onclick = () => back.remove(); const row = el('div', 'bugbtns'); row.append(no); box.append(row);
   back.append(box); back.onclick = e => { if (e.target === back) back.remove(); }; document.body.append(back); };
-/* 상점 — 먹이(지금 앞에 선 새에게 바로 준다)와 알(둥지에 새 새)을 한 창에 (대표님 지시 2026-09-27: "먹이 주기 버튼 대신 상점. 먹이도 팔고 알도 팔고") */
+/* 상점 — 먹이(지금 앞에 선 새에게 바로 준다)와 알(둥지에 새 새)을 한 창에 */
 function petShop(onFed) {
   const p = petState(), bird = petCur(), si = petStage(birdN(bird));
   const back = el('div', 'modalback'), box = el('div', 'modalbox feedbox');
@@ -7397,10 +7374,10 @@ function petCard() {
   const bub = el('div', 'petbub');
   const line = (vi, ko) => {
     bub.hidden = false; bub.textContent = '';
-    // 문장의 단어를 누르면 헷갈리는 짝 팝업 (대표님 지시 2026-09-27 저녁) — 낱말 카드의 예문과 같은 tapLine
+    // 문장의 단어를 누르면 헷갈리는 짝 팝업 — 낱말 카드의 예문과 같은 tapLine
     if (/\s/.test(vi.trim())) { const tl = tapLine(vi, 'petvi tapline'); tl.onclick = ev => ev.stopPropagation(); bub.append(tl); }
     else bub.append(el('span', 'petvi', esc(vi)));
-    const pl = iconBtn('play', tr('듣기'), ev => { ev.stopPropagation(); const k = recKey(vi); k ? play(k, false, null, .8) : speakVi(vi, false, .8); });   // 짜오 말은 0.8배 고정 (대표님 지시 2026-09-27 밤)
+    const pl = iconBtn('play', tr('듣기'), ev => { ev.stopPropagation(); const k = recKey(vi); k ? play(k, false, null, .8) : speakVi(vi, false, .8); });   // 짜오 말은 0.8배 고정
     pl.classList.add('playi'); bub.append(pl);
     if (ko) bub.append(el('span', 'petko', esc(ko)));
   };
@@ -7450,11 +7427,11 @@ function petCard() {
   const head = el('div', 'pethead');
   const nm = el('button', 'petnm', esc(petName()) + ' <i>✎</i>'); nm.type = 'button'; nm.title = tr('이름 바꾸기');
   nm.onclick = async () => { const v = await askText(tr('짜오 이름'), petName(), 10); if (v === null) return; if (v && v === (S.nick || '').trim()) { popup(tr('별명과 같은 이름은 안 됩니다 — 짜오를 부를 때 헷갈립니다')); return; } bird.name = v; save(); renderHome(); };
-  head.append(nm, coinPill());              // '1단계 · 알' 같은 단계 글은 뺐다 (대표님 지시 2026-09-27 저녁)
+  head.append(nm, coinPill());              // '1단계 · 알' 같은 단계 글은 뺐다
   card.append(head, bub, fig, meta);
   return card;
 }
-/* 짜오 이름 — 사용자가 지어 줄 수 있다 (대표님 물음 2026-09-27: 별명과는 별개, 겹쳐도 됨). 기본 '짜오' */
+/* 짜오 이름 — 사용자가 지어 줄 수 있다. 기본 '짜오' */
 function askText(title, cur, max) {
   return new Promise(res => {
     const back = el('div', 'modalback'), box = el('div', 'modalbox');
@@ -7470,7 +7447,7 @@ function askText(title, cur, max) {
     document.body.append(back); setTimeout(() => inp.focus(), 50);
   });
 }
-/* 홈 아래 '설정' 덩이 — 내 정보 화면을 없애고 여기로 (대표님 지시 2026-09-27 오후):
+/* 홈 아래 '설정' 덩이 — 내 정보 화면을 없애고 여기로:
    하루 분량(−/+), 알림(스위치), 실력 분석, 별명·계정 줄 */
 function homeSettings() {
   const box = el('div', 'hset');
@@ -7482,12 +7459,9 @@ function homeSettings() {
     if (fn) r.append(el('span', 'parrow', '›'));
     box.append(r); return r;
   };
-  // 하루 분량 설정은 없앴다 (2026-09-27 저녁) — 홈의 [이어서 학습]이 마지막 갈래의 다음 세트 하나를 잇는다
 
-  // 실력 분석 줄은 뺐다 — 그래프가 바로 위에 있고 그 머리(›)가 자세히 보기로 간다 (대표님 지시 2026-09-27 저녁)
-  // 계정 — [별명 바꾸기]는 뺐다 (대표님 지시 2026-09-30: 아이디가 곧 별명이라 별명을 바꾸면 아이디가 바뀐다). 아이디·별명 글자도 안 적는다 — 인사말에 이미 있다
   const acct = el('span', 'hslinks');
-  /* 한 줄 (대표님 2026-09-30: "계정·진도 동기화·알림 버튼을 한 줄로. 동기화는 자동으로") — 진도 동기화는 저장할 때마다·앱을 뒤로 보낼 때·홈에 설 때 저절로 되므로 단추를 뺐다.
+  /* 한 줄 — 진도 동기화는 저장할 때마다·앱을 뒤로 보낼 때·홈에 설 때 저절로 되므로 단추를 뺐다.
      오류가 나면 로그인 안내 팝업이 한 번 뜬다(cloudSync). 이 줄: 로그아웃(또는 로그인·가입) · 비밀번호 찾기 질문 · 알림 켜기/끄기 · 진도 초기화 · 탈퇴 */
   const lo = el('button', 'metext', S.acct ? tr('로그아웃') : tr('로그인·가입')); lo.type = 'button';
   lo.onclick = async () => {
@@ -7503,7 +7477,7 @@ function homeSettings() {
   }
   const rs = el('button', 'metext danger', tr('초기화')); rs.type = 'button'; rs.onclick = resetProgress; acct.append(rs);
   if (S.acct) { const q = el('button', 'metext danger', tr('탈퇴')); q.type = 'button'; q.onclick = quitForm; acct.append(q); }
-  /* 자료 출처 — 사전 결과 밑 문구를 뺀 대신(대표님 2026-10-01) 여기 둔다. 위키낱말사전·한국어기초사전은 CC BY-SA 라 출처를 밝혀야 한다 */
+  /* 자료 출처 — 사전 결과 밑 문구를 뺀 대신 여기 둔다. 위키낱말사전·한국어기초사전은 CC BY-SA 라 출처를 밝혀야 한다 */
   { const cr = el('button', 'metext', tr('출처')); cr.type = 'button';
     cr.onclick = () => popup(tr('사전 자료') + ': Wiktionary(영어판·베트남어판, CC BY-SA 4.0)의 뜻·예문·한자 어원과 국립국어원 한국어기초사전(CC BY-SA 2.0 KR)을 바탕으로 한국어로 옮겼습니다. [보충] 뜻은 수업 자료와 한국어기초사전 대역에서 더했습니다. 자주 쓰는 말 순위는 베트남어 위키백과(CC BY-SA 4.0) 글로 셌습니다.');
     acct.append(cr); }
@@ -7511,8 +7485,7 @@ function homeSettings() {
   if (S.admin) row(tr('운영 현황'), null, () => { dive(renderHome); showAdmin(); });
   return box;
 }
-/* 이어서 학습 — 마지막으로 공부한 갈래의 다음 세트 (대표님 물음 2026-09-27 저녁: "어떤 파트를 기본으로?" → 갈래를 정하지 않고,
-   마지막에 하던 갈래를 잇는다. 하루 분량 설정은 없앴다). 갈래: life(일상) · job(직무) · gybm:<출처> · gram(기본기·문법).
+/* 이어서 학습 — 마지막으로 공부한 갈래의 다음 세트. 갈래: life(일상) · job(직무) · gybm:<출처> · gram(기본기·문법).
    아무것도 안 했으면 일상 1과. 그 갈래를 다 끝냈으면 일상으로. */
 function noteTrack(d) {
   let t = null;
@@ -7522,11 +7495,9 @@ function noteTrack(d) {
   else if (typeof d.day === 'string' && (d.day[0] === 'G' || d.day[0] === 'P')) t = 'gram';
   if (t && S.lastTrack !== t) { S.lastTrack = t; save(); }
 }
-/* 문법 화면(GSTAGE)과 같은 차례 — 2026-10-07 단계 재배치·47과 추가에 맞춤. GSTAGE 를 고치면 여기도 같이 */
+/* 문법 화면(GSTAGE)과 같은 차례 — 단계 재배치·47과 추가에 맞춤. GSTAGE 를 고치면 여기도 같이 */
 const GRAM_ORD = [2, 3, 4, 7, 6, 8, 12, 13, 5, 9, 10, 22, 11, 16, 17, 18, 19, 14, 28, 26, 15, 45, 20, 21, 25, 39, 32, 33, 23, 27, 37, 38, 24, 30, 40, 41, 29, 31, 46, 34, 35, 36, 42, 43, 44];
-/* 방금 끝낸 세트의 **바로 다음** 세트 — 같은 갈래·같은 차례에서 하나 뒤. 마지막이면 없음(null).
-   대표님 지시 2026-10-05: "다음 세트 누르면 그 챕터의 다음 챕터를 학습할 수 있어야지. 왜 다른 학습으로 가냐 · 마지막 챕터면 다음 챕터가 없는 거지"
-   (전에는 resumeNext 로 '마지막 갈래의 안 끝난 첫 세트'를 골라, 22기·다 끝낸 갈래에서는 일상으로 넘어갔다) */
+/* 방금 끝낸 세트의 **바로 다음** 세트 — 같은 갈래·같은 차례에서 하나 뒤. 마지막이면 없음(null). */
 function nextAfter(d) {
   const k = d && d.day;
   if (typeof k === 'number') {
@@ -7555,51 +7526,21 @@ function nextAfter(d) {
   }
   return null;
 }
-function resumeNext() {
-  const t = S.lastTrack || 'life';
-  const q = COURSE ? courseQueue(999) : [];
-  if (t === 'job') { const j = q.find(d => d.kind === '직무'); if (j) return { d: j, name: j.theme, kind: '직무' }; }
-  if (t.startsWith('gybm:') && t !== 'gybm:c22' && GYBM) {          // 22기는 학습에서 뺐다 — 이어서 학습은 일상으로
-    const key = t.slice(5), src = GYBM.find(x => x.key === key);
-    if (src) { const li = src.lessons.findIndex((l, i) => !bdone()[gybmKey(key, i)]);
-      if (li >= 0) { const l = src.lessons[li]; return { d: { theme: l.title, day: gybmKey(key, li), basic: 1, words: l.words }, name: l.title, kind: src.label, box: 'bsrs' }; } }
-  }
-  if (t === 'gram' && GRAM) {
-    /* 문법 화면과 같은 '자주 쓰는 순서'로 (tools/grammar_order/순서.tsv, 2026-10-01) */
-    for (const ni of GRAM_ORD) if (GRAM.books[0].bai[ni] && !GRAM.books[0].bai[ni].ng && !S.done[gkey(0, ni)]) return { gram: [0, ni], name: GRAM.books[0].bai[ni].t, kind: '문법' };
-  }
-  const life = q.find(d => d.kind !== '직무');
-  if (life) return { d: life, name: life.theme || (trackName(life) + label(life)), kind: '일상' };
-  const j = q.find(d => d.kind === '직무');
-  return j ? { d: j, name: j.theme, kind: '직무' } : null;
-}
-function homeActions() {
-  const box = el('div', 'hact');
-  // '학습 시작(오늘 학습)' 단추는 뺐다 (대표님 지시 2026-09-28: 하루 분량과 함께 없앤다). 학습은 학습 탭에서 고르고, 세트가 끝나면 [다음 세트 ›]가 잇는다
-  const b2 = el('button', 'hbtn sec');
-  const dn = dueCount();                                 // 세 창고 합 — 테스트 탭의 '오늘 복습'과 같은 숫자
-  b2.append(el('b', null, tr('복습 시작')),
-            el('small', null, dn ? dn + tr('개') : (S.revDay === ymd() ? tr('오늘 복습 완료') : tr('복습할 것 없음'))));
-  b2.disabled = !dn; if (dn) b2.onclick = () => { ACTIVE_TAB = 'test'; testToday(); };   // 테스트 탭의 '오늘 복습'과 같은 문 (카드 → 테스트)
-  // 훑어보기(쇼츠) 단추는 뺐다 (대표님 지시 2026-09-28 "훑어보기는 그냥 없애자")
-  box.append(b2);
-  return box;
-}
-/* 일상·직무 진도 초기화 — 한 번만 (대표님 2026-10-08 "진도 초기화해라. 어차피 일상과 직무 학습한 사람 별로 없을걸").
+/* 일상·직무 진도 초기화 — 한 번만.
    10-07 일상 재편으로 세트 구성이 바뀌어 옛 '끝냄' 표시가 뜻이 없다. 끝낸 일상(숫자 열쇠)·직무('J0.') 세트와 일상·직무 낱말 창고(srs)만 비운다.
    교재·22기 진도(bdone·bsrs)·별표·자주 틀린 것·통계·짜오는 그대로. 로그인돼 있으면 서버도 덮어쓴다(합치면 옛 진도가 되살아나므로). */
 (function mig1008() {
   if (S.mig1008) return;
   Object.keys(S.done || {}).forEach(k => { if (/^\d+$/.test(k) || /^J0\./.test(k)) delete S.done[k]; });
   S.srs = {}; S.mig1008 = 1; save();
-  /* 서버 덮어쓰기(cloudSync(true, true))는 뺐다 (2026-10-08 밤 사고): 한동안 안 열던 기기(이 맥의 시험 브라우저, 대표님 계정으로 로그인돼 있던 것)가
+  /* 서버 덮어쓰기(cloudSync(true, true))는 뺐다: 한동안 안 열던 기기가
      처음 켜지며 **그 기기의 옛 진도로 서버를 통째로 덮어** 폰의 별표·폴더가 사라졌다. 이제는 이 기기 것만 비우고 서버와는 평소대로 합친다. */
 })();
 
 function renderHome() {
-  if (SHARE) { shareEntry(); return; }                   // 공유로 받은 화면 — 홈 대신 그 묶음만 (2026-10-08)
+  if (SHARE) { shareEntry(); return; }                   // 공유로 받은 화면 — 홈 대신 그 묶음만
   /* 홈에 설 때 다른 기기 진도를 받아 본다(받은 게 있으면 홈을 다시 그린다). 하루 첫 번에는 올리기도 한다.
-     홈은 자주 다시 그려지므로 30초 안에 또 받지는 않는다 (2026-09-29) */
+     홈은 자주 다시 그려지므로 30초 안에 또 받지는 않는다 */
   if (Date.now() - cloudPulled > 30e3 || S.cloudAt !== ymd()) cloudPull();
   drawWxNow();
   // 한국어를 배우는 사람에게는 베트남어 일정판이 아무 뜻이 없다 — 딴 판을 그린다
@@ -7610,16 +7551,11 @@ function renderHome() {
   if (!GYBM) gybmBuild(() => { if (!$('#home').hidden) renderHome(); });   // '지금까지'의 전체 단어·세트 수에 교재·시험 자료도 들어가게
   const plan = $('#plan');
   plan.textContent = '';
-  // '복습 시작' 단추(homeActions)는 뺐다 (대표님 2026-10-01 "홈에 복습시작 그 버튼은 없애자") — 복습은 테스트 탭
-  plan.append(homeGreet(), petCard(), homeProgress(), homeSkills(), homeWordbook(), homeNews(), homeSettings());   // 내 단어장은 기사 위 (대표님 2026-10-08)
+  plan.append(homeGreet(), petCard(), homeProgress(), homeSkills(), homeWordbook(), homeNews(), homeSettings());   // 내 단어장은 기사 위
   show('home', '짜오짜오', false);
 }
 
-/* 업적 목록 — 예전엔 '내 정보' 화면 안에서만 보였다. 홈으로 옮기면서
-   공용 함수로 뺐다(2026-09-09) — renderAwards()는 이제 이걸 안 부른다. */
-
-/* 학습 과정 목록 — 트랙별로 보여준다 */
-/* 일상 단어 목차 — 옛 직무(track:'work') 갈래는 2026-09-09에 order.json으로
+/* 일상 단어 목차 — 옛 직무(track:'work') 갈래는 에 order.json으로
    완전히 옮기고 여기선 지웠다. drawJob()이 직무 목차를 따로 그린다. */
 function renderDays() {
   const list = $('#dayList');
@@ -7627,12 +7563,12 @@ function renderDays() {
   // n = 실제 학습 차례(기초→심화, 빈틈없이 1,2,3...). day는 예전에 쓰던 옛 번호라
   // 뒤섞여 있어도 정상이다 — 지금까지는 자료 배열 순서가 우연히 n 순서와 같아서
   // 문제가 없었는데, 언젠가 배열 순서가 어긋나면 목차가 조용히 뒤섞인다.
-  // 그래서 n으로 직접 정렬해 확실하게 맞춘다 (2026-09-09).
+  // 그래서 n으로 직접 정렬해 확실하게 맞춘다.
   const days = ALL.filter(d => typeof d.day === 'number' && !d.track)
     .sort((a, b) => (a.n || 0) - (b.n || 0));
 
-  /* 단추 목록 (2026-09-27: 길 그림 없앰). 번호·제목·끝냄 표시만 */
-  /* 세트 줄 밑에 그 세트의 소묶음(뜻 묶음: 과일 · 채소 …) — 챕터 안 낱말이 어떤 묶음으로 어떤 차례인지 보이게 (2026-10-07 재편) */
+  /* 단추 목록. 번호·제목·끝냄 표시만 */
+  /* 세트 줄 밑에 그 세트의 소묶음(뜻 묶음: 과일 · 채소 …) — 챕터 안 낱말이 어떤 묶음으로 어떤 차례인지 보이게 */
   const nodes = days.map((d, i) => ({ key: d.day, title: d.theme, num: i + 1, done: !!S.done[d.day],
                                       rel: [...new Set((d.words || []).map(w => w.g).filter(Boolean))].join(' · '),
                                       fn: () => { dive(renderDays); startLearn(d); } }));
@@ -7645,7 +7581,7 @@ let L = null;
 
 function startLearn(d) {
   noteTrack(d);
-  LCRUMB = crumbOf(d);                                 // 머리띠 '단어-교재-1 Xin chào · 1부' (2026-09-28 밤)
+  LCRUMB = crumbOf(d);                                 // 머리띠 '단어-교재-1 Xin chào · 1부'
   // 순서: 단어 카드 → 확인 문제(암기 다지기) → 오늘의 대화(문장으로 써먹기).
   // 문장이 마무리인 이유: 외운 것을 산출(말하기)로 끝내야 하루가 완성된다.
   const items = [];
@@ -7661,14 +7597,14 @@ function startLearn(d) {
       ? '<b>베트남어 글자를 누르면 소리가 납니다.</b> 예문 칸도 누르면 들립니다.<br>' +
         '🎤 따라 말하기 — <b>말하기</b>를 누르면 원어민과 높낮이를 겹쳐 보여줍니다.'
       : '',
-    /* 문화 조각은 표지에서 뺐다 (대표님 지시, 2026-08-30) — 문화는 따로 한 권으로 모은다.
+    /* 문화 조각은 표지에서 뺐다 — 문화는 따로 한 권으로 모은다.
        표지는 그 과가 무엇인지만 말하면 된다. */
     pre: d.pre || [] } });
   (d.letters || []).forEach(x => items.push({ k: 'letter', d: x }));
   (d.tones || []).forEach(x => items.push({ k: 'tone', d: x }));
   (d.cmp || []).forEach(x => items.push({ k: 'cmp', d: x }));        // 헷갈리는 소리 짝 (기본기 P6)
   (d.after || []).forEach(x => items.push({ k: 'know', d: x }));     // 장 끝 읽을거리 한 장 (받침 규칙 등)
-  if ((d.words || []).length >= 2 && !d.share && !d.gram && !d.know) items.push({ k: 'wlist', d: { words: d.words } });   // 맨 앞에 이 챕터의 단어 목록 (대표님 2026-10-11 "단어 학습 챕터 시작할 때 어떤 단어들이 있는지")
+  if ((d.words || []).length >= 2 && !d.share && !d.gram && !d.know) items.push({ k: 'wlist', d: { words: d.words } });   // 맨 앞에 이 챕터의 단어 목록
   (d.words || []).forEach(x => items.push({ k: 'word', d: x }));
   L = { day: d, items, i: 0 };
   drawCard();
@@ -7676,7 +7612,7 @@ function startLearn(d) {
   show('learn', typeof d.day === 'string' ? d.theme : label(d) + ' · ' + d.theme, true);
   drawLessonTabs();
 }
-/* 학습 방법 탭 — 2026-09-25 대표님 지시로 강의·애니메이션·노래 단추를 없앴다
+/* 학습 방법 탭 — 대표님 지시로 강의·애니메이션·노래 단추를 없앴다
    ("단어카드만 남기고 위쪽 버튼은 없애자"). 카드 학습만 남으므로 탭 줄은 늘 숨긴다.
    새 레슨은 늘 카드부터 시작한다. */
 function drawLessonTabs() {
@@ -7729,10 +7665,10 @@ const EXTRAG = { 'để': '~하도록·두다', 'dạ': '네 (공손)', 'mắc':
                  'ngàn': '천 (1,000)', 'nhất': '가장', 'bàn': '탁자' };
 /* 예문에만 나오는 단어의 뜻 (data/exgloss.json) — này·đang·ở 처럼 과정 단어표에 없는 말들.
    없으면 예문 단어를 눌렀을 때 「아직 뜻이 없는 단어입니다」가 뜬다 (466종 3,201회였다).
-   대표님 지시(2026-08-30): 예문 단어도 소리·발음·뜻이 다 나와야 한다. */
+   대표님 지시: 예문 단어도 소리·발음·뜻이 다 나와야 한다. */
 let EXG = {};
 fetch('data/exgloss.json').then(r => r.json()).then(j => { EXG = j; GVOC = null; GKR = null; }).catch(() => {});
-/* 남부 딱지 (대표님 지시 2026-09-29: "작은 딱지는 남부만 넣어. 기준은 북부니까") — data/_south.json {낱말: {n: 북부 말, s: 어느 뜻일 때, w: 근거}}.
+/* 남부 딱지 — data/_south.json {낱말: {n: 북부 말, s: 어느 뜻일 때, w: 근거}}.
    판정은 tools/south/남부.tsv (낱말마다 위키낱말사전 지역 표시·교재 표기를 근거로). 붙은 말 접기(nấu ăn→nấu)는 대표님 지시로 걷어냈다("인터넷 대형 사전처럼 분리"). */
 let SOUTH = {}, SOUTH_P = null;
 function southLoad() {
@@ -7764,8 +7700,7 @@ const exgKo = k => { const v = EXG[k]; return v && (typeof v === 'string' ? v : 
 const exgKr = k => { const v = EXG[k]; return v && typeof v === 'object'
   ? v.kr : ''; };
 let GVOC = null, GVOC_G = false;
-/* 문장 속 단어 사전 — 일상·직무(allWords)에 교재·선배·22기 단어(gybmAllWords)까지 (2026-09-28 밤: 교재 단어가 빠져
-   'bảo vệ môi trường' 이 bảo / vệ / môi(입술) / trường(학교) 로 쪼개져 엉뚱한 뜻이 붙었다). 교재 자료가 늦게 오면 그때 다시 만든다 */
+/* 문장 속 단어 사전 — 일상·직무(allWords)에 교재·선배·22기 단어(gybmAllWords)까지. 교재 자료가 늦게 오면 그때 다시 만든다 */
 function gvocBuild() {
   const g = typeof GYBM !== 'undefined' && !!GYBM;
   if (GVOC && (GVOC_G || !g)) return;
@@ -7796,8 +7731,7 @@ function glossOf(vi) {
    단어가 통째로 사라져 "왜 이건 없지?" 하게 된다. 문장을 누를 수 있게 만들 때는
    빠짐없이 다 있어야 하므로 이쪽을 쓴다. */
 /* 한글 발음 표기를 고르는 한 자리 — 자료마다 이름이 다르다
-   (새 과정은 kr_read, 옛 days.json은 kr). 남부(krs/kr_south)는 완전히 없앴다
-   (대표님 지시, 2026-09-09). */
+   (새 과정은 kr_read, 옛 days.json은 kr). 남부(krs/kr_south)는 완전히 없앴다. */
 function krShow(w) {
   if (!w) return '';
   if (typeof w === 'string') return w;
@@ -7806,7 +7740,7 @@ function krShow(w) {
 }
 
 /* 단어 → 한글 소리(kr_read) 찾기표. 예문 안의 단어를 눌렀을 때
-   뜻만이 아니라 **어떻게 읽는지**도 같이 보여 주려고 만든다 (대표님 지시, 2026-08-30). */
+   뜻만이 아니라 **어떻게 읽는지**도 같이 보여 주려고 만든다. */
 let GKR = null, GKRR = null;
 function krOf(w) {
   const want = 'kr';
@@ -7817,7 +7751,7 @@ function krOf(w) {
   const k = String(w).toLowerCase().replace(/[,.!?;:"“”‘’'()…]/g, '').trim();
   return GKR[k] || exgKr(k) || sylKr(k);
 }
-/* 참고 사전 낱말의 한글 발음 (2026-09-29) — tools/vi_kr.py(규칙식, AI 금지)로 음절마다 미리 만든 표 data/_kr_syl.json 을 이어 붙인다.
+/* 참고 사전 낱말의 한글 발음 — tools/vi_kr.py(규칙식, AI 금지)로 음절마다 미리 만든 표 data/_kr_syl.json 을 이어 붙인다.
    음절을 이어 붙인 것은 낱말 전체를 vi_kr 로 돌린 것과 같다(참고 사전 25,841개 중 다른 것은 외래어 조각 33개뿐 — 그런 것은 표에 없어 빈 값).
    한 음절이라도 표에 없으면 빈 값 — 반쪽 발음은 보여 주지 않는다. */
 let KRSYL = null;
@@ -7829,9 +7763,9 @@ function sylKr(k) {
 }
 
 /* 문장 한 줄의 발음 — 단어 발음을 이어 붙인다. 하나라도 모르면 빈 값을 낸다
-   (반쪽짜리 발음을 보여 주느니 안 보여 주는 게 낫다). 2026-08-30 */
+   (반쪽짜리 발음을 보여 주느니 안 보여 주는 게 낫다). */
 
-/* 문장별 '안 묶을 것' — data/_seg.json = { "<문장>": ["người nhận", "một phần"] } (클로드가 문맥을 읽어 확정한 것만, 2026-09-28).
+/* 문장별 '안 묶을 것' — data/_seg.json = { "<문장>": ["người nhận", "một phần"] }.
    Qwen 1차(tools/seg_check.py) → 클로드 확정 → 이 파일. 있으면 그 문장에서는 그 묶음을 낱말로 푼다 */
 let SEG = null, SEG_P = null;
 function segLoad() {
@@ -7842,16 +7776,16 @@ function segLoad() {
 segLoad();
 function glossAll(vi, extra) {
   gvocBuild();
-  /* data/_seg.json 한 문장 = ["안 묶을 묶음"…] (옛 꼴) 또는 { no: [안 묶을 묶음], ko: { "낱말#n": 이 문장에서의 뜻 } } (2026-09-28 밤).
+  /* data/_seg.json 한 문장 = ["안 묶을 묶음"…] (옛 꼴) 또는 { no: [안 묶을 묶음], ko: { "낱말#n": 이 문장에서의 뜻 } }.
      ko 는 그 낱말이 그 문장에서 n번째로 나올 때의 뜻 — 사람이 쓴 한국어 번역에 그 뜻이 들어 있거나 문법 규칙으로 정해진 것만(클로드 검수) */
   const sg = (SEG && SEG[vi]) || [];
   const noMerge = new Set((Array.isArray(sg) ? sg : (sg.no || [])).map(x => String(x).toLowerCase()));
   const koAt = Array.isArray(sg) ? {} : (sg.ko || {});
   const seenN = {};
-  const look0 = ph => (extra && extra[ph]) || GVOC[ph] || EXTRAG[ph] || exgKo(ph) || koAt[ph + '#' + ((seenN[ph] || 0) + 1)];   // 이 문장 검수 뜻에 있는 묶음(tác giả)도 한 낱말로 (오류 보고 2026-11-01)
+  const look0 = ph => (extra && extra[ph]) || GVOC[ph] || EXTRAG[ph] || exgKo(ph) || koAt[ph + '#' + ((seenN[ph] || 0) + 1)];   // 이 문장 검수 뜻에 있는 묶음(tác giả)도 한 낱말로
   const look = ph => look0(ph) || (toneAlt(ph) !== ph && look0(toneAlt(ph)));     // toà ↔ tòa
   /* 붙여 쓴 기호에서 낱말을 떼어 낸다 — từ...đến · xe lửa/tàu hỏa · (tại)sao · cơm sen… 가 통째로 한 덩이가 되어
-     뜻을 못 찾았다. 글자가 하나도 없는 조각(숫자·기호)은 누르는 단추가 아니라 그냥 글로 둔다 (2026-09-28 밤) */
+     뜻을 못 찾았다. 글자가 하나도 없는 조각(숫자·기호)은 누르는 단추가 아니라 그냥 글로 둔다 */
   const SEP = /(\.{2,}|…|~|\/|=|\+|·|\([^()\s]+\))/;
   const hasL = t => /[a-zà-ỹđ]/.test(String(t).toLowerCase());
   const toks = [];                        // 공백도 남겨 문장 모양 그대로 다시 그린다
@@ -7866,7 +7800,7 @@ function glossAll(vi, extra) {
       if (n > 1 && slice.some((t, j) => j % 2 ? !/^\s+$/.test(t) : !hasL(t))) continue;    // 낱말·공백·낱말 차례일 때만 묶는다
       const ph = slice.join('').replace(/[,.!?;:"“”‘’'()…]/g, '').toLowerCase().trim();   // 따옴표·괄호에 싸인 단어도 뜻을 찾는다
       if (n > 1 && noMerge.has(ph)) continue;                                            // 이 문장에서는 안 묶는 것 (data/_seg.json)
-      if (n > 1 && slice.slice(0, -1).some(t => /[,.;:!?]["”’)]*$/.test(t))) continue;   // 쉼표·마침표를 넘어서는 묶지 않는다 ('bạn, tôi' 가 '내 친구'가 되던 것, 2026-09-28)
+      if (n > 1 && slice.slice(0, -1).some(t => /[,.;:!?]["”’)]*$/.test(t))) continue;   // 쉼표·마침표를 넘어서는 묶지 않는다
       const m = ph && look(ph);
       if (m) hit = { w: slice.join(''), m, n };
     }
@@ -7880,7 +7814,7 @@ function glossAll(vi, extra) {
   }
   return nameRuns(out);
 }
-/* 사람 이름은 한 덩이로 — 'anh Min Jae' 의 Min 이 따로 '민'으로 눌리던 것 (대표님 2026-10-25 "민재는 이름인데 왜 민을 단어로 인식했냐").
+/* 사람 이름은 한 덩이로 — 'anh Min Jae' 의 Min 이 따로 '민'으로 눌리던 것.
    문장 첫 낱말이 아닌 대문자 낱말이 둘 이상 이어지고 그중 뜻을 못 찾은 것이 하나라도 있으면 → 이름 한 덩이(뜻 없음).
    Hà Nội·Việt Nam 처럼 통째로 뜻이 있는 땅 이름은 위에서 이미 한 덩이라 건드리지 않는다. 문장 첫 낱말(Ông Choi 의 Ông)은 끼우지 않는다 */
 function nameRuns(out) {
@@ -7911,16 +7845,15 @@ function nameRuns(out) {
    이제 문장 속 단어를 직접 누르면 그 자리에서 소리가 나고 뜻이 뜬다.
    빠지는 단어가 없고(모든 단어가 눌린다), 화면도 문장 하나로 짧아진다. */
 /* 한자 뿌리 알약 — "翁 · 옹" 밑에 글자마다 훈·음("늙은이 옹"). 훈은 data/_hanja_hun.json(영어 위키낱말사전 {{ko-hanja|훈|음}}, tools/fetch_hanja_hun.py).
-   여러 훈음이 있는 글자는 우리 음(뒤의 한글)과 맞는 것을 고른다. 없으면 훈 줄을 안 붙인다 (대표님 지시 2026-09-27 밤) */
-/* 단어의 뜻 여러 개 — 카드 뜻 밑에 작은 글로 (대표님 지시 2026-09-27 밤: 최소 3개, 흔한 순서). data/_senses.json 은 클로드가 검수한 것만 */
+   여러 훈음이 있는 글자는 우리 음(뒤의 한글)과 맞는 것을 고른다. 없으면 훈 줄을 안 붙인다 */
+/* 단어의 뜻 여러 개 — 카드 뜻 밑에 작은 글로. data/_senses.json 은 클로드가 검수한 것만 */
 let SENSES = null, SENSES_P = null;
 function sensesLoad() {
   if (SENSES) return Promise.resolve();
   if (!SENSES_P) SENSES_P = fetch('data/_senses.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(j => { SENSES = j; }).catch(() => { SENSES = {}; });
   return SENSES_P;
 }
-/* 수업마다 낱말의 **기본 뜻**(1부터 _senses 차례) — data/_sdef.json {수업 키: {낱말: 뜻 번호}} (대표님 지시 2026-09-28:
-   "출처의 앞뒤 문맥·출처에 적힌 뜻을 디폴트로. 선배·22기는 메인교재에 있는 낱말이면 그 디폴트를 따른다"). tools/sense_review/apply.py 가 만든다.
+/* 수업마다 낱말의 **기본 뜻**(1부터 _senses 차례) — data/_sdef.json {수업 키: {낱말: 뜻 번호}}. tools/sense_review/apply.py 가 만든다.
    표에 없으면 예전처럼 이 과의 뜻(ko)과 글자가 겹치는 뜻을 찾는다. 수업 밖(사전 등)은 0 = 정하지 않음 → 첫째(가장 흔한) 뜻 */
 let SDEF = null, SDEF_P = null;
 function sdefLoad() {
@@ -7946,7 +7879,7 @@ function senseExLoad() {
   if (!SENSE_EX_P) SENSE_EX_P = fetch('data/_sense_ex.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(j => { SENSE_EX = j; }).catch(() => { SENSE_EX = {}; });
   return SENSE_EX_P;
 }
-/* 카드 예문이 쓰인 뜻 — data/_ex_sense.json {낱말: {예문: 뜻 번호(0 = 목록에 없음)}} (클로드가 수업 낱말 예문 2,026개를 읽어 판정, 2026-11-03).
+/* 카드 예문이 쓰인 뜻 — data/_ex_sense.json {낱말: {예문: 뜻 번호(0 = 목록에 없음)}}.
    카드는 늘 '골라진 뜻'의 예문만 보인다 — 기본 뜻과 원래 예문의 뜻이 다르면 처음부터 그 뜻 예문으로 (오류 보고 xin lỗi·anh·em) */
 let EXS = null, EXS_P = null;
 function exsLoad() {
@@ -7956,7 +7889,7 @@ function exsLoad() {
 }
 function senseLine(host, x, o) {
   const opt = o || {};
-  /* 뜻이 여럿이면 **가진 뜻 모두를 흔히 쓰는 차례로** 번호를 붙여 보여 준다 (대표님 지시 2026-09-28).
+  /* 뜻이 여럿이면 **가진 뜻 모두를 흔히 쓰는 차례로** 번호를 붙여 보여 준다.
      이 과(카드)의 **기본 뜻**(senseDefault)은 색으로 — 기본 뜻이 첫째가 아닐 수도 있다. data/_senses.json 은 클로드가 사전 뜻풀이를 근거로 낱말마다 적은 것 */
   const draw = () => {
     const ss = SENSES && SENSES[String(x.vi || '').trim().toLowerCase()];
@@ -7964,7 +7897,7 @@ function senseLine(host, x, o) {
     if (!ss || ss.length < 2) { if (opt.dfe && tn0) tn0.replaceWith(dfullBox(opt.dfe)); return; }   // 뜻 목록이 없으면 사전 전체 뜻 — 팝업도 같은 규칙
     const hit = senseDefault(x.vi, x.ko, x.lk !== undefined ? x.lk : curLessonKey()) - 1;
     const list = el('div', 'senselist');
-    /* 뜻을 누르면 **기존 예문 자리**의 예문이 그 뜻의 예문으로 바뀐다 (대표님 2026-10-24 "기존 예문과 호환 — 기존 예문 위치에서 뜻 누를 때마다 바뀌게").
+    /* 뜻을 누르면 **기존 예문 자리**의 예문이 그 뜻의 예문으로 바뀐다.
        data/_sense_ex.json(tools/sense_ex.py, 문맥 뜻 + Qwen 확인). 같은 뜻을 다시 누르거나 이 과의 뜻을 누르면 원래 예문으로. 예문 자리는 카드가 opt.onSense 로 맡는다 */
     let open = -1;
     const k = String(x.vi || '').trim().toLowerCase();
@@ -7980,16 +7913,16 @@ function senseLine(host, x, o) {
     const pick = i => {
       const row = SENSE_EX && SENSE_EX[k];
       const same = open === i, has = row && row[i] && row[i].length;
-      open = same ? -1 : i;                                  // 모든 뜻을 누를 수 있다 (대표님 2026-10-24 "뜻 선택 안 되는 건 뭐냐")
+      open = same ? -1 : i;                                  // 모든 뜻을 누를 수 있다
       list.querySelectorAll('.sn').forEach((n, j) => n.classList.toggle('open', j === open));
       if (!opt.onSense) return;
       if (same) opt.onSense(initView(), null);              // 다시 누르면 처음 상태(기본 뜻)
-      else if (judged) opt.onSense(viewFor(i), i + 1);      // 고른 뜻의 예문만 (오류 보고 2026-11-01 "미안합니다 눌렀는데 왜 실례합니다 예문이냐")
+      else if (judged) opt.onSense(viewFor(i), i + 1);      // 고른 뜻의 예문만
       else opt.onSense(!has || i === hit ? null : row[i], i + 1);
     };
     if (judged && baseSn !== hit + 1 && opt.onSense) senseExLoad().then(() => opt.onSense(initView(), hit + 1));
     ss.forEach((t, i) => {
-      const sp = el('span', 'sn' + (i === hit ? ' cur' : ''), '<i>' + (i + 1) + '</i>' + esc(t)); list.append(sp);   // 3개까지 → 가진 뜻 모두 (대표님 지시 2026-09-28 밤)
+      const sp = el('span', 'sn' + (i === hit ? ' cur' : ''), '<i>' + (i + 1) + '</i>' + esc(t)); list.append(sp);   // 3개까지 → 가진 뜻 모두
       sp.classList.add('hasex'); sp.onclick = ev => { ev.stopPropagation(); senseExLoad().then(() => pick(i)); };
     });
     const tn = [...host.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
@@ -7998,7 +7931,7 @@ function senseLine(host, x, o) {
   };
   if (SENSES && SDEF && EXS) draw(); else Promise.all([sensesLoad(), sdefLoad(), exsLoad()]).then(draw);
 }
-/* 팝업의 뜻 고르개 — 뜻을 누르면 그 뜻이 골라지고(onPick) 동의어·반의어가 그 뜻 기준으로 바뀐다 (대표님 지시 2026-09-28).
+/* 팝업의 뜻 고르개 — 뜻을 누르면 그 뜻이 골라지고(onPick) 동의어·반의어가 그 뜻 기준으로 바뀐다.
    처음 골라진 것은 기본 뜻. 기본 뜻은 옅은 색, 골라진 뜻은 진한 색 */
 function sensePick(host, vi, ko, lk, onPick, o) {
   const opt = o || {};
@@ -8019,7 +7952,7 @@ function sensePick(host, vi, ko, lk, onPick, o) {
     };
     draw();
     const tn = [...host.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
-    if ((def || opt.dict) && tn) tn.replaceWith(list); else host.append(list);   // 카드(senseLine)와 같은 자리 규칙 · 설명 줄은 뺌 (2026-10-09)
+    if ((def || opt.dict) && tn) tn.replaceWith(list); else host.append(list);   // 카드(senseLine)와 같은 자리 규칙 · 설명 줄은 뺌
   });
 }
 let HUN = null, HUN_P = null;
@@ -8028,8 +7961,7 @@ function hunLoad() {
   if (!HUN_P) HUN_P = fetch('data/_hanja_hun.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { HUN = j; }).catch(() => { HUN = {}; });
   return HUN_P;
 }
-/* 한자 뿌리·외래어 뿌리 — data/_roots.json (tools/make_roots.py). 클로드가 위키낱말사전 원문을 낱말마다 보고 판정한 것만 싣는다
-   (대표님 지시 2026-09-28 밤: "한문 뿌리 아닌데 넣지 말라, 사실대로"). 표에 없는 낱말은 아무것도 안 붙인다 — 예전 x.hanja(검수 전)는 안 쓴다.
+/* 한자 뿌리·외래어 뿌리 — data/_roots.json (tools/make_roots.py). 클로드가 위키낱말사전 원문을 낱말마다 보고 판정한 것만 싣는다. 표에 없는 낱말은 아무것도 안 붙인다 — 예전 x.hanja(검수 전)는 안 쓴다.
    · 옛 한자어: 표준 한자음과 소리가 다른 옛 차용(tuổi ← 歲 tuế) — '옛 한자어 · 한자음 tuế' 를 밝힌다
    · 일부 음절만 한자어·외래어: 그 음절을 앞에 적는다(giá = 價 · xe buýt 의 buýt ← 프랑스어 bus)
    · 뜻마다 뿌리가 다르면(thư 편지 書 / 쉬다 舒) 카드 뜻에 든 말로 고른다 */
@@ -8038,11 +7970,11 @@ function rootsLoad() {
   if (ROOTS) return Promise.resolve();
   if (!ROOTS_P) ROOTS_P = Promise.all([
     fetch('data/_roots.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-    fetch('data/_rest_ko.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))   // 뿌리 밖 부분의 뜻 고친 표 (tools/roots/나머지_뜻.tsv, 2026-10-09)
+    fetch('data/_rest_ko.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))   // 뿌리 밖 부분의 뜻 고친 표
   ]).then(([j, k]) => { REST_KO = k; ROOTS = j; });
   return ROOTS_P;
 }
-/* 분류사 cái 가 붙은 표제어 (대표님 물음 2026-09-29: "cái nhà 이거 집이라고 나오는데 맞냐? nhà 만 집 아님?")
+/* 분류사 cái 가 붙은 표제어
    선배 자료가 사물 낱말을 'Cái bàn·Cái mũ·cái nhà'처럼 분류사를 붙인 꼴로 적었다. 뜻(집)은 맞지만 낱말은 뒤의 nhà 이고,
    cái 는 '사물 하나'를 가리킬 때 앞에 붙는 분류사다. cái + 형용사·동사(cái nóng 더위·cái chết 죽음)는 그 성질·일을 가리키는 명사를 만든다. */
 const CAI_NOUNIFY = new Set(['cái nóng', 'cái lạnh', 'cái đẹp', 'cái xấu', 'cái ác', 'cái thiện', 'cái chết', 'cái tôi', 'cái đói', 'cái nghèo']);
@@ -8059,7 +7991,7 @@ function rootPills(host, x) {
   host.append(box);
   const draw = () => {
     const k0 = String(x.vi || '').trim().toLowerCase();
-    const alts = ROOTS && (ROOTS[k0] || ROOTS[canonFind(ROOTS, k0)]);   // 철자 꼴만 다른 것(kỹ/kĩ thuật · hoá/hóa)도 같은 낱말로 (2026-10-01)
+    const alts = ROOTS && (ROOTS[k0] || ROOTS[canonFind(ROOTS, k0)]);   // 철자 꼴만 다른 것(kỹ/kĩ thuật · hoá/hóa)도 같은 낱말로
     if (!alts) return;
     const ko = String(x.ko || '');
     alts.filter(a => !a.c || a.c.some(k => ko.includes(k))).forEach(a => {
@@ -8069,7 +8001,7 @@ function rootPills(host, x) {
       }));
       else if (a.l) box.append(el('span', 'loanpill', (a.p ? esc(a.p) + ' ← ' : '') + esc(tr(a.l)) + ' <b>' + esc(a.w) + '</b>'));
     });
-    /* 뿌리가 낱말의 일부에만 있을 때(việc nội trợ 의 nội trợ = 內助) 나머지 부분(việc)의 뜻도 붙인다 (대표님 2026-10-09 "việc이 무슨 뜻인지는 안 알려 줌?") */
+    /* 뿌리가 낱말의 일부에만 있을 때(việc nội trợ 의 nội trợ = 內助) 나머지 부분(việc)의 뜻도 붙인다 */
     restGloss(k0, alts.filter(a => !a.c || a.c.some(k => ko.includes(k)))).forEach(g => box.append(el('span', 'partpill', esc(g.w) + ' = ' + esc(g.m))));
   };
   if (ROOTS) draw(); else rootsLoad().then(draw);
@@ -8111,8 +8043,7 @@ function hanjaPill(h, o) {
   const draw = () => {
     if (!HUN || !chars) return;
     const syl = (reading || '').replace(/\s+/g, ''), parts = [];
-    /* 음이 맞는 훈만 — 두음법칙(역량의 '역' ↔ '힘 력')은 같게 본다. 맞는 것이 없으면 억지로 첫 훈을 붙이지 않는다
-       (行 '항'에 '다닐 행'을 붙이면 틀린 풀이가 된다, 2026-09-28 밤) */
+    /* 음이 맞는 훈만 — 두음법칙(역량의 '역' ↔ '힘 력')은 같게 본다. 맞는 것이 없으면 억지로 첫 훈을 붙이지 않는다 */
     const same = (a, b) => {
       if (a === b) return true;
       const x = (a || '').charCodeAt(0) - 0xAC00, y = (b || '').charCodeAt(0) - 0xAC00;
@@ -8128,7 +8059,7 @@ function hanjaPill(h, o) {
   if (HUN) draw(); else hunLoad().then(draw);
   return sp;
 }
-/* 문법 설명을 한 문장 한 줄로 (대표님 2026-10-26 "가독성 좋게") — 한국어 문장 끝(다. 요. 니다.) 뒤에서만 끊는다. 괄호 안(예문의 마침표)은 안 끊는다. 글은 원래 HTML(<b> 강조) 그대로 */
+/* 문법 설명을 한 문장 한 줄로 — 한국어 문장 끝(다. 요. 니다.) 뒤에서만 끊는다. 괄호 안(예문의 마침표)은 안 끊는다. 글은 원래 HTML(<b> 강조) 그대로 */
 function gLines(html) {
   const s = String(html || ''), out = []; let depth = 0, cur = '';
   for (let i = 0; i < s.length; i++) {
@@ -8155,15 +8086,14 @@ function tapLine(vi, cls, o) {
     w.type = 'button';
     w.textContent = t.w;
     w.onclick = ev => {
-      // 상자 전체가 '문장 전체 재생' 단추가 됐다(2026-09-09) — 단어 단추는 그걸 가리지 않게
+      // 상자 전체가 '문장 전체 재생' 단추가 됐다 — 단어 단추는 그걸 가리지 않게
       // 이벤트가 상자까지 안 번지게 막는다. 안 그러면 단어 하나 눌러도 문장 전체가 겹쳐 난다.
       ev.stopPropagation();
       if (on) on.classList.remove('on');
       on = w; w.classList.add('on');
       const bare = t.w.replace(/[,.!?;:"“”‘’'()…]/g, '').trim();   // 따옴표에 싸인 단어('"tôi"')도 우리 소리를 찾는다
-      /* 단어를 누르면 **헷갈리는 짝 팝업**이 뜬다 (대표님 지시 2026-09-27: 단어 카드의 단어와 똑같이).
-         소리는 팝업 머리의 ▶ 로 듣는다(고른 목소리로만 — 예전 주석: 문장 첫 단어는 대문자로 시작하지만
-         단어 녹음은 소문자 표제어라 대소문자 구분 없이 찾는다, 2026-09-09). */
+      /* 단어를 누르면 **헷갈리는 짝 팝업**이 뜬다.
+         소리는 팝업 머리의 ▶ 로 듣는다. */
       pairPopup(bare, { kr: krOf(bare), ko: t.m });
       info.textContent = '';
       info.append(el('b', null, esc(bare)));
@@ -8176,8 +8106,7 @@ function tapLine(vi, cls, o) {
       }
       const kr = krOf(bare);
       if (kr) info.append(el('span', 'gkr', '[' + esc(kr) + ']'));
-      /* 뜻이 묶음 사전에 없으면 다른 자료에서 찾는다 — 뜻 목록(_senses)·짝 사전(sib.json)·앱 낱말 사전 (대표님 지적 2026-09-28 밤:
-         "뜻이 없는 단어라고 표시하지 말고 뜻을 넣으라", 짝 팝업에는 '어휘'가 있었다). 끝내 없을 때만 그 사실을 적는다 */
+      /* 뜻이 묶음 사전에 없으면 다른 자료에서 찾는다 — 뜻 목록(_senses)·짝 사전(sib.json)·앱 낱말 사전. 끝내 없을 때만 그 사실을 적는다 */
       const mtx = document.createTextNode(' — ' + (t.m || '…'));
       info.append(mtx);
       if (!t.m) meaningOf(bare).then(m => { mtx.textContent = ' — ' + (m || tr('아직 뜻이 없는 단어입니다')); });
@@ -8203,8 +8132,7 @@ function toggleStar(k, ko, vi) {
   save();
   return !!st[k];
 }
-/* 내 단어장 폴더 (대표님 2026-10-08: "챕터를 유저가 추가 — 폴더 같은 것. 단어에 들어가면 각 폴더에 자유롭게 넣을 수 있게.
-   복붙이냐 이동이냐, 용량 고려") — 폴더는 낱말의 **열쇠(vi)만** 담는다(참조). 자료는 복사되지 않으니 용량은 낱말당 몇 바이트이고,
+/* 내 단어장 폴더 — 폴더는 낱말의 **열쇠(vi)만** 담는다(참조). 자료는 복사되지 않으니 용량은 낱말당 몇 바이트이고,
    한 낱말이 여러 폴더에 들어갈 수 있다(태그처럼). 옮길 필요가 없다. S.folders = [{id, name, t, w:[vi…]}] — 서버에도 올린다(PROGKEYS). */
 const foldersOf = () => (Array.isArray(S.folders) ? S.folders : (S.folders = []));
 function folderAdd(name) {
@@ -8212,17 +8140,17 @@ function folderAdd(name) {
   foldersOf().push(f); save(); cloudSave(true); return f;
 }
 const folderHas = (f, vi) => (f.w || []).includes(vi);
-/* 폴더 고르는 창은 최근에 만든 폴더가 위 (대표님 2026-11-20) — 만든 때 t, 없으면 id 속 시각 */
+/* 폴더 고르는 창은 최근에 만든 폴더가 위 — 만든 때 t, 없으면 id 속 시각 */
 const folderMade = f => f.t || parseInt(String(f.id || '').slice(1), 36) || 0;
 const foldersNewest = () => foldersOf().slice().sort((a, b) => folderMade(b) - folderMade(a));
-/* 폴더에 넣으면 별표도 (대표님 2026-10-09 "폴더에 단어를 넣으면 내 단어장에도 — 폴더 단추로 넣어도 별표가 동시에") — 폴더에서 뺄 때 별은 그대로 둔다 */
+/* 폴더에 넣으면 별표도 — 폴더에서 뺄 때 별은 그대로 둔다 */
 function starOnWith(vi, ko) {
   if (isStar(vi)) return;
   if (ko == null) { try { const w = wbResolve([vi])[0]; ko = w ? w.ko : ''; } catch (e) { ko = ''; } }
   starOf()[vi] = { ko: ko || '', vi, t: now() };
   starPaint(vi);
 }
-/* 폴더에 든 낱말은 늘 별표 (대표님 2026-10-12 "폴더 안에 있는 단어도 별표 — 단어장에 들어 있다는 뜻으로") —
+/* 폴더에 든 낱말은 늘 별표 —
    10-09 전에 폴더에 넣은 것·다른 기기에서 합쳐 온 폴더 낱말까지. 켤 때·서버와 합칠 때·단어장을 열 때 맞춘다 */
 function starFromFolders() {
   const need = [...new Set(foldersOf().flatMap(f => f.w || []).filter(v => v && !isStar(v)))];
@@ -8231,7 +8159,7 @@ function starFromFolders() {
   need.forEach(v => { starOf()[v] = { ko: ko[v] || '', vi: v, t: now() }; });
   save(); return need.length;
 }
-/* 별 단추 — 끌 때 그 낱말이 폴더에 들어 있으면 폴더에서도 뺄지 묻는다(별표 = 단어장에 있음이므로 폴더에만 남겨 두지 않는다, 2026-10-12) */
+/* 별 단추 — 끌 때 그 낱말이 폴더에 들어 있으면 폴더에서도 뺄지 묻는다 */
 async function starTap(k, ko, vi) {
   if (isStar(k)) {
     const fs = foldersOf().filter(f => folderHas(f, k));
@@ -8276,11 +8204,11 @@ function folderPopup(vi, ko, onChange) {
   back.onclick = e => { if (e.target === back) back.remove(); };
   document.body.append(back);
 }
-/* 여러 낱말을 한꺼번에 — 폴더마다 ☑(다 들어 있음)·◪(일부)·☐(없음). 누르면 다 들어 있을 땐 전부 빼고, 아니면 빠진 것만 더한다 (대표님 2026-10-08 "한번에 다중 선택") */
+/* 여러 낱말을 한꺼번에 — 폴더마다 ☑(다 들어 있음)·◪(일부)·☐(없음). 누르면 다 들어 있을 땐 전부 빼고, 아니면 빠진 것만 더한다 */
 function folderSetMany(f, vis, on) {
   f.w = f.w || [];
   if (on) { const ko = {}; try { wbResolve(vis.filter(v => !isStar(v))).forEach(w => { ko[w.vi] = w.ko; }); } catch (e) { }
-            vis.forEach(v => { if (!f.w.includes(v)) f.w.push(v); starOnWith(v, ko[v] || ''); }); }   // 별표도 같이 (2026-10-09)
+            vis.forEach(v => { if (!f.w.includes(v)) f.w.push(v); starOnWith(v, ko[v] || ''); }); }   // 별표도 같이
   else f.w = f.w.filter(v => !vis.includes(v));
   save(); cloudSave(true);
 }
@@ -8318,13 +8246,12 @@ function folderBtn(vi, ko) {
   return b;
 }
 /* 별 단추 — 학습 화면 어디서든 단어 옆에 붙인다 */
-// 선배 별표(seniorStar)는 완전히 없앴다 (대표님 지시, 2026-09-09).
 
 /* ---------- 교재 문법 (1권) ----------
    책 → 과 → 문법 카드. 한 과가 곧 한 강이다(문법 5~8개).
    예문은 단어마다 눌러 소리·발음·뜻을 볼 수 있다 — 단어 카드와 같은 방식이다. */
 let GRAM = null;
-/* 문법 진도 열쇠 — 한 줄 문법(2026-09-27 밤)은 'H<과>'. 옛 책·과 열쇠('G<책>-<과>')는 gramReady 가 한 번 옮긴다 */
+/* 문법 진도 열쇠 — 한 줄 문법은 'H<과>'. 옛 책·과 열쇠('G<책>-<과>')는 gramReady 가 한 번 옮긴다 */
 const gkey = (bi, ni) => 'H' + ni;
 function gramReady(j) {
   try {
@@ -8336,7 +8263,7 @@ function gramReady(j) {
       S.gramMig = 1; save();
     }
   } catch (e) { }
-  /* 문법이 아닌 것 (대표님 물음 2026-09-30 "문법이 아닌 것이 섞여 있니? 어디로 옮겨야겠니?") — 자료에 ng(옮긴 곳)가 붙은 과·항목은
+  /* 문법이 아닌 것 — 자료에 ng(옮긴 곳)가 붙은 과·항목은
      문법 화면·문법 카드·문법 테스트에서 뺀다. 과(1·2과)는 목록에서만 숨기고(진도 열쇠 'H과'는 차례라 배열은 그대로), 항목은 x.g 에서 걷어 x.ngItems 로.
      옮긴 곳: 1과 → 기본기 발음 · 2과 → 일상 '인사와 자기소개' · 13·14·16·46과의 낱말·표현 → 일상 해당 주제(없던 표현 7개는 일상에 새로 넣음) */
   try { (j.books || []).forEach(b => b.bai.forEach(x => { if (x.g) { x.ngItems = x.g.filter(g => g.ng); x.g = x.g.filter(g => !g.ng); } })); } catch (e) { }
@@ -8344,7 +8271,7 @@ function gramReady(j) {
 }
 
 
-/* ---------- 과정 — **이름 없는 목차** (대표님 결정, 2026-08-30) ----------
+/* ---------- 과정 — **이름 없는 목차** ----------
    권 / 챕터 / 레슨 번호만 쓴다. 주제 이름을 붙이지 않는다.
    차례는 오로지 **기수 합**이다 — 네 기수에 다 나온 말이 맨 앞, 한 기수에만 나온 말이 뒤.
    같으면 가장 최근 기수의 회차, 그것도 같으면 회차 안의 자리. 예외 없이 정해진다.
@@ -8390,11 +8317,11 @@ function chDone(chs, mk) {
   return [n, all];
 }
 
-/* 목차 오른쪽 표시는 **어느 층에서나 같은 꼴**이다 (대표님 지시, 2026-08-30):
+/* 목차 오른쪽 표시는 **어느 층에서나 같은 꼴**이다:
      권 → 끝낸/전체 챕터 · 챕터 → 끝낸/전체 레슨 · 레슨 → 단어 수.
    전에는 권만 레슨 수를, 직무만 단어 수를 보여 줘 층마다 잣대가 달랐다. */
 const stat = (done, all, unit) => done + '/' + all + ' ' + tr(unit);
-/* 1권(문법)도 다른 권과 **같은 꼴**로 센다 — 끝낸 과 / 전체 과 (대표님 지시, 2026-08-30).
+/* 1권(문법)도 다른 권과 **같은 꼴**로 센다 — 끝낸 과 / 전체 과.
    전에는 문법만 목록 위에 '문법 177 · 끝낸 과 0/30' 이라는 다른 잣대를 달고 있었다. */
 function gramStat() {
   let all = 0, done = 0;
@@ -8427,13 +8354,12 @@ function drawCourse() {
     const [n, all] = chDone(v.chapters, (c, l) => ckey(vi, c, l));
     const cd = v.chapters.filter((c, ci) =>
       c.lessons.every((l, li) => S.done[ckey(vi, ci, li)])).length;
-    /* 제목이 있으면 제목을 쓴다 (대표님 지시 2026-09-02 "제목 안 보이잖아").
+    /* 제목이 있으면 제목을 쓴다.
        '일상'만 여섯 줄 늘어서면 무엇이 다른지 알 수 없다. */
     row((vi + 2) + '권', v.title ? tr(v.title) : tr('일상'), stat(cd, v.chapters.length, '챕터'),
         () => { dive(drawCourse); drawVol(vi); }, n >= all);
   });
-  /* 2권은 **하루 5분**이다 (대표님 지시 2026-09-02:
-     "기본기와 문법이 1권이면 하루 5분이 2권, 직무가 3권").
+  /* 2권은 **하루 5분**이다.
      자료를 옮겨 담지 않고 **원래 화면을 그대로 부른다** — 진도가 두 군데로 갈리면 안 된다. */
   {
     const ds = ALL.filter(d => typeof d.day === 'number' && !d.track && visibleDay(d));
@@ -8441,7 +8367,7 @@ function drawCourse() {
     row((lifeVols().length + 2) + '권', tr('일상 단어'), stat(dn, ds.length, '세트'),
         () => { dive(drawCourse); renderDays(); }, dn >= ds.length && ds.length > 0);
   }
-  /* 직무는 **한 권**이다 (대표님 결정, 2026-08-30) — 꼭 필요한 기본 999개만.
+  /* 직무는 **한 권**이다 — 꼭 필요한 기본 999개만.
      심화 단어는 앱에 넣지 않는다. 현장에서 배우면 되는 말이다. */
   const jv0 = jobVol(0);
   if (jv0) {
@@ -8450,7 +8376,7 @@ function drawCourse() {
     row((lifeVols().length + 3) + '권', tr('직무 단어'), stat(td, jv0.tracks.length, '챕터'),
         () => { dive(drawCourse); drawJob(0); }, td >= jv0.tracks.length);
   }
-  /* 문화는 **첫 화면에 따로** 뒀다 (대표님 지시, 2026-08-30) —
+  /* 문화는 **첫 화면에 따로** 뒀다 —
      단어를 외우는 자리가 아니라 읽는 자리라 성격이 다르다. 여기서는 뺀다. */
   show('course', '학습', true);
 }
@@ -8476,9 +8402,9 @@ function drawVol(vi) {
 function drawCh(vi, ci) {
   const c = lifeVols()[vi].chapters[ci];
   const list = $('#dayList'); list.textContent = '';
-  /* 레슨 줄은 **길(로드맵)** 로 그린다 (대표님 지시 2026-09-25: GYBM 과 같은 모양).
-     단어를 늘어놓지는 않는다 (2026-08-30) — 그것이 주제인 줄 알게 된다.
-     대신 **꼭지 제목**이 있으면 그것을 쓴다 (2026-09-02). 진짜 주제이기 때문이다. */
+  /* 레슨 줄은 **길(로드맵)** 로 그린다.
+     단어를 늘어놓지는 않는다 — 그것이 주제인 줄 알게 된다.
+     대신 **꼭지 제목**이 있으면 그것을 쓴다. 진짜 주제이기 때문이다. */
   const nodes = c.lessons.map((l, li) => {
     const k = ckey(vi, ci, li);
     return { key: k, title: tr(lsName(l, li)), sub: l.words.length + tr('단어'), num: li + 1,
@@ -8491,7 +8417,7 @@ function drawCh(vi, ci) {
   show('course', c.t ? tr(c.t) : (vi + 2) + '권 · ' + tr('챕터') + ' ' + (ci + 1), true);
 }
 
-/* 직무 — 갈래를 **체크로 고른다** (대표님 지시, 2026-08-30).
+/* 직무 — 갈래를 **체크로 고른다**.
    안내 글은 뺐다. 갈 곳이 정해진 사람은 그 갈래만 고르면 된다.
    고른 것이 없으면 다 보인다 — 처음 여는 사람이 막히지 않게. */
 const jobPick = () => (S.jobpick = S.jobpick || {});
@@ -8542,8 +8468,7 @@ function drawJob(ji) {
 }
 
 /* 레슨 이름 — 예전 자료는 l.t 에, 새로 지은 것은 l.theme 에 있다.
-   이름이 없으면 '레슨 3' 이라고 뜨는데, 그러면 무엇을 배우는지 알 수 없다
-   (대표님 지적 2026-09-03: "챕터 123단어, 레슨1. 이렇게 하면 어떤 내용인지 모르잖아"). */
+   이름이 없으면 '레슨 3' 이라고 뜨는데, 그러면 무엇을 배우는지 알 수 없다. */
 const lsName = (l, i) => l.t || l.theme || (tr('레슨') + ' ' + (i + 1));
 
 function drawJobTrack(ti) {
@@ -8620,7 +8545,7 @@ function gramEntry() {
 }
 
 /* 자판 치는 법 — 성조·모자를 어떻게 찍는지. 전에는 문제 화면 밑에 잔글씨로만 있었다.
-   대표님 지적(2026-08-30): "기존의 기본기에 있던 내용 모두 들어갔니? 타이핑하는 법 등등" */
+   대표님 지적: "기존의 기본기에 있던 내용 모두 들어갔니? 타이핑하는 법 등등" */
 const TYPEKEYS = [
   { k: 'f', t: 'huyền ˋ', ex: 'chao+f', out: 'chào', ko: '안녕' },
   { k: 's', t: 'sắc ˊ', ex: 'ca+s', out: 'cá', ko: '물고기' },
@@ -8638,9 +8563,9 @@ const TYPEKEYS = [
 
 function drawGramList() {
   const list = $('#dayList'); list.textContent = '';
-  /* **기본기가 1권에 들어 있어야 한다** (대표님 지적, 2026-08-30).
+  /* **기본기가 1권에 들어 있어야 한다**.
      글자·모음·성조·자음·자판 — 문법보다 먼저 봐야 할 것들인데 진입점이 없었다.
-     2026-09-25: 다른 목차들과 같이 **한 줄 길**로 그린다 — 기본기 → 자판 → 문법 순으로 위로 오른다. */
+     다른 목차들과 같이 **한 줄 길**로 그린다 — 기본기 → 자판 → 문법 순으로 위로 오른다. */
   const nodes = [];
   ALL.filter(d => typeof d.day === 'string' && d.day[0] === 'P').forEach(d => {
     const n = (d.letters || d.tones || d.cmp || []).length;
@@ -8648,7 +8573,7 @@ function drawGramList() {
                  done: !!S.done[d.day], fn: () => { dive(drawGramList); startLearn(d); } });
   });
   GRAM.books.forEach((b, bi) => b.bai.forEach((x, ni) => {
-    if (x.ng) return;                                   // 문법이 아닌 과 (2026-09-30)
+    if (x.ng) return;                                   // 문법이 아닌 과
     const k = gkey(bi, ni);
     nodes.push({ key: k, title: x.t, sub: tr('문법') + ' ' + x.no + tr('과') + ' · ' + x.g.length + tr('개 문법'),
                  done: !!S.done[k], fn: () => { dive(drawGramList); startGram(bi, ni); } });
@@ -8668,7 +8593,7 @@ function startGram(bi, ni) {
   show('learn', tr('문법') + ' ' + x.no + '과 · ' + x.t, true);
 }
 
-/* 문법·기본기 확인 문제 (2026-09-09 대표님 지시 — "기본기와 문법에도 문제 넣어줘").
+/* 문법·기본기 확인 문제.
    카드로 보기만 하고 끝나던 것을, 그 과에서 배운 문형으로 만든 4지선다로 마무리한다.
    초급(고르기)만 우선 넣는다 — 문법은 스스로 만들어 쓰는 게 아니라 알아보는 것부터라
    타이핑 같은 산출형 문제는 아직 안 맞다고 판단했다. */
@@ -8730,7 +8655,7 @@ function drawGramQuiz() {
   b.append(opts);
 }
 
-/* 모음·자음·성조를 **베트남어로 뭐라 하는가** — 기본기와 한 이야기다 (대표님 지적, 2026-08-30). */
+/* 모음·자음·성조를 **베트남어로 뭐라 하는가** — 기본기와 한 이야기다. */
 
 function starBtn(k, ko, vi) {
   const b = el('button', 'starb' + (isStar(k) ? ' on' : ''));
@@ -8804,7 +8729,6 @@ function earn(n, why) {
   const keep = Object.keys(c.wk).sort().slice(-8);
   Object.keys(c.wk).forEach(k => { if (!keep.includes(k)) delete c.wk[k]; });
   save();
-  // 점수 알림은 뺐다 (2026-09-27: 순위 화면을 없앴으니 점수는 AI 채점 몫으로만 조용히 쌓인다)
 }
 function spend(n) {
   const c = credits();
@@ -8855,7 +8779,7 @@ const MONTH_W = [1, 0.7, 0.5, 0.3];
    4위 아래는 이름을 걸지 않는다 — 내 등수는 화면 맨 위 '내 자리'에서 나만 본다.
    연구가 말하는 해악(전체 등수 공개가 하위권 의욕을 꺾는다, Li 외 2024)을
    피하면서 겨루는 재미는 위 세 자리에 남긴다. */
-/* 개인 순위 = **앱 전체 사람 중에서** (대표님 지시, 2026-08-29).
+/* 개인 순위 = **앱 전체 사람 중에서**.
    전에는 같은 동아리 사람끼리만 줄을 세웠다. 동아리가 셋뿐이라 그건 순위가 아니라 방 안 겨루기였다.
    서버가 내주는 것은 **맨 위 셋의 별명·점수**와 **내 자리**뿐이다 —
    4등 아래는 이름도 등수도 오지 않는다. 자기 등수는 자기만 본다. */
@@ -8887,7 +8811,7 @@ function swipeNav(host, prev, next) {
   }, { passive: true });
 }
 
-/* 가로 막대 한 줄 — 운영 현황(제보 주제)에서 쓴다. 1·2·3등은 메달 (순위 화면은 2026-09-27에 뺐지만 이 줄은 남긴다) */
+/* 가로 막대 한 줄 — 운영 현황(제보 주제)에서 쓴다. 1·2·3등은 메달 */
 const MEDAL = ['🥇', '🥈', '🥉'];
 function rankRow(i, name, val, top, mine, sub) {
   const r = el('div', 'crank' + (mine ? ' me' : ''));
@@ -8904,20 +8828,20 @@ function rankRow(i, name, val, top, mine, sub) {
   r.append(bar, el('span', 'crval', String(val)));
   return r;
 }
-let WB = 'all';                        // 단어장에서 보고 있는 칸 — 학습한 모든 단어 · 자주 틀린 것 · 담은 것 (2026-10-02 차례)
-/* 단어장은 **하루 5분 것만** 담는다 (대표님 지시: 섞지 마라).
+let WB = 'all';                        // 단어장에서 보고 있는 칸 — 학습한 모든 단어 · 자주 틀린 것 · 담은 것
+/* 단어장은 **하루 5분 것만** 담는다.
    실전 단어는 제 화면에서 회차별로 보므로 여기 섞으면 목록만 길어진다. */
 /* ---------- 베트남어 사전 ----------
-   대표님 지시(2026-08-30): "베트남어 사전도 어플에 추가해줘."
+   대표님 지시: "베트남어 사전도 어플에 추가해줘."
    따로 자료를 받지 않는다 — 앱이 이미 단어 5,100여 개와 예문 단어 사전을 갖고 있다.
    베트남어로도 한국어로도 찾을 수 있고, 성조를 안 찍어도 찾아진다(뼈대로 견준다).
    AI 를 쓰지 않으므로 돈이 들지 않는다. */
 let DICT = null;
-/* 앱 예문 (대표님 2026-10-01 "사전에 예문이 없다 → 앱 속 예문 연결") — 사전 낱말 카드에 앱에 이미 있는 문장(일상·직무·교재·선배·22기·문법 예문·대화)
+/* 앱 예문 — 사전 낱말 카드에 앱에 이미 있는 문장(일상·직무·교재·선배·22기·문법 예문·대화)
    가운데 그 낱말이 **낱말로** 쓰인 것을 보인다. 문장을 사전 표제어로 왼쪽부터 가장 긴 것부터 잘라(an toàn 은 한 덩어리) 그 조각이 찾는 낱말과 같을 때만 —
    an 을 찾을 때 an toàn 속 an 은 안 센다. 새 문장을 만들지 않는다(지어내지 않는다). 처음 열 때 한 번 만든다 */
 let APPEX = null;
-/* 사전 '문장' 칸 (2026-10-02) — 앱 예문·교재 원문(appExIndex) + 사전 예문(DEX). 낱말 단위로 찾으려고 모자·성조 뗀 글을 한 번만 만들어 둔다 */
+/* 사전 '문장' 칸 — 앱 예문·교재 원문(appExIndex) + 사전 예문(DEX). 낱말 단위로 찾으려고 모자·성조 뗀 글을 한 번만 만들어 둔다 */
 let DSENT = null, DTAB = 'vi', DTABQ = '';
 function dictSentPool() {
   if (DSENT && DSENT.dex === !!DEX) return DSENT.list;
@@ -8958,8 +8882,8 @@ function appExIndex() {
     for (const v of Object.values(o)) if (v && typeof v === 'object') walk(v, dep + 1);
   };
   /* 교재 원문 먼저 — 메인 교재 낱말의 예문 가운데 쪽 이미지로 대조해 교재 문장으로 확인한 것(ex_src = main_book, tools/book_ex, 2,094문장).
-     나머지(일상·직무·선배·22기·문법 예문)는 대부분 AI·클로드가 쓴 문장이다 — '만든 예문'(대표님 2026-10-01 "거의 대부분 지어낸 문장일걸?" → 출처 표시로 확인) */
-  /* 교재 원문 표시 둘 다 본다 — 낱말의 ex_src(메인 교재) · 예문 안의 src(일상·직무·선배·22기 예문을 교재 원문으로 바꾼 것, tools/ex_source 2026-10-01) */
+     나머지(일상·직무·선배·22기·문법 예문)는 대부분 AI·클로드가 쓴 문장이다 — '만든 예문' */
+  /* 교재 원문 표시 둘 다 본다 — 낱말의 ex_src(메인 교재) · 예문 안의 src */
   const bkSet = new Set();
   const scan = (o, dep) => {
     if (!o || dep > 16) return;
@@ -8997,7 +8921,7 @@ function appExFor(vi, skip, book) {
   return ids.map(i => X.list[i]).filter(s2 => s2.vi.toLowerCase() !== sk && (book === undefined || !!s2.bk === book))
     .sort((a, b) => sentRank(a) - sentRank(b) || (a.au ? 0 : 1) - (b.au ? 0 : 1) || a.vi.length - b.vi.length).slice(0, 3);
 }
-/* 같은 낱말의 다른 표기 (2026-10-13, 대표님 "킬로미터 검색했을 때 같은 뜻인데 단어가 5개나 나온다 — 하나만 나와야지, 다 하나로 통일시켜"):
+/* 같은 낱말의 다른 표기:
    위키 사전이 표기마다 따로 둔 표제어(kilomet · ki lô mét · kilômét · kilômet · ki-lô-mét)를 대표 꼴 한 줄로. 묶음은 tools/dict_var/build.py → data/_dict_var.json
    ({대표: {v: [다른 꼴], add: [[품사, 다른 꼴에만 있던 뜻]]}}). 다른 꼴은 줄이 따로 안 생기고 대표 카드의 '다른 표기'에 적히며, 그 꼴로 쳐도 대표 줄이 나온다 */
 let DVAR = null, VFOLD = null, VBARE = null, NSPF = null;
@@ -9017,51 +8941,51 @@ function dvarApply() {
   NSPF = new Map();
   Object.keys(DFULL).forEach(k => { const n = nspKey(k); if (!NSPF.has(n)) NSPF.set(n, VFOLD.get(k) || DFULL[k].h || k); });
 }
-let DFREQ = null;   // 낱말 빈도 순위 (data/_dict_freq.json — tools/dict_freq/count.py, 위키백과 + 앱 예문, 2026-10-01)
+let DFREQ = null;   // 낱말 빈도 순위
 const FREQ_TOP = 3000;   // 이 순위 안이면 '자주 쓰는 말' 표시
-let DEX = null, DEX_P = null;   // 사전 예문 (data/_dict_ex.json, 2026-10-01)
+let DEX = null, DEX_P = null;   // 사전 예문
 function dexLoad() {
   if (DEX) return Promise.resolve();
   if (!DEX_P) DEX_P = fetch('data/_dict_ex.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(j => { DEX = j; }).catch(() => { DEX = {}; });
   return DEX_P;
 }
-/* 선배 메모(선배 한월어 엑셀 메모 파일)는 지웠다 (대표님 2026-10-03 "단어 카드에 선배 메모라는 것이 남아 있네 — 선배 단어 완전 삭제") */
-let DSKIP = null;   // 사전에서 뺄 문장 (data/_dict_skip.json — 대표님 지시 2026-09-29: "사전 검색했는데 왜 문장도 검색되니")
+/* 선배 메모(선배 한월어 엑셀 메모 파일)는 지웠다 */
+let DSKIP = null;   // 사전에서 뺄 문장
 let DEN = null;     // 영어 검색 열쇠 (data/_dict_en.json — 영어는 열쇠일 뿐, 화면에는 한국어만)
 const ENQ = q => /^[a-z][a-z' -]*$/i.test(q);
 const dictBare = v => {
   let t = String(v).normalize('NFD').replace(/[\u0300-\u0323]/g, '');
   t = t.normalize('NFC').toLowerCase().replace(/đ/g, 'd').replace(/[^a-z0-9 ]/g, '').trim();
-  // 자음 뒤 홀로 끝나는 y 는 i 로 — 'quan li' 로 쳐도 quản lý 가 나온다 (viCanon 과 같은 규칙, 2026-09-29)
+  // 자음 뒤 홀로 끝나는 y 는 i 로 — 'quan li' 로 쳐도 quản lý 가 나온다
   return t.split(' ').map(x => /^(b|c|ch|d|g|gh|h|k|kh|l|m|n|ng|ngh|nh|p|ph|r|s|t|th|tr|v|x|qu)y$/.test(x) ? x.slice(0, -1) + 'i' : x).join(' ');
 };
-/* 모자(ă â ê ô ơ ư đ)는 두고 성조만 뺀 꼴 — 'ăn' 을 치면 ăn·ắn·ằn 이 an·án 보다 앞에 오게 (2026-09-29 밤) */
+/* 모자(ă â ê ô ơ ư đ)는 두고 성조만 뺀 꼴 — 'ăn' 을 치면 ăn·ắn·ằn 이 an·án 보다 앞에 오게 */
 const dictHat = v => viCanon(v).replace(/[0-9]/g, '');
 function dictBuild() {
   if (DICT) return DICT;
   const seen = new Map();
-  /* 문장은 사전에 안 나온다 (대표님 지시 2026-09-27) — 단어·구만. 다섯 단어 이상이거나 문장 부호가 들어 있으면 문장으로 본다. */
+  /* 문장은 사전에 안 나온다 — 단어·구만. 다섯 단어 이상이거나 문장 부호가 들어 있으면 문장으로 본다. */
   const isSent = v => v.split(/\s+/).length >= 5 || /[.!?…]$/.test(v) || /[,;:"“”]/.test(v);
-  const KEEP = ['ex', 'ex_src', 'img', 'kr', 'kr_read', 'tones', 'alt', 'hanja', 'south', 'work', 'gl', 'form', 'fex', 'sup'];   // sup: 위키 밖 보충 표제어 (2026-10-15)
-  const LESSON_SRC = ['기본기', '일상', '직무', '교재', '선배', '22기', 'GYBM'];   // 수업 자료 — 여기서 온 뜻이 '카드 뜻'(cko)이고 어디서나 첫 뜻 (2026-10-15)
-  // 괄호 안의 ·,/; 는 구절 경계가 아니다 — '운동하다(헬스·체조: tập gym·tập thể dục)' 이 세 조각으로 찢기지 않게 (2026-09-29 밤)
+  const KEEP = ['ex', 'ex_src', 'img', 'kr', 'kr_read', 'tones', 'alt', 'hanja', 'south', 'work', 'gl', 'form', 'fex', 'sup'];   // sup: 위키 밖 보충 표제어
+  const LESSON_SRC = ['기본기', '일상', '직무', '교재', '선배', '22기', 'GYBM'];   // 수업 자료 — 여기서 온 뜻이 '카드 뜻'(cko)이고 어디서나 첫 뜻
+  // 괄호 안의 ·,/; 는 구절 경계가 아니다 — '운동하다(헬스·체조: tập gym·tập thể dục)' 이 세 조각으로 찢기지 않게
   const SEP = { '·': '\u0001', ',': '\u0002', '/': '\u0003', ';': '\u0004' }, UNSEP = { '\u0001': '·', '\u0002': ',', '\u0003': '/', '\u0004': ';' };
   const phr = g => g.replace(/\([^)]*\)/g, m => m.replace(/[·,\/;]/g, c => SEP[c])).split(/\s*[·\/,;]\s*/).map(s => s.replace(/[\u0001-\u0004]/g, c => UNSEP[c]).trim()).filter(Boolean);
   const put = (vi, ko, w, onlyNew, src) => {
     let k = String(vi || '').trim();
-    if (VFOLD) { const kl = k.toLowerCase(), f = VFOLD.get(kl) || NSPF.get(nspKey(kl)); if (f && f.toLowerCase() !== kl) k = f; }   // 다른 표기는 대표 꼴 줄로 (2026-10-13)
-    if (!k || !ko || (isSent(k) && !onlyNew)) return;   // 참고 사전의 속담·관용구(4낱말 이상)는 사전 표제어라 문장 걸개를 안 탄다 (2026-09-30)
-    const kk = viCanon(k);                  // quản lý/quản lí·hoà/hòa 는 한 줄로 (2026-09-29)
-    /* 문장·문형·글자 묶음은 사전에 안 나온다 (2026-09-29): 다섯 낱말 미만이라 위 걸개를 빠져나온 문장(tôi đi nhé·có sao không …)은
+    if (VFOLD) { const kl = k.toLowerCase(), f = VFOLD.get(kl) || NSPF.get(nspKey(kl)); if (f && f.toLowerCase() !== kl) k = f; }   // 다른 표기는 대표 꼴 줄로
+    if (!k || !ko || (isSent(k) && !onlyNew)) return;   // 참고 사전의 속담·관용구(4낱말 이상)는 사전 표제어라 문장 걸개를 안 탄다
+    const kk = viCanon(k);                  // quản lý/quản lí·hoà/hòa 는 한 줄로
+    /* 문장·문형·글자 묶음은 사전에 안 나온다: 다섯 낱말 미만이라 위 걸개를 빠져나온 문장(tôi đi nhé·có sao không …)은
        손으로 고른 목록(_dict_skip.json)으로, 'c · k · q'·'từ ~ đến ~'·'mỗi A một B'·한글 제목 같은 것은 글자 꼴로 거른다 */
     if ((DSKIP && DSKIP.has(kk)) || /[·\/~()]/.test(k) || /[가-힣]/.test(k) || /(^|\s)[A-Z](\s|$)/.test(k)) return;
-    /* 낱말이 아닌 것은 사전에 없다 (대표님 2026-09-30 "실제 베-한 사전에 있는 것만"): 숫자(1·2023), 문형 빈칸(càng...càng, 'cả  lẫn'), 음절 조각("(예) ắc quy = …" 뜻) */
+    /* 낱말이 아닌 것은 사전에 없다: 숫자(1·2023), 문형 빈칸(càng...càng, 'cả  lẫn'), 음절 조각("(예) ắc quy = …" 뜻) */
     if (/^\d/.test(k) || /\.\.\.|  /.test(k) || /^\(예\)/.test(String(ko))) return;
-    /* 뜻은 **사전 한 벌**에서 (대표님 2026-09-30 "출처마다 뜻이 겹친다 — 사전 하나로"): 참고 사전 줄이 있으면 그것이 뜻이고, 없으면 처음 넣은 수업 자료의 뜻 하나.
+    /* 뜻은 **사전 한 벌**에서: 참고 사전 줄이 있으면 그것이 뜻이고, 없으면 처음 넣은 수업 자료의 뜻 하나.
        수업 자료끼리는 뜻을 이어 붙이지 않는다(전엔 '책상 · 책상, 탁자 · 테이블·탁자' 처럼 겹쳤다). 수업 자료의 첫 뜻이 사전 줄에 없으면 그 하나만 뒤에 보탠다 */
     if (onlyNew && seen.has(kk)) {
       const o = seen.get(kk), first = phr(o.ko)[0] || '', dko = String(ko);
-      /* **카드 뜻이 첫 뜻** (대표님 2026-10-15 "사전 목록·단어 카드·짝 팝업의 뜻이 다 다르냐, 하나로 통일해야") — 수업 낱말이면 수업 자료의 뜻(cko)을 앞에 두고,
+      /* **카드 뜻이 첫 뜻** — 수업 낱말이면 수업 자료의 뜻(cko)을 앞에 두고,
          참고 사전(위키)의 다른 뜻을 겹치지 않는 것만 뒤에 잇는다. 전엔 위키 첫 뜻이 앞이라 đó 가 카드는 '그것, 그곳', 사전 줄은 '저쪽 그곳'으로 달랐다.
          위키 품사 꼬리표([명]…)는 그 묶음의 첫 구절이 빠지면 다음 구절로 옮겨 붙인다 */
       if (o.cko) {
@@ -9080,16 +9004,16 @@ function dictBuild() {
     if (!seen.has(kk)) seen.set(kk, onlyNew ? { vi: k, ko: String(ko), ref: 1 } : { vi: k, ko: String(ko) });
     const o = seen.get(kk);
     if (!o.cko && LESSON_SRC.includes(src)) o.cko = String(ko);   // 처음 넣은 수업 자료의 뜻 = 카드 뜻
-    /* 어느 파트에서 나온 단어인지 (대표님 지시 2026-09-29: "사전-일상-cái nhà 이런 식으로") — 먼저 넣은 파트부터 둘까지 */
+    /* 어느 파트에서 나온 단어인지 — 먼저 넣은 파트부터 둘까지 */
     // '예문·사전·참고 사전'은 수업 파트가 없을 때만 — '선배·사전'처럼 군더더기가 붙지 않게
     const part = !['예문', '사전', '참고 사전'].includes(src);
     if (src && (part || !(o.src && o.src.length))) { o.src = o.src || []; if (!o.src.includes(src) && o.src.length < 2) o.src.push(src); }
     /* 여러 자료의 뜻을 합칠 때 겹치는 단어는 다시 안 붙인다 — "누나·언니 / 누나·언니뻘 여자 / 언니" 처럼 길어지지 않게. 세 갈래까지만. */
-    /* 뜻은 **구절** 단위로 합친다 (2026-09-29): 앞서는 낱말 단위라 '요리하다 / 요리하다, 밥을 짓다 / 요리하다·요리·밥을 짓다' 처럼 같은 뜻이 세 번 붙었다.
+    /* 뜻은 **구절** 단위로 합친다: 앞서는 낱말 단위라 '요리하다 / 요리하다, 밥을 짓다 / 요리하다·요리·밥을 짓다' 처럼 같은 뜻이 세 번 붙었다.
        새 자료의 구절 중 이미 있는 구절(또는 그것을 품은 구절)과 겹치지 않는 것만 ' · ' 로 잇는다. 여섯 구절까지. */
     if (w) KEEP.forEach(f => { if (o[f] === undefined && w[f] !== undefined) o[f] = w[f]; });
   };
-  /* 앱에 있는 단어는 **전부** (대표님 지시 2026-09-27: "최소한 우리 어플에 있는 모든 단어는 들어가야 함") */
+  /* 앱에 있는 단어는 **전부** */
   ALL.forEach(d => (d.words || []).forEach(w => put(w.vi, w.ko, w, false, /^P/.test(String(d.day)) ? '기본기' : '일상')));   // 기본기·일상
   CWORDS.forEach(w => put(w.vi, w.ko, w, false, '직무'));                                                              // 직무(order.json)
   const GSRC = { main: '교재', c22: '22기' };
@@ -9098,11 +9022,11 @@ function dictBuild() {
     (g.kw || []).forEach(([w, m]) => put(String(w).replace(/[.…]/g, '').trim(), m, null, false, '문법')))));   // 문법 핵심 단어
   Object.entries(EXG || {}).forEach(([k, v]) => put(k, typeof v === 'string' ? v : v.ko, typeof v === 'object' ? { kr: v.kr } : null, false, '예문'));   // 예문 단어
   if (SIB) Object.entries(SIB.w).forEach(([k, v]) => { if (v.k) put(k, v.k, null, false, '사전'); });   // 헷갈리는 짝 자료(사전 단어 — 한국어 뜻 있는 것)
-  /* 참고 사전 (2026-09-29, 대표님 "사전 작업 다 못했니?") — 뜻 25,835개를 다 옮겨 놓고도 사전 탭이 찾지 않았다.
+  /* 참고 사전 — 뜻 25,835개를 다 옮겨 놓고도 사전 탭이 찾지 않았다.
      앱·짝 자료에 없는 말만 '참고' 표시를 달아 넣는다. 열쇠가 소문자라 대문자 꼴은 _dict_head.json 에서 되살린다. */
-  if (DFULL) Object.entries(DFULL).forEach(([k, e]) => { if (!(VFOLD && VFOLD.has(k))) put(e.h || k, dfullText(e), e.k ? { sup: 1 } : null, true, '참고 사전'); });   // 사전 한 벌(위키 그대로, 2026-10-01) · k = 위키 밖 보충 표제어
+  if (DFULL) Object.entries(DFULL).forEach(([k, e]) => { if (!(VFOLD && VFOLD.has(k))) put(e.h || k, dfullText(e), e.k ? { sup: 1 } : null, true, '참고 사전'); });   // 사전 한 벌 · k = 위키 밖 보충 표제어
   else if (DKO) Object.entries(DKO).forEach(([k, v]) => put((DKH && DKH[k]) || k, Array.isArray(v) ? v.join(' · ') : v, null, true, '참고 사전'));
-  /* 검수된 뜻 목록(data/_senses.json)의 뜻도 사전 뜻에 넣는다 — 한국어로 찾을 때 '운동하다' 로 tập 이 나오게 (대표님 지시 2026-09-29 밤: "모든 뜻을 가져와서 표기"). 여덟 구절까지 */
+  /* 검수된 뜻 목록(data/_senses.json)의 뜻도 사전 뜻에 넣는다 — 한국어로 찾을 때 '운동하다' 로 tập 이 나오게. 여덟 구절까지 */
   if (SENSES) seen.forEach(o => {
     const ss = SENSES[String(o.vi).trim().toLowerCase()];
     if (!ss || ss.length < 2) return;
@@ -9120,7 +9044,7 @@ async function dictReady() {
   const jobs = [];
   if (!SIB) jobs.push(sibLoad());
   if (!GRAM) jobs.push(get('data/grammar.json', j => { GRAM = gramReady(j); }));
-  if (typeof GYBM !== 'undefined' && !GYBM) jobs.push(get('data/gybm.json', j => { GYBM = j.sources; GYBM_ALL = null; }));   // gybmBuild 와 같이 sources 배열만 (2026-09-27: 통째로 넣어 사전이 멈췄다)
+  if (typeof GYBM !== 'undefined' && !GYBM) jobs.push(get('data/gybm.json', j => { GYBM = j.sources; GYBM_ALL = null; }));   // gybmBuild 와 같이 sources 배열만
   if (!COURSE) jobs.push(get('data/order.json', j => { COURSE = j; loadCWords(); }));
   if (!DKO) jobs.push(get('data/_dict_ko.json', j => { DKO = j; }));
   if (!DFULL) jobs.push(get('data/_dict_full.json', j => { DFULL = j; }));
@@ -9131,27 +9055,27 @@ async function dictReady() {
   if (!DSKIP) jobs.push(get('data/_dict_skip.json', j => { DSKIP = new Set(j.map(viCanon)); }));
   if (!DEN) jobs.push(get('data/_dict_en.json', j => { DEN = j; }));
   if (!DFREQ) jobs.push(get('data/_dict_freq.json', j => { DFREQ = j; }));
-  jobs.push(southLoad(), sensesLoad(), dexLoad());   // 사전 예문은 '문장 속에서' 찾기에도 쓴다 (2026-10-01)   // 남부 딱지·검수된 뜻 목록 (2026-09-29 밤)
+  jobs.push(southLoad(), sensesLoad(), dexLoad());   // 사전 예문은 '문장 속에서' 찾기에도 쓴다   // 남부 딱지·검수된 뜻 목록
   await Promise.all(jobs);
   dvarApply();
   DICT = null;
 }
-/* 사전에서 단어를 누르면 **단어 카드와 완전히 같은 화면**으로 연다 (대표님 지시 2026-09-27) —
+/* 사전에서 단어를 누르면 **단어 카드와 완전히 같은 화면**으로 연다 —
    단어/발음 면·헷갈리는 짝·듣기·말하기·입모양·높낮이 전부. 학습 진도와는 상관없다(L.dict). */
 function openWordCard(x, back, crumb) {
   const w = Object.assign({}, x);
   delete w.b;
   if (!w.vi) return;
-  LCRUMB = crumb ? crumb + '-' + w.vi : tr('사전') + '-' + (x.src && x.src.length ? x.src.map(t => tr(t)).join('·') + '-' : '') + w.vi;   // 사전-일상-cái nhà (2026-09-29) · 단어장-… (2026-10-09)
+  LCRUMB = crumb ? crumb + '-' + w.vi : tr('사전') + '-' + (x.src && x.src.length ? x.src.map(t => tr(t)).join('·') + '-' : '') + w.vi;   // 사전-일상-cái nhà · 단어장-…
   L = { day: { day: 'dict', theme: tr('사전'), words: [w] }, items: [{ k: 'word', d: w }], i: 0, dict: true };
   if (back) dive(back);
   drawCard();
   show('learn', w.vi, true);
   drawLessonTabs();
 }
-/* 사전 검색 기록 (대표님 지시 2026-09-30: "각자 폰에 남기면 서버비 부담 없지? 몇 개까지?") — 누른 낱말을 이 기기에만 50개.
+/* 사전 검색 기록 — 누른 낱말을 이 기기에만 50개.
    S 에 두지만 PROGKEYS 밖이라 서버로 안 올라간다(진도 해시에도 안 든다). 같은 말은 맨 위로 올린다. 50개 ≈ 3KB — 크기는 문제가 아니고, 그보다 길면 아무도 안 내려 본다 */
-/* 사전 낱말의 한글 발음 열쇠(띄어쓰기 뺌) — 발음으로 찾기 (대표님 2026-10-01 "발음으로 검색해도 나올 수 있게").
+/* 사전 낱말의 한글 발음 열쇠(띄어쓰기 뺌) — 발음으로 찾기.
    북부(kr·kr_read)와 남부(krs) 발음, 없으면 음절 표(_kr_syl.json, tools/vi_kr.py 규칙)로 만든 발음. 처음 한 번 만들어 둔다 */
 function dictKrKeys(x) {
   if (x.kk) return x.kk;
@@ -9161,7 +9085,7 @@ function dictKrKeys(x) {
   return x.kk;
 }
 /* 영어 열쇠를 뜻 하나하나로 — 'to prohibit; to forbid' → prohibit · forbid. 앞의 to·a·an·the 와 괄호는 뺀다.
-   전에는 열쇠 통째로 'to …' 로 시작하는지 봐서 to 를 치면 동사 7천 개가 걸렸다 (2026-10-01) */
+   전에는 열쇠 통째로 'to …' 로 시작하는지 봐서 to 를 치면 동사 7천 개가 걸렸다 */
 function dictEnTerms(x) {
   if (x.et) return x.et;
   const t = [];
@@ -9180,7 +9104,7 @@ function dictRemember(x) {
 }
 /* ── 사진에서 글자 찾기 ── Tesseract.js 5 (폰 안 OCR). 엔진·핵심은 jsdelivr, 글자 자료는 tessdata_fast(GitHub) — 모두 무료·한도 없음 */
 let OCR = null;
-/* 어느 단계에서 막혔는지 남긴다 (대표님 2026-09-30 폰에서 "준비하지 못했습니다 — 인터넷 연결" 이 떴는데 와이파이는 됐음). 엔진(jsdelivr → unpkg)과
+/* 어느 단계에서 막혔는지 남긴다. 엔진(jsdelivr → unpkg)과
    글자 자료(jsdelivr 의 GitHub 거울 → raw.githubusercontent) 는 한 곳이 막히면 다른 곳으로 다시 받는다. 실패하면 e.step 에 단계 이름. */
 const ocrStep = (step, e) => { const err = e instanceof Error ? e : new Error(String(e && e.message || e || '')); err.step = step; return err; };
 function loadScript(src) { return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = () => rej(new Error(src.split('/')[2])); document.head.append(sc); }); }
@@ -9219,7 +9143,7 @@ async function photoSearch(file, inp, redraw, host) {
   const old = host.querySelector('.photopan'); if (old) old.remove();
   const pan = el('div', 'photopan');
   const top = el('div', 'photohd');
-  /* 베트남어 글자만 읽는다 (대표님 2026-09-30 "한국어 글자도 읽어야 하나?") — 영어·로마자는 베트남어 자료로도 읽히고(같은 알파벳), 한국어는 따로 1.6MB 자료가 필요한데 쓸 일이 없다 */
+  /* 베트남어 글자만 읽는다 — 영어·로마자는 베트남어 자료로도 읽히고(같은 알파벳), 한국어는 따로 1.6MB 자료가 필요한데 쓸 일이 없다 */
   const lang = () => 'vie';
   const cl = el('button', 'ghost sm', tr('닫기')); cl.type = 'button'; cl.onclick = () => pan.remove();
   top.append(cl); pan.append(top);
@@ -9236,7 +9160,7 @@ async function photoSearch(file, inp, redraw, host) {
     const sx = im.clientWidth / (cv.width || 1), sy = im.clientHeight / (cv.height || 1);   // 알약 자리는 줄인 그림 기준
     const clean = t => String(t || '').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
     const words = (data.words || []).map(x => ({ t: clean(x.text), b: x.bbox, c: x.confidence })).filter(x => x.t && /\p{L}/u.test(x.t) && x.c >= 40);
-    /* 사진 위 알약 = 그 자리를 **다시 읽기**(잘못 읽혔을 때 — 대표님 2026-09-30 "사진에서 글자 인식을 잘 못하는 경우가 있어서"):
+    /* 사진 위 알약 = 그 자리를 **다시 읽기**:
        그 낱말 상자만 잘라 글자 높이 60px 쯤으로 키워 한 낱말 모드로 다시 읽고, 다르게 읽히면 알약·목록 글자를 바꾼다.
        사진 밑 목록 = 그 낱말 **찾기**(결과는 목록 바로 아래 사전 결과 칸에). */
     const recheck = async x => {
@@ -9267,7 +9191,7 @@ async function photoSearch(file, inp, redraw, host) {
       pan.append(list);
     }
   } catch (e) {
-    /* 어느 단계가 막혔는지와 원인 한 토막을 보여 준다 — '인터넷 연결' 만 말하면 와이파이가 되는 폰에서 원인을 알 수 없었다(2026-09-30) */
+    /* 어느 단계가 막혔는지와 원인 한 토막을 보여 준다 — '인터넷 연결' 만 말하면 와이파이가 되는 폰에서 원인을 알 수 없었다 */
     const step = (e && e.step) || '준비', msg = String(e && e.message || '').slice(0, 60);
     st.textContent = tr('글자 인식 실패') + ' — ' + tr(step) + (msg ? ' (' + msg + ')' : '');
     console.warn('photoSearch', step, e);
@@ -9276,19 +9200,19 @@ async function photoSearch(file, inp, redraw, host) {
 function dictEntry(q0) {
   const b = $('#subBody'); b.textContent = '';
   const lede = el('p', 'lede', tr('불러오는 중…'));
-  /* 입력칸 + 지우기(×), 줄마다 오른쪽에 스피커. 돋보기는 뺐다 (대표님 지시 2026-09-27: '찾을 말' 글자와 겹친다) */
+  /* 입력칸 + 지우기(×), 줄마다 오른쪽에 스피커. 돋보기는 뺐다 */
   const box = el('div', 'dictsearch');
   const inp = el('input', 'keyin dictin');
-  inp.type = 'search'; inp.placeholder = tr('찾을 말 (성조는 안 찍어도 됩니다)');   // 아래 성조·모자 단추로 찍을 수도 있다 (2026-10-05)
+  inp.type = 'search'; inp.placeholder = tr('찾을 말 (성조는 안 찍어도 됩니다)');   // 아래 성조·모자 단추로 찍을 수도 있다
   if (typeof q0 === 'string' && q0) inp.value = q0;   // 내 정보 → 사전 에서는 click 이벤트가 넘어온다
   const clr = el('button', 'dsclear', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>');
   clr.type = 'button'; clr.title = tr('지우기');
   clr.onclick = () => { inp.value = ''; inp.focus(); draw(); };
   box.append(inp, clr);
-  /* 말로 찾기 (대표님 물음 2026-09-30 "말로 검색도 되냐" → 폰·브라우저 내장 음성 인식 — 무료, 앱 용량 0, 서버 안 거침).
+  /* 말로 찾기.
      말할 언어는 작은 단추(VI/한)로 고르고 기기에 기억한다. 들은 글자를 입력칸에 넣고 바로 찾는다 */
   if (SRClass) {
-    /* 베트남어만 듣는다 (대표님 2026-09-30 "말할 언어 버튼이 있어야 하니?") — 폰 음성 인식은 한 번에 한 언어로만 듣고 스스로 가리지 못한다. 찾을 말은 베트남어라 고정 */
+    /* 베트남어만 듣는다 — 폰 음성 인식은 한 번에 한 언어로만 듣고 스스로 가리지 못한다. 찾을 말은 베트남어라 고정 */
     const lang = () => 'vi-VN';
     const mic = el('button', 'dsmic', '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>');
     mic.type = 'button'; mic.title = tr('말로 찾기');
@@ -9304,7 +9228,7 @@ function dictEntry(q0) {
     };
     box.classList.add('hasmic'); box.append(mic);
   }
-  /* 사진에서 글자 찾기 (대표님 2026-09-30 "사진 검색 무료면 넣자") — 폰 안에서 Tesseract(무료)로 읽는다. 처음 한 번 읽기 엔진(약 2.8MB)과
+  /* 사진에서 글자 찾기 — 폰 안에서 Tesseract(무료)로 읽는다. 처음 한 번 읽기 엔진(약 2.8MB)과
      베트남어 글자 자료(0.5MB, 한국어는 1.6MB)를 받아 브라우저가 보관하고, 사진은 폰 밖으로 안 나간다. 읽은 낱말을 사진 위 그 자리에 알약으로 얹고 누르면 찾는다.
      사물(동물 같은 것) 알아보기는 서버 AI가 있어야 해서 아직 없다 */
   { const cam = el('button', 'dsmic dscam', '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>');
@@ -9320,21 +9244,21 @@ function dictEntry(q0) {
     const row = el('button', 'dictrow');
     row.type = 'button';
     const kr = krShow(x) || krOf(x.vi);
-    // 참고 사전(앱 수업에는 없는 말)은 작은 표시를 단다 — 배운 단어와 섞여 보이지 않게 (2026-09-29)
+    // 참고 사전(앱 수업에는 없는 말)은 작은 표시를 단다 — 배운 단어와 섞여 보이지 않게
     row.append(el('b', 'dvi', esc(x.vi) + (x.fr <= FREQ_TOP ? ' <small class="dref freqtag">' + tr('자주 쓰는 말') + '</small>' : '') + (x.sup ? ' <small class="dref dfsup">' + tr('보충') + '</small>' : x.ref ? ' <small class="dref">' + tr('참고 사전') + '</small>' : '') + (southOf(x.vi) ? ' <small class="dref southtag">' + tr('남부') + '</small>' : '')));
     row.append(el('span', 'dkr', kr ? '[' + esc(kr) + ']' : ''));   // 발음이 없어도 칸은 둔다 — 스피커가 늘 오른쪽 끝
     row.append(el('span', 'dko', esc(x.ko)));
-    /* 별(나만의 단어장) — 들어가지 않고 줄에서 바로 담는다 (대표님 2026-10-05). 카드의 ☆ 와 같은 열쇠(vi). 줄이 단추라 안에 단추를 못 넣어 span */
+    /* 별(나만의 단어장) — 들어가지 않고 줄에서 바로 담는다. 카드의 ☆ 와 같은 열쇠(vi). 줄이 단추라 안에 단추를 못 넣어 span */
     const st = el('span', 'dstar' + (isStar(x.vi) ? ' on' : ''), isStar(x.vi) ? '★' : '☆');
     st.setAttribute('role', 'button'); st.title = tr('단어장에 담기');
     st.dataset.star = x.vi;
-    /* 폴더(내 단어장 폴더) — 별 옆에서 바로 담는다 (대표님 2026-10-09). 넣으면 별표도 같이 켜진다(folderToggle) */
+    /* 폴더(내 단어장 폴더) — 별 옆에서 바로 담는다. 넣으면 별표도 같이 켜진다(folderToggle) */
     const fo = el('span', 'dfold'); fo.setAttribute('role', 'button'); fo.title = tr('폴더에 담기');
     const fpaint = () => { const n = foldersOf().filter(f => folderHas(f, x.vi)).length; fo.textContent = n ? '📁' + n : '📁'; fo.classList.toggle('on', n > 0); };
     fpaint(); fo.onclick = ev => { ev.stopPropagation(); folderPopup(x.vi, x.ko, fpaint); };
     st.onclick = async ev => { ev.stopPropagation(); const on = await starTap(x.vi, x.ko, x.vi); st.textContent = on ? '★' : '☆'; st.classList.toggle('on', on); fpaint(); };
-    row.append(st, fo);   // 듣기 단추는 뺐다 (대표님 2026-10-12 "사전 검색 단어 목록에서는 듣기 버튼 없애자") — 누르면 단어 카드에서 듣는다
-    row.onclick = () => { dictRemember(x); openWordCard(x, () => dictEntry(inp.value)); };   // 누르면 단어 카드 — 뒤로 가면 찾던 말 그대로. 누른 말은 기록에 남는다 (2026-09-30)
+    row.append(st, fo);   // 듣기 단추는 뺐다 — 누르면 단어 카드에서 듣는다
+    row.onclick = () => { dictRemember(x); openWordCard(x, () => dictEntry(inp.value)); };   // 누르면 단어 카드 — 뒤로 가면 찾던 말 그대로. 누른 말은 기록에 남는다
     return row;
   };
   /* 문장 한 줄 — '문장 속에서' 칸. 누르면 그 문장 소리(우리 소리가 없으면 기기 소리) */
@@ -9347,11 +9271,11 @@ function dictEntry(q0) {
     row.append(spk);
     return row;
   };
-  /* 최근 찾은 말 (대표님 지시 2026-09-30) — 입력칸이 비어 있을 때. 이 기기(localStorage)에만 남고 서버로는 안 간다(PROGKEYS 밖). 최대 DICT_HIST_MAX 개 */
+  /* 최근 찾은 말 — 입력칸이 비어 있을 때. 이 기기(localStorage)에만 남고 서버로는 안 간다(PROGKEYS 밖). 최대 DICT_HIST_MAX 개 */
   const histDraw = () => {
     const h = S.dictHist || [];
     if (!h.length) return;
-    out.append(el('p', 'note', tr('최근 검색한 단어')));          // 개수·'이 기기에만' 글은 뺐다 (대표님 2026-09-30)
+    out.append(el('p', 'note', tr('최근 검색한 단어')));          // 개수·'이 기기에만' 글은 뺐다
     h.forEach(e => out.append(dictRow(d.find(y => y.vi === e.vi) || { vi: e.vi, ko: e.ko })));
     const cl = el('button', 'ghost sm', tr('기록 지우기')); cl.type = 'button'; cl.style.marginTop = '10px';
     cl.onclick = async () => { if (await askYN(tr('찾은 말 기록을 지울까요? 이 기기에서만 지워집니다.'), tr('지우기'), true)) { S.dictHist = []; save(); draw(); } };
@@ -9363,28 +9287,28 @@ function dictEntry(q0) {
     clr.hidden = !q;
     if (q.length < 1) { histDraw(); return; }
     const qb = dictBare(q), qk = q.toLowerCase(), qh = dictHat(q);
-    /* 띄어쓰기 틀려도 찾는다 (대표님 2026-10-05) — 빈칸을 다 뺀 글자로도 견준다: 'bệnhviện'·'benh vien' → bệnh viện, '병원 비' → 병원비 */
+    /* 띄어쓰기 틀려도 찾는다 — 빈칸을 다 뺀 글자로도 견준다: 'bệnhviện'·'benh vien' → bệnh viện, '병원 비' → 병원비 */
     const nsp = t => t.replace(/\s+/g, ''), qbN = nsp(qb), qkN = nsp(qk);
-    const num = /^\d[\d.,]*$/.test(q);              // 숫자로 찾기(8 → tám) — 뜻에 그 숫자가 있는 낱말 (대표님 2026-10-01)
+    const num = /^\d[\d.,]*$/.test(q);              // 숫자로 찾기(8 → tám) — 뜻에 그 숫자가 있는 낱말
     const kor = /[가-힣]/.test(q) || num;
-    const k2v = (kor && !num && KO2VI && KO2VI[qk]) || [];   // 한→베: 국립국어원 한국어기초사전 대역 (2026-10-01) — 맨 위로
-    /* 정확한 것부터 (대표님 지시 2026-09-29: "병원이라고 검색하면 병원이 최상단에 나와야지 왜 병원비가 최상단에 있냐").
+    const k2v = (kor && !num && KO2VI && KO2VI[qk]) || [];   // 한→베: 국립국어원 한국어기초사전 대역 — 맨 위로
+    /* 정확한 것부터.
        한국어: 뜻이 그 말 자체(병원) 0 → 여러 뜻 중 하나가 그 말 1 → 그 말로 시작(병원비) 2 → 어딘가 들어 있음 3.
        앞서는 '시작하면 0' 한 갈래뿐이라 '병원'과 '병원비'가 같은 등급이 되고, 베트남어 길이(viện phí 8 < bệnh viện 9)로 병원비가 위로 올라갔다.
        베트남어: 그 말 자체 0 → 그 말로 시작 1 → 들어 있음 2. 같은 등급이면 수업 낱말이 참고 사전보다 먼저, 그다음 짧은 것. */
     // 뜻은 구절 단위로 견준다 — '학교 정문'의 첫 낱말이 '학교'라고 병원·학교와 같은 등급이 되지 않게. 괄호 설명은 빼고 본다: '학교(기관)' = '학교'
-    const phrs = s => s.toLowerCase().replace(/\[[^\]]*\]\s*/g, '').replace(/\([^)]*\)/g, '').split(/\s*[·\/,;]\s*/).map(p => p.trim()).filter(Boolean);   // 괄호는 자르기 전에 뺀다 — 괄호 안 ·,/ 로 찢기면 괄호가 안 닫혀 못 뺐다 (2026-09-29 밤)
+    const phrs = s => s.toLowerCase().replace(/\[[^\]]*\]\s*/g, '').replace(/\([^)]*\)/g, '').split(/\s*[·\/,;]\s*/).map(p => p.trim()).filter(Boolean);   // 괄호는 자르기 전에 뺀다 — 괄호 안 ·,/ 로 찢기면 괄호가 안 닫혀 못 뺐다
     const enq = !kor && ENQ(q);                     // 영어로 찾기(hospital) — 영어는 열쇠일 뿐 화면엔 안 나온다
-    /* 칸을 나눠 보인다 (대표님 2026-10-01 "영어로 뜻을 검색하는 것과 단어를 검색하는 것 중복되어 검색될 수도"):
+    /* 칸을 나눠 보인다:
        로마자로 치면 ① 베트남어 낱말 ② 영어 뜻으로 찾은 낱말(①에 나온 것은 빼고) — ban 을 치면 bạn·bán 이 위 칸, 영어 ban(금지하다) 뜻의 cấm 은 아래 칸.
        한글로 치면 ① 뜻으로 찾은 낱말 ② 발음으로 찾은 낱말(깜언 → cảm ơn, ①에 나온 것은 빼고). 한 낱말은 한 칸에만 나온다 */
     const cmp = (a, b2) => {
-                   /* 베트남어 차례 (2026-09-29 밤, 대표님: "a만 검색해도 모자 쓴 것들도 다 검색 · 우선순위는 근거 기반으로") — docs/기준.md §14-33
+                   /* 베트남어 차례 — docs/기준.md §14-33
                       ① 범위: 낱말 전체가 그 말 0 · 첫 낱말이 그 말 1 · 다른 자리의 한 낱말이 그 말 2 · 앞부분만 3 · 안에 들어 있음 4
                       ② 정확도: 성조·모자까지 똑같음 0 · 모자까지(성조 빼고) 1 · 모자·성조 다 빼고 2
                       점수 = 범위×3 + 정확도 — 범위가 먼저: 친 말 그 자체인 낱말(ăn)이 그 말을 품은 낱말(an toàn)보다 앞, 같은 범위면 친 글자와 더 똑같은 것(an > án > ăn) */
                    const ext = (s, t) => s === t ? 0 : s.startsWith(t + ' ') ? 1 : (s.includes(' ' + t + ' ') || s.endsWith(' ' + t)) ? 2 : s.startsWith(t) ? 3 : s.includes(t) ? 4 : 9;
-                   const abbr = x => /\./.test(x.vi) ? 1 : 0;   // 'Đ.'·'Đ.C.G.' 같은 약어 표제어 — 점 뗀 글자(d)가 친 말과 똑같아 'đ' 한 글자에 맨 위로 왔다 (2026-10-06)
+                   const abbr = x => /\./.test(x.vi) ? 1 : 0;   // 'Đ.'·'Đ.C.G.' 같은 약어 표제어 — 점 뗀 글자(d)가 친 말과 똑같아 'đ' 한 글자에 맨 위로 왔다
                    const sc = x => {
                      if (kor) { const i2 = k2v.indexOf(x.vi.toLowerCase()); if (i2 >= 0) return -10 + i2; const p = phrs(x.ko); return p[0] === qk ? 0 : p.includes(qk) ? 1 : p.some(v => v.startsWith(qk)) ? 2 : 3; }
                      let best = 99;
@@ -9399,8 +9323,8 @@ function dictEntry(q0) {
                    return sc(a) - sc(b2) || (a.ref ? 1 : 0) - (b2.ref ? 1 : 0) || lesson(a) - lesson(b2) || (a.fr || 99999) - (b2.fr || 99999) || nw(a) - nw(b2) || (kor ? a.ko.length - b2.ko.length : 0) || a.vi.length - b2.vi.length;
                  };
     const viHit = x => x.b.includes(qb) || x.vi.toLowerCase().includes(qk) || (qbN.length >= 2 && nsp(x.b).includes(qbN))
-      || (x.vb && x.vb.some(v => v.includes(qb) || (qbN.length >= 2 && nsp(v).includes(qbN))));   // 다른 표기 (2026-10-13)
-    /* 영어 뜻 찾기 (2026-10-02 대표님 "왜 영어로 사전 검색 못 하냐 — skil 같은 거"): 전에는 뜻 하나가 친 말과 **똑같을 때만** 잡혀
+      || (x.vb && x.vb.some(v => v.includes(qb) || (qbN.length >= 2 && nsp(v).includes(qbN))));   // 다른 표기
+    /* 영어 뜻 찾기: 전에는 뜻 하나가 친 말과 **똑같을 때만** 잡혀
        덜 친 말(skil)·복수·과거형(skills·walked)은 0개였다. 이제 ① 똑같음 ② 그 말로 시작하는 구(skill set) ③ 뜻 안의 한 낱말 ④ 친 말로 시작(한 글자부터, skil → skill).
        복수·-ed·-ing 는 밑꼴로도 찾는다(skills → skill, studies → study) */
     const enForms = enq ? [...new Set([qk, qk.replace(/ies$/, 'y'), qk.replace(/es$/, ''), qk.replace(/s$/, ''), qk.replace(/ed$/, ''), qk.replace(/ed$/, 'e'), qk.replace(/ing$/, ''), qk.replace(/ing$/, 'e')].filter(f => f.length >= 2))] : [];
@@ -9409,7 +9333,7 @@ function dictEntry(q0) {
       dictEnTerms(x).forEach((e, i) => {
         const ws = e.split(' ');
         const lv = enForms.some(f => e === f) ? 0 : enForms.some(f => e.startsWith(f + ' ')) ? 1 : enForms.some(f => ws.includes(f)) ? 2
-          : e.startsWith(qk) || ws.some(w => w.startsWith(qk)) ? 3 : 9;   // 한 글자부터 (대표님 2026-10-02 "영어 뜻도 1글자만 해도 나와야지")
+          : e.startsWith(qk) || ws.some(w => w.startsWith(qk)) ? 3 : 9;   // 한 글자부터
         if (lv < 9) best = Math.min(best, lv * 100 + i);
       });
       return best;
@@ -9434,12 +9358,11 @@ function dictEntry(q0) {
       const pronFirst = pron.length && dictKrKeys(pron[0]).includes(qp) && !k2v.length && !mean.some(x => phrs(x.ko).includes(qk));
       const S1 = [tr('뜻으로 찾은 단어'), mean], S2 = [tr('발음으로 찾은 단어'), pron];
       secs.push(...(pronFirst ? [S2, S1] : [S1, S2]));
-      if (!num && qp.length >= 2) secs.push([tr('문장'), dictSentsKo(qk)]);   // 단어 뒤에 문장 — 한국어 뜻에 그 말이 든 문장 (2026-10-02)
+      if (!num && qp.length >= 2) secs.push([tr('문장'), dictSentsKo(qk)]);   // 단어 뒤에 문장 — 한국어 뜻에 그 말이 든 문장
     } else {
       const vi = d.filter(viHit).sort(cmp);
       const inVi = new Set(vi.map(x => x.vi));
-      /* 두 낱말 넘는 말이 사전에 없으면 **낱말별**로 보인다 (대표님 2026-10-15 "khi đó 가 at that time 인데 왜 사전에 없니" — 사전 원본(위키낱말 46,112 표제어)엔
-         khi ấy·lúc đó 만 있고 khi đó 처럼 그냥 이어 쓴 말은 없다. 2026-09-30 결정대로 이어 쓴 말은 표제어로 안 넣고, 대신 낱말 하나하나의 뜻을 보인다) */
+      /* 두 낱말 넘는 말이 사전에 없으면 **낱말별**로 보인다 */
       let parts = [];
       if (/\s/.test(qk) && !vi.some(x => x.vi.toLowerCase() === qk || x.b === qb)) {   // 친 말 그대로인 표제어가 없을 때 — 품은 말(trong khi đó)만 걸려도 낱말별을 먼저
         const seen = new Set();
@@ -9450,12 +9373,12 @@ function dictEntry(q0) {
         });
       }
       const lessonW = x => x.src && x.src.some(t => !['예문', '사전', '참고 사전'].includes(t)) ? 0 : 1;
-      /* 차례(2026-10-02): ① 뜻이 친 말과 똑같은 낱말(참고 사전 아님) ② 그 말로 시작하는 구이거나 그 말이 낱말로 든 **수업 낱말**(kỹ năng 'technical skill', trâu 'water buffalo')
+      /* 차례: ① 뜻이 친 말과 똑같은 낱말(참고 사전 아님) ② 그 말로 시작하는 구이거나 그 말이 낱말로 든 **수업 낱말**(kỹ năng 'technical skill', trâu 'water buffalo')
          ③ 똑같지만 참고 사전 낱말 ④ 뜻 안에 든 나머지 ⑤ 덜 친 말(skil → skill)로만 잡힌 것. 같은 칸 안에서는 수업 낱말 → 자주 쓰는 말 → 더 똑같은 뜻.
          똑같음만 앞세우면 skill 에 thân thủ(문어·참고 사전)가 먼저였고, 수업 낱말만 앞세우면 water 에 trâu('water buffalo')가 nước 바로 뒤였다 */
       const enT = x => { const lv = Math.floor(enScore(x) / 100); return lv === 0 && !x.ref ? 0 : lv <= 2 && !lessonW(x) ? 1 : lv === 0 ? 2 : lv <= 2 ? 3 : 4; };   // 'water buffalo'(trâu)처럼 그 말로 시작하는 구는 똑같음(nước·tưới) 뒤로
       const en = enq ? d.filter(x => !inVi.has(x.vi) && enHit(x)).sort((a, b2) => enT(a) - enT(b2) || lessonW(a) - lessonW(b2) || (a.fr || 99999) - (b2.fr || 99999) || enScore(a) - enScore(b2) || a.vi.length - b2.vi.length) : [];
-      /* (대표님 2026-10-02) 로마자는 베트남어와 영어가 같이 쓰니 칸 대신 **단추 둘**: [베트남 단어] [영어 뜻] — 고른 쪽만 보인다.
+      /* 로마자는 베트남어와 영어가 같이 쓰니 칸 대신 **단추 둘**: [베트남 단어] [영어 뜻] — 고른 쪽만 보인다.
          기본은 베트남 단어. 베트남어 쪽에 아무것도 없고 영어 뜻만 있으면 저절로 영어 뜻. 새로 칠 때마다 다시 정한다.
          단어를 다 보인 **뒤에** 문장(앱 예문·교재 원문·사전 예문): 베트남 단어 쪽은 친 말이 낱말 단위로 든 문장,
          영어 뜻 쪽은 그 영어 뜻으로 찾은 낱말(앞 5개)이 든 문장. 사전에 없는 구(trời mưa)도 문장으로 뜻을 본다 */
@@ -9463,7 +9386,7 @@ function dictEntry(q0) {
       const enS = en.length ? dictSents(en.slice(0, 5).map(x => dictBare(x.vi))) : [];
       /* 기본 단추: 친 말과 **똑같은** 베트남어 낱말이 있으면 베트남 단어(ban → bạn·bán). 없고 영어 뜻이 낱말로 맞는 게 있으면 영어 뜻(car → xe hơi, money → tiền).
          둘 다 아니면 결과가 있는 쪽 — 덜 친 말(hap)은 베트남어 쪽. 전에는 베트남어가 하나라도 걸리면(car → ca-ra, house → Vinahouse) 베트남 단어로 가 영어 뜻이 가려졌다 */
-      /* 기본 단추는 베트남 단어 (대표님 2026-10-02 다시 "디폴트 값은 베트남 단어 검색") — 베트남어 쪽에 낱말·문장이 하나도 없을 때만 영어 뜻.
+      /* 기본 단추는 베트남 단어 — 베트남어 쪽에 낱말·문장이 하나도 없을 때만 영어 뜻.
          (잠깐 '똑같은 베트남어 낱말이 없으면 영어 뜻'으로 바꿨다가 되돌림) */
       if (DTABQ !== qk) { DTABQ = qk; DTAB = (vi.length || parts.length || viS.length) ? 'vi' : en.length ? 'en' : 'vi'; }
       const tabs = el('div', 'dtabs');
@@ -9474,7 +9397,7 @@ function dictEntry(q0) {
       });
       out.append(tabs);
       if (DTAB === 'en') secs.push([tr('영어 뜻'), en], [tr('문장'), enS]);
-      else secs.push([tr('베트남 단어'), [...parts, ...vi.filter(x => !parts.includes(x))]], [tr('문장'), viS]);   // '낱말별'·'베트남어 낱말' 두 칸을 하나로, 이름은 단추와 같게 (대표님 2026-10-27 "최대한 통일하라고 했잖아")
+      else secs.push([tr('베트남 단어'), [...parts, ...vi.filter(x => !parts.includes(x))]], [tr('문장'), viS]);   // '낱말별'·'베트남어 낱말' 두 칸을 하나로, 이름은 단추와 같게
     }
     const live = secs.filter(s2 => s2[1].length);
     if (!live.length) { out.append(el('p', 'note', tr('찾는 말이 없습니다'))); return; }
@@ -9489,7 +9412,6 @@ function dictEntry(q0) {
       }
     });
     out.append(el('p', 'dicthint', tr('단어를 누르면 단어 카드가 열립니다')));
-    // 참고 사전 출처 문구는 뺐다 (대표님 2026-10-01). 위키낱말사전·한국어기초사전 출처(CC BY-SA 조건)는 '내 정보'의 자료 출처에 둔다
   };
   let tm = null;
   inp.oninput = () => { clearTimeout(tm); tm = setTimeout(draw, 120); };
@@ -9498,7 +9420,7 @@ function dictEntry(q0) {
   dictReady().then(() => {
     if ($('#sub').hidden) return;
     d = dictBuild();
-    lede.remove();                                    // 머리글('단어 N개 · …')은 뺐다 (대표님 2026-09-30)
+    lede.remove();                                    // 머리글('단어 N개 · …')은 뺐다
     draw();
   });
   setTimeout(() => inp.focus(), 60);
@@ -9506,7 +9428,7 @@ function dictEntry(q0) {
 
 /* 선배 시험 원자료(basicwords, GYBM 17~20기 — 별·빨간 밑줄 값의 출처)는
    이제 앱이 직접 안 읽는다 — tools/build_gybm.py가 미리 대조해서 data/gybm.json에
-   별·밑줄·예문·그림을 구워 넣어 두기 때문이다(2026-09-22 GYBM 개편). 그 원자료
+   별·밑줄·예문·그림을 구워 넣어 두기 때문이다. 그 원자료
    자체는 그 스크립트의 입력 자료로만 남는다. */
 function basicWordRow(x) {
   const row = el('button', 'dictrow basicrow');
@@ -9522,7 +9444,7 @@ function basicWordRow(x) {
   // 같이 넣어야 기존 사전 화면 줄 짜임을 안 깬다.
   const vi = el('span', 'dvi');
   vi.append(el('span', 'bwvi', esc(x.vi)));
-  if (isCore(x)) vi.append(el('span', 'corepill sm', tr('핵심')));      // ★·빨간 밑줄 대신 핵심 하나 (2026-09-28 밤)
+  if (isCore(x)) vi.append(el('span', 'corepill sm', tr('핵심')));      // ★·빨간 밑줄 대신 핵심 하나
   row.append(vi);
   if (x.kr_read) row.append(el('span', 'dkr', '[' + esc(x.kr_read) + ']'));
   row.append(el('span', 'dko', esc(x.ko)));
@@ -9530,15 +9452,14 @@ function basicWordRow(x) {
   row.onclick = () => { const k = recKey(x.vi); k ? play(k, false, voiceDir()) : speakVi(x.vi, false, 0, S.voice); };
   return row;
 }
-/* GYBM 시험 — 출처(메인교재·선배단어, 22기 자료가 올라오면 22기도 — 서브교재·수업자료는 2026-09-25 에 회화 보강으로 옮김)를 미리 하나로 합쳐 둔
-   data/gybm.json을 쓴다(대표님 지시, 2026-09-22: "출처가 4개가 잇네... 4개의 큰 구분이
-   잇어야겟네"). 단어 하나가 여러 출처에 겹쳐도 **한 곳에만** 있도록 빌드 단계에서 이미
+/* GYBM 시험 — 출처를 미리 하나로 합쳐 둔
+   data/gybm.json을 쓴다. 단어 하나가 여러 출처에 겹쳐도 **한 곳에만** 있도록 빌드 단계에서 이미
    중복 제거하고 15개씩 묶어 뒀다 — "chào가 여러 번 나와도 중복해서 넣지 마라"는 지시대로
    앱은 그 결과만 그대로 쓴다. 챕터→목록→"단어 카드로 배우기" 버튼 3단계였던 것을 없애고,
    레슨을 누르면 회화·직무회화와 똑같이 바로 단어카드(startLearn/drawCard)로 들어간다. */
 let GYBM = null;
 const bdone = () => (S.bdone = S.bdone || {});
-/* 강조는 '핵심' 하나로 (대표님 지시 2026-09-28 밤: "별표·빨간 밑줄·핵심 세 가지 → 핵심으로 통일").
+/* 강조는 '핵심' 하나로.
    교재 단어장(gl) · 선배 시험에 나온 것(star, 예전 ★) · 주간 시험(weekly, 예전 빨간 밑줄)을 모두 '핵심'으로 본다 */
 function isCore(x) { return !!(x && (x.gl || x.star > 0 || x.weekly)); }
 function gybmBuild(cb) {
@@ -9559,8 +9480,7 @@ function gybmAllWords() {
   return GYBM_ALL;
 }
 
-/* GYBM 학습 입구 — 다른 단어 학습과 같은 틀(목록 → 배우기 → 시험 → 복습)을 쓴다
-   (대표님 지시: "선배 단어들도 다른 단어 학습과 동일하게 해줘. 배우고 복습하는것.").
+/* GYBM 학습 입구 — 다른 단어 학습과 같은 틀(목록 → 배우기 → 시험 → 복습)을 쓴다.
    창고(S.bsrs)·진도(S.bdone)는 예전 기초단어 때 쓰던 것 그대로 이어받는다 — 단어
    자체(vi 텍스트)로 키를 잡는 S.bsrs 복습 진도는 구조가 바뀌어도 안 끊긴다. */
 function gybmEntry() {
@@ -9569,7 +9489,6 @@ function gybmEntry() {
   b.append(el('p', 'lede', tr('불러오는 중…')));
   show('sub', 'GYBM 시험', true);
   // 8초 안에 안 끝나면 무한 로딩으로 안 두고 재시도 버튼을 보여준다
-  // (2026-09-17: 로딩중 멈춤 신고 이후 추가 — 캐시·네트워크 문제를 눈에 보이게 한다).
   let loaded = false;
   const timer = setTimeout(() => {
     if (loaded) return;
@@ -9619,7 +9538,7 @@ function drawGybmSources() {
   show('sub', 'GYBM 시험', true);
 }
 /* 레슨 세로 지도 — 두오링고처럼 15개씩 잘라 둔 레슨을 한 줄로 쭉 잇는다.
-   실제 수업 진도를 따라가야 하므로 잠그지 않는다(freeNav:true, 대표님 지시 2026-09-22).
+   실제 수업 진도를 따라가야 하므로 잠그지 않는다.
    레슨을 누르면 목록·버튼 없이 **바로** 단어카드로 들어간다("단어 카드로 배우기"
    버튼도 없앰 — 회화·직무회화가 레슨을 누르면 바로 카드가 뜨는 것과 동일하게). */
 function drawGybmLessons(si) {
@@ -9650,7 +9569,7 @@ function gybmSearch() {
   GYBM.forEach(src => src.lessons.forEach(l => l.words.forEach(w => words.push(w))));
   b.append(el('p', 'lede', tr('GYBM 단어 N개').replace('N', words.length.toLocaleString('ko-KR'))));
   const inp = el('input', 'keyin dictin');
-  inp.type = 'search'; inp.placeholder = tr('찾을 말 (성조는 안 찍어도 됩니다)');   // 아래 성조·모자 단추로 찍을 수도 있다 (2026-10-05)
+  inp.type = 'search'; inp.placeholder = tr('찾을 말 (성조는 안 찍어도 됩니다)');   // 아래 성조·모자 단추로 찍을 수도 있다
   const out = el('div', 'dictout');
   const draw = () => {
     const q = inp.value.trim();
@@ -9662,7 +9581,7 @@ function gybmSearch() {
     } else {
       const qb = dictBare(q), qk = q.toLowerCase();
       const kor = /[가-힣]/.test(q);
-      const nsp = t => t.replace(/\s+/g, ''), qbN = nsp(qb), qkN = nsp(qk);   // 띄어쓰기 틀려도 (2026-10-05)
+      const nsp = t => t.replace(/\s+/g, ''), qbN = nsp(qb), qkN = nsp(qk);   // 띄어쓰기 틀려도
       list = words.filter(x => kor ? (x.ko.toLowerCase().includes(qk) || nsp(x.ko.toLowerCase()).includes(qkN))
                                     : (dictBare(x.vi).includes(qb) || x.vi.toLowerCase().includes(qk) || nsp(dictBare(x.vi)).includes(qbN)));
       note = tr('N개 찾음').replace('N', list.length);
@@ -9680,8 +9599,7 @@ function gybmSearch() {
   setTimeout(() => inp.focus(), 60);
 }
 
-/* 단어 한 줄 — **뜻·발음·두 속도 단추**를 한 줄에 (대표님 지시 2026-09-03:
-   "단어와 발음과 뜻 보여줘 … 원재생속도와 느린재생속도버전").
+/* 단어 한 줄 — **뜻·발음·두 속도 단추**를 한 줄에.
    meta 가 있으면 오른쪽에 곁들인다 (틀린 횟수 같은 것). */
 function wbRow(vi, ko, meta) {
   const r = el('div', 'wbrow');
@@ -9693,16 +9611,16 @@ function wbRow(vi, ko, meta) {
   const p1 = el('button', 'iconbtn', '🔊');
   p1.title = tr('보통 속도');
   p1.onclick = () => { const k = recKey(vi); k ? play(k, false) : speakVi(vi, false, 0, S.voice); };
-  top.append(p1, starBtn(vi, ko || '', vi), folderBtn(vi, ko || ''));   // 🐢 는 뺐다 (2026-09-27 밤) · 📁 폴더 (2026-10-08)
+  top.append(p1, starBtn(vi, ko || '', vi), folderBtn(vi, ko || ''));   // 🐢 는 뺐다 · 📁 폴더
   r.append(top, el('div', 'wbko', esc(ko || '')));
   return r;
 }
 
 /* 지금까지 배운 단어를 모두 모은다 — 하루 5분 창고(S.srs)와 직무 창고(S.ssrs).
-   대표님 지시 (2026-09-03): "지금까지 학습한 모든 단어들을 리스트업한 단어장과
+   대표님 지시: "지금까지 학습한 모든 단어들을 리스트업한 단어장과
    그 대상으로도 복습할 수 있도록." */
 function learnedAll() {
-  /* (2026-10-02 대표님 "학습한 모든 단어에 단어가 하나도 없는데?") 전에는 하루5분 창고(S.srs)·실전 창고(S.ssrs)만 셌다.
+  /* 전에는 하루5분 창고(S.srs)·실전 창고(S.ssrs)만 셌다.
      교재·선배·22기(GYBM, 진도 S.bdone·창고 S.bsrs)나 일상·직무 레슨으로 공부한 단어는 빠져 0개로 보였다.
      이제 **끝낸 세트·레슨의 단어 전부** + 세 창고에서 한 번이라도 답한 단어. 문장(복습 창고에 든 예문)은 뺀다 */
   const out = new Map();
@@ -9722,10 +9640,10 @@ function learnedAll() {
   return [...out.values()];
 }
 
-/* 내 단어장 (대표님 2026-10-08) — 들어가면 챕터처럼: 학습한 모든 단어 · 자주 틀리는 것 · 담은 단어 · 사용자 폴더들 · [+ 새 폴더].
+/* 내 단어장 — 들어가면 챕터처럼: 학습한 모든 단어 · 자주 틀리는 것 · 담은 단어 · 사용자 폴더들 · [+ 새 폴더].
    각 묶음은 [카드로 학습]과 [쇼츠 재생](소리만 나고 저절로 다음 카드) 둘 중 하나로 익힌다. */
 function wordbookEntry() { SBOX = 'srs'; drawWordbook(); }
-/* ── 공유 (대표님 2026-10-08) ── */
+/* ── 공유 ── */
 function shareLink(title, mode, words) { return location.origin + location.pathname + '#s=' + shareEncode(title, words); }
 /* 짧은 링크 — 서버(워커 v18)에 묶음 글을 맡기고 7자 표만 주소에 쓴다. 서버가 옛 판이거나 안 되면 긴 링크로 물러난다 */
 async function shareShortLink(title, words, payload) {
@@ -9737,7 +9655,7 @@ function sharePopup(title, words, payload, sub) {
   const back = el('div', 'modalback'), box = el('div', 'modalbox');
   box.append(el('div', 'pairpophd', '<b>' + esc(title) + '</b><span>' + (sub ? esc(sub) : words.length + tr('개')) + '</span>'));
   const out = el('div');
-  const send = async () => {                              // 링크 하나 — 열면 카드, 카드 안 [쇼츠]로 바꿈 (대표님 2026-10-08 "링크 하나로 합치자")
+  const send = async () => {                              // 링크 하나 — 열면 카드, 카드 안 [쇼츠]로 바꿈
     out.textContent = ''; out.append(el('p', 'note', tr('링크 만드는 중…')));
     const url = await shareShortLink(title, words, payload);
     out.textContent = '';
@@ -9759,10 +9677,10 @@ function shareWords(cb) {
     cb(out);
   };
   const go1 = () => { if (!GYBM) gybmBuild(go2); else go2(); };
-  const goTest = () => dailyLoad(() => {                                              // 단어 시험 한 벌 (2026-10-08 밤 "단어시험 링크도 공유") — 낱말 전부를 한 세트 카드로, 끝 장에서 [시험 보기 ›]
+  const goTest = () => dailyLoad(() => {                                              // 단어 시험 한 벌 — 낱말 전부를 한 세트 카드로, 끝 장에서 [시험 보기 ›]
     const t = (DAILY22 || []).find(x => x.key === SHARE.test);
     if (t) { SHARE.dtest = t; SHARE.t = t.label; }
-    const seen = new Set(); cb(t ? dailyWords(t).filter(w => { const k = w.vi.toLowerCase(); return !seen.has(k) && seen.add(k); }) : []);   // 카드는 같은 낱말 한 번 (a15 hơn 두 방향 — 2026-10-09)
+    const seen = new Set(); cb(t ? dailyWords(t).filter(w => { const k = w.vi.toLowerCase(); return !seen.has(k) && seen.add(k); }) : []);   // 카드는 같은 낱말 한 번
   });
   const go0 = () => { if (SHARE.test) return goTest(); if (!COURSE) fetch('data/order.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { COURSE = j; loadCWords(); go1(); }).catch(go1); else go1(); };
   if (SHARE.id && !SHARE.h && !SHARE.w && !SHARE.test) {                                            // 서버 짧은 링크 — 묶음 글부터 받는다
@@ -9786,15 +9704,15 @@ function shareEntry() {
     SHARE.words = words; SHARE.title = t;
     const b = $('#subBody'); b.textContent = '';
     if (!words.length) { b.append(el('p', 'note', tr('이 링크의 낱말을 찾지 못했습니다'))); show('sub', t, false); return; }
-    /* 고르는 화면 없이 바로 카드 (대표님 2026-10-08 "오로지 학습카드로 학습만 하고 끝나도록") — 카드 안 [쇼츠]로 바꿀 수 있다. 끝나고 '홈으로'를 누르면 [다시 보기] 하나뿐 */
+    /* 고르는 화면 없이 바로 카드 — 카드 안 [쇼츠]로 바꿀 수 있다. 끝나고 '홈으로'를 누르면 [다시 보기] 하나뿐 */
     if (!SHARE.started) { SHARE.started = true; (SHARE.m === 'shorts' ? shareShorts : shareCards)(); return; }
     const box = el('div', 'sharebox'); const again = el('button', 'primary big', tr('다시 보기')); again.type = 'button'; again.onclick = shareCards; box.append(again);
-    const app = el('button', 'ghost big', tr('짜오짜오 시작하기')); app.type = 'button'; app.onclick = () => { location.href = location.pathname; }; box.append(app);   // 공유로 온 사람이 앱으로 (2026-10-08 밤)
+    const app = el('button', 'ghost big', tr('짜오짜오 시작하기')); app.type = 'button'; app.onclick = () => { location.href = location.pathname; }; box.append(app);   // 공유로 온 사람이 앱으로
     b.append(box);
     show('sub', t, false);
   });
 }
-/* 받은 사람의 화면 — 모의고사(시험지) 한 벌: 로그인 없이 바로 시험, 끝나고 [홈으로]를 누르면 [다시 풀기]·[짜오짜오 시작하기] (대표님 2026-10-11) */
+/* 받은 사람의 화면 — 모의고사(시험지) 한 벌: 로그인 없이 바로 시험, 끝나고 [홈으로]를 누르면 [다시 풀기]·[짜오짜오 시작하기] */
 function shareExam() {
   const k = SHARE.exam, e = FIXED_EXAMS[k], b = $('#subBody'); b.textContent = '';
   if (!e) { b.append(el('p', 'note', tr('이 링크의 시험지를 찾지 못했습니다'))); show('sub', tr('공유'), false); return; }
@@ -9808,7 +9726,7 @@ function shareExam() {
 function wbHost() { const ko = learnKo(); return [ko ? $('#examBody') : $('#subBody'), ko ? 'exam' : 'sub']; }
 function wbMiss() { return Object.entries(S.stats.miss || {}).filter(([, n]) => n >= 1).sort((a, b) => b[1] - a[1]); }
 /* 열쇠(vi) 목록 → 낱말 자료(일상·직무 → 교재·22기 차례로 찾음), 겹침 제거 */
-/* keep: 담은 단어·폴더처럼 사용자가 직접 담은 목록 — 과정 자료에 없는 낱말(사전에서 담은 것)도 빠뜨리지 않는다 (대표님 2026-10-13 "폴더에 5개가 들어 있는데 3개만 보인다").
+/* keep: 담은 단어·폴더처럼 사용자가 직접 담은 목록 — 과정 자료에 없는 낱말(사전에서 담은 것)도 빠뜨리지 않는다.
    과정 자료 → 사전(받아 와 있으면) → 그래도 없으면 담을 때 적어 둔 뜻으로 글자만 */
 function wbResolve(viList, keep) {
   const all = allWords(), gy = GYBM ? gybmAllWords() : [], out = [], seen = new Set();
@@ -9833,7 +9751,7 @@ function drawWordbook() {
     if (!GYBM) gybmBuild(again); if (!COURSE) withCourse(again);
     return;
   }
-  if (starFromFolders()) cloudTouch();                   // 폴더 낱말은 별표 (2026-10-12)
+  if (starFromFolders()) cloudTouch();                   // 폴더 낱말은 별표
   const learned = learnedAll(), miss = wbMiss(), stars = Object.keys(starOf()).length;
   const rowBtn = (ico, name, n, fn, extra) => {
     const r = el('div', 'forowwrap');
@@ -9864,7 +9782,7 @@ function drawWordbook() {
   show(view, '내 단어장', true);
 }
 /* 한 묶음의 낱말 목록 — 위에 [카드로 학습][쇼츠 재생], 아래 낱말 줄 */
-/* 내 단어장 찾기 (대표님 2026-10-09 "성조·모자 완벽하게 안 쳐도 — 사전 검색과 같게"): 사전(dictEntry)과 같은 열쇠·차례.
+/* 내 단어장 찾기: 사전(dictEntry)과 같은 열쇠·차례.
    베트남어: 그대로 0 → 첫 낱말 1 → 다른 자리 한 낱말 2 → 앞부분 3 → 안에 4 (각각 성조·모자까지 같음 < 모자만 < 다 뺌), 띄어쓰기만 다른 것은 그 뒤.
    한글: 뜻이 그 말 0 → 뜻 하나가 그 말 1 → 그 말로 시작 2 → 안에 3 → 한글 발음이 딱 맞음(깜언) 4 → 발음이 그 말로 시작 5 */
 function wbFind(words, q0) {
@@ -9902,25 +9820,25 @@ function wordbookList(kind, fid) {
   else if (kind === 'miss') { title = tr('자주 틀리는 것'); words = wbResolve(wbMiss().map(([vi]) => vi)); }
   else if (kind === 'star') { title = tr('담은 단어'); words = wbResolve(Object.entries(starOf()).sort((a, b) => b[1].t - a[1].t).map(([k, v]) => (v && v.vi) || k), true); }
   else { title = f.name; words = wbResolve(f.w || [], true); }
-  if ((kind === 'star' || kind === 'folder') && !DFULL && words.some(w => !wbInCourse(w.vi))) {   // 사전에서 담은 낱말 — 사전 자료를 받아 와 뜻·그림을 채운 뒤 다시 그린다 (2026-10-13)
+  if ((kind === 'star' || kind === 'folder') && !DFULL && words.some(w => !wbInCourse(w.vi))) {   // 사전에서 담은 낱말 — 사전 자료를 받아 와 뜻·그림을 채운 뒤 다시 그린다
     dictReady().then(() => { if ($('#title').textContent === tr(title) && !WB_REDRAWN) { WB_REDRAWN = true; wordbookList(kind, fid); WB_REDRAWN = false; } });   // 아직 이 목록을 보고 있으면
   }
   const redraw = () => wordbookList(kind, fid);
   host.append(el('p', 'lede', esc(title) + ' · ' + words.length + tr('개')));
   if (!words.length) {
-    host.append(el('p', 'note', tr('0개')));   // 빈 묶음 — 설명 글은 뺌 (2026-10-09)
+    host.append(el('p', 'note', tr('0개')));   // 빈 묶음 — 설명 글은 뺌
     show(view, title, true); return;
   }
   const opts = el('div', 'wbopts');
   const b1 = el('button', 'primary big', '🃏 ' + tr('카드로 학습')); b1.type = 'button';
-  /* 일반 단어 카드(startLearn)와 똑같이 — 저절로 넘어가지 않고 밀거나 ‹ › 로만 넘긴다. 확인 문제·진도 표시는 없다 (대표님 2026-10-08 "자동으로 넘어가면 안 되지, 유저가 넘겨야") */
+  /* 일반 단어 카드(startLearn)와 똑같이 — 저절로 넘어가지 않고 밀거나 ‹ › 로만 넘긴다. 확인 문제·진도 표시는 없다 */
   b1.onclick = () => { dive(redraw); startLearn({ day: 'WB:' + kind + ':' + (fid || ''), theme: title, words: words.slice(), cardsOnly: true }); };
   const b2 = el('button', 'primary big', '⚡ ' + tr('쇼츠 재생')); b2.type = 'button';
   b2.onclick = () => { dive(redraw); flashRun(words.slice(), title, { auto: true }); };
   opts.append(b1, b2); host.append(opts);
   if (kind === 'miss') { const q = el('button', 'ghost', tr('퀴즈로 복습 — 맞히면 횟수가 줄어 사라집니다')); q.type = 'button'; q.style.width = '100%'; q.onclick = () => { dive(redraw); startWordbookQuiz(words.map(w => w.vi), tr('자주 틀린 단어')); }; host.append(q); }
   const missN = S.stats.miss || {};
-  /* 여러 개 골라 폴더에 담기 (대표님 2026-10-08 "한번에 다중 선택할 수 있게, 마우스로 주욱 선택하듯 — 단어가 많아서 일일이 넣기 힘들다"):
+  /* 여러 개 골라 폴더에 담기:
      [고르기] 를 켜면 줄마다 ☐ 가 생긴다. 줄을 누르면 하나씩, 왼쪽 ☐ 띠를 누른 채 위아래로 끌면 지나는 줄이 죽 골라진다. 아래 막대에서 폴더에 담기·빼기 */
   let selMode = false, curQ = '', lastHit = words; const SEL = new Set();
   const selBtn = el('button', 'ghost', '☑ ' + tr('여러 개 골라 폴더에 담기')); selBtn.type = 'button'; selBtn.style.width = '100%';
@@ -9941,13 +9859,13 @@ function wordbookList(kind, fid) {
   const setSel = (r, on) => { const vi = r.dataset.vi; if (!vi) return; if (on) SEL.add(vi); else SEL.delete(vi); r.classList.toggle('sel', on); const c = r.querySelector('.wbchk'); if (c) c.textContent = on ? '☑' : '☐'; paintBar(); };
   const draw = q => {
     curQ = q; out.textContent = '';
-    const hit = q ? wbFind(words, q) : words;                 // 사전과 같은 찾기 (2026-10-09)
+    const hit = q ? wbFind(words, q) : words;                 // 사전과 같은 찾기
     lastHit = hit;
     if (!hit.length) { out.append(el('p', 'note', tr('찾는 말이 없습니다'))); paintBar(); return; }
     hit.slice(0, 200).forEach(w => {
       const r = wbRow(w.vi, w.ko, kind === 'miss' && missN[w.vi] ? tr('틀림') + ' ' + Math.round(missN[w.vi]) + tr('번') : '');
       if (kind === 'folder') { const x = el('button', 'fodel'); x.type = 'button'; x.textContent = '✕'; x.title = tr('폴더에서 빼기'); x.onclick = () => { folderToggle(f, w.vi); redraw(); }; r.querySelector('.wbtop').append(x); }
-      if (!selMode) {                                          // 줄을 누르면 단어 카드 (대표님 2026-10-09 "단어장의 단어도 누르면 단어 카드") — 뒤로 가면 찾던 말·자리 그대로
+      if (!selMode) {                                          // 줄을 누르면 단어 카드 — 뒤로 가면 찾던 말·자리 그대로
         r.classList.add('wbopen');
         r.onclick = e => { if (e.target.closest('button')) return; WB_BACK = { kind, fid, q: curQ, y: window.scrollY }; openWordCard(w, redraw, tr('단어장')); };
       }
@@ -9966,8 +9884,8 @@ function wordbookList(kind, fid) {
 
     paintBar();
   };
-  selBtn.onclick = () => { selMode = true; SEL.clear(); selBtn.hidden = true; draw(curQ); };   // 고르는 법 설명 줄은 뺌 (2026-10-09)
-  const shBtn = el('button', 'ghost', '🔗 ' + tr('공유')); shBtn.type = 'button'; shBtn.style.width = '100%';   // 받은 사람은 로그인 없이 그 화면만 (2026-10-08)
+  selBtn.onclick = () => { selMode = true; SEL.clear(); selBtn.hidden = true; draw(curQ); };   // 고르는 법 설명 줄은 뺌
+  const shBtn = el('button', 'ghost', '🔗 ' + tr('공유')); shBtn.type = 'button'; shBtn.style.width = '100%';   // 받은 사람은 로그인 없이 그 화면만
   shBtn.onclick = () => sharePopup(title, words);
   host.append(selBtn, shBtn);
   const back0 = WB_BACK && WB_BACK.kind === kind && WB_BACK.fid === fid ? WB_BACK : null; WB_BACK = null;   // 단어 카드에서 돌아온 경우
@@ -9977,23 +9895,22 @@ function wordbookList(kind, fid) {
     if (back0 && back0.q) inp.value = back0.q;
     host.append(inp);
   }
-  host.append(bar, out); draw(back0 && back0.q ? back0.q : '');   // 막대는 목록 위(머리띠 밑에 붙음) — 아래 탭 줄에 안 가리게 (2026-10-08)
+  host.append(bar, out); draw(back0 && back0.q ? back0.q : '');   // 막대는 목록 위(머리띠 밑에 붙음) — 아래 탭 줄에 안 가리게
   show(view, title, true);
   if (back0) setTimeout(() => window.scrollTo(0, back0.y || 0), 0);
 }
 let WB_BACK = null;
 
-/* ── 손글씨 겹쳐 쓰기 (대표님 지시 2026-09-28 밤: "단어 카드·발음 카드 화면 위에 펜·손가락으로 필기, 몇 초 뒤 스르르 사라지게.
-   외울 때 손도 같이 외우면 도움") ──
-   · 애플펜슬·S펜도 손가락과 같이 ✍ 단추를 켰을 때만 쓴다(2026-10-05; 전엔 펜은 늘 썼다).
+/* ── 손글씨 겹쳐 쓰기 ──
+   · 애플펜슬·S펜도 손가락과 같이 ✍ 단추를 켰을 때만 쓴다.
    · 손가락은 ✍ 단추를 켰을 때만 — 늘 켜 두면 카드 넘기기·단추 누르기를 막는다.
-   · 획마다 따로, 그 획을 끝내고 1초 뒤 0.6초에 걸쳐 사라진다(2026-09-30 대표님 "획 단위로"; 그 전엔 마지막 획 뒤 전체가 함께).
+   · 획마다 따로, 그 획을 끝내고 1초 뒤 0.6초에 걸쳐 사라진다.
      다 사라지면 그리기를 멈춘다(배터리·발열 없음).
-   · 색은 파랑 하나(대표님 지시 2026-09-28: "파랑 하나만 남겨" — 검정·빨강·형광펜과 색 고르기 판을 뺐다).
+   · 색은 파랑 하나.
      빨강은 앱에서 '틀림' 색이고, 검정은 어두운 화면에서 안 보이고 인쇄 글씨와 섞인다. 앱 강조색(--accent)을 써서 밝은·어두운 화면 둘 다 보인다 */
 const INK = { cv: null, g: null, strokes: [], cur: null, raf: 0, finger: false, btn: null, last: 0, block: false };
 const INK_HOLD = 1000, INK_FADE = 600;
-const INK_VIEWS = ['learn', 'quiz', 'tone', 'type'];   // 필기 단추가 보이는 화면 — 단어 카드·학습 / 테스트·시험 / 성조·모음 / 타이핑 (대표님 2026-10-12 "학습할 때와 테스트(시험 포함) 때 모두")
+const INK_VIEWS = ['learn', 'quiz', 'tone', 'type'];   // 필기 단추가 보이는 화면 — 단어 카드·학습 / 테스트·시험 / 성조·모음 / 타이핑
 const inkBlue = () => getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#1877f2';
 const inkPt = e => ({ x: e.clientX, y: e.clientY });
 function inkSetup() {
@@ -10009,7 +9926,7 @@ function inkSetup() {
   document.body.append(btn); INK.btn = btn;
   const here = () => CURV === 'learn';                       // 두 손가락 쓸기(켜기·끄기)는 단어 카드에서만
   const inkHere = () => INK_VIEWS.includes(CURV);
-  /* 테스트·시험에서는 필기를 켜도 **단추·자판·답 칸은 눌린다** (2026-10-12) — 그 위에서 시작한 손길은 글씨가 아니라 누르기로 넘긴다.
+  /* 테스트·시험에서는 필기를 켜도 **단추·자판·답 칸은 눌린다** — 그 위에서 시작한 손길은 글씨가 아니라 누르기로 넘긴다.
      단어 카드(learn)는 전처럼 화면 전체가 글씨(머리띠·넘김 단추만 위로 올려 둠) */
   const TAPPABLE = 'button, [role="button"], input, textarea, select, a, .dictans, .puzztile, .puzzpick, .errtok, .picopt';
   cv.addEventListener('pointerdown', e => {
@@ -10028,14 +9945,14 @@ function inkSetup() {
   cv.addEventListener('pointercancel', () => { INK.pass = null; });
   cv.addEventListener('pointermove', e => { if (INK.cur && INK.cur.id === e.pointerId) { e.preventDefault(); inkMove(e); } });
   ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, e => { if (INK.cur && INK.cur.id === e.pointerId) inkEnd(); }));
-  // 펜도 ✍ 를 켰을 때만 쓴다 (대표님 2026-10-05 "필기 모드 키지도 않았는데 왜 필기가 되니? 애플펜슬로 하니까 그냥 되던데") — 켜면 위 캔버스가 펜·손가락을 함께 받는다.
+  // 펜도 ✍ 를 켰을 때만 쓴다 — 켜면 위 캔버스가 펜·손가락을 함께 받는다.
   //   전에는 펜(pointerType 'pen')은 켜기 없이 늘 썼다
   document.addEventListener('pointermove', e => { if (e.pointerType === 'pen' && INK.cur && INK.cur.id === e.pointerId) { e.preventDefault(); inkMove(e); } }, true);
   ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, e => { if (e.pointerType === 'pen' && INK.cur && INK.cur.id === e.pointerId) inkEnd(); }, true));
   // 글씨를 쓴 획이 단추 위에서 끝나도 그 단추가 눌리지 않게 — 톡 친 것만 눌린다
   document.addEventListener('click', e => { if (INK.block) { INK.block = false; e.preventDefault(); e.stopPropagation(); } }, true);
   document.addEventListener('touchmove', e => { if (INK.cur) e.preventDefault(); }, { passive: false });   // 펜으로 쓰는 동안 화면이 밀리지 않게
-  /* 두 손가락으로 위에서 아래로 쓸면 필기 켜기·끄기 (대표님 2026-10-08 밤) — 단어 카드 화면에서만.
+  /* 두 손가락으로 위에서 아래로 쓸면 필기 켜기·끄기 — 단어 카드 화면에서만.
      두 번째 손가락이 닿는 순간 첫 손가락이 긋던 획은 지운다(필기가 켜져 있을 때). 세로 70px 넘게, 가로는 세로의 0.6배 안 → 한 번만 바꾼다 */
   let two = null;
   const mid = t => ({ x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2 });
@@ -10068,7 +9985,7 @@ function inkMove(e) {
 }
 function inkEnd() {
   const s = INK.cur; if (!s) return;
-  INK.cur = null; INK.last = performance.now(); s.t1 = INK.last;                    // 획마다 제 끝난 때 — 획 하나하나 따로 사라진다 (대표님 2026-09-30)
+  INK.cur = null; INK.last = performance.now(); s.t1 = INK.last;                    // 획마다 제 끝난 때 — 획 하나하나 따로 사라진다
   if (s.pen && s.tap && INK.last - s.t0 < 350) { INK.strokes.pop(); return; }   // 펜으로 톡 — 글씨가 아니라 누르기
   if (s.pen) INK.block = true;                                                      // 펜 획 끝의 클릭은 막는다
   inkLoop();
@@ -10078,7 +9995,7 @@ function inkDraw() {
   INK.raf = 0;
   const g = INK.g, now = performance.now();
   g.clearRect(0, 0, innerWidth, innerHeight);
-  /* 획마다 따로: 그 획을 끝낸 지 1초 뒤 0.6초에 걸쳐 사라진다 (대표님 2026-09-30: "이어 쓰는 단위로 지워지지 말고 획 하나하나"). 다 사라진 획은 버린다 */
+  /* 획마다 따로: 그 획을 끝낸 지 1초 뒤 0.6초에 걸쳐 사라진다. 다 사라진 획은 버린다 */
   INK.strokes = INK.strokes.filter(s => s === INK.cur || now - s.t1 <= INK_HOLD + INK_FADE);
   if (!INK.strokes.length) return;                                                // 다 사라졌다 — 여기서 멈춘다
   g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = inkBlue();
@@ -10101,12 +10018,12 @@ function inkFinger(on) {
 }
 function inkClear() { INK.strokes = []; INK.cur = null; if (INK.g) INK.g.clearRect(0, 0, innerWidth, innerHeight); }
 
-/* 관련 챕터로 바로 가기 (대표님 지시 2026-10-02 "기본기·문법·단어 모두 연관된 챕터를 바로 갈 수 있게 — 기본기에서 숫자를 배우면 숫자 단어 챕터로 가는 버튼").
+/* 관련 챕터로 바로 가기.
    같은 주제끼리 묶은 표: 기본기 과(day) · 문법 과 번호(no) · 일상 주제 이름. 교재 과 ↔ 일상 주제는 data/topic_links.json(TLINK) 을 같이 쓴다.
    묶음은 클로드가 과 내용(문형 제목·낱말)을 보고 같은 주제끼리 이었다 — 숫자·인사·묻기·시간·빈도·색·길·이어 주는 말·정도·부탁·주문·의견·소리 */
 const REL_GROUPS = [
   { basic: ['P8'], gram: [8, 9], life: ['숫자 세기'] },   // 문법 1과(소리)·7과(숫자 읽기)는 기본기로 옮겼다(grammar.json ng) — 목록에 없는 과는 단추로도 안 보낸다
-  { gram: [2, 3], life: ['인사', '자기소개'] },   // 일상 'A와 B' 주제를 둘로 나눔 (2026-10-02, tools/day_split)
+  { gram: [2, 3], life: ['인사', '자기소개'] },   // 일상 'A와 B' 주제를 둘로 나눔
   { gram: [5], life: ['가리키는 말', '묻는 말'] },
   { gram: [13, 14], life: ['시간', '요일·날짜', '달 이름'] },
   { gram: [15], life: ['얼마나 자주, 언제'] },
@@ -10114,7 +10031,7 @@ const REL_GROUPS = [
   { gram: [17, 18], life: ['오고 가기', '길 묻기', '길', '교통'] },
   { gram: [27, 29, 31], life: ['이어 주는 말'] },
   { gram: [12, 43], life: ['자리를 나타내는 말', '정도·관계를 나타내는 말'] },
-  { gram: [21, 22, 24], life: ['부탁과 약속'] },   // 2026-10-07 재편 이름
+  { gram: [21, 22, 24], life: ['부탁과 약속'] },   // 재편 이름
   { gram: [46], life: ['식당', '카페'] },
   { gram: [42], life: ['생각과 의견'] },
 ];
@@ -10122,7 +10039,7 @@ function relChips() {
   if (!L || !L.day) return [];
   const d = L.day, out = [], seen = new Set();
   const lifeBase = t => String(t || '').split(' (')[0];
-  const add = (label, go, key, cat) => { if (seen.has(key)) return; seen.add(key); out.push({ label, go, cat: cat || (key[0] === 'g' || key[0] === 'x' ? 'gram' : key[0] === 'b' ? 'basic' : 'word') }); };   // cat: 문법·단어·기본기 줄 나눔 (2026-10-24)
+  const add = (label, go, key, cat) => { if (seen.has(key)) return; seen.add(key); out.push({ label, go, cat: cat || (key[0] === 'g' || key[0] === 'x' ? 'gram' : key[0] === 'b' ? 'basic' : 'word') }); };   // cat: 문법·단어·기본기 줄 나눔
   const lifeGo = theme => {
     const ds = ALL.filter(x => typeof x.day === 'number' && !x.track && lifeBase(x.theme) === theme).sort((a, b) => (a.n || 0) - (b.n || 0));
     if (!ds.length) return null;
@@ -10136,7 +10053,7 @@ function relChips() {
     const i2 = li >= 0 ? li : src.lessons.findIndex(l => String(l.title).split(' · ')[0] === base);
     if (i2 < 0) return null; const l = src.lessons[i2];
     return () => { SBOX = 'bsrs'; startLearn({ theme: l.title, day: gybmKey('main', i2), basic: 1, words: l.words }); }; };
-  /* 지금 보이는 예문에 쓰인 문법 (대표님 2026-10-24 "문법은 예문의 문법에 의해 다르게 — 뜻을 누를 때마다 바뀌게, '1권 8과 문법상자 11'로는 무슨 문법인지 모른다").
+  /* 지금 보이는 예문에 쓰인 문법.
      L.curEx = 카드 예문 자리의 문장들(뜻을 누르면 그 뜻 예문) → gramDetect → 그 문법 카드 하나를 여는 단추, 이름은 카드 제목 */
   if (L.curEx && L.curEx.length && GTOK && GRAM) {
     const me0 = String((L.items[L.i] && L.items[L.i].d && L.items[L.i].d.vi) || '').toLowerCase();
@@ -10149,7 +10066,7 @@ function relChips() {
       add(label, () => { LCRUMB = label; L = { day: { day: 'X:g' + id, theme: label, gram: 1, cardsOnly: 1 }, i: 0, items: [{ k: 'gram', d: g }] }; drawCard(); show('learn', label, true); }, 'g:' + id, 'gram');
     });
   }
-  /* 관련 단어 — 지금 뜻(누른 뜻, 없으면 이 과의 뜻)의 유의어·반의어 (대표님 2026-10-24 "하단 관련에 단어는 왜 뜻이 바뀌는데 안 바뀌냐 — 관련된 거로").
+  /* 관련 단어 — 지금 뜻(누른 뜻, 없으면 이 과의 뜻)의 유의어·반의어.
      짝 자료 SIB.w[낱말].m = {짝: 뜻 번호}. 누르면 그 낱말 카드 */
   { const it = L.items[L.i], wv = it && it.k === 'word' && it.d && String(it.d.vi || '').toLowerCase().trim(), g0 = wv && SIB && SIB.w[wv];
     if (g0 && SENSES && SENSES[wv]) {
@@ -10172,7 +10089,7 @@ function relChips() {
     (g.gram || []).forEach(no => { if (no === me.gram) return; const go = gramGo(no), x = GRAM && GRAM.books[0].bai.find(b => b.no === no); if (go && x) add(tr('문법') + ' ' + no + tr('과') + ' · ' + tr(String(x.t).split(' — ')[0]), go, 'g' + no); });
     (g.life || []).forEach(t => { if (t === me.life) return; const go = lifeGo(t); if (go) add(tr('일상') + ' · ' + tr(t), go, 'l' + t); });
   });
-  // 교재 과 → 그 과 문법 상자 · 상자 밖 문법 · 그 과 발음 부분이 다루는 기본기 (대표님 2026-10-13 "단어 카드 연관에 문법도·기본기도?" → "ㄱㄱ")
+  // 교재 과 → 그 과 문법 상자 · 상자 밖 문법 · 그 과 발음 부분이 다루는 기본기
   if (me.main && TLINK && TLINK[me.main]) {
     const m = /^(\d)권 (\d+)과$/.exec(TLINK[me.main].book || ''), key = m ? m[1] + '-' + m[2] : '', book = TLINK[me.main].book;
     const ch = GCH && GCH[key];
@@ -10180,7 +10097,7 @@ function relChips() {
       const cards = ids => (ids || []).map(id => { const t = GTOK.find(z => z.id === id), b = t && GRAM.books[0].bai[t.li];
         return b && !b.ng ? b.g.find(g => g.t === t.t) : null; }).filter(Boolean);   // 문법 화면에서 숨긴 과·항목(ng)은 뺀다
       const gramSet = (gs, label) => () => { LCRUMB = label; L = { day: { day: 'X:' + key, theme: label, gram: 1, cardsOnly: 1 }, i: 0, items: gs.map(g => ({ k: 'gram', d: g })) }; drawCard(); show('learn', label, true); };
-      /* '1권 8과 문법 상자 · 11' 묶음 단추는 뺐다(대표님 2026-10-24 "유저가 무슨 문법인지 아냐") — 위의 예문 문법 단추가 대신한다 */
+      /* '1권 8과 문법 상자 · 11' 묶음 단추는 뺐다 — 위의 예문 문법 단추가 대신한다 */
       void cards; void gramSet;
     }
     // 교재 1권 1~6과 발음(PHÁT ÂM)이 다루는 소리·숫자 — 7과부터는 '새 낱말·문장 따라 읽기'라 잇지 않는다
@@ -10204,7 +10121,7 @@ function drawRelLinks() {
   const chips = relChips();
   box.hidden = !chips.length;
   if (!chips.length) return;
-  /* 문법 · 단어 · 기본기 줄을 나눈다 (대표님 2026-10-24 "하단에 관련 표시, 문법과 단어 나눠서") — 줄마다 넷까지, 맨 위에 '관련' */
+  /* 문법 · 단어 · 기본기 줄을 나눈다 — 줄마다 넷까지, 맨 위에 '관련' */
   box.append(el('div', 'relhead', tr('관련')));
   const snap = L;
   [['gram', '문법'], ['word', '단어'], ['basic', '기본기']].forEach(([cat, name]) => {
@@ -10227,12 +10144,12 @@ function drawCard() {
   inkClear();                                  // 카드를 넘기면 앞 카드에 쓴 글씨는 바로 지운다
   if (window.cardArrows) setTimeout(window.cardArrows, 0);
   if (L) { L.curEx = null; L.curSense = null; }   // 예문 문법·뜻은 카드마다 새로 (아래 예문 자리를 그린 뒤 다시 그린다)
-  drawRelLinks();                              // 관련 챕터 단추 (2026-10-02)
+  drawRelLinks();                              // 관련 챕터 단추
   const c = $('#card');
   $('#face').hidden = true; FACE = null;
   c.textContent = '';
   const it = L.items[L.i], x = it.d;
-  { const nx = L.items[L.i + 1]; prefetchSnd([x && x.vi, x && x.ex && x.ex.vi, nx && nx.d && nx.d.vi]); }   // 이 카드·다음 카드 소리를 미리 (2026-09-28 밤)
+  { const nx = L.items[L.i + 1]; prefetchSnd([x && x.vi, x && x.ex && x.ex.vi, nx && nx.d && nx.d.vi]); }   // 이 카드·다음 카드 소리를 미리
 
   if (it.k === 'card') {                     // 카드뉴스 한 장 (기사 세트의 맨 앞 두 장)
     const im = el('img', 'newscardimg');
@@ -10271,7 +10188,7 @@ function drawCard() {
     }
   }
 
-  if (it.k === 'wlist') {                    // 단어 목록 — 줄을 누르면 그 단어 카드로 (2026-10-11)
+  if (it.k === 'wlist') {                    // 단어 목록 — 줄을 누르면 그 단어 카드로
     const box = el('div', 'wlist');
     x.words.forEach(w => {
       const r = el('button', 'wlrow'); r.type = 'button';
@@ -10287,7 +10204,7 @@ function drawCard() {
   if (it.k === 'letter') {
     c.append(el('div', 'vi', esc(x.vi)));
     c.append(el('div', 'ko', esc(x.ko)));   // ko에 발음이 이미 있어 따로 안 겹쳐 쓴다
-    /* **글자 소리 그 자체**를 들려준다 (대표님 지시 2026-09-27: "ba 듣기 대신 진짜 그 소리").
+    /* **글자 소리 그 자체**를 들려준다.
        모음은 그 모음 하나를, 자음은 베트남 초등학교가 자음을 읽는 방식(bờ·cờ·dờ… — 자음 뒤에 'ơ'를 붙여
        첫소리만 들리게)으로 읽은 소리(x.snd)를 튼다. 예시 단어는 그 뒤 작은 단추로 남긴다. */
     const row = el('div', 'sound');
@@ -10301,10 +10218,10 @@ function drawCard() {
       row.append(e);
     }
     c.append(row);
-    /* 기본기 글자 카드 = **발음 면** (대표님 지시 2026-09-28: "기본기는 발음 카드면만 보여줘도 된다. 특별한 사항만 글로") —
+    /* 기본기 글자 카드 = **발음 면** —
        소리 단추가 트는 말(snd)로 움직이는 입모양(정면·옆 단면, 누르면 0.2배) + 알아 둘 것(뒤에 무엇이 오나·철자 규칙) */
     if (!x.nomouth) c.append(mouthPanel(snd));
-    if ((x.rules && x.rules.length) || (x.more && x.more.length)) {   // more: 자세히 덧붙인 줄 (대표님 2026-10-12 "기본기도 자세하게")
+    if ((x.rules && x.rules.length) || (x.more && x.more.length)) {   // more: 자세히 덧붙인 줄
       const rb = el('div', 'lrules');
       rb.append(el('div', 'lrulet', tr('알아 둘 것')));
       const ul = el('ul');
@@ -10345,12 +10262,12 @@ function drawCard() {
   }
 
   if (it.k === 'tone') {
-    const tp = pic(x, 'pic'); if (tp) c.append(tp);        // ma·má·mả… 단어 그림 (2026-09-26)
+    const tp = pic(x, 'pic'); if (tp) c.append(tp);        // ma·má·mả… 단어 그림
     c.append(el('div', 'vi', esc(x.vi)));
     c.append(el('div', 'tone-shape', toneArrow(x.mark)));
     c.append(reveal(krShow(x)));
     c.append(el('div', 'ko', esc(x.ko)));
-    if (x.more && x.more.length) {          // 성조 내는 법·헷갈리는 짝 (대표님 2026-10-12 "기본기도 자세하게")
+    if (x.more && x.more.length) {          // 성조 내는 법·헷갈리는 짝
       const rb = el('div', 'lrules'); rb.append(el('div', 'lrulet', tr('알아 둘 것')));
       const ul = el('ul'); x.more.forEach(r => ul.append(el('li', null, r))); rb.append(ul); c.append(rb);
     }
@@ -10365,7 +10282,7 @@ function drawCard() {
   }
 
   if (it.k === 'ksent') {
-    /* 동그란 소리 단추를 없애고 상자 전체를 누르면 문장이 재생되게 (대표님 지시, 2026-09-09).
+    /* 동그란 소리 단추를 없애고 상자 전체를 누르면 문장이 재생되게.
        발음(kr)을 뜻(ko)보다 먼저 보여준다(순서도 지시하신 대로). */
     const box = el('div', 'wex wexplay');
     box.onclick = () => { const k = recKey(x.vi); k ? play(k, false) : speakVi(x.vi); };
@@ -10376,13 +10293,13 @@ function drawCard() {
   }
 
   if (it.k === 'gram') {
-    /* 차례 (대표님 2026-10-26 "문법 설명하는 것 제일 위에. 가독성 좋게 해 — 모두 다"): 제목(이름 · 뜻 두 줄) → 설명(한 문장 한 줄) → 짜임 → 단어 → 자세히 → 예문 */
+    /* 차례: 제목(이름 · 뜻 두 줄) → 설명(한 문장 한 줄) → 짜임 → 단어 → 자세히 → 예문 */
     { const tp = String(x.t || '').split(' — '), tt = el('div', 'gramt', esc(tp[0]));
       if (tp.length > 1) tt.append(el('small', 'gramtsub', esc(tp.slice(1).join(' — '))));
       c.append(tt); }
     c.append(el('div', 'rulenote gramexp', gLines(x.b)));
     c.append(el('div', 'gramk', esc(x.k)));
-    /* 짜임에 늘어놓은 단어의 **뜻을 함께** 보여 준다 (대표님 지적, 2026-08-30):
+    /* 짜임에 늘어놓은 단어의 **뜻을 함께** 보여 준다:
        "모르는 단어들을 나열하면서 사용하라고 하면 되냐?" — 맞는 말이었다.
        biết một chút / khá / giỏi 를 늘어놓고 뜻은 하나도 안 적혀 있었다. */
     if (x.kw && x.kw.length) {
@@ -10398,7 +10315,7 @@ function drawCard() {
       });
       c.append(kb);
     }
-    if (x.d) {                                   // 자세히 — 쓰임·자리·비교·주의 (대표님 2026-10-12 "어디에 놓는지, 비슷한 말과 비교까지 자세하게 — 모든 문법")
+    if (x.d) {                                   // 자세히 — 쓰임·자리·비교·주의
       const dd = el('div', 'gramd');
       if (x.d.use) dd.append(el('div', 'gdrow', '<b>' + esc(tr('쓰임')) + '</b><div>' + gLines(x.d.use) + '</div>'));
       if (x.d.pos) dd.append(el('div', 'gdrow', '<b>' + esc(tr('자리')) + '</b><div>' + gLines(x.d.pos) + '</div>'));
@@ -10433,7 +10350,7 @@ function drawCard() {
       row.append(recBtn(x.vi, rbox));
     } else {
       /* 마이크 단추를 그냥 안 그리기만 하면 대표님 표현대로 "아예 반응없음"이 된다
-         — 왜 안 되는지도 안 보인다(2026-09-09 지적). 이유를 보여준다. */
+         — 왜 안 되는지도 안 보인다. 이유를 보여준다. */
       rbox.append(el('div', 'cmpnote', '이 기기·브라우저에서는 녹음을 못 씁니다 — 소리 내어 따라 말해만 보세요.'));
     }
     c.append(row);
@@ -10446,12 +10363,11 @@ function drawCard() {
 
   if (it.k === 'word') {
     /* 단어 하나에 **두 면** — 단어 면(그림·단어·발음·뜻·예문·높낮이 그래프)과
-       발음 면(입모양·단어가 그래프 위를 따라 움직이는 높낮이·재생 막대). 단추 하나로 넘긴다
-       (대표님 지시, 2026-09-26). 카드를 열 때는 늘 **단어 면**에서 시작한다.
+       발음 면(입모양·단어가 그래프 위를 따라 움직이는 높낮이·재생 막대). 단추 하나로 넘긴다. 카드를 열 때는 늘 **단어 면**에서 시작한다.
        단어를 누르면 어느 면에서든 헷갈리는 짝이 팝업으로 뜬다. 단어 뜻 밑에 [듣기][말하기]. */
     const cf = el('div', 'wfcard');           // 단어 면
     const pf = el('div', 'wfpron');           // 발음 면
-    const tg = $('#face');                    // 머리띠 가운데 [단어|발음] (대표님 지시 2026-09-27: 맨 위로 옮김 — 남/여 · 단어/발음 · 내 정보)
+    const tg = $('#face');                    // 머리띠 가운데 [단어|발음]
     tg.hidden = false;
     const setFace = f => {
       L.face = f;
@@ -10461,8 +10377,8 @@ function drawCard() {
       tg.setAttribute('aria-label', f === 'card' ? tr('발음 면으로 넘기기') : tr('단어 면으로 넘기기'));
     };
     FACE = setFace;
-    autoSay(x.vi, (L.keepFace || 'card') === 'pron' ? SLOW_TAP : 0);   // 카드가 뜨면 소리 (2026-10-02) — 면을 바꿀 때는 다시 안 튼다. 발음 면에서 넘기면 0.1배(SLOW_TAP) (대표님 2026-10-24 "발음카드 옆으로 넘길 때 자동 재생 — 0.1배속 디폴트")
-    const tapPair = () => pairPopup(x.vi, { kr: krShow(x), ko: x.ko, dict: !!L.dict });   // 카드와 같은 뜻 목록 규칙으로 (2026-10-09)
+    autoSay(x.vi, (L.keepFace || 'card') === 'pron' ? SLOW_TAP : 0);   // 카드가 뜨면 소리 — 면을 바꿀 때는 다시 안 튼다. 발음 면에서 넘기면 0.1배(SLOW_TAP)
+    const tapPair = () => pairPopup(x.vi, { kr: krShow(x), ko: x.ko, dict: !!L.dict });   // 카드와 같은 뜻 목록 규칙으로
 
     /* ── 단어 면 ──
        그림 → [단어 · 발음 · 별] → [듣기 · 말하기] → 뜻 → 예문(누르면 소리) → 높낮이 그래프 */
@@ -10475,24 +10391,24 @@ function drawCard() {
     }
     const row = el('div', 'wrow');
     row.append(bigWord(x.vi, x.tones, tapPair));
-    const so = southOf(x.vi);                                // 남부 말이면 작은 딱지 — 북부 기준 (2026-09-29)
+    const so = southOf(x.vi);                                // 남부 말이면 작은 딱지 — 북부 기준
     if (so) row.append(el('span', 'southpill', tr('남부')));
     if (krShow(x)) row.append(el('span', 'wkr', '[' + esc(krShow(x)) + ']'));
-    if (L.day.share) {                        // 공유로 받은 카드: ☆·📁 없음. 카드 우측 맨 위에 [발음]·[쇼츠], 발음 면엔 [단어]·[쇼츠] (대표님 2026-10-08)
+    if (L.day.share) {                        // 공유로 받은 카드: ☆·📁 없음. 카드 우측 맨 위에 [발음]·[쇼츠], 발음 면엔 [단어]·[쇼츠]
       /* 단추 줄은 **단어 카드 상자(#card) 안 우측 맨 위**에 고정 — 카드마다 새로 만들어 상자에 붙인다(position:absolute, style.css .sharetools).
-         2026-10-08 밤엔 화면 우측 맨 위(body 고정)에 두었는데, 대표님 2026-10-13 밤 "단어카드 박스 안에서의 우측상단에 고정하라는 말이야" → 상자 안으로 */
+         엔 화면 우측 맨 위(body 고정)에 두었는데, 대표님 "단어카드 박스 안에서의 우측상단에 고정하라는 말이야" → 상자 안으로 */
       const bar = el('div', 'sharetools');
       const fb = el('button', 'facebtn'); fb.type = 'button'; fb.onclick = ev => { ev.stopPropagation(); setFace(L.face === 'pron' ? 'card' : 'pron'); };
       const sb = el('button', 'facebtn', '⚡ ' + tr('쇼츠')); sb.type = 'button'; sb.onclick = ev => { ev.stopPropagation(); shareShorts(); };
-      const tb = el('button', 'facebtn', '📝 ' + tr('테스트')); tb.type = 'button'; tb.onclick = ev => { ev.stopPropagation(); shareTest(); };   // 카드를 안 넘기고 바로 시험 (2026-10-16)
+      const tb = el('button', 'facebtn', '📝 ' + tr('테스트')); tb.type = 'button'; tb.onclick = ev => { ev.stopPropagation(); shareTest(); };   // 카드를 안 넘기고 바로 시험
       bar.append(fb, sb, tb); c.append(bar);
       SHAREBAR = () => { fb.textContent = tr(L.face === 'pron' ? '단어' : '발음'); };   // 단어 면엔 [발음], 발음 면엔 [단어]
     } else {
       row.append(starBtn(x.vi, x.ko, x.vi));    // 나만의 단어장에 담기
-      row.append(folderBtn(x.vi, x.ko));        // 내 단어장 폴더에 담기 (2026-10-08)
+      row.append(folderBtn(x.vi, x.ko));        // 내 단어장 폴더에 담기
     }
     cf.append(row);
-    /* 뜻이 같은 다른 단어 — 지우지 않고 **같이 보여 준다** (대표님 지시, 2026-08-30).
+    /* 뜻이 같은 다른 단어 — 지우지 않고 **같이 보여 준다**.
        ngang vai 와 rộng vai 는 둘 다 '어깨 넓이'다. 하나만 두면 나머지를 못 배운다. */
     if (x.alt && x.alt.length) {
       const box = el('div', 'altrow');
@@ -10508,23 +10424,20 @@ function drawCard() {
       });
       cf.append(box);
     }
-    // 선배 표시(⭐)는 완전히 없앴다 (대표님 지시, 2026-09-09).
     const kob = el('div', 'ko', esc(x.ko));
-    /* 단어장(교재 맨 뒤 Bảng từ)에 실린 단어는 '핵심' 표시 — 그 밖의 단어는 그냥 둔다
-       (대표님 지시 2026-09-25 #13). 데이터는 gybm.json 의 gl:1 (단어장 표시). */
+    /* 단어장(교재 맨 뒤 Bảng từ)에 실린 단어는 '핵심' 표시 — 그 밖의 단어는 그냥 둔다. 데이터는 gybm.json 의 gl:1 (단어장 표시). */
     if (isCore(x)) kob.prepend(el('span', 'corepill', tr('핵심')));
     cf.append(kob);
-    const boxC = el('div', 'cmpbox');         // 말하기(녹음) 결과 — 뜻 바로 아래 [듣기][말하기] 밑에 (대표님 지시 2026-09-27)
+    const boxC = el('div', 'cmpbox');         // 말하기(녹음) 결과 — 뜻 바로 아래 [듣기][말하기] 밑에
     cf.append(wordControls(x.vi, boxC), boxC);
-    /* 일터에서 뜻이 달라지는 단어 — 직무 권에 또 두지 않고 여기에 덧붙인다
-       (대표님 지적, 2026-08-30: 같은 단어를 두 번 외우게 하지 않는다). */
+    /* 일터에서 뜻이 달라지는 단어 — 직무 권에 또 두지 않고 여기에 덧붙인다. */
     if (x.work && x.work.length)
       cf.append(el('div', 'workuse', '🏭 ' + tr('일터에서는') + ' ' +
                   x.work.map(t2 => esc(t2)).join(' · ')));
-    rootPills(kob, x);                                     // 한자·외래어 뿌리 — 검수된 data/_roots.json 만 (2026-09-28 밤). 알약: 한자·음 + 글자마다 훈
-    caiNote(cf, x);                                        // 'cái nhà' 처럼 분류사가 붙은 표제어 (2026-09-29)
+    rootPills(kob, x);                                     // 한자·외래어 뿌리 — 검수된 data/_roots.json 만. 알약: 한자·음 + 글자마다 훈
+    caiNote(cf, x);                                        // 'cái nhà' 처럼 분류사가 붙은 표제어
     const dfe = L.dict && DFULL && DFULL[String(x.vi).trim().toLowerCase()];
-    /* 예문 자리 — 뜻을 누르면 이 자리 예문이 그 뜻 예문으로 바뀌고, 아래 '관련'의 문법도 그 예문 기준으로 다시 (2026-10-24) */
+    /* 예문 자리 — 뜻을 누르면 이 자리 예문이 그 뜻 예문으로 바뀌고, 아래 '관련'의 문법도 그 예문 기준으로 다시 */
     const EXH = { host: null, orig: null };
     const onSense = (rows, sn) => {
       L.curSense = sn || null;                              // 관련 단어(그 뜻의 유의어·반의어)도 이 뜻으로
@@ -10537,19 +10450,19 @@ function drawCard() {
         r.append(tapLine(vi, 'wexvi tapline'), el('div', 'wexko', esc(ko)));
         return r;
       }));
-      L.curEx = rows.map(r => r[0]); drawRelLinks();   // 뜻을 바꿔도 소리는 안 튼다 (대표님 2026-10-24 "자동 재생되지 마라") — 예문을 누르면 난다
+      L.curEx = rows.map(r => r[0]); drawRelLinks();   // 뜻을 바꿔도 소리는 안 튼다 — 예문을 누르면 난다
     };
-    senseLine(kob, x, { dict: !!L.dict, dfe, onSense });           // 카드와 '헷갈리는 짝' 팝업이 같은 뜻 목록을 쓴다 (대표님 2026-10-09 "왜 다르냐") — 뜻 목록(_senses.json)이 먼저, 없을 때만 사전 전체 뜻(dfull)
-    // (옛) 사전 카드는 품사별 모든 뜻(dfullBox)을 따로 그렸다(2026-10-01) — 팝업과 달라 위 한 줄로 합침. 한자 알약은 뜻 목록 밑에 다시(위에서 단 것은 지워진다)
-    if (so) cf.append(southLine(so));                       // 남부 말 · 북부에서는 ○○ (2026-09-29)
+    senseLine(kob, x, { dict: !!L.dict, dfe, onSense });           // 카드와 '헷갈리는 짝' 팝업이 같은 뜻 목록을 쓴다 — 뜻 목록(_senses.json)이 먼저, 없을 때만 사전 전체 뜻(dfull)
+    // (옛) 사전 카드는 품사별 모든 뜻(dfullBox)을 따로 그렸다 — 팝업과 달라 위 한 줄로 합침. 한자 알약은 뜻 목록 밑에 다시(위에서 단 것은 지워진다)
+    if (so) cf.append(southLine(so));                       // 남부 말 · 북부에서는 ○○
     else if (x.south) cf.append(el('div', 'south', '남부에서는 ' + esc(x.south)));
-    /* 예문 — 통째로 누르던 단추를 **단어마다 누르는 줄**로 바꿨다 (대표님 지시, 2026-08-30).
+    /* 예문 — 통째로 누르던 단추를 **단어마다 누르는 줄**로 바꿨다.
        단어를 누르면 그 단어만 소리가 나고, 한글 소리와 뜻이 아래 줄에 뜬다.
        문장 전체를 듣는 길은 오른쪽 작은 단추로 남겨 둔다. */
     /* 새 짜임에서는 예문이 **단어 안에** 들어 있다(order.json 의 낱말). 없으면 옛 방식대로
        그날 대화에서 그 단어가 든 문장을 찾아 쓴다. */
     const exm = x.ex || exampleFor(L.day, x);
-    WARM = exm && !L.dict ? exm.vi : null;                  // 낱말 소리가 끝나면 이 예문을 미리 물려 둔다 (2026-10-08 밤)
+    WARM = exm && !L.dict ? exm.vi : null;                  // 낱말 소리가 끝나면 이 예문을 미리 물려 둔다
     if (exm && !L.dict) {                                   // 수업 카드: 그 낱말의 예문 그대로
       const eb = el('div', 'wex wexplay');
       eb.onclick = () => { const k = recKey(exm.vi); k ? play(k, false) : speakVi(exm.vi); };
@@ -10557,15 +10470,15 @@ function drawCard() {
       const ekr = exm.kr;
       if (ekr) eb.append(el('div', 'wexkr', '[' + esc(ekr) + ']'));
       if (exm.ko) eb.append(el('div', 'wexko', esc(exm.ko)));
-      /* 예문 밑 [듣기][속도] 단추는 뺐다 (대표님 2026-10-02 "예문의 듣기 버튼 없애자 — 예문 박스 누르면 소리") */
+      /* 예문 밑 [듣기][속도] 단추는 뺐다 */
       cf.append(eb);
       EXH.host = eb; EXH.orig = [...eb.childNodes]; EXH.origEx = [exm.vi]; L.curEx = [exm.vi]; setTimeout(drawRelLinks, 0);
     }
-    /* 사전 카드의 예문 — 차례 (대표님 2026-10-01 "1순위 메인 교재 문장, 2순위 사전 문장, 둘 다 없으면 그때 만든 예문"):
+    /* 사전 카드의 예문 — 차례:
        ① 교재 예문: 메인 교재 원문(쪽 이미지로 확인한 2,094문장) 가운데 그 낱말이 낱말로 쓰인 것
        ② 사전 예문: 위키낱말사전 예문 그대로 + 한국어(data/_dict_ex.json)
        ③ 만든 예문: ①② 가 하나도 없을 때만 — 그 낱말의 수업 예문과 앱의 다른 문장(일상·직무·선배·22기, 대부분 AI·클로드가 쓴 것).
-       세 칸 합쳐 3문장. 선배 엑셀 예문은 뺐다(대표님 2026-10-01). 칸 이름으로 출처를 밝힌다 */
+       세 칸 합쳐 3문장. 선배 엑셀 예문은 뺐다. 칸 이름으로 출처를 밝힌다 */
     if (L.dict) {
       const exRow = m => {
         const r = el('div', 'appexrow');
@@ -10587,7 +10500,7 @@ function drawCard() {
         const t1 = take([...own.filter(m => m.bk), ...appExFor(x.vi, null, true)], MAX);
         const t2 = take(((DEX && DEX[String(x.vi).trim().toLowerCase()]) || []).map(([v, k]) => ({ vi: v, ko: k })), MAX - t1.length);
         const t3 = t1.length || t2.length ? [] : take([...own.filter(m => !m.bk), ...appExFor(x.vi, null, false)], MAX);
-        /* 처음엔 한 문장만 (대표님 2026-10-01 "단어 카드마다 하나의 예문이면 괜찮지?") — 나머지는 [예문 더 보기] 를 눌러야 펼친다(뜻이 여럿인 낱말 cảm 느끼다·감기 같은 것) */
+        /* 처음엔 한 문장만 — 나머지는 [예문 더 보기] 를 눌러야 펼친다(뜻이 여럿인 낱말 cảm 느끼다·감기 같은 것) */
         const all = [...t1.map(m => [tr('교재 예문'), m]), ...t2.map(m => [tr('사전 예문'), m]), ...t3.map(m => [tr('만든 예문'), m])];
         if (!all.length) { host.remove(); return; }
         let lastH = null;
@@ -10604,10 +10517,9 @@ function drawCard() {
         EXH.orig = [...host.childNodes];
       });
     }
-    // 카드 안의 '헷갈리는 짝 ▾' 줄은 뺐다 — 단어를 누르면 같은 것이 팝업으로 뜬다 (대표님 지시 2026-09-27 저녁)
     cf.append(pitchGraph(x.vi, { img: x.img }));   // 하나뿐인 높낮이 그래프 — 단어가 따라가고, 말하면 내 곡선이 겹친다
-    /* 큰 사전 바로가기 — 네이버 베트남어사전을 새 창으로(자료를 가져오지 않고 그 사이트를 여는 것이라 무료·저작권 문제 없음, 2026-10-01).
-       자리: 카드 맨 아래 그래프 밑 (대표님 2026-10-01 밤 "그래프 밑, 최하단으로"). 구글 번역 단추는 뺐다("너무 버퍼링 걸린다") */
+    /* 큰 사전 바로가기 — 네이버 베트남어사전을 새 창으로.
+       자리: 카드 맨 아래 그래프 밑. 구글 번역 단추는 뺐다("너무 버퍼링 걸린다") */
     if (L.dict) {
       const lk = el('div', 'dflinks'), a = document.createElement('a');
       a.className = 'dflink'; a.href = 'https://dict.naver.com/vikodict/#/search?query=' + encodeURIComponent(x.vi);
@@ -10617,16 +10529,15 @@ function drawCard() {
 
     /* ── 발음 면 ──
        재생 막대(▶/⏸) → 입모양(위에 낱말·한글 발음이 소리를 따라 왼쪽부터 칠해짐) → 높낮이 그래프.
-       단어·발음·뜻·[듣기][말하기] 줄은 뺐다 — 낱말은 입모양 상자 안에서 소리 따라 칠해지는 것으로 보인다 (대표님 2026-10-07).
+       단어·발음·뜻·[듣기][말하기] 줄은 뺐다 — 낱말은 입모양 상자 안에서 소리 따라 칠해지는 것으로 보인다.
        입모양·그래프는 폭을 꽉 채운다(big). */
-    pf.append(playBar(x.vi));                  // 재생 막대 (2026-09-26 · 10-07 ▶/⏸)
+    pf.append(playBar(x.vi));                  // 재생 막대
     pf.append(mouthPanel(x.vi, { word: true, kr: krShow(x) }));   // 입모양 2D + 철자 칠해 가기
-    pf.append(pitchGraph(x.vi, { img: x.img, big: true })); // 단어가 소리를 따라 움직이는 하나뿐인 높낮이 그래프 (2026-09-25 #7 · 09-27 합침)
+    pf.append(pitchGraph(x.vi, { img: x.img, big: true })); // 단어가 소리를 따라 움직이는 하나뿐인 높낮이 그래프
 
     c.append(cf, pf);
     setFace(L.keepFace || 'card');           // 목소리를 바꿔 다시 그릴 때만 보던 면을 지킨다
     L.keepFace = null;
-    // 첫 카드의 '쓰는 법' 안내창(tutorTap)은 뺐다 (대표님 지시 2026-09-27 저녁)
   }
 
   if (it.k === 'dialog') {
@@ -10689,7 +10600,7 @@ function drawCard() {
 
   // '1 / 12'만 보면 외울 게 12개인 줄 안다. 무엇을 세는지 붙여준다.
   const KIND = { letter: '글자', tone: '성조', word: '단어', dialog: '대화', rule: '예문', cult: '문화', cmp: '소리 짝', know: '알아 두기' };
-  if (L.day && ['P7', 'P8', 'P9', 'P10'].includes(L.day.day)) KIND.letter = '규칙';   // 철자·숫자·끊어 읽기 카드는 글자가 아니라 규칙 (2026-09-29)
+  if (L.day && ['P7', 'P8', 'P9', 'P10'].includes(L.day.day)) KIND.letter = '규칙';   // 철자·숫자·끊어 읽기 카드는 글자가 아니라 규칙
   // 표지는 세는 대상에서 빼야 '단어 1 / 10'이 맞는다
   const kinds = L.items.map(x => x.k);
   if (it.k === 'cover') {
@@ -10703,12 +10614,12 @@ function drawCard() {
     const nth = kinds.slice(0, L.i + 1).filter(k => k === it.k).length;
     $('#pos').textContent = `${KIND[it.k] || ''} ${nth} / ${same}`;
   }
-  /* 단추는 **마지막 장에서만** 나온다 (대표님 지시) — 그 사이는 밀어서 넘긴다.
+  /* 단추는 **마지막 장에서만** 나온다 — 그 사이는 밀어서 넘긴다.
      마지막 장의 단추는 '다음'이 아니라 진도를 확정하는 자리라 남긴다. */
   if (L.dict) $('#pos').textContent = tr('사전');
   const last = L.i === L.items.length - 1;
   $('#next').hidden = !last || !!L.dict || !!L.day.cardsOnly;      // 사전에서 연 단어 카드·내 단어장 카드는 확인 문제로 안 간다
-  const qnr = $('#qnRow');                       // 단어 확인 문제로 가는 마지막 장에만 문제 수 고르기 (2026-09-28 밤)
+  const qnr = $('#qnRow');                       // 단어 확인 문제로 가는 마지막 장에만 문제 수 고르기
   if (qnr) { qnr.textContent = ''; const toQuiz = last && !L.dict && !L.day.cardsOnly && !L.day.share && !L.day.gram && !L.cult && !L.day.know && !L.news && !L.dlg && (L.day.words || []).length;
              qnr.hidden = !toQuiz; if (toQuiz) qnr.append(qnPicker()); }
   if (window.cardArrows) setTimeout(window.cardArrows, 0);   // #next 가 보이고 나서 오른쪽 단추를 [테스트]로
@@ -10717,14 +10628,14 @@ function drawCard() {
     : L.day.rule ? '연습 문제 ›'
     : ['P1', 'P2', 'P4', 'P5', 'P6'].includes(L.day.day) ? '귀로 구별하기 ›' : '완료 ›';
 }
-/* 공유 카드 → 그 낱말(또는 그 시험 한 벌)로 시험 — 카드를 다 넘긴 뒤와 카드 위 [테스트] 단추가 같이 쓴다 (2026-10-16 대표님 "바로 시험 보고 싶은 사람을 위해 테스트 버튼") */
+/* 공유 카드 → 그 낱말(또는 그 시험 한 벌)로 시험 — 카드를 다 넘긴 뒤와 카드 위 [테스트] 단추가 같이 쓴다 */
 function shareTest() { const d0 = L.day; if (d0.test) { gramEnsure(() => startDaily(d0.test)); return; } startWordbookQuiz(d0.words.map(w => w.vi), d0.theme); }
 $('#next').onclick = () => {
   // 연타 방지는 시간이 아니라 '아직 이 화면에 있는가'로 판단한다.
   // 시간으로 막으면 앞 화면에서 막 넘어온 사람까지 막힌다.
   if ($('#learn').hidden) return;
   if (L.i < L.items.length - 1) { L.i++; drawCard(); return; }
-  if (L.day.share) { shareTest(); return; }   // 공유 카드 → 그 낱말로 문제 · 단어 시험 한 벌이면 실제 시험 (2026-10-08)
+  if (L.day.share) { shareTest(); return; }   // 공유 카드 → 그 낱말로 문제 · 단어 시험 한 벌이면 실제 시험
   if (L.cult) { dailyFlowEntry(); return; }
   if (L.day.gram) { startGramQuiz(L.day.day, L.day.theme, L.items.map(it => it.d)); return; }
   if (L.day.know) { S.done[L.day.day] = now(); save(); dailyFlowEntry(); return; }
@@ -10734,7 +10645,7 @@ $('#next').onclick = () => {
     dailyFlowEntry(); return;
   }
   if (L.dlg) {                         // 대화(써먹기)까지 끝나면 오늘 완료
-    const firstDone = !S.done[L.day.day];   // 처음 끝내는 세트마다 돈을 준다 (2026-09-27 저녁: 학습하면 짜오 먹이 살 돈을 번다). 다시 하는 세트는 하루 한 번만
+    const firstDone = !S.done[L.day.day];   // 처음 끝내는 세트마다 돈을 준다. 다시 하는 세트는 하루 한 번만
     S.done[L.day.day] = now();
     (L.day.dialog?.lines || []).forEach(l => {          // 그날 문장도 복습 창고로
       if (!S.srs[l.vi]) S.srs[l.vi] = { lv: 0, first: now(), due: now() + STEPS[0] * DAY };
@@ -10779,13 +10690,13 @@ $('#next').onclick = () => {
   let x0 = null;
   const goto = dir => {                       // dir: -1 이전, +1 다음
     if ($('#learn').hidden) return;
-    L.keepFace = L.face;                      // 발음 면을 보다가 넘기면 다음 카드도 발음 면 (대표님 2026-10-02)
+    L.keepFace = L.face;                      // 발음 면을 보다가 넘기면 다음 카드도 발음 면
     if (dir < 0 && L.i > 0) { L.i--; drawCard(); }
     else if (dir > 0 && L.i < L.items.length - 1) { L.i++; drawCard(); }
     L.keepFace = null;
     if (window.cardArrows) window.cardArrows();
   };
-  /* 좌우 붙박이 단추 — 밀기를 모르는 사람을 위한 길 (대표님 지시 2026-08-31) */
+  /* 좌우 붙박이 단추 — 밀기를 모르는 사람을 위한 길 */
   const prevB = $('#goPrev'), nextB = $('#goNext');
   window.cardArrows = () => {
     if (!prevB || !nextB) return;
@@ -10793,20 +10704,20 @@ $('#next').onclick = () => {
     prevB.hidden = nextB.hidden = !on;
     if (!on) return;
     prevB.disabled = L.i <= 0;
-    /* 마지막 장 — 오른쪽 넘김 단추 자리가 그대로 [테스트] 단추가 된다 (대표님 2026-10-17 "마지막 학습 후 테스트 버튼도 기존 다음 넘기는 버튼 그 위치 그대로, 다만 이 다음은 테스트구나 알 수 있게 다르게").
+    /* 마지막 장 — 오른쪽 넘김 단추 자리가 그대로 [테스트] 단추가 된다.
        아래 #next 가 보이는(그다음이 확인 문제·시험인) 장에서만. 누르면 #next 와 같은 길 */
     const last = L.i >= L.items.length - 1, toTest = last && !$('#next').hidden;
     nextB.classList.toggle('totest', toTest);
-    nextB.textContent = toTest ? 'TEST' : '›';   // 대표님 2026-10-18 "영어로 test" (화면 영어 금지의 예외 — 대표님 지시)
+    nextB.textContent = toTest ? 'TEST' : '›';   // 대표님 "영어로 test"
     nextB.setAttribute('aria-label', toTest ? tr('테스트') : tr('다음'));
     nextB.disabled = last && !toTest;
   };
   if (prevB) prevB.onclick = () => goto(-1);
   if (nextB) nextB.onclick = () => { if (nextB.classList.contains('totest')) { $('#next').click(); return; } goto(1); };
-  /* 세로로 밀면(스크롤) 넘어가지 않는다 (대표님 지시 2026-09-30: "위아래로 스와이프해서 이전·이후 이동하는 거 안 되게").
+  /* 세로로 밀면(스크롤) 넘어가지 않는다.
      전에는 가로 움직임만 40px 넘으면 넘겨서, 긴 카드를 비스듬히 스크롤하다 카드가 넘어갔다.
      이제 가로가 세로의 1.5배 넘게 움직였을 때만 — 단어 면·발음 면 모두. */
-  /* 한 손가락 밀기 (대표님 2026-10-03 "2손가락 제스처 없애자. 필기 모드 아닐 때 좌우 스와이프로 이전·이후, 위로 손가락 올리면 카드면 전환. 필기 켜고 끄기는 제스처 없애자").
+  /* 한 손가락 밀기.
      필기가 켜져 있으면 손가락은 글씨만 쓴다(밀기 없음 — 단추로 넘긴다).
      좌우: 가로 40px 넘게, 세로의 1.5배 넘게 → ← 다음 · → 이전.
      위로: 세로 90px 넘게, 가로의 2.5배 넘게, 0.7초 안 — 세로 밀기는 원래 스크롤이라 **맨 아래에서 시작해 맨 아래에서 끝날 때만**(짧은 카드는 늘) → 단어 면 ↔ 발음 면 */
@@ -10840,11 +10751,11 @@ $('#next').onclick = () => {
     if ($('#learn').hidden) return;
     if (/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '')) return;
     if (e.key === 'ArrowLeft') goto(-1);
-    else if (e.key === 'ArrowRight') { if (nextB && nextB.classList.contains('totest')) $('#next').click(); else goto(1); }   // 마지막 장(TEST)에서 → = 테스트로 (대표님 2026-10-18)
+    else if (e.key === 'ArrowRight') { if (nextB && nextB.classList.contains('totest')) $('#next').click(); else goto(1); }   // 마지막 장(TEST)에서 → = 테스트로
   });
 })();
 
-/* 문제·시험 화면에서 → 키 = 보이는 '다음 ›' 단추 (대표님 2026-10-18 "테스트로 넘어갈 때도 키보드 방향키로") — 글자를 치는 중이면 건드리지 않는다 */
+/* 문제·시험 화면에서 → 키 = 보이는 '다음 ›' 단추 — 글자를 치는 중이면 건드리지 않는다 */
 window.addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' || e.repeat || !$('#learn').hidden) return;
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable) return;
@@ -10859,12 +10770,12 @@ window.addEventListener('keydown', e => {
 let FL = null;
 let FLTM = 0;                  // 카드 넘김 타이머는 하나뿐 — 새 카드를 그리면 옛것을 끈다
 const FLSEEN = new Set();      // 오늘 이 목록에서 이미 저절로 넘겨 본 카드 ('날짜|제목|낱말')
-/* opt.next 가 있으면 카드를 다 넘긴 뒤 [테스트 시작] 단추로 잇는다 (2026-09-27 테스트 탭 3-1: "카드로 쭉 보여준 뒤에 테스트").
+/* opt.next 가 있으면 카드를 다 넘긴 뒤 [테스트 시작] 단추로 잇는다.
    소리가 없는 단어도 뺀 채 넘어가지 않는다 — 카드는 보여 주고 소리만 못 낸다. */
 function flashRun(words, title, opt) {
   const ws = (words || []).filter(w => w && w.vi && (AIDX[w.vi] || (opt && opt.next)));
   if (!ws.length) { if (opt && opt.next) opt.next(); return; }
-  FL = { list: ws, i: 0, next: opt && opt.next, nextLabel: opt && opt.nextLabel, title, auto: !!(opt && opt.auto), paused: false };   // auto: 쇼츠처럼 소리만 나고 저절로 다음 (2026-10-08)
+  FL = { list: ws, i: 0, next: opt && opt.next, nextLabel: opt && opt.nextLabel, title, auto: !!(opt && opt.auto), paused: false };   // auto: 쇼츠처럼 소리만 나고 저절로 다음
   show('quiz', title, true);
   drawFlash();
 }
@@ -10899,10 +10810,10 @@ function drawFlash() {
   const c = el('div', 'card flcard' + (w.sent ? ' flsent' : ''));
   const top = el('div', 'flhead');
   top.append(el('span', 'flcount', tr('카드') + ' ' + (FL.i + 1) + ' / ' + FL.list.length), el('span', 'flpill', esc($('#title').textContent.replace(/ 카드$/, ''))));
-  if (w && w.g) top.append(el('span', 'flgrp', esc(w.g)));   // 소묶음(과일 · 채소 …) — 2026-10-07 재편
+  if (w && w.g) top.append(el('span', 'flgrp', esc(w.g)));   // 소묶음(과일 · 채소 …) — 재편
   let chip = null;
   if (FL.auto) { chip = el('span', 'flauto' + (FL.paused ? ' off' : ''), FL.paused ? '⏸ ' + tr('멈춤 — 누르면 계속') : '⚡ ' + tr('자동 재생 — 누르면 멈춤')); top.append(chip); }
-  if (SHARE && FL.auto) { const cb = el('button', 'facebtn', '🃏 ' + tr('카드')); cb.type = 'button'; cb.onclick = ev => { ev.stopPropagation(); clearTimeout(FLTM); shareCards(); }; top.append(cb); }   // 공유 쇼츠 → 카드로 (2026-10-08)
+  if (SHARE && FL.auto) { const cb = el('button', 'facebtn', '🃏 ' + tr('카드')); cb.type = 'button'; cb.onclick = ev => { ev.stopPropagation(); clearTimeout(FLTM); shareCards(); }; top.append(cb); }   // 공유 쇼츠 → 카드로
   c.append(top);
   const p = pic(w, 'pic'); if (p) c.append(p);
   c.append(el('div', 'vi', esc(w.vi)));
@@ -10917,13 +10828,13 @@ function drawFlash() {
   b.append(c);
   let moved = false;
   /* c.isConnected: 이 카드가 아직 화면에 있을 때만 넘긴다. 예전에는 카드를 둔 채 홈으로 나가도 3초 타이머가
-     살아 있어서, 다시 들어오면 그 옛 타이머가 1초 만에 새 카드를 넘겼다 (대표님 지적 2026-09-29) */
+     살아 있어서, 다시 들어오면 그 옛 타이머가 1초 만에 새 카드를 넘겼다 */
   const go = (step) => {
     if (moved || $('#quiz').hidden || !FL || !c.isConnected) return;
     moved = true; clearTimeout(FLTM); audio.onended = null;
     FL.i = Math.max(0, FL.i + (step === undefined ? 1 : step)); drawFlash();
   };
-  // 카드 밑 [‹] · · ● · · [›] (캔버스 시안 2026-09-27)
+  // 카드 밑 [‹] · · ● · · [›]
   const nav = el('div', 'flnav');
   const lb = el('button', 'flarr', '‹'), rb = el('button', 'flarr', '›');
   lb.type = rb.type = 'button'; lb.disabled = FL.i === 0;
@@ -10943,7 +10854,7 @@ function drawFlash() {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
     x0 = null;
-    if (Math.abs(dy) > 40 && Math.abs(dy) >= Math.abs(dx)) return;   // 세로 스크롤은 넘기지 않는다 (2026-09-30)
+    if (Math.abs(dy) > 40 && Math.abs(dy) >= Math.abs(dx)) return;   // 세로 스크롤은 넘기지 않는다
     if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
     else if (!e.target.closest('button') && !FL.auto) go(1);   // [▶ 듣기]·속도 단추를 누른 건 넘기라는 뜻이 아니다 · 쇼츠는 누르면 멈춤/계속(c.onclick)
   }, { passive: true });
@@ -10953,11 +10864,10 @@ function drawFlash() {
   audio.currentTime = 0;
   audio.play().catch(() => { });
   /* 한 장에 3초 — 소리가 끝나도 남은 시간은 눈으로 본다. 저절로 넘기는 건 **처음 볼 때 한 번만**이다.
-     뒤로 돌아와 다시 보거나 나갔다가 다시 들어와 보는 카드는 들여다보려고 온 것이니 멈춰 둔다
-     (대표님 지시 2026-09-29) — 밀거나 눌러야 넘어간다. */
+     뒤로 돌아와 다시 보거나 나갔다가 다시 들어와 보는 카드는 들여다보려고 온 것이니 멈춰 둔다 — 밀거나 눌러야 넘어간다. */
   clearTimeout(FLTM);
   if (FL.auto) {
-    /* 쇼츠 재생 (대표님 2026-10-08): 소리가 끝나면 0.5초 뒤 저절로 다음. 카드를 누르면 멈춤/계속. 밀기는 그대로 */
+    /* 쇼츠 재생: 소리가 끝나면 0.5초 뒤 저절로 다음. 카드를 누르면 멈춤/계속. 밀기는 그대로 */
     const nextAuto = () => { if (FL && FL.auto && !FL.paused) go(1); };
     audio.onended = () => { FLTM = setTimeout(nextAuto, 500); };
     if (!AIDX[w.vi]) FLTM = setTimeout(nextAuto, 2200);                // 소리 없는 낱말은 2.2초
@@ -10988,14 +10898,14 @@ function finishDay(d) {
   const r = el('div', 'result perfect');
   r.append(el('div', 'n', '오늘 완료'));
   r.append(el('div', null, '단어 → 확인 문제 → 문장까지, 한 세트를 다 했습니다'));
-  /* AI 선생님과 자유 대화(역할극)는 뺐다 (대표님 지시 2026-08-31). */
+  /* AI 선생님과 자유 대화(역할극)는 뺐다. */
   b.append(r);
-  afterSetBtns(b, d);                       // [다음 세트 ›][목록으로] (2026-09-27 밤)
+  afterSetBtns(b, d);                       // [다음 세트 ›][목록으로]
   missionCard(b, d);
   show('quiz', '오늘 완료', true);
 }
 
-/* 세트를 끝낸 뒤의 두 단추 (대표님 물음 2026-09-27 밤 "어떤 화면이 나오게 할까?") — 저절로 다음 세트로 가지 않는다(숨 돌릴 틈·짜오 동 확인).
+/* 세트를 끝낸 뒤의 두 단추 — 저절로 다음 세트로 가지 않는다(숨 돌릴 틈·짜오 동 확인).
    [다음 세트 ›]는 같은 갈래의 다음 과를 바로 시작, [목록으로]는 학습 탭 단어 목록에서 그 갈래를 펼치고 다음 과로 굴려 둔다 */
 function afterSetBtns(host, d) {
   const row = el('div', 'hact');
@@ -11063,28 +10973,24 @@ let Q = null;
      쓰기 = 소리 듣고 → 자판으로 쓰기     (듣기와 철자를 한 번에)
    고르는 문제는 쉽고, 만들어 내는 문제는 어렵다. 어려운 쪽이 기억에 더 남는다.
    그래서 처음 만난 단어는 듣기·읽기부터, 익숙해질수록 말하기·쓰기가 많아진다. */
-const SKILLS = [                                           // 말하기 갈래는 뺐다 (2026-10-06 대표님 "말하기 테스트는 빼자") — 복습 메뉴의 [말하기] 단추도 사라진다
+const SKILLS = [                                           // 말하기 갈래는 뺐다 — 복습 메뉴의 [말하기] 단추도 사라진다
   { k: 'listen', name: '듣기', how: '소리 듣고 뜻 고르기' },
   { k: 'read',   name: '읽기', how: '글자 보고 뜻 고르기' },
   { k: 'write',  name: '쓰기', how: '소리 듣고 자판으로 · 가끔 손으로 쓰기' },
 ];
-/* 문제 유형을 고른다 — **네 가지가 처음부터 다 나온다** (대표님 지적, 2026-08-29).
+/* 문제 유형을 고른다 — **네 가지가 처음부터 다 나온다**.
    전에는 사다리 0단(처음 만난 단어)에서 '듣고 고르기'와 '읽고 고르기' 둘뿐이었다.
    그래서 실전 단어처럼 다 새 단어인 곳에서는 **말하기·쓰기가 아예 안 나왔다.**
    이제 0단에도 말하기·타이핑을 섞는다. 다만 처음에는 알아보기(듣기·읽기) 쪽이 두텁다 —
    한 번도 못 본 단어를 곧바로 쓰라고 하면 틀리는 것 말고 배우는 게 없다.
    손글씨는 1단부터 — 글자 모양을 한 번은 본 뒤라야 손이 따라간다. */
-/* 짝 맞추기와 문장 퍼즐을 넣었다 (대표님 전달 2026-09-03 — 듀오링고를 써 본 분들 의견:
-   "좌측 한글 뜻, 우측 베트남어를 다섯씩 놓고 짝 짓는 퀴즈. + 문장을 퍼즐 맞추듯이").
+/* 짝 맞추기와 문장 퍼즐을 넣었다.
    고르기만 하면 눈이 익을 뿐이라 손이 안 움직인다 — 이 둘은 손으로 옮겨야 풀린다. */
 function pickMode(w, lv) {
   const r = Math.random();
   // 문장은 알아듣기·말하기 위주, 그리고 **퍼즐**로 어순을 만져 본다
-  // 2026-09-28: 뜻 듣고 말하기(say_ko)·뜻 듣고 고르기(listen_ko)·뜻 보고 고르기(read_ko)·성조 부호 고르기(tone)·따라 말하기(shadow)·뜻 듣고/문장 듣고 퍼즐 추가. 손글씨는 뺐다
-  /* 말하기(say·shadow)는 문제에서 뺐다 (대표님 2026-10-06 "말하기 테스트는 빼자 — 기기가 잘 인식 못 한다. 단어 학습(카드)에서 말하기 연습만") */
-  if (w.sent) return r < .30 ? 'listen' : r < .70 ? 'puzzle' : 'puzzle_vi';   // 뜻 듣고 배열(puzzle_ko)은 뺐다 — 듣는 것은 베트남어만 (2026-09-28)
-  // 뜻 듣고 단어 고르기(listen_ko)는 뺐다 (대표님 지시 2026-09-28)
-  // 뜻 듣고 말하기(say_ko)도 뺐다 (대표님 지시 2026-09-28)
+  /* 말하기(say·shadow)는 문제에서 뺐다 */
+  if (w.sent) return r < .30 ? 'listen' : r < .70 ? 'puzzle' : 'puzzle_vi';   // 뜻 듣고 배열(puzzle_ko)은 뺐다 — 듣는 것은 베트남어만
   if (lv >= 2) return r < .24 ? 'type' : r < .44 ? 'listen' : r < .62 ? 'read' : r < .76 ? 'read_ko' : r < .90 ? 'tone' : 'match';
   if (lv >= 1) return r < .22 ? 'type' : r < .44 ? 'listen' : r < .64 ? 'read' : r < .78 ? 'read_ko' : r < .90 ? 'tone' : 'match';
   return r < .16 ? 'type' : r < .44 ? 'listen' : r < .68 ? 'read' : r < .82 ? 'read_ko' : r < .92 ? 'tone' : 'match';
@@ -11116,10 +11022,10 @@ function buildQuestions(words, forced) {
              : forced || pickMode(w, lv);
     // 녹음이 없어도 **기기 목소리**가 있으면 듣기·자판 쓰기를 낸다.
     // 실전 단어 2,078개에는 녹음이 없다. 그것 때문에 문제 유형이 '읽기' 하나로
-    // 쪼그라들면 기존 복습과 다른 물건이 된다(대표님 지시: 틀을 그대로 가져와라).
+    // 쪼그라들면 기존 복습과 다른 물건이 된다.
     if ((mode === 'listen' || mode === 'type' || mode === 'tone' || mode === 'shadow' || mode === 'puzzle_vi') && !AIDX[w.vi] && !viVoice()) mode = w.sent ? 'puzzle' : 'read';
     if ((mode === 'listen_ko' || mode === 'say_ko' || mode === 'puzzle_ko') && !('speechSynthesis' in window)) mode = mode === 'puzzle_ko' ? 'puzzle' : mode === 'say_ko' ? 'say' : 'read_ko';
-    /* 문장은 자판으로 안 친다 (대표님 2026-10-06 "문장에서는 타이핑 빼야겠지") — 복습 메뉴 [쓰기]·받아쓰기·말하기로 문장이 걸리면 조각 배열로(소리가 있으면 절반은 듣고 조각) */
+    /* 문장은 자판으로 안 친다 — 복습 메뉴 [쓰기]·받아쓰기·말하기로 문장이 걸리면 조각 배열로(소리가 있으면 절반은 듣고 조각) */
     if (w.sent && ['type', 'write_ko', 'dictation', 'say', 'shadow', 'say_ko', 'hand'].includes(mode)) mode = (AIDX[w.vi] || viVoice()) && Math.random() < .5 ? 'puzzle_vi' : 'puzzle';
     let src = w.sent ? spool : pool;
     if (src.length < 4) src = [...src, ...(w.sent ? pool : spool)];             // 모자라면 채운다
@@ -11132,7 +11038,7 @@ function buildQuestions(words, forced) {
     const stem = s => String(s || '').split(/[,;(·]/)[0].trim();
     const mine = stem(w.ko);
     const picked = [w.ko];
-    const okOpt = x => !seen.has(x.vi) && stem(x.ko) !== mine && !picked.some(k => koClash(k, x.ko)) && seen.add(x.vi) && picked.push(x.ko);   // 정답·이미 고른 보기와 뜻이 겹치면 빼기 (2026-10-18)
+    const okOpt = x => !seen.has(x.vi) && stem(x.ko) !== mine && !picked.some(k => koClash(k, x.ko)) && seen.add(x.vi) && picked.push(x.ko);   // 정답·이미 고른 보기와 뜻이 겹치면 빼기
     // 같은 세트 이웃부터 — 주제가 같아야 헷갈리는 진짜 보기가 된다. 모자라면 전체에서 채운다.
     const home = w.sent ? undefined : chapOf(w.vi);
     /* 셋을 채우면 멈춘다 — 전체를 다 견주면(뜻 겹침 검사) 한 판에 몇 초가 걸린다 */
@@ -11143,11 +11049,11 @@ function buildQuestions(words, forced) {
   }).sort(() => Math.random() - .5);
 }
 
-/* 두 뜻이 겹치나 — 보기 하나에 정답이 둘이 되지 않게 (대표님 2026-10-18 오류 보고 tắt: 켜다 / 끄다 / 불을 끄다 / 불을 끄다).
+/* 두 뜻이 겹치나 — 보기 하나에 정답이 둘이 되지 않게.
    뜻을 , ; · / 괄호로 조각내고(빈칸·~ 뗌), 조각이 같거나 한 조각이 다른 조각을 품으면(두 글자 이상, 끄다 ⊂ 불을끄다) 겹친다.
    전에는 첫 조각끼리 같을 때만 막아서 '끄다; 지름길의' 와 '불을 끄다' 가 한 문제에 같이 나왔다 */
 function koPieces(ko) {
-  /* 나·저(제가·내가) 같은 주어와 끝의 '요'는 떼고 견준다 — '나 갈게'(tôi đi nhé)와 '저 갈게요'(tôi đi đây)가 짝 맞추기에 같이 나와 어느 쪽을 이어도 맞았다 (오류 보고 2026-10-18) */
+  /* 나·저(제가·내가) 같은 주어와 끝의 '요'는 떼고 견준다 — '나 갈게'(tôi đi nhé)와 '저 갈게요'(tôi đi đây)가 짝 맞추기에 같이 나와 어느 쪽을 이어도 맞았다 */
   return String(ko || '').replace(/\[[^\]]*\]/g, ' ').split(/[,;·\/()]/)
     .map(t => t.trim().replace(/^(나는|저는|제가|내가|나|저)\s+/, '').replace(/[\s~…!?.]/g, '').replace(/요$/, ''))
     .filter(t => t.length >= 2);
@@ -11157,13 +11063,13 @@ function koClash(a, b) {
   if (!A.length || !B.length) return String(a || '').trim() === String(b || '').trim();
   return A.some(x => B.some(y => x === y || x.includes(y) || y.includes(x)));
 }
-/* 단어장에서 바로 복습 (대표님 지시 2026-09-03: "그 대상으로도 복습할 수 있도록").
+/* 단어장에서 바로 복습.
    단어 글자만 갖고 있으므로 **뜻·예문이 붙은 원래 단어**을 찾아 문제로 만든다.
    섞어서 스무 개씩 낸다 — 늘 앞에서 스무 개면 뒤쪽 단어는 영영 안 나온다. */
 function startWordbookQuiz(viList, name) {
   const all = allWords();
   const sen = typeof seniorItems === 'function' ? seniorItems() : [];
-  const gy = GYBM ? gybmAllWords() : [];                 // 교재·선배·22기 단어도 (2026-10-02) — 채점은 제 창고(bsrs)로
+  const gy = GYBM ? gybmAllWords() : [];                 // 교재·선배·22기 단어도 — 채점은 제 창고(bsrs)로
   const src = [], boxOf = {};
   const seen = {};
   viList.forEach(vi => {
@@ -11179,9 +11085,9 @@ function startWordbookQuiz(viList, name) {
   show('quiz', name || '단어장 복습', true);
 }
 
-/* 문제 수 — 10·20·30 중 사용자가 고른다 (대표님 지시 2026-09-28 밤: "학습 후 30문제 너무 많다. 학습 후와 테스트 모두 같게, 고를 수 있게").
+/* 문제 수 — 10·20·30 중 사용자가 고른다.
    S.qn 에 남아 학습 뒤 확인 문제·테스트가 같은 수를 쓴다. 처음엔 20 */
-/* 2026-10-05 대표님 "테스트 갯수 20개 디폴트로 일단 선택되어라. 유저가 변동은 할 수 있음" — 고른 수를 저장하지 않는다.
+/* 대표님 "테스트 갯수 20개 디폴트로 일단 선택되어라. 유저가 변동은 할 수 있음" — 고른 수를 저장하지 않는다.
    앱을 열 때마다 20 에서 시작하고, 바꾸면 그때(앱을 닫기 전까지)만 그 수. 전에 10 을 골라 둔 사람도 다시 20 부터 */
 let QN = 20;
 function qN() { return QN; }
@@ -11196,16 +11102,16 @@ function qnPicker(onPick) {
   });
   return row;
 }
-/* 세트 뒤 확인 문제 — 단어마다 **두 번** (대표님 지시 2026-09-27 밤): 먼저 알아보기(듣고 뜻·읽고 뜻·짝 맞추기) 한 바퀴, 다음 만들어 내기(타이핑·말하기) 한 바퀴.
+/* 세트 뒤 확인 문제 — 단어마다 **두 번**: 먼저 알아보기(듣고 뜻·읽고 뜻·짝 맞추기) 한 바퀴, 다음 만들어 내기(타이핑·말하기) 한 바퀴.
    틀린 것은 그 판 끝에 또 나오므로 결국 단어마다 두 번은 맞혀야 끝난다. 손글씨는 뺐다. 말하기는 녹음이 되는 폰에서만. */
 function buildSetQuestions(words) {
   /* 고른 문제 수(qN)에 맞춘다: 알아보기 한 바퀴를 먼저 채우고(단어가 더 많으면 그중 일부), 남는 수만큼 만들어 내기.
-     15단어 세트에서 10 → 알아보기 10 · 20 → 알아보기 15 + 만들기 5 · 30 → 15 + 15 (2026-09-28 밤) */
+     15단어 세트에서 10 → 알아보기 10 · 20 → 알아보기 15 + 만들기 5 · 30 → 15 + 15 */
   const N = qN(), mix = a => a.slice().sort(() => Math.random() - .5);
   const recW = words.length <= N ? words : mix(words).slice(0, N);
   const rec = buildQuestions(recW, ['listen', 'read', 'read_ko', 'match', 'tone', 'listen', 'read']);
   const k = Math.min(words.length, N - recW.length);
-  const prod = k > 0 ? buildQuestions(mix(words).slice(0, k), ['type']) : [];   // 말하기는 뺐다 (2026-10-06) — 만들어 내기는 타이핑만
+  const prod = k > 0 ? buildQuestions(mix(words).slice(0, k), ['type']) : [];   // 말하기는 뺐다 — 만들어 내기는 타이핑만
   return rec.concat(prod);
 }
 function startQuiz(words, day, cap, early, opt) {
@@ -11217,7 +11123,7 @@ function startQuiz(words, day, cap, early, opt) {
   if (!day) src = src.slice(0, Math.min(cap || qN(), qN()));   // 테스트·복습은 고른 문제 수(10·20·30)만큼
   const list = day ? buildSetQuestions(src) : buildQuestions(src, o.skill);
   Q = { list, i: 0, ok: 0, day, total: list.length, early, opt: o };
-  sensesLoad();                                   // 답한 뒤 보기마다 뜻 3개를 붙이려면 미리 (2026-09-28 밤)
+  sensesLoad();                                   // 답한 뒤 보기마다 뜻 3개를 붙이려면 미리
   drawQuiz();
   const nm = (o.kind === 'sent' ? '문장' : o.kind === 'word' ? '단어' : '') +
              (o.skill && typeof o.skill === 'string' && SKILLS.find(x => x.k === o.skill) ? ' ' + SKILLS.find(x => x.k === o.skill).name : '');
@@ -11257,7 +11163,7 @@ function freshItems(kind) {
 }
 
 /* ---------- 자유 복습 ----------
-   앱이 골라 주는 복습(간격 반복) 말고, **내가 고른 것만** 푸는 자리다 (대표님 지시, 2026-08-30).
+   앱이 골라 주는 복습(간격 반복) 말고, **내가 고른 것만** 푸는 자리다.
    끝낸 레슨을 여러 개 체크하면 그 레슨의 단어만 모아 문제로 낸다.
    왜 끝낸 것만 보여 주나: 안 배운 것을 풀면 그건 시험이지 복습이 아니다. */
 function freePickEntry() {
@@ -11292,7 +11198,7 @@ function drawFreePick() {
     b.append(el('p', 'lede', tr('아직 끝낸 레슨이 없습니다')));
     show('quiz', '자유 복습', true); return;
   }
-  b.append(el('p', 'lede', us.length + tr('개')));   // 설명 글자 뺌 (대표님 2026-10-09 네 번째 지적 — 이름과 숫자만)
+  b.append(el('p', 'lede', us.length + tr('개')));   // 설명 글자 뺌
   const list = el('div', 'freelist');
   us.forEach(([k, nm, ws]) => {
     const row = el('button', 'freerow' + (FREE.has(k) ? ' on' : ''));
@@ -11366,7 +11272,7 @@ function freshMenu(kind) {
   show('quiz', '최근 학습', true);
 }
 
-/* 기사 복습 (대표님 지시, 2026-08-30): "복습에 기사 복습만 따로 만들어주고
+/* 기사 복습: "복습에 기사 복습만 따로 만들어주고
    (동일하게 읽기 듣기 쓰기 말하기 모두 가능하도록)".
    기사 단어는 간격 반복 창고에 넣지 않는다 — 스치는 자리라서다.
    그래서 **여기서만** 따로 모아 푼다. 일주일치 기사 단어가 대상이다. */
@@ -11399,7 +11305,7 @@ function reviewMenu(kind) {
   const b = $('#quizBody');
   b.textContent = '';
   $('#quizFill').style.width = '0%';
-  /* 단어·문장을 가르지 않는다 (대표님 지시, 2026-08-30) —
+  /* 단어·문장을 가르지 않는다 —
      문장은 단어 밑의 예문으로 붙어 있으니 따로 나눌 까닭이 없다. */
   const due = dueWords().map(findItem).filter(Boolean)
     .filter(x => kind === 'all' ? true : kind === 'sent' ? x.sent : !x.sent);
@@ -11489,17 +11395,17 @@ function missRow(list, back) {
 function drawQuiz() {
   const body = $('#quizBody');
   body.textContent = ''; body.classList.remove('qsent', 'qout');
-  if (Q && Q.exam) {                                     // 시험: 다음(이전) 문제로 가면 앞 문제 소리는 멈춘다 — 듣기 두 번째 재생 예약도 무효 (대표님 2026-10-25)
+  if (Q && Q.exam) {                                     // 시험: 다음(이전) 문제로 가면 앞 문제 소리는 멈춘다 — 듣기 두 번째 재생 예약도 무효
     audio.pause(); myVoice.pause(); try { speechSynthesis.cancel(); } catch (e) { }
     drawFixed.n = (drawFixed.n || 0) + 1;
   }
   $('#quizFill').style.width = (Q.i / Q.list.length * 100) + '%';
-  if (Q.exam && (Q.fixed || Q.daily)) resumeSave();     // 시험지·단어 시험은 푼 자리를 저장 (끝나면 지움) (2026-10-07)
+  if (Q.exam && (Q.fixed || Q.daily)) resumeSave();     // 시험지·단어 시험은 푼 자리를 저장 (끝나면 지움)
   if (Q.i >= Q.list.length) return finishQuiz();
 
   const q = Q.list[Q.i];
   if (Q.exam) { const pq = Q.i > 0 ? Q.list[Q.i - 1] : null; if (pq && pq._ok === undefined) pq._ok = Q.ok > (pq._okBefore || 0); }   // 시험 채점용 — 아래에서 돌아온 문항의 맞힌 수를 빼기 전에 센다
-  if (Q.fixed && Q.exam && !Q.review && q._ans && !q._peek) {   // 시험지에서 돌아온 문제 (답 보기로 연 문항은 빼고 — 0점 그대로, 2026-10-11) — 전 답은 _prev 에 두고 다시 풀 수 있게. 안 고치고 [다음 ›] 이면 전 답 그대로 (examGo)
+  if (Q.fixed && Q.exam && !Q.review && q._ans && !q._peek) {   // 시험지에서 돌아온 문제 — 전 답은 _prev 에 두고 다시 풀 수 있게. 안 고치고 [다음 ›] 이면 전 답 그대로 (examGo)
     if (q._ok === undefined) q._ok = Q.ok > (q._okBefore || 0);
     q._prev = { ok: q._ok, score: q._score, pickT: q._pickT };
     if (q._ok) Q.ok--;
@@ -11507,7 +11413,7 @@ function drawQuiz() {
   }
   Q._answered = false;
   Q.t0 = Date.now();                                   // 이 문제를 언제 봤는지 (반응 속도)
-  { const nx = Q.list[Q.i + 1]; prefetchSnd([q.w && q.w.vi, ...(q.opts || []).map(o => o && o.vi), nx && nx.w && nx.w.vi]); }   // 소리 미리 (2026-09-28 밤)
+  { const nx = Q.list[Q.i + 1]; prefetchSnd([q.w && q.w.vi, ...(q.opts || []).map(o => o && o.vi), nx && nx.w && nx.w.vi]); }   // 소리 미리
   const LABEL = { listen: '듣고 뜻을 고르세요', read: '뜻을 고르세요', say: '베트남어로 말해 보세요',
                   type: '듣고 자판으로 쳐 보세요', hand: '듣고 손으로 써 보세요', recall: '소리 내어 말해 보세요',
                   dict: '듣고 글자를 만들어 보세요',
@@ -11517,25 +11423,25 @@ function drawQuiz() {
                   puzzle_ko: '뜻을 듣고 조각으로 문장을 만들어 보세요', puzzle_vi: '문장을 듣고 조각으로 만들어 보세요',
                   pic_tf: '듣고 그림이 맞으면 맞다, 아니면 틀리다', pic4: '듣고 맞는 그림을 고르세요', dictation: '듣고 그대로 쳐 보세요',
                   cloze: '빈칸에 들어갈 단어를 고르세요', gpat: '이 문장에 쓰인 문법을 고르세요', gcloze: '빈칸에 들어갈 말을 고르세요 (문법)', tf: '문장과 뜻이 맞으면 맞다, 아니면 틀리다', err: '틀리게 적힌 단어를 누르세요', say_pic: '그림을 보고 베트남어로 말해 보세요' };
-  /* 맨 윗줄: 몇 번째 문제 · [스킵] (대표님 지시 2026-09-30: "시간 없어서 찍고 넘어간 게 틀린 걸로 잡히면 기록이 망가진다").
+  /* 맨 윗줄: 몇 번째 문제 · [스킵].
      넘기면 어느 통계에도 들지 않고 창고 사다리도 안 움직인다 — 틀린 게 아니라 '아직 안 재 본' 것. 답한 뒤에는 단추가 사라진다 (skipQ) */
   const qc0 = el('div', 'qcount');
   qc0.append(el('span', null, (Q.i + 1) + ' / ' + Q.list.length));
-  const qt = el('div', 'qtools');                        // [답 보기][스킵] — 머리띠의 남/여·단어/발음 단추와 같은 모양 (대표님 2026-10-09)
+  const qt = el('div', 'qtools');                        // [답 보기][스킵] — 머리띠의 남/여·단어/발음 단추와 같은 모양
   const sk = el('button', 'ghost qskip', tr('스킵')); sk.type = 'button'; sk.onclick = skipQ;
-  if (!SHARE) {                                          // 필기 단추 — 테스트·시험에서는 떠 있는 단추가 자판 [↵] 를 가려서 이 줄에 둔다 (대표님 2026-10-12 "학습·테스트 모두")
+  if (!SHARE) {                                          // 필기 단추 — 테스트·시험에서는 떠 있는 단추가 자판 [↵] 를 가려서 이 줄에 둔다
     const pen = el('button', 'ghost qpen' + (INK.finger ? ' on' : '')); pen.type = 'button'; pen.title = tr('손가락으로 쓰기'); pen.setAttribute('aria-label', tr('손가락으로 쓰기')); pen.setAttribute('aria-pressed', INK.finger ? 'true' : 'false');
     pen.innerHTML = '<svg viewBox="0 0 24 24"><path d="m4 20 4-1 11-11-3-3L5 16z"/><path d="m14 7 3 3"/></svg>';
     pen.onclick = () => { inkSetup(); inkFinger(!INK.finger); };
     qt.append(pen);
   }
   qt.append(sk); qc0.append(qt);
-  if (Q.retry && q._orig && q._orig.w && q._orig.w.fx) {     // 다시 풀기: 지난번 내 답 · 실제 답 (대표님 2026-10-25)
+  if (Q.retry && q._orig && q._orig.w && q._orig.w.fx) {     // 다시 풀기: 지난번 내 답 · 실제 답
     const ob = el('button', 'ghost qorig', tr('내 답·정답'));   // 답한 뒤 단추 잠금에서 뺀다 ob.type = 'button';
     ob.onclick = () => { const o = body.querySelector('.myans.retryans'); if (o) { o.remove(); return; } const m = myAnsBox(q._orig, q._orig.w.fx); m.classList.add('retryans'); qc0.after(m); };
     qt.prepend(ob);
   }
-  if (Q.fixed && Q.exam && !Q.review) {                   // 시험지: [‹ 이전] — 지나간 문제로 돌아간다 (대표님 2026-10-09 "다음 문제로 넘어가도 이전 문제로 돌아갈 수 있게")
+  if (Q.fixed && Q.exam && !Q.review) {                   // 시험지: [‹ 이전] — 지나간 문제로 돌아간다
     if (Q.i > 0) { const pv = el('button', 'ghost qprev', '‹ ' + tr('이전')); pv.type = 'button'; pv.onclick = () => examGo(-1); qc0.prepend(pv); }
     if (q._prev) { sk.textContent = tr('다음') + ' ›'; sk.classList.remove('qskip'); sk.onclick = () => examGo(1); }   // 돌아온 문제는 [스킵] 대신 [다음 ›] — 전 답 그대로 넘어간다
   }
@@ -11546,9 +11452,9 @@ function drawQuiz() {
 
   if (q.mode === 'recall') return drawSay(body, q);   // 옛 이름 호환
   if (q.mode === 'say' || q.mode === 'say_ko' || q.mode === 'shadow' || q.mode === 'say_pic') return drawSay(body, q);
-  if (q.mode === 'type' || q.mode === 'dictation' || q.mode === 'write_ko') { drawTypeQ(body, q); if (Q.daily) peekDaily(body, q); return; }   // 단어 시험 [답 보기] (2026-10-09)
+  if (q.mode === 'type' || q.mode === 'dictation' || q.mode === 'write_ko') { drawTypeQ(body, q); if (Q.daily) peekDaily(body, q); return; }   // 단어 시험 [답 보기]
   if (q.mode === 'pic_tf' || q.mode === 'pic4' || q.mode === 'cloze' || q.mode === 'gcloze' || q.mode === 'tf' || q.mode === 'err' || q.mode === 'gpat') return drawExamKind(body, q);
-  if (q.mode === 'fx') { drawFixed(body, q); if (!Q.retry) peekBtn(body, q); examPrevMark(body, q); peekedLock(body, q); return; }   // 1차 시험지 그대로 (2026-09-30) · [답 보기] (2026-10-08)
+  if (q.mode === 'fx') { drawFixed(body, q); if (!Q.retry) peekBtn(body, q); examPrevMark(body, q); peekedLock(body, q); return; }   // 1차 시험지 그대로 · [답 보기]
   if (q.mode === 'hand') return drawHandQ(body, q);
   if (q.mode === 'dict') return drawDict(body, q);
   if (q.mode === 'match') return drawMatch(body, q);
@@ -11561,26 +11467,26 @@ function drawQuiz() {
   const sayBox = el('div', 'qsay');
   const addMic = () => {
     if (!canRecord()) return;
-    return recBtn(q.w.vi, sayBox);                           // 카드와 같은 [🎙 말하기] (2026-10-06)
+    return recBtn(q.w.vi, sayBox);                           // 카드와 같은 [🎙 말하기]
   };
   const koQ = q.mode === 'read_ko' || q.mode === 'listen_ko';          // 뜻이 물음, 보기는 베트남어
   if (q.mode === 'listen' || q.mode === 'listen_ko') {   // 귀로만 — 글자는 답한 뒤에 보여준다
     const wrap = el('div', 'qplay');
     if (koQ) { const g = el('div', 'lgrp'), b = el('button', 'ghost lbtn', '▶ ' + tr('뜻 듣기')); b.type = 'button'; b.onclick = () => speakKo(koShow(q.w.ko)); g.append(b); wrap.append(g); }
-    else wrap.append(listenGroup(spd => playAt(q.w.vi, spd)));   // 카드와 같은 [▶ 듣기][▾] (2026-10-06)
+    else wrap.append(listenGroup(spd => playAt(q.w.vi, spd)));   // 카드와 같은 [▶ 듣기][▾]
     if (!koQ) { const m = addMic(); if (m) wrap.append(m); }
-    if (!koQ) sentPeek(wrap, q.w.vi);                       // 주간 시험 듣기 — 문장 보기 (2026-10-06)
+    if (!koQ) sentPeek(wrap, q.w.vi);                       // 주간 시험 듣기 — 문장 보기
     body.append(wrap, sayBox);
-    koQ ? setTimeout(() => speakKo(koShow(q.w.ko)), 150) : (sound(q.w.vi), AS_PEND = { vi: q.w.vi, t: Date.now() });   // 첫 문제도 화면 바뀜에 안 끊기게 (2026-10-05)
+    koQ ? setTimeout(() => speakKo(koShow(q.w.ko)), 150) : (sound(q.w.vi), AS_PEND = { vi: q.w.vi, t: Date.now() });   // 첫 문제도 화면 바뀜에 안 끊기게
   } else {                             // 눈으로 — 글자(또는 뜻)를 보여주고 고른다
     const main = el('button', 'qmain qtap' + (q.w.sent ? ' sent' : ''), esc(koQ ? koShow(q.w.ko) : q.w.vi));
     main.type = 'button';
     if (!koQ) main.onclick = () => sound(q.w.vi);   // 뜻 물음에서는 아무 소리도 안 낸다 (한국어 읽어 주기 없음)
-    if (!koQ) autoSay(q.w.vi);                       // 베트남어가 보이는 문제는 뜰 때 소리 (2026-10-02). 뜻 보고 베트남어 고르기는 답한 뒤에만
-    const qc = el('div', 'qcard');                   // 물음 카드 (캔버스 시안 2026-09-27)
+    if (!koQ) autoSay(q.w.vi);                       // 베트남어가 보이는 문제는 뜰 때 소리. 뜻 보고 베트남어 고르기는 답한 뒤에만
+    const qc = el('div', 'qcard');                   // 물음 카드
     qc.append(body.querySelector('.q'), main);
     body.append(qc);
-    body.append(sayBox);                 // 읽고 뜻 고르기에는 듣기·말하기 단추를 두지 않는다 — 단어를 누르면 소리가 난다 (대표님 지시 2026-09-28)
+    body.append(sayBox);                 // 읽고 뜻 고르기에는 듣기·말하기 단추를 두지 않는다 — 단어를 누르면 소리가 난다
   }
 
   const opts = el('div', 'opts');
@@ -11591,11 +11497,11 @@ function drawQuiz() {
     opts.append(b);
   });
   body.append(opts);
-  if (Q.daily) peekDaily(body, q);                     // 단어 시험 [답 보기] (2026-10-09)
+  if (Q.daily) peekDaily(body, q);                     // 단어 시험 [답 보기]
 }
 
 /* 오답 뒤에는 스스로 넘긴다 — 틀린 걸 볼 시간이 필요하다. 정답은 자동으로 넘어간다. */
-/* 시험에서 답한 뒤 — 고른 것을 잠깐(0.4초) 보이고, 문제가 왼쪽으로 빠지며 다음 문제가 들어온다 (대표님 2026-10-12 "답이 선택됐고 다음 문제로 넘어가는 걸 알 수 있게").
+/* 시험에서 답한 뒤 — 고른 것을 잠깐(0.4초) 보이고, 문제가 왼쪽으로 빠지며 다음 문제가 들어온다.
    그사이 다른 화면으로 갔거나 문제를 옮겼으면 넘기지 않는다 */
 function examNext(fn) {
   const qb = $('#quizBody'), Q0 = Q, q0 = Q.list[Q.i];
@@ -11614,8 +11520,8 @@ function examNext(fn) {
 }
 function nextBtn(box, fn) {
   hideSkip();                                        // 답이 났으니 '넘기기'는 치운다
-  if (typeof Q !== 'undefined' && Q && Q.blind && CURV === 'quiz') { examNext(fn); return; }   // 실제 시험처럼 — 맞았는지 안 보여 주고 다음 문제 (2026-09-30)
-  { const qw = Q && Q.list && Q.list[Q.i] && Q.list[Q.i].w;   // 문법 과 예문을 틀렸으면 그 과로 가는 단추 (2026-10-02, 문장·문법 테스트 합침)
+  if (typeof Q !== 'undefined' && Q && Q.blind && CURV === 'quiz') { examNext(fn); return; }   // 실제 시험처럼 — 맞았는지 안 보여 주고 다음 문제
+  { const qw = Q && Q.list && Q.list[Q.i] && Q.list[Q.i].w;   // 문법 과 예문을 틀렸으면 그 과로 가는 단추
     if (qw && qw.gni != null && Q._lastOk === false && GRAM && GRAM.books[qw.gbi] && GRAM.books[qw.gbi].bai[qw.gni]) {
       const x = GRAM.books[qw.gbi].bai[qw.gni], Qs = Q, tt = $('#title').textContent;
       const g = el('button', 'ghost', tr('문법 카드') + ' · ' + esc(String(x.t).split(' — ')[0]) + ' ›');
@@ -11623,7 +11529,7 @@ function nextBtn(box, fn) {
       g.onclick = () => { dive(() => { Q = Qs; Q.i++; drawQuiz(); show('quiz', tt, true); }); startGram(qw.gbi, qw.gni); };
       box.append(g);
     } }
-  const b = el('button', 'primary big kbnext', '다음 ›');   // kbnext: → 키로도 누른다 (2026-10-18)
+  const b = el('button', 'primary big kbnext', '다음 ›');   // kbnext: → 키로도 누른다
   b.style.width = '100%'; b.style.marginTop = '14px';
   b.onclick = fn;
   box.append(b);
@@ -11635,7 +11541,7 @@ function nextBtn(box, fn) {
    다섯을 다 맞춰야 넘어간다. 한 문제로 다섯 단어를 만지니 복습이 빨리 돈다. */
 function drawMatch(body, q) {
   // 같은 판의 다른 단어를 짝으로 쓴다 — 같은 세트라 진짜로 헷갈린다
-  /* 짝은 **판 전체에서 고르게 섞어** 고른다 (대표님 2026-10-18 "짝짓는 문제는 항상 나오는 단어만 나오는 것 같다 — 골고루") — 전에는 판의 앞쪽 넷을 늘 썼다.
+  /* 짝은 **판 전체에서 고르게 섞어** 고른다 — 전에는 판의 앞쪽 넷을 늘 썼다.
      뜻이 겹치는 짝은 빼다(어느 쪽을 이어도 맞는 칸이 생긴다) */
   const seen = new Set([q.w.vi]);
   const mates = [];
@@ -11708,9 +11614,9 @@ function drawMatch(body, q) {
 
 /* ── 문장 퍼즐 ──
    조각을 눌러 문장을 만든다. 어순은 설명으로 안 붙는다 — 손으로 놓아 봐야 붙는다. */
-/* 뜻 글에서 베트남어 낱말을 뺀다 — 문제로 보일 때 힌트가 되지 않게 (대표님 2026-09-30: "cô giáo 뜻이 '선생님 (여자) cô 라고도' 면 퀴즈 힌트").
+/* 뜻 글에서 베트남어 낱말을 뺀다 — 문제로 보일 때 힌트가 되지 않게.
    괄호 안에 로마자가 있으면 괄호째, 맨몸 로마자 낱말은 뒤의 '라고도'와 함께 뺀다. 카드·결과 화면은 그대로(배울 때는 봐야 하니까). 다 빠지면 원래 글 */
-/* 교재·시험에 나오는 사람 이름 → 한글 (2026-10-06 오류 보고 "오늘 를 만났어요 — 누구를 만났는지 왜 표시 안 하니": koShow 가 로마자를 모두 지워 이름이 사라졌다) */
+/* 교재·시험에 나오는 사람 이름 → 한글 */
 const NAME_KO = { 'David': '데이비드', 'Brian': '브라이언', 'Eun Ji': '은지', 'EunJi': '은지', 'Hiroki': '히로키', 'Kate': '케이트', 'Vân': '번', 'Loan': '로안', 'Dorothy': '도로시', 'Dũng': '중', 'Min': '민', 'Lệ': '레', 'Mây': '머이', 'Tư': '뜨', 'Hoa': '호아', 'Hà': '하', 'Mai': '마이', 'Yumiko': '유미코', 'Linda': '린다', 'James': '제임스', 'Tom': '톰', 'Hiroko': '히로코', 'So Jeong': '소정', 'Emily': '에밀리', 'Jack': '잭', 'Lee': '이', 'FAHASA': '파하사', 'Hiroshi': '히로시', 'John': '존', 'Jenny': '제니', 'Anna': '안나', 'Peter': '피터', 'Lan': '란', 'Nam': '남', 'Hùng': '훙', 'Thu': '투', 'Long': '롱', 'Kim': '김', 'Park': '박', 'Seoul': '서울', 'Hà Nội': '하노이', 'Đà Nẵng': '다낭', 'Huế': '후에', 'Sài Gòn': '사이공' };
 const koNames = t => String(t).replace(/[A-ZÀ-Ỹ][A-Za-zÀ-ỹđ]*(?:\s[A-ZÀ-Ỹ][A-Za-zÀ-ỹđ]*)?/g, m => NAME_KO[m] || (NAME_KO[m.split(' ')[0]] ? NAME_KO[m.split(' ')[0]] + m.slice(m.split(' ')[0].length) : m));
 function koShow(ko) {
@@ -11725,7 +11631,7 @@ function koShow(ko) {
   s = s.replace(/\(\s*\)/g, '').replace(/\s*([·,;/])\s*(?=[·,;/])/g, '').replace(/^\s*[·,;/=]+\s*|\s*[·,;/=]+\s*$/g, '').replace(/\s{2,}/g, ' ').replace(/\s+([,;)])/g, '$1').trim();
   return s || String(ko || '');
 }
-/* 퍼즐 조각의 대문자 — 문장 첫 낱말이 대문자면 "이게 첫 조각"이라고 알려 주는 셈이라(대표님 2026-09-30) 소문자로 보인다.
+/* 퍼즐 조각의 대문자 — 문장 첫 낱말이 대문자면 "이게 첫 조각"이라고 알려 주는 셈이라 소문자로 보인다.
    이름·지명은 그대로: 다른 문장 가운데에서 대문자로 나온 낱말(anh Nam · Hà Nội) 목록(properSet)에 있거나, 바로 뒤 낱말도 대문자(Hà Nội)면 고유명사로 본다 */
 const isCap = x => { const c = String(x || '')[0] || ''; return c !== c.toLowerCase() && c === c.toUpperCase(); };   // 첫 글자가 대문자 (À-Ỹ 범위 검사는 소문자 à·đ·ơ 도 걸려서 틀렸다)
 let PROPER = null;
@@ -11740,7 +11646,7 @@ function properSet() {
     else low[k] = (low[k] || 0) + 1;
   }); };
   const each = w => { if (!w) return; if (w.ex && w.ex.vi) add(w.ex.vi); if (w.sent && w.vi) add(w.vi); (w.fex || []).forEach(e => e && e.vi && add(e.vi)); };
-  /* 자료가 아직 안 온 화면(테스트 탭에서 바로 시험)에서는 CWORDS 가 없다 — 없는 자료는 건너뛴다 (2026-09-30 밤 대표님 "조각이 안 보인다": 여기서 멈춰 퍼즐 조각이 안 그려졌다) */
+  /* 자료가 아직 안 온 화면(테스트 탭에서 바로 시험)에서는 CWORDS 가 없다 — 없는 자료는 건너뛴다 */
   try {
     (typeof ALL !== 'undefined' && ALL || []).forEach(d => (d.words || []).forEach(each));
     (typeof CWORDS !== 'undefined' && CWORDS || []).forEach(each);
@@ -11761,7 +11667,7 @@ function tileText(want, i) {
   if (want[i + 1] && isCap(want[i + 1])) return x;
   return x[0].toLowerCase() + x.slice(1);
 }
-/* 시험지가 정해 준 조각도 문장 첫머리 대문자는 소문자로 — 'Tôi viết' 이 첫 조각인 게 티 난다 (대표님 2026-10-25 "대명사 제외하고는 대문자 쓰지 말라고 했잖아").
+/* 시험지가 정해 준 조각도 문장 첫머리 대문자는 소문자로 — 'Tôi viết' 이 첫 조각인 게 티 난다.
    문장 첫머리 조각만 고치고, 사람·땅 이름(properSet)과 'Hồ Chí Minh' 처럼 다음 낱말도 대문자인 것은 그대로. 채점은 대소문자를 안 가린다 */
 function fixTileCap(t, vi) {
   const ws = String(t).split(/\s+/), x = ws[0];
@@ -11774,13 +11680,13 @@ function fixTileCap(t, vi) {
 }
 function drawPuzzle(body, q) {
   const w = q.w, md = q.mode;
-  if (w.ask) {                                              // 대답 만들기 — 물음을 보여 주고(누르면 소리) 그 대답을 조각으로 (2026-10-06)
+  if (w.ask) {                                              // 대답 만들기 — 물음을 보여 주고(누르면 소리) 그 대답을 조각으로
     const bx = el('div', 'wex'); bx.append(tapLine(w.ask, 'wexvi tapline')); if (w.askKo) bx.append(el('div', 'wexko', esc(koShow(w.askKo)))); body.append(bx);
     autoSay(w.ask);
   }
   if (md === 'puzzle') body.append(el('div', 'puzzhint', (w.ask ? tr('대답') + ': ' : '') + esc(koShow(w.ko))));      // 뜻은 보여준다 — 어순을 묻는 문제니까
   const row0 = el('div', 'qplay');
-  if (md === 'puzzle_ko') { const kb = el('button', 'ghost lbtn', '▶ ' + tr('뜻 듣기')); kb.type = 'button'; kb.onclick = () => speakKo(koShow(w.ko)); { const g0 = el('div', 'lgrp'); g0.append(kb); row0.append(g0); } setTimeout(() => speakKo(koShow(w.ko)), 150); }   // 뜻을 듣고 만든다 (2026-09-28)
+  if (md === 'puzzle_ko') { const kb = el('button', 'ghost lbtn', '▶ ' + tr('뜻 듣기')); kb.type = 'button'; kb.onclick = () => speakKo(koShow(w.ko)); { const g0 = el('div', 'lgrp'); g0.append(kb); row0.append(g0); } setTimeout(() => speakKo(koShow(w.ko)), 150); }   // 뜻을 듣고 만든다
   else if (md === 'puzzle_vi') { row0.append(listenGroup(spd => playAt(w.vi, spd))); setTimeout(() => play(w.vi, false), 150); }   // 문장을 듣고 만든다
   body.append(row0);
 
@@ -11789,9 +11695,9 @@ function drawPuzzle(body, q) {
   const tail = (String(w.vi).trim().match(/[.?!]+$/) || [''])[0];
   const want = String(w.vi).trim().replace(/[.?!]+$/, '').split(/\s+/);
   if (want.length < 3) { q.mode = 'listen'; return drawQuiz(); }   // 조각이 둘이면 퍼즐이 아니다
-  /* 시험지가 조각을 정해 준 문제(1차 시험지 'anh John'·'sinh viên' 처럼 여러 낱말이 한 조각)는 그 조각 그대로 (2026-09-30) */
+  /* 시험지가 조각을 정해 준 문제(1차 시험지 'anh John'·'sinh viên' 처럼 여러 낱말이 한 조각)는 그 조각 그대로 */
   const tiles = (w.tiles && w.tiles.length ? w.tiles.map(t => fixTileCap(t, w.vi)) : want.map((x, i) => tileText(want, i)));
-  if (!(Q.fixed && w.tiles && w.tiles.length)) tiles.sort(() => Math.random() - .5);   // 시험지 조각은 시험지에 적힌 차례 그대로 — 기기마다 같게 (2026-10-11)   // 시험지 조각은 대소문자도 시험지 그대로   // 첫 낱말 대문자는 소문자로 (고유명사 빼고)
+  if (!(Q.fixed && w.tiles && w.tiles.length)) tiles.sort(() => Math.random() - .5);   // 시험지 조각은 시험지에 적힌 차례 그대로 — 기기마다 같게   // 시험지 조각은 대소문자도 시험지 그대로   // 첫 낱말 대문자는 소문자로 (고유명사 빼고)
 
   const ans = el('div', 'puzzans');
   const pool = el('div', 'puzztiles');
@@ -11820,17 +11726,17 @@ function drawPuzzle(body, q) {
     if (!picked.length || ans.dataset.r) return;
     const mine = picked.map(x => x.word).join(' ');
     const nz = t => String(t).toLowerCase().replace(/[.,!?]/g, ' ').replace(/\s+/g, ' ').trim();
-    const good = nz(mine) === nz(want.join(' ')) || (w.alt || []).some(a => nz(a) === nz(mine));   // 같은 조각으로 만든 다른 바른 차례도 정답 (대표님 2026-10-11 "여러 문장이 정답이 될 수 있다")
+    const good = nz(mine) === nz(want.join(' ')) || (w.alt || []).some(a => nz(a) === nz(mine));   // 같은 조각으로 만든 다른 바른 차례도 정답
     if (good && tail && !Q.blind) ans.dataset.tail = tail;
     markSpeed(good, 'puzzle'); sound(w.vi);
     fxTone(good);
-    if (Q.blind) ans.classList.add('chosen'); else ans.dataset.r = good ? 'ok' : 'no';   // 시험이면 맞았나는 숨기고 '냈다'만 (2026-10-12)
+    if (Q.blind) ans.classList.add('chosen'); else ans.dataset.r = good ? 'ok' : 'no';   // 시험이면 맞았나는 숨기고 '냈다'만
     chk.disabled = true;
     [...pool.children].forEach(t => t.disabled = true);
-    { const qq = Q.list[Q.i]; if (qq) { qq._ans = true; qq._ok = good; qq._pickT = mine; } hideSkip(); }   // 답한 것을 적는다 — 전에는 안 적어서 [‹ 이전]으로 고친 답이 영역별 채점에 안 들었다 (2026-10-11)
+    { const qq = Q.list[Q.i]; if (qq) { qq._ans = true; qq._ok = good; qq._pickT = mine; } hideSkip(); }   // 답한 것을 적는다 — 전에는 안 적어서 [‹ 이전]으로 고친 답이 영역별 채점에 안 들었다
     if (good) Q.ok++; else requeue(Q.list[Q.i]);
     if (!w.nograde) grade(w.vi, good, Q.early);
-    if (!good && !Q.blind) ans.after(el('div', 'puzzright', '→ ' + [w.vi, ...(w.alt || [])].map(esc).join('<br>→ ')));   // 바른 문장은 내 답 줄 바로 밑에 한 줄로 (아래 따로 상자 없이, 2026-09-28 밤)
+    if (!good && !Q.blind) ans.after(el('div', 'puzzright', '→ ' + [w.vi, ...(w.alt || [])].map(esc).join('<br>→ ')));   // 바른 문장은 내 답 줄 바로 밑에 한 줄로
     save();
     nextBtn($('#quizBody'), () => { Q.i++; drawQuiz(); });
   };
@@ -11890,7 +11796,7 @@ function drawDict(body, q) {
     if (!good) ans.textContent = picked.join(' ') + '  →  ' + q.w.vi;
     if (good) Q.ok++; else requeue(Q.list[Q.i]);
     grade(q.w.vi, good, Q.early);
-    /* 맞아도 **저절로 넘어가지 않는다** (대표님 지시 2026-08-31).
+    /* 맞아도 **저절로 넘어가지 않는다**.
        맞은 답을 눈으로 확인할 틈도 없이 화면이 바뀌면 무엇을 맞혔는지 남지 않는다. */
     nextBtn(body, () => { Q.i++; drawQuiz(); });
   };
@@ -11901,7 +11807,7 @@ function drawDict(body, q) {
 /* 입으로 — 듣고 따라 말하고, 원어민 높낮이와 겹쳐 본다 (복습 안에서) */
 /* 말하기 — 한국어 뜻만 보고 베트남어로 말한다(가장 어렵고 가장 남는 방식).
    보기도 글자도 주지 않는다: 단서 없이 꺼내야 진짜 기억이 된다. */
-/* ── 주간 시험 (대표님 지시 2026-09-28: 실제 반 시험 구조를 따른 모의시험) ──
+/* ── 주간 시험 ──
    실제 시험(90분, 말하기 별도): A 듣기 40(그림 맞다/틀리다 5·그림 고르기 5·답 고르기 10·짧은 답 10) · B 읽기 30(빈칸 5·읽고 답 5·맞다/틀리다 10·알맞은 문장 10)
    · C 쓰기(배열 5·틀린 곳 5·한 주제 10문장) · D 말하기(발음·그림 보고·상황 읽고). 앱에서는 같은 짜임을 43문항으로 줄이고 자동 채점이 되는 것만 넣는다.
    재료 = 지난 7일에 끝낸 세트의 단어(없으면 배운 단어 전부, 그것도 없으면 첫 60단어)와 그 예문. 틀려도 다시 안 내고 부분별 점수를 낸다. */
@@ -11914,12 +11820,12 @@ function weeklyMaterial() {
   if (words.length < 12) allWords().slice(0, 60).forEach(put);
   return words;
 }
-/* 회차 — 실제 반 시험 범위대로 (대표님 지시 2026-09-28). 1회차 = 메인 교재 1권 1~3과, 말하기는 발음만. 다음 회차는 대표님이 범위를 알려 주면 여기에 더한다 */
+/* 회차 — 실제 반 시험 범위대로. 1회차 = 메인 교재 1권 1~3과, 말하기는 발음만. 다음 회차는 대표님이 범위를 알려 주면 여기에 더한다 */
 let WEEKLY_ROUNDS = [
   { no: 1, name: '1회차', desc: '메인 교재 1권 1~3과', chapters: [0, 1, 2], speak: 'pron', topic: '자기소개 (이름·나라·하는 일·배우는 것)' },
 ];
-fetch('data/weekly.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { if (j && j.rounds && j.rounds.length) WEEKLY_ROUNDS = j.rounds; }).catch(() => { });   // 회차는 자료 파일에서 (2026-09-28)
-/* ── 내 시험 성적 · 성장 곡선 (대표님 지시 2026-09-29: "성적 곡선은 현재 주간 시험 성적들로 하자") ──
+fetch('data/weekly.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { if (j && j.rounds && j.rounds.length) WEEKLY_ROUNDS = j.rounds; }).catch(() => { });   // 회차는 자료 파일에서
+/* ── 내 시험 성적 · 성장 곡선 ──
    실제 반 시험 점수를 회차마다 적는다(총점 100 = 듣기 30 · 읽기 30 · 쓰기 20 · 말하기 20 — 1회 시험지 짜임).
    그래프: 실제 시험 총점(실선) + 앱 안 모의시험 맞힌 비율(점선, 같은 회차의 마지막 결과) — 둘 다 100점 기준이라 축 하나.
    색은 --chart1/--chart2(dataviz 색 검사 통과), 모의시험은 점선으로도 가린다(색만으로 가리지 않게). 아래에 표.
@@ -11937,7 +11843,7 @@ function scoreCard(host) {
   const L = scoreList();
   // 앱 모의시험 — 회차마다 마지막 결과를 100점으로 바꿔 (맞힌 수 / 문항 수)
   const mock = {};
-  const rno = k => (FIXED_EXAMS[k] ? FIXED_EXAMS[k].round : +k);   // 시험지 열쇠(m2_1)는 회차 번호로 — 전에는 Number('m2_1') 이라 축에 'NaN회' 가 찍혔다 (2026-10-07)
+  const rno = k => (FIXED_EXAMS[k] ? FIXED_EXAMS[k].round : +k);   // 시험지 열쇠(m2_1)는 회차 번호로 — 전에는 Number('m2_1') 이라 축에 'NaN회' 가 찍혔다
   (S.stats.wexam || []).forEach(x => { const r = rno(x.round || 1); if (x.tot && Number.isFinite(r)) mock[r] = Math.round(x.ok / x.tot * 1000) / 10; });
   const rounds = [...new Set([...L.map(x => x.r), ...Object.keys(mock).map(Number)])].filter(Number.isFinite).sort((a, b) => a - b);
   if (!rounds.length) {
@@ -12021,45 +11927,45 @@ function scoreForm(e) {
 }
 function weeklyEntry() {
   const b = $('#examBody'); b.textContent = '';
-  scoreCard(b);                                         // 내 시험 성적 · 성장 곡선 (2026-09-29)
+  scoreCard(b);                                         // 내 시험 성적 · 성장 곡선
   WEEKLY_ROUNDS.forEach(r => {
     const btn = el('button', 'bigmenu');
-    btn.append(el('b', null, esc(tr(r.name))));          // 범위 글(메인 교재 1권 1~7과)은 안 쓴다 (대표님 2026-10-07)
+    btn.append(el('b', null, esc(tr(r.name))));          // 범위 글(메인 교재 1권 1~7과)은 안 쓴다
     btn.onclick = () => { dive(weeklyEntry); weeklyRound(r); };
     b.append(btn);
   });
   show('exam', '주간 시험', true);
 }
-/* ── 1차 시험지 그대로 (2026-09-30) ──
+/* ── 1차 시험지 그대로 ──
    시험지 자료(mock1_1·mock2_*·mock3_*)의 문항을 차례대로. 듣기는 시험지에 대본이 없어 앱이 정답에 맞춰 지은 문장을 기계 소리로 들려준다(made).
    쓰기 3(그림 보고 5문장)은 모범 답안을 보고 스스로 매긴다(_score 0~1). 90분(말하기 제외)이 지나면 남은 문제는 0점으로 끝난다. */
-const FIXED_EXAMS = { m1_1: { file: 'data/mock1_1.json', name: '모의고사 1', round: 1 },   // 주간시험 1 = 1권 1~3과 모의고사(tools/mock1) — 실제 1차 시험지는 학교 자료라 뺐다 (대표님 2026-10-13)
+const FIXED_EXAMS = { m1_1: { file: 'data/mock1_1.json', name: '모의고사 1', round: 1 },   // 주간시험 1 = 1권 1~3과 모의고사(tools/mock1) — 실제 1차 시험지는 학교 자료라 뺐다
   m2_1: { file: 'data/mock2_1.json', name: '모의고사 1', round: 2 }, m2_2: { file: 'data/mock2_2.json', name: '모의고사 2', round: 2 }, m2_3: { file: 'data/mock2_3.json', name: '모의고사 3', round: 2 },
   m2_4: { file: 'data/mock2_4.json', name: '모의고사 4', round: 2 }, m2_5: { file: 'data/mock2_5.json', name: '모의고사 5', round: 2 },
-  /* 주간시험 3 (교재 1권 8~10과, 2026-10-13) — tools/mock3. 실제 2차 시험지 꼴(듣기 3·4 의 6~10 대화, 읽기 4 는 대답 목록, 쓰기 3 그림에 이름표) */
+  /* 주간시험 3 — tools/mock3. 실제 2차 시험지 꼴(듣기 3·4 의 6~10 대화, 읽기 4 는 대답 목록, 쓰기 3 그림에 이름표) */
   m3_1: { file: 'data/mock3_1.json', name: '모의고사 1', round: 3 }, m3_2: { file: 'data/mock3_2.json', name: '모의고사 2', round: 3 }, m3_3: { file: 'data/mock3_3.json', name: '모의고사 3', round: 3 },
   m3_4: { file: 'data/mock3_4.json', name: '모의고사 4', round: 3 }, m3_5: { file: 'data/mock3_5.json', name: '모의고사 5', round: 3 },
-  /* 주간시험 4 (교재 1권 11·12과 + 2권 1·2과, 2026-11-06) — tools/mock4. 틀은 주간시험 3 과 같다 */
+  /* 주간시험 4 — tools/mock4. 틀은 주간시험 3 과 같다 */
   m4_1: { file: 'data/mock4_1.json', name: '모의고사 1', round: 4 }, m4_2: { file: 'data/mock4_2.json', name: '모의고사 2', round: 4 }, m4_3: { file: 'data/mock4_3.json', name: '모의고사 3', round: 4 },
   m4_4: { file: 'data/mock4_4.json', name: '모의고사 4', round: 4 }, m4_5: { file: 'data/mock4_5.json', name: '모의고사 5', round: 4 },
-  /* 주간시험 5 (교재 2권 3~6과, 2026-11-20) — tools/mock5. 틀은 4회와 같다(말하기 뺌) */
+  /* 주간시험 5 — tools/mock5. 틀은 4회와 같다(말하기 뺌) */
   m5_1: { file: 'data/mock5_1.json', name: '모의고사 1', round: 5 }, m5_2: { file: 'data/mock5_2.json', name: '모의고사 2', round: 5 }, m5_3: { file: 'data/mock5_3.json', name: '모의고사 3', round: 5 },
   m5_4: { file: 'data/mock5_4.json', name: '모의고사 4', round: 5 }, m5_5: { file: 'data/mock5_5.json', name: '모의고사 5', round: 5 },
-  /* 주간시험 6 (교재 2권 7·8과, 2026-12-02) — tools/mock6. 틀은 5회와 같다(말하기 뺌), 문장은 모두 새로 지음(교재 문장 없음) */
+  /* 주간시험 6 — tools/mock6. 틀은 5회와 같다(말하기 뺌), 문장은 모두 새로 지음(교재 문장 없음) */
   m6_1: { file: 'data/mock6_1.json', name: '모의고사 1', round: 6 }, m6_2: { file: 'data/mock6_2.json', name: '모의고사 2', round: 6 }, m6_3: { file: 'data/mock6_3.json', name: '모의고사 3', round: 6 },
   m6_4: { file: 'data/mock6_4.json', name: '모의고사 4', round: 6 }, m6_5: { file: 'data/mock6_5.json', name: '모의고사 5', round: 6 },
-  /* 주간시험 8 (교재 3권 1~3과, 2027-01-04) — tools/mock8. 그림 없음, 듣고 단답형 */
+  /* 주간시험 8 — tools/mock8. 그림 없음, 듣고 단답형 */
   m8_1: { file: 'data/mock8_1.json', name: '모의고사 1', round: 8 }, m8_2: { file: 'data/mock8_2.json', name: '모의고사 2', round: 8 }, m8_3: { file: 'data/mock8_3.json', name: '모의고사 3', round: 8 },
   m8_4: { file: 'data/mock8_4.json', name: '모의고사 4', round: 8 }, m8_5: { file: 'data/mock8_5.json', name: '모의고사 5', round: 8 } };
-/* 주간시험 1 = 실제 1차 시험지 그대로, 주간시험 2 = 2차 시험 안내 틀(tools/mock2/common.py)로 낸 모의고사 다섯(1~7과). 옛 2차 예상 시험지(exam2)는 모의고사 1 로 다시 냈다 (2026-10-06) */   // 파일 이름을 글자 그대로 적어야 배포 목록에 든다. 2차는 교재 1권 1~7과로 클로드가 냄 (2026-10-06)
+/* 주간시험 1 = 실제 1차 시험지 그대로, 주간시험 2 = 2차 시험 안내 틀(tools/mock2/common.py)로 낸 모의고사 다섯(1~7과). 옛 2차 예상 시험지(exam2)는 모의고사 1 로 다시 냈다 */   // 파일 이름을 글자 그대로 적어야 배포 목록에 든다. 2차는 교재 1권 1~7과로 클로드가 냄
 let EXAM1_TIMER = 0, FIXED = {};
-/* 시험 이어 하기 (대표님 2026-10-07 "테스트들은 중간에 나가도 시험 보던 곳이 기억되도록") — **주간시험(시험지)과 22기 단어 시험만**.
+/* 시험 이어 하기 — **주간시험(시험지)과 22기 단어 시험만**.
    둘은 문항이 정해진 시험지라 푼 자리·답을 그대로 둘 수 있다. 복습·문장·성조·학습 뒤 테스트는 20문항 안팎이고 문제를 그때그때 뽑으니 뺐다.
    저장: S.resume['fixed:<시험지>' | 'daily:<회차>'] = { i, ok, skip, left(남은 시간 ms), items[문항마다 ok·점수·답함·스킵·okBefore], gen(단어 시험의 문제 목록) }
    — 문제를 그릴 때마다(drawQuiz) 적고, 끝나거나 처음부터 다시 하면 지운다. 폰 안에만 둔다(서버 진도 PROGKEYS 에 없음). 6개까지. */
 const RESUME_MAX = 6;
 const resumeKey = () => (Q && Q.exam && !Q.retry) ? (Q.fixed ? 'fixed:' + Q.fixed : Q.daily ? 'daily:' + Q.daily : null) : null;
-/* 문항 목록 지문 — 시험지 자료가 바뀌면(모의고사 낱말 4~7과로 다시 냄, 2026-10-07) 옛 저장을 엉뚱한 문항에 붙이지 않으려고 글 전체를 해시한다 */
+/* 문항 목록 지문 — 시험지 자료가 바뀌면 옛 저장을 엉뚱한 문항에 붙이지 않으려고 글 전체를 해시한다 */
 const qSig = list => { const s = (list || []).map(q => (q.w && q.w.vi) || '').join('|'); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return h; };
 function resumeSave() {
   const k = resumeKey(); if (!k) return;
@@ -12067,17 +11973,17 @@ function resumeSave() {
   if (Q.i <= 0 || Q.i >= Q.list.length) { if (S.resume[k] && !S.resume[k].done) { S.resume[k] = { done: 1, t: Date.now() }; save(); cloudTouch(); } return; }
   const P = q => !q._ans && q._prev ? Object.assign({}, q, { _ans: true, _ok: q._prev.ok, _score: q._prev.score, _pickT: q._prev.pickT }) : q;   // 돌아와 아직 안 고친 문항은 전 답으로 적는다
   const items = Q.list.map(P).map(q => [q._ok === undefined ? null : (q._ok ? 1 : 0), q._score === undefined ? null : q._score, q._ans ? 1 : 0, q._skip ? 1 : 0, q._okBefore === undefined ? null : q._okBefore, q._tries || 0, q._peek ? 1 : 0,
-    q._pickT || '', q._txt || '', q._fb || null]);   // 5: 말하기에 쓴 기회 · 6: 답 보기로 연 문항 · 7~9: 내 답(고른 것·쓴 글·말하기 판정) — 다른 기기에서 이어도 결과에 내 답이 나오게 (2026-10-12)
+    q._pickT || '', q._txt || '', q._fb || null]);   // 5: 말하기에 쓴 기회 · 6: 답 보기로 연 문항 · 7~9: 내 답(고른 것·쓴 글·말하기 판정) — 다른 기기에서 이어도 결과에 내 답이 나오게
   S.resume[k] = { i: Q.i, ok: Q.ok + Q.list.filter(q => !q._ans && q._prev && q._prev.ok).length, skip: Q.skip || 0, left: Q.deadline ? Math.max(0, Q.deadline - Date.now()) : null, items, gen: Q.gen || null, sig: qSig(Q.list), t: Date.now() };
   const ks = Object.keys(S.resume), old = Date.now() - 30 * 864e5;
   ks.forEach(x => { if (S.resume[x].done && S.resume[x].t < old) delete S.resume[x]; });          // 끝낸 표시는 한 달 뒤 지운다
   const live = ks.filter(x => S.resume[x] && !S.resume[x].done);
   if (live.length > RESUME_MAX) live.sort((a, b) => S.resume[a].t - S.resume[b].t).slice(0, live.length - RESUME_MAX).forEach(x => { S.resume[x] = { done: 1, t: Date.now() }; });
-  save(); cloudTouch();                                                                           // 몇 분 안에(앱을 떠날 땐 바로) 서버로 — 다른 기기에서 이어서 (2026-10-12)
+  save(); cloudTouch();                                                                           // 몇 분 안에(앱을 떠날 땐 바로) 서버로 — 다른 기기에서 이어서
 }
 function resumeClear(k) { if (S.resume && S.resume[k] && !S.resume[k].done) { S.resume[k] = { done: 1, t: Date.now() }; save(); cloudTouch(); } }
 function resumeGet(k) { const r = S.resume && S.resume[k]; return r && r.i > 0 && r.items && r.i < r.items.length ? r : null; }
-/* 앱이 다시 켜졌을 때(폰이 뒤에서 내렸거나 새 판을 띄움) **풀던 시험 화면으로 바로** (유저 피드백 2026-10-13 밤 "잠깐 나갔다 오면 처음 창부터") —
+/* 앱이 다시 켜졌을 때(폰이 뒤에서 내렸거나 새 판을 띄움) **풀던 시험 화면으로 바로** —
    30분 안에 손댄 시험지(fixed:)·단어 시험(daily:)이 있으면 홈 대신 그 시험의 들어가는 화면([이어서 n/N]·[시험 보기])을 띄운다. 뒤로는 시험 목록 → 홈 */
 function reopenLast() {
   const live = Object.entries(S.resume || {}).filter(([k, v]) => v && !v.done && resumeGet(k) && Date.now() - (v.t || 0) < 30 * 60e3).sort((a, b) => b[1].t - a[1].t)[0];
@@ -12105,7 +12011,7 @@ function resumeApply(r) {
   return true;
 }
 /* 시험 들어가는 화면의 [이어서 풀기 n/N] 안내 줄 + [처음부터] */
-/* 시험 단추를 누를 때 — 푼 자리가 있으면 [이어서 n/N] / [처음부터] 를 고르고, 없으면 바로 시작 (대표님 2026-10-07 "모의고사 누르면 그때 처음부터 할지 이어서 할지 선택하게") */
+/* 시험 단추를 누를 때 — 푼 자리가 있으면 [이어서 n/N] / [처음부터] 를 고르고, 없으면 바로 시작 */
 function resumeAsk(k, start) {
   const r = resumeGet(k);
   if (!r) { start(null); return; }
@@ -12123,12 +12029,12 @@ function resumeAsk(k, start) {
 
 function fxQ(x) {                                       // 시험지 문항 하나 → 문제 (startExam1 · 틀린 문제 다시 풀기가 같이 쓴다)
   const w = { vi: x.vi || x.prompt || x.audio || x.sec, ko: x.ko || '', nograde: true, sent: true, fx: x };
-  if (x.k === 'puzzle') return { w: { vi: x.vi, ko: String(x.exp || '').split('\n')[1] || '', nograde: true, sent: true, tiles: x.tiles, alt: x.alts || [], fx: x }, mode: 'puzzle', sec: x.sec, opts: [] };   // alt: 같은 조각의 다른 바른 차례 (2026-10-11)
-  if (x.k === 'say') return { w: { vi: x.vi, ko: '', nograde: true, kr_read: krOf(x.vi) || '', fx: x }, mode: 'fx', sec: x.sec, opts: [] };   // D1 발음 — 읽고 녹음해 스스로 매김 (2026-10-07)
+  if (x.k === 'puzzle') return { w: { vi: x.vi, ko: String(x.exp || '').split('\n')[1] || '', nograde: true, sent: true, tiles: x.tiles, alt: x.alts || [], fx: x }, mode: 'puzzle', sec: x.sec, opts: [] };   // alt: 같은 조각의 다른 바른 차례
+  if (x.k === 'say') return { w: { vi: x.vi, ko: '', nograde: true, kr_read: krOf(x.vi) || '', fx: x }, mode: 'fx', sec: x.sec, opts: [] };   // D1 발음 — 읽고 녹음해 스스로 매김
   if (x.k === 'speak') return { w: { vi: x.ask, ko: '', nograde: true, fx: x }, mode: 'fx', sec: x.sec, opts: [] };                      // D2 그림·D3 상황 말하기
   return { w, mode: 'fx', sec: x.sec, opts: [] };
 }
-/* ── 듣기 테스트 (대표님 2026-12-28 "듣기 테스트 다 만들어줘") ──
+/* ── 듣기 테스트 ──
    메뉴: 문장 듣고 뜻 고르기 · 듣고 만들기(조각) — 문장 테스트의 듣기 꼴 그대로 / 그림 맞다·틀리다 · 맞는 그림 · 듣고 답 고르기 · 듣고 빈칸 쓰기 — 모의고사 3~6(주간시험)의 'A 듣기' 문항 600개를 섞어 쓴다
    시험 화면(실제 시험처럼 두 번 들려줌·속도 칩·답은 끝에)과 같고, 끝나면 맞힌 수·틀린 문제 다시 보기/다시 풀기. 푼 것은 실력 분석 '듣기'에 쌓인다(건너뛴 것은 뺌). 시험 기록·이어 풀기에는 안 넣는다. */
 const LT_TYPES = { tf: '그림 맞다·틀리다', pick: '맞는 그림 고르기', choice: '듣고 답 고르기', type: '듣고 빈칸 쓰기' };
@@ -12165,7 +12071,7 @@ function startListenTest(kind) {
     show('quiz', tr('듣기'), true);
   }).catch(() => popup(tr('시험지를 불러오지 못했습니다')));
 }
-/* 틀린 문제만 그대로 다시 풀기 (대표님 2026-10-25) — 시험 때와 같은 화면·같은 채점, 시계 없음.
+/* 틀린 문제만 그대로 다시 풀기 — 시험 때와 같은 화면·같은 채점, 시계 없음.
    문항마다 [내 답·정답] 단추로 지난번 낸 답과 실제 답을 본다(_orig). 이 판은 이어 풀기 저장·오답 현황·시험 기록에 넣지 않는다 */
 function startRetry(list, title) {
   const wrong = list.filter(q => !q._ok && q.w && q.w.fx);
@@ -12179,11 +12085,11 @@ function startExam1(key, r) {
   key = key || 'm1_1';
   const go = () => {
     const J = FIXED[key];
-    EXAM_SPD = EXAM_REAL_SPD;                              // 모의고사 듣기는 실제 시험 녹음 속도(0.7배)부터 (2026-10-13 밤; 전엔 1배, 2026-10-06)
-    const L = J.q.map(fxQ);                                // D 말하기도 낸다 (2026-10-07, 대표님 "말하기 시험은 니가 창조") — 폰 판정은 참고만, 점수는 스스로 매긴다
+    EXAM_SPD = EXAM_REAL_SPD;                              // 모의고사 듣기는 실제 시험 녹음 속도(0.7배)부터
+    const L = J.q.map(fxQ);                                // D 말하기도 낸다 — 폰 판정은 참고만, 점수는 스스로 매긴다
     SBOX = 'bsrs';
     Q = { list: L, i: 0, ok: 0, day: null, total: L.length, early: true, opt: {}, exam: true, blind: true, round: 0, exam1: true, fixed: key, deadline: Date.now() + J.time * 60000 };
-    if (r && !resumeApply(r)) resumeClear('fixed:' + key);  // 이어서 — 푼 자리·답·남은 시간 (2026-10-07); 자료가 바뀐 저장은 버린다
+    if (r && !resumeApply(r)) resumeClear('fixed:' + key);  // 이어서 — 푼 자리·답·남은 시간; 자료가 바뀐 저장은 버린다
     drawQuiz();
     show('quiz', FIXED_EXAMS[key].name, true);
     exam1Clock();
@@ -12205,8 +12111,8 @@ function exam1Clock() {
   tick(); EXAM1_TIMER = setInterval(tick, 1000);
 }
 /* 시험지 문항 그리기 — tf(맞다/틀리다) · choice(보기 고르기) · pick(그림 고르기) · free(그림 보고 5문장, 스스로 매김) */
-/* [답 보기] — 시험지 문항마다 답을 열고 해설을 본다 (대표님 2026-10-08 "문제마다 답 보기 버튼, 해설도 함께"). 답하기 전에 열면 그 문항은 0점 */
-/* 쓰기 3 채점 — 그림마다 미리 적어 둔 문법 틀(tools/mock2/w3_accept.py)로 한 줄이 맞는지 본다 (대표님 2026-10-11 "넉넉하게, 순서를 달리해도 문법에 맞으면")
+/* [답 보기] — 시험지 문항마다 답을 열고 해설을 본다. 답하기 전에 열면 그 문항은 0점 */
+/* 쓰기 3 채점 — 그림마다 미리 적어 둔 문법 틀(tools/mock2/w3_accept.py)로 한 줄이 맞는지 본다
    한 줄 = [앞말] + (통째 문장 | 주어 + [cũng/đều] + 술어(đang 은 빼도)) + [뒷말], 또는 그런 것 둘을 쉼표·và·còn 으로 이은 것. 숫자는 글자로 바꿔 견준다(3 = ba) */
 function numVi(n) {
   const U = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
@@ -12217,7 +12123,7 @@ function numVi(n) {
   return String(n);
 }
 function w3Matcher(g) {
-  const nc = t => viCanon(String(ansCanon(t)).replace(/(^|\s)(\d+)(?=\s|[.,!?]|$)/g, (m, sp, d) => sp + numVi(+d)));   // ansCanon: 4giờ = 4 giờ (2026-10-12)
+  const nc = t => viCanon(String(ansCanon(t)).replace(/(^|\s)(\d+)(?=\s|[.,!?]|$)/g, (m, sp, d) => sp + numVi(+d)));   // ansCanon: 4giờ = 4 giờ
   const say = new Set((g.say || []).map(nc)), core = new Set();
   (g.facts || []).forEach(([subs, preds, pl]) => subs.forEach(s => preds.forEach(p => {
     const ps = [p]; if (/^đang /.test(p)) ps.push(p.slice(5));
@@ -12243,7 +12149,7 @@ function w3Matcher(g) {
     return false;
   };
 }
-function autoExp(x) {                                         // 해설이 없는 문항의 답 (대표님 2026-10-09 "답 보기 없는 문제도 있네")
+function autoExp(x) {                                         // 해설이 없는 문항의 답
   const heard = x.audio ? tr('들은 말') + ': ' + x.audio + '\n' : '';
   if (x.k === 'tf') return heard + (x.text ? x.prompt + '\n' : '') + tr('답') + ': ' + tr(x.ans ? '맞다' : '틀리다');
   if (x.k === 'pick') return heard + tr('답') + ': ' + 'ABCDE'[x.ans];
@@ -12267,10 +12173,10 @@ function peekBtn(body, q) {
       body.querySelectorAll('textarea').forEach(t => { t.readOnly = true; });
     }
     if (x.k === 'say') { const k = recKey(x.vi); k ? play(k, false) : speakVi(x.vi); }
-    if (x0.k === 'free' && x0.gram) body.append(el('div', 'fxexp w3exp', w3AnsHtml(x0)));   // 쓰기 3 — 받아 주는 문장 전부 (2026-10-12)
+    if (x0.k === 'free' && x0.gram) body.append(el('div', 'fxexp w3exp', w3AnsHtml(x0)));   // 쓰기 3 — 받아 주는 문장 전부
     else {
       const ex = el('div', 'fxexp', esc(x.exp));
-      const more = x0.k === 'puzzle' || x0.k === 'type' ? fxAnswers(x0).filter(a => a !== 'Đúng' && !String(x.exp).includes(a)) : [];   // 다른 바른 답 모두 (2026-10-12)
+      const more = x0.k === 'puzzle' || x0.k === 'type' ? fxAnswers(x0).filter(a => a !== 'Đúng' && !String(x.exp).includes(a)) : [];   // 다른 바른 답 모두
       if (more.length) ex.append(el('div', 'fxalts', '<b>' + esc(tr('또는')) + '</b>' + more.map(esc).join('<br>')));
       body.append(ex);
     }
@@ -12280,8 +12186,8 @@ function peekBtn(body, q) {
   };
   peekPut(body, b);
 }
-function peekPut(body, b) { const t = body.querySelector('.qtools'); if (t) t.prepend(b); else body.append(b); }   // [스킵] 왼쪽 (2026-10-09)
-/* 단어 시험의 [답 보기] (대표님 2026-10-09 "모의고사처럼 단어 시험 탭에서도 문제마다 답 확인") — 모의고사 peekBtn 과 같은 모양.
+function peekPut(body, b) { const t = body.querySelector('.qtools'); if (t) t.prepend(b); else body.append(b); }   // [스킵] 왼쪽
+/* 단어 시험의 [답 보기] — 모의고사 peekBtn 과 같은 모양.
    누르면 그 문제는 틀린 것으로 치고(점수에 안 든다) 정답(베트남어·다른 답·뜻)을 보여 준 뒤 [다음 ›] 로 넘긴다 */
 function peekDaily(body, q) {
   const w = q.w; if (!w || !w.vi) return;
@@ -12307,16 +12213,16 @@ function peekDaily(body, q) {
 function drawFixed(body, q) {
   const x = q.w.fx, w = q.w;
   const say = t => { const k = recKey(t); k ? play(k, false, undefined, examSpd()) : speakVi(t, false, examSpd()); };   // 시험 속도(1배 기본, 칩으로 바꿈)
-  if (x.audio) {                                             // [▶ 듣기][▾] — 단어 카드의 듣기 묶음과 같은 모양 (대표님 2026-10-06 그림)
+  if (x.audio) {                                             // [▶ 듣기][▾] — 단어 카드의 듣기 묶음과 같은 모양
     const row = el('div', 'qplay'); row.append(listenGroup(() => say(x.audio), { exam: true })); if (x.k !== 'type') sentPeek(row, x.audio); body.append(row);
-    /* 실제 시험처럼 **두 번** 들려준다 (대표님 2026-10-13 "오디오 파일도 참고하고" — 2회차 녹음은 문항마다 두 번, 사이 2초쯤). 다음 문항으로 넘어갔거나 이미 답했으면 두 번째는 안 튼다 */
+    /* 실제 시험처럼 **두 번** 들려준다. 다음 문항으로 넘어갔거나 이미 답했으면 두 번째는 안 튼다 */
     const tok = drawFixed.n = (drawFixed.n || 0) + 1;
     setTimeout(() => { if (drawFixed.n !== tok) return; say(x.audio);
-      audio.addEventListener('ended', () => setTimeout(() => { if (drawFixed.n === tok && body.isConnected && !q._ans) say(x.audio); }, 2000), { once: true }); }, 200); }   // 받아 쓰는 문항엔 [문장 보기] 없음 — 답이 보인다 (2026-10-11)
+      audio.addEventListener('ended', () => setTimeout(() => { if (drawFixed.n === tok && body.isConnected && !q._ans) say(x.audio); }, 2000), { once: true }); }, 200); }   // 받아 쓰는 문항엔 [문장 보기] 없음 — 답이 보인다
   if (x.img && x.k !== 'pick') { const im = new Image(); im.src = 'img/' + x.img; im.alt = ''; im.className = 'fximg'; body.append(im); }
   if (x.text) body.append(el('div', 'fxtext', esc(x.text)));
   if (x.prompt) body.append(el('div', 'qmain sent', esc(x.prompt)));
-  if (x.k === 'type' && x.fix && x.ko) body.append(el('div', 'puzzhint', esc(String(x.ko).replace(/\s*\([^)]*\)\s*$/, ''))));   // 쓰기 2 — 바른 문장의 뜻(고칠 곳을 알려 주는 괄호 설명은 뺌) (2026-10-17)
+  if (x.k === 'type' && x.fix && x.ko) body.append(el('div', 'puzzhint', esc(String(x.ko).replace(/\s*\([^)]*\)\s*$/, ''))));   // 쓰기 2 — 바른 문장의 뜻(고칠 곳을 알려 주는 괄호 설명은 뺌)
   const box = el('div', 'opts');
   if (x.k === 'tf') {
     [['맞다', true], ['틀리다', false]].forEach(([t, v]) => { const b = el('button', null, tr(t)); const good = v === x.ans; b.dataset.vi = good ? w.vi : '-'; b.onclick = () => answer(b, good, w); box.append(b); });
@@ -12324,15 +12230,15 @@ function drawFixed(body, q) {
   }
   if (x.k === 'choice') {
     let idx = x.opts.map((o, i) => i); if (x.shuffle) idx = idx.sort(() => Math.random() - .5);
-    idx.forEach(i => { const b = el('button', null, (x.abc ? 'ABCDEFGHIJ'[i] + '. ' : '') + esc(x.opts[i])); const good = i === x.ans; b.dataset.vi = good ? w.vi : '-'; b.onclick = () => answer(b, good, w); box.append(b); });   // abc: 1차 읽기 4 처럼 물음 A~J 한 목록 (2026-10-11)
+    idx.forEach(i => { const b = el('button', null, (x.abc ? 'ABCDEFGHIJ'[i] + '. ' : '') + esc(x.opts[i])); const good = i === x.ans; b.dataset.vi = good ? w.vi : '-'; b.onclick = () => answer(b, good, w); box.append(b); });   // abc: 1차 읽기 4 처럼 물음 A~J 한 목록
     body.append(box); return;
   }
-  if (x.k === 'type') {                                     // 듣기 4 빈칸 · 쓰기 2 'Đúng 또는 고쳐 쓰기' — 종이처럼 직접 쳐서 쓴다 (대표님 2026-10-11 "직접 쳐서 쓰도록해라")
+  if (x.k === 'type') {                                     // 듣기 4 빈칸 · 쓰기 2 'Đúng 또는 고쳐 쓰기' — 종이처럼 직접 쳐서 쓴다
     body.append(telexHint());
     const out = el('div', 'dictans'); body.append(out);
     const ed = viEdit(out, (q._prev && q._prev.pickT) || '');   // 돌아온 문제는 전에 쓴 것을 그대로 보인다 · 커서로 고친다
     let submit = null;
-    if (x.dung) { const d = el('button', 'ghost dungchip', 'Đúng'); d.type = 'button'; d.onclick = () => { if (!q._ans) { ed.setAll('Đúng'); submit(); } }; body.append(d); }   // 누르면 바로 답하고 다음으로 (대표님 2026-10-11)
+    if (x.dung) { const d = el('button', 'ghost dungchip', 'Đúng'); d.type = 'button'; d.onclick = () => { if (!q._ans) { ed.setAll('Đúng'); submit(); } }; body.append(d); }   // 누르면 바로 답하고 다음으로
     body.append(viKeypad(ed.get, v => { if (!q._ans) ed.set(v); }, submit = () => {
       const txt = ed.val();
       if (!txt.trim() || q._ans) return;
@@ -12350,7 +12256,7 @@ function drawFixed(body, q) {
     x.opts.forEach((im0, i) => { const b = el('button', 'picopt'); const good = i === x.ans; b.dataset.vi = good ? w.vi : '-'; const im = new Image(); im.src = 'img/' + im0; im.alt = ''; b.append(im, el('small', null, 'ABCDE'[i])); b.onclick = () => answer(b, good, w); grid.append(b); });
     body.append(grid); return;
   }
-  if (x.k === 'errpick') {                                   // 틀린 곳 찾기 (2차 시험 틀 'Tìm lỗi sai') — 낱말을 눌러 틀린 자리를 짚는다 (2026-10-06)
+  if (x.k === 'errpick') {                                   // 틀린 곳 찾기 (2차 시험 틀 'Tìm lỗi sai') — 낱말을 눌러 틀린 자리를 짚는다
     const toks = x.vi.replace(/[.?!]+$/, '').split(/\s+/);
     const line = el('div', 'errline'); let done = false;
     toks.forEach((t, i) => {
@@ -12368,37 +12274,37 @@ function drawFixed(body, q) {
     });
     body.append(el('p', 'note', tr('틀린 낱말을 누르세요')), line); return;
   }
-  if (x.k === 'say') {                                     // D1 발음 — 글을 보고 소리 내어 읽는다. 녹음해 원어민과 견주고(폰 판정은 참고) 스스로 매긴다 (2026-10-07)
+  if (x.k === 'say') {                                     // D1 발음 — 글을 보고 소리 내어 읽는다. 녹음해 원어민과 견주고(폰 판정은 참고) 스스로 매긴다
     body.append(el('div', 'qmain' + (x.vi.split(/\s+/).length > 2 ? ' sent' : ''), esc(x.vi)));
     const row = el('div', 'qplay'), cb = el('div', 'cmpbox');
     if (canRecord()) row.append(recBtn(x.vi, cb));
     { const lb = el('button', 'ghost', '▶ ' + tr('원어민 듣기')); lb.type = 'button'; lb.onclick = () => say(x.vi); row.append(lb); }
     body.append(row, cb);
-    /* **세 번** 안에 발음과 높낮이 둘 다 통과하면 맞음, 못 하면 틀림으로 확정 (대표님 2026-10-09 두 번 → 2026-10-11 "기회 3번으로"). 통과하면 바로 [다음], 세 번째가 끝나면 통과 여부와 상관없이 [다음].
+    /* **세 번** 안에 발음과 높낮이 둘 다 통과하면 맞음, 못 하면 틀림으로 확정. 통과하면 바로 [다음], 세 번째가 끝나면 통과 여부와 상관없이 [다음].
        판정이 안 나오면(폰이 못 알아들음) 녹음 뒤 몇 초 기다렸다 통과 못 한 것으로 본다. 쓴 기회 수는 문항에 적어 둔다(q._tries) — 뒤로 갔다 와도 기회가 다시 생기지 않게 */
     const mic = row.querySelector('button.rec'), MAXT = 3;
     let tries = q._tries || 0, settled = false, aDone = true, v = [], tm = 0;
     const end = ok => {
       if (settled) return; settled = true; clearTimeout(tm);
-      q._ans = true; q._ok = ok; hideSkip(); if (ok) Q.ok++;   // 마이크는 그대로 — 그 뒤로는 연습 (대표님 2026-10-11 "더 연습할 수 있게, 2번 초과는 점수에 안 넣고")
+      q._ans = true; q._ok = ok; hideSkip(); if (ok) Q.ok++;   // 마이크는 그대로 — 그 뒤로는 연습
       const nb = el('button', 'primary big', tr('다음') + ' ›'); nb.type = 'button'; nb.style.width = '100%'; nb.style.marginTop = '12px';
       nb.onclick = () => { Q.i++; drawQuiz(); }; body.append(nb);
       resumeSave();
     };
     const attemptEnd = pass => { if (aDone || q._peek) return; aDone = true; clearTimeout(tm); if (pass) end(true); else if (tries >= MAXT) end(false); };
-    if (q._prev) {                                          // [‹ 이전] 으로 돌아온, 점수가 정해진 말하기 문항 — 점수는 그대로 두고 마이크는 연습만 (2026-10-11)
+    if (q._prev) {                                          // [‹ 이전] 으로 돌아온, 점수가 정해진 말하기 문항 — 점수는 그대로 두고 마이크는 연습만
       const pv = q._prev; delete q._prev; settled = true; tries = MAXT;
       q._ans = true; q._ok = pv.ok; if (pv.ok) Q.ok++;
       const nb = el('button', 'primary big', tr('다음') + ' ›'); nb.type = 'button'; nb.style.width = '100%'; nb.style.marginTop = '12px';
       nb.onclick = () => { Q.i++; drawQuiz(); }; body.append(nb);
     }
     cb.onJudge = (i, ok, name, sub) => {
-      if (!settled && !aDone && tries > 0) { const a = (q._fb = q._fb || [])[tries - 1] = (q._fb[tries - 1] || []); a[i] = [ok === null ? null : !!ok, String(sub || '').replace(/<[^>]+>/g, '').trim()]; }   // 기회마다 기계가 들은 판정 — 틀린 것 다시 보기에서 그대로 (2026-10-11)
+      if (!settled && !aDone && tries > 0) { const a = (q._fb = q._fb || [])[tries - 1] = (q._fb[tries - 1] || []); a[i] = [ok === null ? null : !!ok, String(sub || '').replace(/<[^>]+>/g, '').trim()]; }   // 기회마다 기계가 들은 판정 — 틀린 것 다시 보기에서 그대로
       if (settled || aDone || q._peek || ok === null) return; if (ok === false) return attemptEnd(false); v[i] = true; if (v[0] && v[1]) attemptEnd(true); };
     if (mic) mic.onclick = () => {
       const recording = REC.mr && REC.mr.state === 'recording';
       if (!recording && !settled) { if (tries >= MAXT) return; tries++; q._tries = tries; resumeSave(); v = []; aDone = false; clearTimeout(tm); tm = setTimeout(() => attemptEnd(false), (RECSEC(x.vi) + 10) * 1000);
-        if (tries >= MAXT) { let seen = false; const pl = setInterval(() => {   // 마지막 기회 — 녹음이 끝나면 판정을 3초만 기다리고 바로 [다음] (대표님 2026-10-25 "기회 다 끝나고 다음 버튼이 왜 이렇게 오래 걸리니"; 전엔 녹음 시작부터 녹음 시간+10초)
+        if (tries >= MAXT) { let seen = false; const pl = setInterval(() => {   // 마지막 기회 — 녹음이 끝나면 판정을 3초만 기다리고 바로 [다음]
           if (settled || aDone) return clearInterval(pl);
           const on = REC.mr && REC.mr.state === 'recording'; if (on) { seen = true; return; }
           if (seen) { clearInterval(pl); clearTimeout(tm); tm = setTimeout(() => attemptEnd(false), 3000); } }, 250); } }   // 점수가 정해진 뒤(settled)의 녹음은 연습 — 발음·높낮이 O/X 는 그대로 보인다
@@ -12408,7 +12314,7 @@ function drawFixed(body, q) {
     else if (!settled && tries >= MAXT) end(false);         // 기회를 다 쓰고 판정 전에 나갔다 온 문항 — 통과 못 한 것으로
     return;
   }
-  if (x.k === 'speak') {                                   // D2 그림 보고 말하기 · D3 상황 읽고 말하기 — 자유 녹음 → 모범 답안 → 맞게 말한 문장 수를 스스로 (2026-10-07)
+  if (x.k === 'speak') {                                   // D2 그림 보고 말하기 · D3 상황 읽고 말하기 — 자유 녹음 → 모범 답안 → 맞게 말한 문장 수를 스스로
     body.append(el('div', 'fxtext', esc(x.ask)));            // 그림은 위에서 이미 붙였다(x.img)
     const row = el('div', 'qplay'), cb = el('div', 'cmpbox');
     if (canRecord()) { const mic = el('button', 'rec', ICON.mic + '<span>' + tr('말하기') + '</span>'); mic.type = 'button'; mic.onclick = () => freeRec(mic, cb); row.append(mic); }
@@ -12425,12 +12331,12 @@ function drawFixed(body, q) {
     };
     body.append(done); return;
   }
-  if (x.k === 'free') {                                     // 그림 보고 문장 쓰기 — 다른 쓰기처럼 앱 자판으로 (대표님 2026-10-11 "문장 쓸 때 동일하게 가상 키보드"). ↵ = 다음 줄
+  if (x.k === 'free') {                                     // 그림 보고 문장 쓰기 — 다른 쓰기처럼 앱 자판으로. ↵ = 다음 줄
     let locked = false;
     const out = el('div', 'dictans fxfreeout');
-    const ed = viEdit(out, q._txt || '', v => { q._txt = v; });            // 커서로 가운데를 고친다 (2026-10-11)
+    const ed = viEdit(out, q._txt || '', v => { q._txt = v; });            // 커서로 가운데를 고친다
     body.append(telexHint(), out, viKeypad(ed.get, v => { if (!locked) ed.set(v); }, () => { const L = ed.get(); if (!locked && L && !L.endsWith('\n')) ed.set(L + '\n'); }, { ret: true, move: ed.move }));
-    /* 앱이 채점 (대표님 2026-10-11 "스스로 채점") — 그림마다 미리 만든 맞는 문장 목록(x.acc)과 줄마다 맞대 본다(큰·작은 글자·문장부호·성조 자리 무시). 같은 문장 두 번은 한 번만 */
+    /* 앱이 채점 — 그림마다 미리 만든 맞는 문장 목록(x.acc)과 줄마다 맞대 본다(큰·작은 글자·문장부호·성조 자리 무시). 같은 문장 두 번은 한 번만 */
     const okLine = x.gram ? w3Matcher(x.gram) : (s => false);
     const grade5 = () => {
       const seen = new Set();
@@ -12459,24 +12365,24 @@ function drawFixed(body, q) {
     body.append(done); return;
   }
 }
-/* 학습 탭의 주간 시험 (대표님 지시 2026-09-30: "학습 파트에 일일 단어시험과 주간시험 학습할 수 있게 — 그 안에서는 카드로 학습만") */
-/* 테스트 탭의 회차 — **시험지만** (대표님 2026-09-30 "테스트에서는 실제 시험지처럼" · 2026-10-06 "쓰기 없애" — 쓰기 연습·학습 탭 주간 시험 화면·손으로 적던 회차 문법 목록은 뺐다) */
+/* 학습 탭의 주간 시험 */
+/* 테스트 탭의 회차 — **시험지만** */
 function weeklyRound(r) {
   const b = $('#examBody'); b.textContent = '';
-  /* 시험지 — 주간시험 1 은 실제 1차 시험지 그대로, 주간시험 2 는 모의고사 다섯 (대표님 2026-10-06). 풀 때마다 같은 문제, 90분, 끝에 채점 */
+  /* 시험지 — 주간시험 1 은 실제 1차 시험지 그대로, 주간시험 2 는 모의고사 다섯. 풀 때마다 같은 문제, 90분, 끝에 채점 */
   Object.entries(FIXED_EXAMS).filter(([k, e]) => e.round === r.no).forEach(([k, e]) => {
     const eb = el('button', 'bigmenu');
     const done = (S.stats.wexam || []).filter(x => x.round === k).slice(-1)[0];
-    const rs = resumeGet('fixed:' + k);                     // 푼 자리가 있으면 누르면 이어서, 밑의 [처음부터]로 새로 (2026-10-07)
-    /* 범위·시간·채점 방식 글은 안 쓴다 (대표님 2026-10-07 "메인교재 1권 1~7과 · 끝에 채점 이런 글자들 다 빼라") — 지난 결과와 이어서 n/N 만 */
+    const rs = resumeGet('fixed:' + k);                     // 푼 자리가 있으면 누르면 이어서, 밑의 [처음부터]로 새로
+    /* 범위·시간·채점 방식 글은 안 쓴다 — 지난 결과와 이어서 n/N 만 */
     const meta = [done ? tr('지난 결과') + ' ' + done.ok + '/' + done.tot : '', rs ? '<b class="resumetag">' + tr('이어서') + ' ' + rs.i + '/' + rs.items.length + '</b>' : ''].filter(Boolean).join(' · ');
     eb.append(el('b', null, esc(tr(e.name)) + (meta ? ' <span class="exmeta">' + meta + '</span>' : '')));
-    eb.onclick = () => { dive(() => weeklyRound(r)); examRound(r, k); };   // 누르면 시험지 화면 — [시험 보기]·[🔗 공유] (대표님 2026-10-11 "단어 시험처럼 이런 UI")
+    eb.onclick = () => { dive(() => weeklyRound(r)); examRound(r, k); };   // 누르면 시험지 화면 — [시험 보기]·[🔗 공유]
     b.append(eb);
   });
   show('exam', r.name, true);
 }
-/* 시험지 한 벌 화면 — 단어 시험(dailyRound)과 같은 꼴: 문제 수 · 이어서 n/N · [시험 보기] · [🔗 공유] · 지난 결과 (대표님 2026-10-11) */
+/* 시험지 한 벌 화면 — 단어 시험(dailyRound)과 같은 꼴: 문제 수 · 이어서 n/N · [시험 보기] · [🔗 공유] · 지난 결과 */
 function examRound(r, k) {
   const e = FIXED_EXAMS[k], b = $('#examBody'); b.textContent = '';
   if (!FIXED[k]) {
@@ -12489,7 +12395,7 @@ function examRound(r, k) {
   const rs = resumeGet('fixed:' + k);
   if (rs) b.append(el('p', 'resumeline', '<b class="resumetag">' + tr('이어서') + ' ' + rs.i + '/' + rs.items.length + '</b>'));
   const go = el('button', 'primary big', tr('시험 보기')); go.style.width = '100%'; go.style.textAlign = 'center';
-  go.onclick = () => resumeAsk('fixed:' + k, rs2 => { dive(() => examRound(r, k)); startExam1(k, rs2); });   // 푼 자리가 있으면 이어서/처음부터 고르기 (2026-10-07)
+  go.onclick = () => resumeAsk('fixed:' + k, rs2 => { dive(() => examRound(r, k)); startExam1(k, rs2); });   // 푼 자리가 있으면 이어서/처음부터 고르기
   b.append(go);
   if (!SHARE) {                                               // 받는 사람: 로그인 없이 바로 이 시험지 (shareExam)
     const sh = el('button', 'ghost big', '🔗 ' + tr('공유')); sh.type = 'button'; sh.style.width = '100%'; sh.style.marginTop = '8px';
@@ -12502,7 +12408,7 @@ function examRound(r, k) {
     b.append(el('p', 'anasec', tr('지난 결과') + ' <span>' + tr('최고') + ' ' + best + ' / ' + mx + '</span>'));
     b.append(el('p', 'dimtxt', runs.slice(-5).reverse().map(x => esc(String(x.d).slice(5).replace('-', '/')) + ' · ' + (x.pts !== undefined ? x.pts + ' / ' + x.max : x.ok + ' / ' + x.tot)).join('<br>')));
   }
-  /* 틀린 것 — 지난 결과 바로 밑에 (대표님 2026-10-12 "과거 점수 밑에 어떤 문제를 틀렸는지, 틀린 단어와 문법도"). 이 시험지를 볼 때마다 쌓이고 두 번 이상 틀린 것은 빨갛게 ×N */
+  /* 틀린 것 — 지난 결과 바로 밑에. 이 시험지를 볼 때마다 쌓이고 두 번 이상 틀린 것은 빨갛게 ×N */
   const wl = wexamWrong(k);
   if (wl.length) {
     const back = () => examRound(r, k), name = tr(e.name);
@@ -12539,7 +12445,7 @@ function weeklyRoundWords(r) {
   main.lessons.forEach(l => { if (want.has(base(l.title))) l.words.forEach(w => { if (!seen.has(w.vi)) { seen.add(w.vi); out.push(w); } }); });
   return out;
 }
-/* ── 매일 단어 시험 (대표님 지시 2026-09-30: "매일 보는 단어 시험(문법 포함)을 테스트 파트에 — 학습 진행 후 테스트도 이어서") ──
+/* ── 매일 단어 시험 ──
    자료 data/daily22.json (tools/daily22/build.py): 22기 A·B반 시험지 그대로 — 낱말 40개(시험지가 물은 방향: 뜻→베트남어 / 베트남어→뜻)와 문장 10개.
    흐름: 날짜 고르기 → [학습하고 시험 보기] 낱말 카드 → 문장 카드 → 시험 / [바로 시험]. 시험 = 시험지 차례 그대로, 1문제 1점, 스킵은 0점.
    낱말 채점은 GYBM 창고(bsrs)로 — 새 낱말은 창고에 들어가 '오늘 복습'에 다시 나온다. 문장은 창고에 안 넣는다(nograde).
@@ -12553,19 +12459,19 @@ function dailyLoad(cb) {
 const dailyWords = t => t.words.map(w => Object.assign({}, w));
 const dailySents = t => t.sents.map(x => ({ vi: x.vi, ko: x.ko, kr_read: x.kr, sent: true, nograde: true, gram: x.gram, alt: x.alt, dir: x.dir, dsrc: x.src }));
 function dailyEntry(mode) {
-  /* mode 'study' = 학습 탭(카드로 학습만) · 그 밖 = 테스트 탭(실제 시험처럼) — 대표님 지시 2026-09-30 */
+  /* mode 'study' = 학습 탭(카드로 학습만) · 그 밖 = 테스트 탭(실제 시험처럼) */
   const study = mode === 'study';
   const b = $(study ? '#subBody' : '#examBody'); b.textContent = '';
   show(study ? 'sub' : 'exam', tr('단어 시험'), true);
   if (!DAILY22) { b.append(el('p', 'lede', tr('불러오는 중…'))); dailyLoad(() => { if ($('#title').textContent === tr('단어 시험')) dailyEntry(mode); }); return; }
-  if (!S.dclsA) { S.dclsA = 1; S.dcls = 'A'; save(); }   // 기본은 A반 (대표님 2026-10-09 "B반 디폴트로 하지 마") — 전에 B로 남은 것도 한 번 A로
+  if (!S.dclsA) { S.dclsA = 1; S.dcls = 'A'; save(); }   // 기본은 A반 — 전에 B로 남은 것도 한 번 A로
   const cls = S.dcls || 'A';
   const pick = el('div', 'rolepick');
   ['A', 'B'].forEach(c => { const bb = el('button', 'ghost sm' + (cls === c ? ' pick' : ''), (cls === c ? '✓ ' : '') + c + tr('반')); bb.onclick = () => { S.dcls = c; save(); dailyEntry(mode); }; pick.append(bb); });
   b.append(pick);
   DAILY22.filter(t => t.cls === cls).slice().reverse().forEach(t => {        // 최신 날짜가 위
     const rec = (S.daily || {})[t.key], tot = t.words.length + t.sents.length;
-    const rs = study ? null : resumeGet('daily:' + t.key);   // 보던 시험은 목록에서 바로 보이게 — 모의고사 목록과 같은 '이어서 n/N' (대표님 2026-10-09)
+    const rs = study ? null : resumeGet('daily:' + t.key);   // 보던 시험은 목록에서 바로 보이게 — 모의고사 목록과 같은 '이어서 n/N'
     const c = el('button', 'hubcard');
     c.innerHTML = `<span class="hubbody"><b class="hubt2">${esc(t.date)} ${esc(tr('단어 시험'))}` + (rs ? ` <span class="exmeta"><b class="resumetag">${tr('이어서')} ${rs.i}/${rs.items.length}</b></span>` : '') + `</b></span>` +
       (rec && rec.best != null ? `<span class="accpill">${rec.best}/${tot}</span>` : '') + `<svg class="hubchev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>`;
@@ -12573,7 +12479,7 @@ function dailyEntry(mode) {
     b.append(c);
   });
 }
-/* 학습 탭의 매일 단어 시험 = 보통 수업과 똑같이 **세트로 나눠**(카드 → 확인 문제) — 대표님 2026-09-30 "동일하게 단어 학습할 수 있게… 나눠서… 이전처럼".
+/* 학습 탭의 매일 단어 시험 = 보통 수업과 똑같이 **세트로 나눠**(카드 → 확인 문제) — 대표님 "동일하게 단어 학습할 수 있게… 나눠서… 이전처럼".
    22기 자료(gybm.json c22)에 이미 13~14개씩 세 세트로 잘라 둔 레슨을 그대로 쓴다(진도는 교재 창고 bdone/bsrs). 문장은 학습에 없고 테스트에만. */
 function dailyStudyOnly(t) {
   SBOX = 'bsrs';
@@ -12583,7 +12489,7 @@ function dailyStudyOnly(t) {
     const src = (GYBM || []).find(g => g.key === 'c22');
     const sets = src ? src.lessons.map((l, li) => [l, li]).filter(([l]) => String(l.title).startsWith(t.label)) : [];
     if (!sets.length) { startLearn({ theme: t.label, day: 'daily:' + t.key, basic: 1, words: dailyWords(t) }); return; }   // 잘라 둔 것이 없으면 통째로 한 세트
-    /* 세 세트로 나누지 않고 **한 세트**로 (대표님 2026-10-09 "학습에서 단어 시험 — 하나로 합쳐 줘, 3개로 나누지 말고") — 낱말 전부를 카드 → 확인 문제 한 번에.
+    /* 세 세트로 나누지 않고 **한 세트**로 — 낱말 전부를 카드 → 확인 문제 한 번에.
        진도는 예전 세 세트 열쇠(B:c22N) 모두에 적는다(Q.day.also) — 단어 탭 22기 목록·통계와 맞게 */
     const keys = sets.map(([, li]) => gybmKey('c22', li));
     const seen = new Set(), all = [];
@@ -12595,7 +12501,7 @@ function dailyStudyOnly(t) {
     }];
     renderRoadmap(box, nodes, null, { freeNav: true });
     b.append(box);
-    if (!SHARE) {                                               // 학습 탭에서도 같은 링크 (대표님 2026-10-08 밤 "학습-단어시험 공유") — 받는 사람은 낱말 전부 한 세트 카드 → 실제 시험
+    if (!SHARE) {                                               // 학습 탭에서도 같은 링크 — 받는 사람은 낱말 전부 한 세트 카드 → 실제 시험
       const sh = el('button', 'ghost big', '🔗 ' + tr('공유')); sh.type = 'button'; sh.style.width = '100%'; sh.style.marginTop = '10px';
       sh.onclick = () => sharePopup(t.label, dailyWords(t), shareEncodeTest(t.key), tr('낱말') + ' ' + t.words.length + ' · ' + tr('문장') + ' ' + t.sents.length);
       b.append(sh);
@@ -12605,13 +12511,13 @@ function dailyStudyOnly(t) {
 function dailyRound(t) {
   const b = $('#examBody'); b.textContent = '';
   const tot = t.words.length + t.sents.length, rec = (S.daily || {})[t.key];
-  b.append(el('p', 'lede', tr('낱말') + ' ' + t.words.length + ' · ' + tr('문장') + ' ' + t.sents.length));   // 설명 글자 뺌 (대표님 2026-10-09 네 번째 지적 — 이름과 숫자만)
-  const rs = resumeGet('daily:' + t.key);                   // 푼 자리가 있으면 [이어서 풀기 n/N] + [처음부터] (2026-10-07)
-  const go = el('button', 'primary big', tr('시험 보기')); go.style.width = '100%'; go.style.textAlign = 'center';   // 글자 가운데 (대표님 2026-10-09)
+  b.append(el('p', 'lede', tr('낱말') + ' ' + t.words.length + ' · ' + tr('문장') + ' ' + t.sents.length));   // 설명 글자 뺌
+  const rs = resumeGet('daily:' + t.key);                   // 푼 자리가 있으면 [이어서 풀기 n/N] + [처음부터]
+  const go = el('button', 'primary big', tr('시험 보기')); go.style.width = '100%'; go.style.textAlign = 'center';   // 글자 가운데
   if (rs) b.append(el('p', 'resumeline', '<b class="resumetag">' + tr('이어서') + ' ' + rs.i + '/' + rs.items.length + '</b>'));
-  go.onclick = () => resumeAsk('daily:' + t.key, r2 => { dive(() => dailyRound(t)); gramEnsure(() => startDaily(t, r2)); });   // 누를 때 이어서/처음부터 고르기 (대표님 2026-10-07)
+  go.onclick = () => resumeAsk('daily:' + t.key, r2 => { dive(() => dailyRound(t)); gramEnsure(() => startDaily(t, r2)); });   // 누를 때 이어서/처음부터 고르기
   b.append(go);
-  if (!SHARE) {                                                 // 단어 시험 한 벌 공유 (대표님 2026-10-08 밤 "단어시험 링크도 공유") — 받는 사람: 로그인 없이 카드(낱말 전부 한 세트) → 실제 시험
+  if (!SHARE) {                                                 // 단어 시험 한 벌 공유 — 받는 사람: 로그인 없이 카드(낱말 전부 한 세트) → 실제 시험
     const sh = el('button', 'ghost big', '🔗 ' + tr('공유')); sh.type = 'button'; sh.style.width = '100%'; sh.style.marginTop = '8px';
     sh.onclick = () => sharePopup(t.label, dailyWords(t), shareEncodeTest(t.key), tr('낱말') + ' ' + t.words.length + ' · ' + tr('문장') + ' ' + t.sents.length);
     b.append(sh);
@@ -12624,21 +12530,21 @@ function dailyRound(t) {
 }
 function startDaily(t, r) {
   const ws = dailyWords(t), ss = dailySents(t);
-  /* 문제 목록은 보기를 무작위로 뽑으므로, 이어서 풀려면 그 목록을 저장해 둬야 한다(Q.gen: 낱말은 'w번호'·문장은 's번호') (2026-10-07) */
+  /* 문제 목록은 보기를 무작위로 뽑으므로, 이어서 풀려면 그 목록을 저장해 둬야 한다(Q.gen: 낱말은 'w번호'·문장은 's번호') */
   const ref = x => { let i = ws.indexOf(x); if (i >= 0) return 'w' + i; i = ss.indexOf(x); return i >= 0 ? 's' + i : null; };
   const deref = s => typeof s === 'string' && s[0] === 'w' ? ws[+s.slice(1)] : typeof s === 'string' && s[0] === 's' ? ss[+s.slice(1)] : null;
   let L = null;
   if (r && r.gen) { L = r.gen.map(g => ({ w: deref(g.w), mode: g.mode, sec: g.sec, opts: (g.opts || []).map(deref) })); if (L.some(q => !q.w || q.opts.some(o => !o))) { L = null; r = null; } }   // 자료가 바뀌어 못 맞추면 새로
   if (!L) {
     const pick = (arr, n) => arr.slice().sort(() => Math.random() - .5).slice(0, n);
-    const mk = (w, sec, pool) => { const os = [w]; pool.filter(x => x.vi !== w.vi).sort(() => Math.random() - .5).forEach(x => { if (os.length < 4 && !os.some(o => koClash(o.ko, x.ko))) os.push(x); }); return { w, mode: 'read', sec, opts: os.sort(() => Math.random() - .5) }; };   // 뜻 겹치는 보기 빼기 (2026-10-18)
+    const mk = (w, sec, pool) => { const os = [w]; pool.filter(x => x.vi !== w.vi).sort(() => Math.random() - .5).forEach(x => { if (os.length < 4 && !os.some(o => koClash(o.ko, x.ko))) os.push(x); }); return { w, mode: 'read', sec, opts: os.sort(() => Math.random() - .5) }; };   // 뜻 겹치는 보기 빼기
     L = [];
     ws.forEach(w => L.push(w.dir === 'to_vi' ? { w, mode: 'write_ko', sec: tr('낱말 · 베트남어로 쓰기') } : mk(w, tr('낱말 · 뜻 고르기'), ws)));
     ss.forEach(x => {
       if (x.dir === 'to_ko') { L.push(mk(x, tr('문장 · 뜻 고르기'), ss)); return; }
       const n = x.vi.replace(/[.?!]+$/, '').split(/\s+/).length;
       if (n >= 3) L.push({ w: x, mode: 'puzzle', sec: tr('문장 · 베트남어로') });
-      else L.push({ w: x, mode: 'read_ko', sec: tr('문장 · 베트남어로'), opts: [x, ...pick(ss.filter(y => y.vi !== x.vi), 3)].sort(() => Math.random() - .5) });   // 두 낱말 이하(Chào bạn.)는 조각이 안 되니 뜻 보고 문장 고르기 — 자판 치기는 뺐다 (2026-10-06)
+      else L.push({ w: x, mode: 'read_ko', sec: tr('문장 · 베트남어로'), opts: [x, ...pick(ss.filter(y => y.vi !== x.vi), 3)].sort(() => Math.random() - .5) });   // 두 낱말 이하(Chào bạn.)는 조각이 안 되니 뜻 보고 문장 고르기 — 자판 치기는 뺐다
     });
   }
   SBOX = 'bsrs'; EXAM_SPD = 1;                              // 일일 시험 듣기는 1배 (모의고사만 0.7배)
@@ -12669,7 +12575,7 @@ function finishDaily() {
     const box = el('div', 'dwrong');
     wrong.forEach(q => {
       const w = q.w, row = el('div', 'dwrow dwopen');
-      row.onclick = e => { if (e.target.closest('button')) return; reviewQ(q, r, $('#title').textContent); };   // 누르면 그 문제 화면 (2026-10-09)
+      row.onclick = e => { if (e.target.closest('button')) return; reviewQ(q, r, $('#title').textContent); };   // 누르면 그 문제 화면
       row.append(el('div', 'dwq', esc(w.vi) + (w.alt && w.alt.length ? ' <small>' + tr('또는') + ' ' + w.alt.map(esc).join(' · ') + '</small>' : '')));
       row.append(el('div', 'dwa', esc(w.ko) + (q._skip ? ' <small class="dimtxt">' + tr('스킵') + '</small>' : '')));
       const gb = el('div', 'dwgram');
@@ -12689,13 +12595,13 @@ function finishDaily() {
   }
   const re = el('button', wrong.length ? 'ghost big' : 'primary big', tr('다시 풀기')); re.style.width = '100%'; re.style.marginTop = '10px'; re.onclick = () => startDaily(t);
   const ls = el('button', 'ghost big', tr('날짜 목록으로')); ls.style.width = '100%'; ls.style.marginTop = '10px'; ls.onclick = () => { ACTIVE_TAB = 'test'; dailyEntry(); };
-  const hm = el('button', 'ghost big', tr('홈으로')); hm.style.width = '100%'; hm.style.marginTop = '10px'; hm.onclick = () => { ACTIVE_TAB = 'home'; renderHome(); };   // 시험 결과에서 바로 홈 (2026-09-30 밤)
-  r.append(re); if (!SHARE) r.append(ls); r.append(hm);   // 공유로 온 사람에겐 날짜 목록이 없다 (2026-10-08 밤)
+  const hm = el('button', 'ghost big', tr('홈으로')); hm.style.width = '100%'; hm.style.marginTop = '10px'; hm.onclick = () => { ACTIVE_TAB = 'home'; renderHome(); };   // 시험 결과에서 바로 홈
+  r.append(re); if (!SHARE) r.append(ls); r.append(hm);   // 공유로 온 사람에겐 날짜 목록이 없다
   $('#quizBody').textContent = ''; $('#quizBody').append(r);
 }
-/* 앱이 만들던 주간 시험(startWeeklyExam)은 뺐다 (대표님 2026-10-06 "주간시험 1에는 실제 시험지만, 주간시험 2에는 모의고사 5개") — 시험은 모두 고정 시험지(FIXED_EXAMS) */
+/* 앱이 만들던 주간 시험(startWeeklyExam)은 뺐다 — 시험은 모두 고정 시험지(FIXED_EXAMS) */
 /* 시험 전용 문제들 — 그림 맞다/틀리다 · 그림 고르기 · 빈칸 · 문장 맞다/틀리다 · 틀린 곳 찾기 */
-/* 시험 듣기 문제의 [문장 보기] (대표님 2026-10-06 "듣기 문제는 문장 보기 버튼도 — 주간 시험") — 누르면 들려준 문장이 글자로 보인다. 주간 시험·시험지에서만 */
+/* 시험 듣기 문제의 [문장 보기] — 누르면 들려준 문장이 글자로 보인다. 주간 시험·시험지에서만 */
 function sentPeek(host, text) {
   if (!(Q && Q.exam && (Q.round || Q.exam1)) || !text) return;
   const b = el('button', 'ghost', tr('문장 보기')); b.type = 'button';
@@ -12710,7 +12616,7 @@ function drawExamKind(body, q) {
     body.append(box);
   };
   if (md === 'pic_tf' || md === 'pic4') {
-    const sayT = q.say || w.vi;                             // 주간 시험은 낱말의 예문을 들려준다 (2026-10-06)
+    const sayT = q.say || w.vi;                             // 주간 시험은 낱말의 예문을 들려준다
     const row = el('div', 'qplay'); row.append(listenGroup(spd => playAt(sayT, spd))); sentPeek(row, sayT); body.append(row);
     sound(sayT);
     if (md === 'pic_tf') {
@@ -12729,11 +12635,11 @@ function drawExamKind(body, q) {
     const tok = w.of || '';
     const re = new RegExp('(^|\\s)' + tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[\\s.,!?])', 'i');
     const shown = re.test(w.vi) ? w.vi.replace(re, '$1____') : w.vi;
-    if (q.say) { const row = el('div', 'qplay'); row.append(listenGroup(spd => playAt(q.say, spd))); sentPeek(row, q.say); body.append(row, el('div', 'qmain sent', esc(shown))); sound(q.say); }   // 듣고 빈칸 — 뜻은 안 보여 준다 (2026-10-06)
+    if (q.say) { const row = el('div', 'qplay'); row.append(listenGroup(spd => playAt(q.say, spd))); sentPeek(row, q.say); body.append(row, el('div', 'qmain sent', esc(shown))); sound(q.say); }   // 듣고 빈칸 — 뜻은 안 보여 준다
     else body.append(el('div', 'qmain sent', esc(shown)), el('div', 'q mid', esc(koShow(w.ko))));
     const target = findItem(tok) || { vi: tok, ko: '' };
     const pool = (Q.round ? weeklyRoundWords(WEEKLY_ROUNDS.find(r => r.no === Q.round) || WEEKLY_ROUNDS[0]) : weeklyMaterial()).filter(x => x.vi !== tok);
-    /* 빈칸 보기 — 그 자리에 들어가도 말이 되는 보기는 또 하나의 정답이다 (대표님 2026-10-18 "보기에 답이 2개 — 모든 어플 다 점검").
+    /* 빈칸 보기 — 그 자리에 들어가도 말이 되는 보기는 또 하나의 정답이다.
        품사가 정답과 **다른** 낱말을 먼저(그 자리에 문법상 안 맞는다), 뜻이 겹치는 것은 빼고. 품사를 모르면 그다음 */
     posLoad();
     const pt = POS && POS[tok.toLowerCase()];
@@ -12747,17 +12653,17 @@ function drawExamKind(body, q) {
     opts.forEach(o => { const b = el('button', null, esc(o.vi)); b.dataset.vi = o.vi === tok ? w.vi : '-'; b.onclick = () => answer(b, o.vi === tok, w); box.append(b); });
     body.append(box); return;
   }
-  if (md === 'gpat') {                                     // 테스트 탭 문법 — 예문에 쓰인 문형 고르기 (2026-09-28 밤)
+  if (md === 'gpat') {                                     // 테스트 탭 문법 — 예문에 쓰인 문형 고르기
     const bx = el('div', 'wex');
     bx.append(tapLine(w.vi, 'wexvi tapline'));
     if (w.ko) bx.append(el('div', 'wexko', esc(koShow(w.ko))));
     body.append(bx);
-    autoSay(w.vi);                                          // 문장이 보이면 소리 (2026-10-03 대표님 "테스트 문장은 화면 넘어오면 자동 재생")
+    autoSay(w.vi);                                          // 문장이 보이면 소리
     const box = el('div', 'opts');
     (q.popts || []).forEach(o => { const b = el('button', null, esc(o.k) + ' — ' + esc(o.t)); const good = o.k === w.gk; b.dataset.vi = good ? w.vi : '-'; b.onclick = () => answer(b, good, w); box.append(b); });
     body.append(box); return;
   }
-  if (md === 'gcloze') {                                   // 문법 빈칸 — 보기는 회차 문법의 말들 (2026-09-28)
+  if (md === 'gcloze') {                                   // 문법 빈칸 — 보기는 회차 문법의 말들
     const tok = w.tok || '';
     const re = new RegExp('(^|\\s)' + tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[\\s.,!?])', 'i');
     body.append(el('div', 'qmain sent', esc(w.vi.replace(re, '$1____'))), el('div', 'q mid', esc(koShow(w.ko))));
@@ -12769,7 +12675,7 @@ function drawExamKind(body, q) {
     const other = q.opts.find(o => o.vi !== w.vi && o.ko) || w;
     const isTrue = Math.random() < .5;
     body.append(el('div', 'qmain sent', esc(w.vi)), el('div', 'q mid', esc(koShow(isTrue ? w.ko : other.ko))));
-    autoSay(w.vi);                                          // 2026-10-03 자동 재생
+    autoSay(w.vi);                                          // 자동 재생
     tfBtns(isTrue); return;
   }
   if (md === 'err') {
@@ -12793,7 +12699,6 @@ function drawExamKind(body, q) {
         if (!good) b.dataset.r = 'no';
         fxTone(good); sound(w.vi); celebrate(good);
         grade(w.vi, good, Q.early); if (good) Q.ok++;
-        // 아래 정답 상자는 없앴다 — 뜻은 문제 위에, 문장은 이 줄에 바른 글자가 표시된다 (2026-09-28 밤)
         nextBtn(body, () => { Q.i++; drawQuiz(); });
       };
       line.append(b);
@@ -12811,7 +12716,7 @@ function finishWeekly() {
      말하기를 못 본 기기(녹음 안 됨)는 말하기를 빼고 만점을 줄인다 */
   const W = { A: 30, B: 30, C: Q.exam1 ? 20 : 10, D: 20 }, NM = { A: '듣기', B: '읽기', C: '쓰기', D: '말하기' };   // 1차 시험지 그대로면 쓰기 20 (그림 5문장은 스스로 매김)
   const sc = q => q._score !== undefined ? q._score : (q._ok ? 1 : 0);
-  const wt = q => (q.w && q.w.fx && q.w.fx.pts) || 1;   // 시험지 배점(pts): C3 10문장 10 · D 낱말 1·문장 2·그림/상황 5 — 전에는 문항마다 같은 무게라 C3 이 11분의 1이었다 (2026-10-07)
+  const wt = q => (q.w && q.w.fx && q.w.fx.pts) || 1;   // 시험지 배점(pts): C3 10문장 10 · D 낱말 1·문장 2·그림/상황 5 — 전에는 문항마다 같은 무게라 C3 이 11분의 1이었다
   const part = {}; Q.list.forEach(q => { const k = (q.sec || '')[0]; if (!W[k]) return; const p0 = part[k] = part[k] || [0, 0]; p0[1] += wt(q); p0[0] += sc(q) * wt(q); });
   const pts = Object.entries(part).map(([k, [o, n]]) => [k, Math.round(o / n * W[k] * 4) / 4, W[k]]);
   const got = pts.reduce((a, x) => a + x[1], 0), max = pts.reduce((a, x) => a + x[2], 0);
@@ -12837,13 +12742,13 @@ function finishWeekly() {
   }
   S.stats.wexam = S.stats.wexam || []; S.stats.wexam.push({ d: ymd(), ok, tot, secs, round: Q.fixed || (Q.round || 0), pts: got, max }); if (S.stats.wexam.length > 20) S.stats.wexam.shift(); save();
   examWrongList(r, Q.list);
-  if (Q.fixed) { wexamSave(Q.fixed, Q.list); r.append(examTools(Q.list, FIXED_EXAMS[Q.fixed] ? tr(FIXED_EXAMS[Q.fixed].name) : $('#title').textContent, (() => { const qb = $('#quizBody'), tt = $('#title').textContent, Qr = Q; return () => { Q = Qr; qb.textContent = ''; qb.append(r); $('#quizFill').style.width = '100%'; show('quiz', tt, true); }; })())); }   // 채점된 시험지 · 틀린 단어 · 틀린 문법 (2026-10-11)
+  if (Q.fixed) { wexamSave(Q.fixed, Q.list); r.append(examTools(Q.list, FIXED_EXAMS[Q.fixed] ? tr(FIXED_EXAMS[Q.fixed].name) : $('#title').textContent, (() => { const qb = $('#quizBody'), tt = $('#title').textContent, Qr = Q; return () => { Q = Qr; qb.textContent = ''; qb.append(r); $('#quizFill').style.width = '100%'; show('quiz', tt, true); }; })())); }   // 채점된 시험지 · 틀린 단어 · 틀린 문법
   const b = el('button', 'primary big', tr('홈으로')); b.style.marginTop = '20px'; b.onclick = () => { ACTIVE_TAB = 'home'; renderHome(); }; r.append(b);
   $('#quizBody').textContent = ''; $('#quizBody').append(r);
 }
 /* 결과 화면의 틀린 문제를 누르면 그 문제를 다시 그려 답까지 열어 보인다(점수·진도에는 안 든다). 뒤로(머리띠 ‹ 또는 [다음 ›])가면 결과 화면 그대로 */
 function reviewQ(q0, r, title) {
-  if (q0.w && q0.w.fx) return reviewFx(q0, r, title);         // 시험지 문항은 읽기만 하는 화면 (2026-10-11)
+  if (q0.w && q0.w.fx) return reviewFx(q0, r, title);         // 시험지 문항은 읽기만 하는 화면
   const Qs = Q;
   const q = Object.assign({}, q0); ['_ans', '_ok', '_peek', '_skip', '_score', '_prev', '_pickT', '_okBefore'].forEach(k => { delete q[k]; });
   const back = () => { Q = Qs; const qb = $('#quizBody'); qb.textContent = ''; qb.append(r); show('quiz', title, true); };
@@ -12853,7 +12758,7 @@ function reviewQ(q0, r, title) {
   const qb = $('#quizBody');
   qb.querySelectorAll('.qtools .qskip, .qprev, button.rec').forEach(b => b.remove());
   const pb = qb.querySelector('.peekbtn'); if (pb) pb.click();
-  /* 내가 쓴(고른) 답도 (대표님 2026-10-19 오류 보고 "내가 쓴 오답도 표시해 주라고 했잖아") — 전에는 다시 그리며 _pickT 를 지워 정답만 보였다.
+  /* 내가 쓴(고른) 답도 — 전에는 다시 그리며 _pickT 를 지워 정답만 보였다.
      조각 맞추기는 내가 만든 차례 그대로, 고르기는 고른 보기, 쓰기는 쓴 글 — 정답 풀이(.fxexp) 바로 위에 */
   const mine = q0._skip || !q0._ans ? '' : (q0._pickT || q0._txt || '');
   if (mine && !q0._ok) {
@@ -12865,7 +12770,7 @@ function reviewQ(q0, r, title) {
   if (nb) { nb.textContent = tr('돌아가기'); nb.onclick = () => { NAV.pop(); back(); }; }
 }
 /* 시험지의 틀린 문항 다시 보기 — 맨 위에 문제 그대로(시험 때와 같은 모양), 그 밑에 내가 쓴 답 · 실제 답만.
-   보기 단추·조각·확인·자판·[돌아가기] 없음 — 뒤로는 머리띠 왼쪽 ‹ (대표님 2026-10-11) */
+   보기 단추·조각·확인·자판·[돌아가기] 없음 — 뒤로는 머리띠 왼쪽 ‹ */
 function reviewFx(q0, r, title) {
   const x = q0.w.fx, Qs = Q;
   const back = () => { Q = Qs; const qb = $('#quizBody'); qb.textContent = ''; qb.append(r); show('quiz', title, true); };
@@ -12893,10 +12798,10 @@ function fxReviewBlock(q0, withSec) {
   const my = myAnsBox(q0, x); if (my) qb.append(my);
   return qb;
 }
-/* 시험 뒤 — 채점된 시험지 전체 · 틀린 단어 · 틀린 문법 (대표님 2026-10-11) */
+/* 시험 뒤 — 채점된 시험지 전체 · 틀린 단어 · 틀린 문법 */
 /* 시험지마다 틀린 기록을 이 기기에 남긴다(서버로는 안 올림) */
 function wexamSave(k, list) {
-  /* 오답 현황 — 같은 시험지를 여러 번 보면 문항마다 틀린 횟수(c)와 가장 최근의 틀린 답(a)을 쌓는다 (대표님 2026-10-11) */
+  /* 오답 현황 — 같은 시험지를 여러 번 보면 문항마다 틀린 횟수(c)와 가장 최근의 틀린 답(a)을 쌓는다 */
   const xs = list.map(q => q.w && q.w.fx), t = Date.now();
   let W = (S.wx = S.wx || {})[k];
   W = S.wx[k] = wxNorm(W, xs) || { runs: [], a: {} };
@@ -12905,7 +12810,7 @@ function wexamSave(k, list) {
   W.runs.push({ t, w: wrong });                                   // 한 번 본 시험 = 한 회차 (기기끼리 합칠 때 시각으로 구별)
   save(); cloudTouch();
 }
-/* 오답 현황은 문항을 **자리 번호가 아니라 문항 글(열쇠)**로 센다 (2026-10-12) — 시험지 차례를 바꿔도(정답 규칙 없애기) 틀린 기록이 그 문항을 따라간다 */
+/* 오답 현황은 문항을 **자리 번호가 아니라 문항 글(열쇠)**로 센다 — 시험지 차례를 바꿔도(정답 규칙 없애기) 틀린 기록이 그 문항을 따라간다 */
 function wxKey(x) { return fnv32((x.sec || '') + '|' + (x.prompt || x.audio || x.vi || '') + '|' + (x.text || '')).toString(36); }
 function wxNorm(W, xs) {                              // 옛 자리 번호 기록 → 열쇠로 (그 시험지 그대로일 때만, 아니면 그 기록은 버림)
   if (!W || !W.runs) return null;
@@ -12918,19 +12823,19 @@ function wxNorm(W, xs) {                              // 옛 자리 번호 기�
 function wexamSig(xs) { return fnv32(xs.map(x => x ? (x.sec || '') + '|' + (x.prompt || x.audio || x.vi || '') + '|' + (x.ans === undefined ? '' : x.ans) : '').join('\n')); }
 function wexamWrong(k) {                              // 오답 현황 — 틀린 적 있는 문항(틀린 횟수 _cnt, 최근 틀린 답)
   const J = FIXED[k];
-  if (S.wlast) { delete S.wlast; save(); }               // 낮에 잠깐 쓰던 '마지막 시험' 기록 — 그 뒤 시험지 차례가 바뀌어(정답 규칙 없애기) 옮기지 않고 버린다 (2026-10-11)
+  if (S.wlast) { delete S.wlast; save(); }               // 낮에 잠깐 쓰던 '마지막 시험' 기록 — 그 뒤 시험지 차례가 바뀌어(정답 규칙 없애기) 옮기지 않고 버린다
   const W0 = S.wx && S.wx[k];
   if (!W0 || !J) return [];
   const W = wxNorm(W0, J.q); if (!W) return [];
   const cnt = {}; W.runs.forEach(r => r.w.forEach(kk => { cnt[kk] = (cnt[kk] || 0) + 1; }));
-  const bad = new Set();                                 // 맞힌 답인데 틀림으로 적힌 회차(이전으로 고친 답의 셈 오류, 2026-10-12 고침)는 빼고 센다 — 기록은 그대로 두고 보일 때만
+  const bad = new Set();                                 // 맞힌 답인데 틀림으로 적힌 회차는 빼고 센다 — 기록은 그대로 두고 보일 때만
   J.q.forEach(x => { const kk = wxKey(x), a = W.a[kk]; if (cnt[kk] && a && a[5] && !a[3] && !a[4] && fxAnsRight(x, a[0])) { cnt[kk]--; bad.add(kk); } });
   return J.q.map((x, i) => ({ x, i, kk: wxKey(x) })).filter(z => cnt[z.kk]).map(({ x, kk }) => { const a = bad.has(kk) ? [] : W.a[kk] || []; return { w: { vi: x.vi || x.prompt || x.audio || x.sec, fx: x }, sec: x.sec, _ok: false, _pickT: a[0] || '', _txt: a[1] || '', _fb: a[2] || null, _skip: !!a[3], _peek: !!a[4], _ans: !!a[5], _cnt: cnt[kk] }; });
 }
 function examTools(list, title, back) {
   const box = el('div', 'extools');
   const mk = (t, fn) => { const b = el('button', 'ghost big', t); b.type = 'button'; b.style.width = '100%'; b.onclick = () => { dive(back); fn(); }; box.append(b); };
-  if (list.some(q => !q._ok && q.w && q.w.fx)) mk('🔁 ' + tr('틀린 문제 다시 풀기'), () => startRetry(list, title));   // (대표님 2026-10-25)
+  if (list.some(q => !q._ok && q.w && q.w.fx)) mk('🔁 ' + tr('틀린 문제 다시 풀기'), () => startRetry(list, title));
   mk('📄 ' + tr('채점된 시험지'), () => paperView(list, title));
   mk('🃏 ' + tr('틀린 단어'), () => wrongWordsView(list, title));
   mk('📘 ' + tr('틀린 문법'), () => wrongGramView(list, title));
@@ -13045,7 +12950,7 @@ function fxRight(x) {
   if (x.k === 'puzzle') return x.vi;
   return '';
 }
-/* 준비한 정답 모두 (대표님 2026-10-12 "답을 보여 줄 때 준비한 모든 답을 보여 줘야지 — 채점도 모든 답 중에서") */
+/* 준비한 정답 모두 */
 function fxAnswers(x) {
   if (x.k === 'puzzle') return [x.vi, ...(x.alts || [])];
   if (x.k === 'type') {
@@ -13091,7 +12996,7 @@ function myAnsBox(q0, x) {
     const ok = x.gram ? w3Matcher(x.gram) : (() => false), seen = new Set();
     const lines = String(q0._txt || '').split('\n').map(z => z.trim()).filter(Boolean);
     row('내 답', lines.length ? lines.map(l => { const c = ansCanon(l), g = ok(l) && !seen.has(c); if (g) seen.add(c); return '<i data-r="' + (g ? 'ok' : 'no') + '">' + (g ? '✓' : '✗') + '</i> ' + esc(l); }).join('<br>') : '—', 'mix');
-    rows.push('<div class="marow stack" data-r="ok"><b>' + esc(tr('정답')) + '</b>' + w3AnsHtml(x) + '</div>');   // 받아 주는 문장 전부 (2026-10-12)
+    rows.push('<div class="marow stack" data-r="ok"><b>' + esc(tr('정답')) + '</b>' + w3AnsHtml(x) + '</div>');   // 받아 주는 문장 전부
     return el('div', 'myans', rows.join(''));
   }
   if (x.k === 'say') {
@@ -13101,7 +13006,7 @@ function myAnsBox(q0, x) {
     return el('div', 'myans', rows.join(''));
   }
   row('내 답', q0._skip || !q0._ans ? '—' : q0._peek && !q0._pickT ? esc(tr('답 보기')) : esc(q0._pickT || '—'), q0._ok ? 'ok' : 'no');
-  row('정답', fxAnswers(x).map(esc).join('<br>'), 'ok');               // 준비한 정답 모두 (2026-10-12)
+  row('정답', fxAnswers(x).map(esc).join('<br>'), 'ok');               // 준비한 정답 모두
   return el('div', 'myans', rows.join(''));
 }
 /* 시험 뒤 '틀린 것' — 문제 → 정답(다른 정답)·스킵 표시 (매일·주간 시험이 같이 쓴다) */
@@ -13113,29 +13018,28 @@ function examWrongList(r, list) {
   wrong.forEach(q => {
     const w = q.w, row = el('div', 'dwrow');
     row.append(el('div', 'dwq', esc(w.vi) + (w.alt && w.alt.length ? ' <small>' + tr('또는') + ' ' + w.alt.map(esc).join(' · ') + '</small>' : '')));
-    row.append(el('div', 'dwa', esc(w.fx ? '' : (w.ko || '')) + (q.sec ? ' <small class="dimtxt">' + esc(q.sec) + '</small>' : '') + (q._skip ? ' <small class="dimtxt">' + tr('스킵') + '</small>' : '')));   // 시험지 문항(fx)은 뜻을 안 보인다 — 쓰기 2 만 해설용 뜻이 붙어 나왔다 (대표님 2026-10-11)
-    if (q._cnt >= 2) { row.classList.add('rep'); row.append(el('span', 'repcnt', '×' + q._cnt)); }   // 오답 현황: 두 번 이상 틀린 문항 (2026-10-11)
-    row.classList.add('dwopen'); row.onclick = () => reviewQ(q, r, $('#title').textContent);   // 누르면 그 문제 화면 (2026-10-09)
+    row.append(el('div', 'dwa', esc(w.fx ? '' : (w.ko || '')) + (q.sec ? ' <small class="dimtxt">' + esc(q.sec) + '</small>' : '') + (q._skip ? ' <small class="dimtxt">' + tr('스킵') + '</small>' : '')));   // 시험지 문항(fx)은 뜻을 안 보인다 — 쓰기 2 만 해설용 뜻이 붙어 나왔다
+    if (q._cnt >= 2) { row.classList.add('rep'); row.append(el('span', 'repcnt', '×' + q._cnt)); }   // 오답 현황: 두 번 이상 틀린 문항
+    row.classList.add('dwopen'); row.onclick = () => reviewQ(q, r, $('#title').textContent);   // 누르면 그 문제 화면
     box.append(row);
   });
   r.append(box);
   return wrong;
 }
-/* 성조 부호 고르기 (대표님 지시 2026-09-28) — 부호 없는 글자를 보여 주고 소리를 들려준 뒤, 맞게 적힌 것을 넷 중 고른다.
+/* 성조 부호 고르기 — 부호 없는 글자를 보여 주고 소리를 들려준 뒤, 맞게 적힌 것을 넷 중 고른다.
    틀린 보기는 음절 하나의 성조만 바꾼 것 — 그래야 성조를 듣는 문제가 된다 */
 function drawToneQ(body, q) {
   const w = q.w, syls = String(w.vi).trim().split(/\s+/);
-  const bare = syls.map(x => stripHats(stripTone(x))).join(' ');   // 성조도 모자도 뗀 글자 (대표님 2026-10-18 "성조만 시험하지 말고 모자도 시험해라")
+  const bare = syls.map(x => stripHats(stripTone(x))).join(' ');   // 성조도 모자도 뗀 글자
   const main = el('button', 'qmain qtap', esc(bare)); main.type = 'button'; main.onclick = () => sound(w.vi);
-  const qc = el('div', 'qcard'); qc.append(body.querySelector('.q'), main, el('div', 'q mid', esc(koShow(w.ko)))); body.append(qc);   // 뜻도 보여 준다 (대표님 지시 2026-09-28: 소리만 듣고 맞추라는 건 너무 어렵다)
-  // 듣기 단추는 뺐다 — 글자를 누르면 소리가 난다 (대표님 지시 2026-09-28)
+  const qc = el('div', 'qcard'); qc.append(body.querySelector('.q'), main, el('div', 'q mid', esc(koShow(w.ko)))); body.append(qc);   // 뜻도 보여 준다
   sound(w.vi);
   const opts = toneQOpts(syls);
   const box = el('div', 'opts');
   opts.sort(() => Math.random() - .5).forEach(o => { const b = el('button', null, esc(o)); b.dataset.vi = o; b.onclick = () => answer(b, o === w.vi, w); box.append(b); });
   body.append(box);
 }
-/* 성조·모자 보기 만들기 (대표님 2026-10-18 오류 보고: "왜 마지막 단어에만 성조 다른 것을 테스트하니 — 첫 번째·두 번째 단어에서도 있어야지. 모자도 시험해라").
+/* 성조·모자 보기 만들기.
    전에는 음절을 무작위로 골라 sự tồn tài·tải·tai 처럼 한 음절에만 몰릴 수 있었다.
    · 음절마다 '틀린 꼴' 하나를 정한다 — 성조를 바꾸거나 모자를 바꾼다(반반, 실제 있는 음절만: 음절 표 KRSYL).
      받침 p·t·c·ch 음절은 sắc↔nặng 만(다른 성조는 베트남어에 없는 음절이라 바로 티가 난다).
@@ -13219,7 +13123,7 @@ function toneQOpts(syls) {
 function drawSay(body, q) {
   const w = q.w, koMode = q.mode === 'say_ko', shadow = q.mode === 'shadow', picOnly = q.mode === 'say_pic';
   const p = pic(w, 'pic mid'); if (p && !shadow) body.append(p);
-  const tapQ = txt => { const b = el('button', 'qmain qtap' + (w.sent ? ' sent' : ''), esc(txt)); b.type = 'button'; b.onclick = () => sound(w.vi); return b; };   // 듣기 단추는 뺐다 — 글자를 누르면 소리가 난다 (대표님 지시 2026-09-28)
+  const tapQ = txt => { const b = el('button', 'qmain qtap' + (w.sent ? ' sent' : ''), esc(txt)); b.type = 'button'; b.onclick = () => sound(w.vi); return b; };   // 듣기 단추는 뺐다 — 글자를 누르면 소리가 난다
   if (shadow) body.append(tapQ(w.vi));          // 따라 말하기 — 베트남어를 보며 듣고 따라 한다
   else if (picOnly) { /* 그림만 보고 말한다 (주간 시험 D2) — 뜻 글은 없다 */ }
   else if (koMode) { const kr = el('div', 'qplay'); const kb = el('button', 'ghost lbtn', '▶ ' + tr('뜻 듣기')); kb.type = 'button'; kb.onclick = () => speakKo(koShow(w.ko)); { const g0 = el('div', 'lgrp'); g0.append(kb); kr.append(g0); } body.append(kr); setTimeout(() => speakKo(koShow(w.ko)), 150); }
@@ -13230,7 +13134,7 @@ function drawSay(body, q) {
     markSpeed(ok, judged ? 'say' : 'sayself'); sound(w.vi);
     grade(w.vi, ok, Q.early);
     if (ok) Q.ok++; else requeue(q);
-    /* 정답(베트남어·발음)은 아래 상자가 아니라 문제 글자 바로 옆에 (대표님 지시 2026-09-28 밤) — 낱말을 누르면 헷갈리는 짝 */
+    /* 정답(베트남어·발음)은 아래 상자가 아니라 문제 글자 바로 옆에 — 낱말을 누르면 헷갈리는 짝 */
     const ans = el('span', 'optinfo ansinl');
     const vb = el('button', 'oivi tapword', esc(w.vi)); vb.type = 'button'; vb.onclick = () => pairPopup(w.vi, { kr: w.kr_read, ko: w.ko });
     ans.append(vb);
@@ -13238,34 +13142,34 @@ function drawSay(body, q) {
     if (kr0) ans.append(el('span', 'oikr', '[' + esc(kr0) + ']'));
     const qm0 = body.querySelector('.qmain') || body.querySelector('.pic') || body.querySelector('.qplay');
     if (qm0) qm0.after(ans); else body.prepend(ans);
-    /* 판정이 나도 '다음'은 말하기 단추 바로 밑 **같은 자리** (대표님 재지시 2026-09-30: "말하기 맞거나 틀리거나 어쨌든 다음으로 넘어갈 수 있게 — 아직도 없니").
+    /* 판정이 나도 '다음'은 말하기 단추 바로 밑 **같은 자리**.
        전에는 판정 뒤 단추를 그래프·결과 상자 맨 아래로 옮겨서, 폰에서는 화면 밖으로 밀려 안 보였다 */
     hideSkip();
     if (Q.blind) { setTimeout(() => { Q.i++; drawQuiz(); }, 0); return; }
-    /* 판정 뒤에는 '다음'을 **맨 아래**로 (대표님 2026-09-30 밤: "그래프 위에 나와서 어색") — 판정 전에는 말하기 단추 밑에 있다가, 판정이 나면 그래프·결과 밑으로 내려간다 */
+    /* 판정 뒤에는 '다음'을 **맨 아래**로 — 판정 전에는 말하기 단추 밑에 있다가, 판정이 나면 그래프·결과 밑으로 내려간다 */
     const nr = body.querySelector('.nextrow');
     if (nr) { body.append(nr); nr.querySelector('button').onclick = () => { Q.i++; drawQuiz(); }; }
     else nextBtn(body, () => { Q.i++; drawQuiz(); });
   };
-  /* 카드의 말하기와 **같은 길**(대표님 지적 2026-09-27 밤: "발음을 알아들을 수 없고 높낮이 그래프도 안 보인다") —
+  /* 카드의 말하기와 **같은 길** —
      높낮이 그래프에 내 곡선이 겹치고, 그 아래 발음(폰 인식 → 안 되면 소리 비교)·높낮이 O/X 가 뜬다. 발음 판정이 채점이 된다. */
   const box = el('div', 'cmpbox'); box.dataset.merged = '1';
   box.onVerdict = (i, ok) => { if (i === 0 && ok !== null) finish(ok === true, true); };
   const row = el('div', 'qplay');
   if (shadow) setTimeout(() => sound(w.vi), 150);
   const rec = canRecord();
-  /* 듣기 단추를 말하기 왼쪽에 (대표님 2026-09-30 밤: "어차피 말하기 버튼이 있어야 하니까 듣기 버튼도 그 왼쪽에") — 시험(blind)에서도 듣는 건 된다 */
+  /* 듣기 단추를 말하기 왼쪽에 — 시험(blind)에서도 듣는 건 된다 */
   { const lb = el('button', 'ghost', '🔊 ' + tr('듣기')); lb.type = 'button'; lb.onclick = () => { const k = recKey(w.vi); k ? play(k, false) : speakVi(w.vi, false); }; row.append(lb); }
   if (rec) { const mic = el('button', 'rec', '🎤 말하기'); mic.onclick = () => toggleRec(w.vi, mic, box); row.append(mic); }
   const showA = el('button', rec ? 'ghost' : 'primary big', rec ? '모르겠어요' : '말했어요 · 정답 보기');
   showA.onclick = () => { bumpSaid(); finish(!rec, false); };
   row.append(showA);
   body.append(row, pitchGraph(w.vi, {}), box);
-  /* 판정이 나든 안 나든 넘어갈 수 있어야 한다 (대표님 지시 2026-09-28: "다른 테스트들도 맞든 틀리든 다음 버튼이 활성화되잖아").
+  /* 판정이 나든 안 나든 넘어갈 수 있어야 한다.
      전에는 폰 인식이 답을 못 주면(—) 단추가 안 생겨 그 자리에서 막혔다. 판정 전에 누르면 틀린 것으로 적고 바로 다음으로 간다 */
   const early = el('div', 'nextrow');
   const nx = el('button', 'primary big', tr('다음') + ' ›'); nx.style.width = '100%';
-  /* 판정 전에 누르면 틀림이 아니라 **스킵**(통계에 안 듦, 시험이면 0점) — 폰이 못 알아들었는데 틀림으로 적히면 기록이 망가진다 (2026-09-30) */
+  /* 판정 전에 누르면 틀림이 아니라 **스킵**(통계에 안 듦, 시험이면 0점) — 폰이 못 알아들었는데 틀림으로 적히면 기록이 망가진다 */
   nx.onclick = () => { if (!done) { done = true; skipQ(); return; } Q.i++; drawQuiz(); };
   early.append(nx); row.after(early);                 // 말하기 단추 바로 밑 — 스크롤 없이 보이게
 }
@@ -13343,8 +13247,8 @@ function drawHandQ(body, q) {
   play(w.vi, false);
 }
 
-/* 연습용 화면 자판 = **아이폰 베트남어(텔렉스) 자판과 같은 배열** (대표님 지시 2026-09-30: "실제 폰 자판과 100% 동일하게").
-   줄: q…p / a…l(반 칸 들여쓰기) / ⇧ z…m ⌫ / 123 · (빈 긴 글쇠 = 띄어쓰기) · ✓(확인). 글쇠 글자는 뺐다 (대표님 2026-09-30: 폰 자판과 글자를 맞출 필요 없이).
+/* 연습용 화면 자판 = **아이폰 베트남어(텔렉스) 자판과 같은 배열**.
+   줄: q…p / a…l(반 칸 들여쓰기) / ⇧ z…m ⌫ / 123 · (빈 긴 글쇠 = 띄어쓰기) · ✓(확인). 글쇠 글자는 뺐다.
    ⇧ 한 번 = 다음 글자만 대문자, 두 번 연달아 = 고정. 123 = 숫자·문장 부호 판(아이폰과 같은 배열, #+= 으로 기호 판), ABC 로 돌아온다.
    ⌫ 를 누르고 있으면 연달아 지운다. 모음·d 를 길게 누르면(0.4초) 부호 붙은 글자 목록이 뜬다(아이폰 길게 누르기와 같다).
    텔렉스(aa·aw·ee·oo·ow·uw·dd·s·f·r·x·j)는 그대로 된다. 아이폰의 🌐(자판 바꾸기)·이모지 글쇠는 여기서 할 일이 없어 없다.
@@ -13352,7 +13256,7 @@ function drawHandQ(body, q) {
 const KB_NUM = [['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'], ['-', '/', ':', ';', '(', ')', '$', '&', '@', '"'], ['.', ',', '?', '!', "'"]];
 const KB_SYM = [['[', ']', '{', '}', '#', '%', '^', '*', '+', '='], ['_', '\\', '|', '~', '<', '>', '€', '£', '¥', '•'], ['.', ',', '?', '!', "'"]];
 const KB_HOLD = { a: 'à á ả ã ạ ă â', e: 'è é ẻ ẽ ẹ ê', i: 'ì í ỉ ĩ ị', o: 'ò ó ỏ õ ọ ô ơ', u: 'ù ú ủ ũ ụ ư', y: 'ỳ ý ỷ ỹ ỵ', d: 'đ' };
-/* 앱 자판으로 친 글 — 커서(|)를 옮겨 가운데를 고칠 수 있게 (대표님 2026-10-11 "커서 위치 조정 — 수정할 수 있도록").
+/* 앱 자판으로 친 글 — 커서(|)를 옮겨 가운데를 고칠 수 있게.
    글자를 누르면 그 자리로(글자 왼쪽 반 = 앞, 오른쪽 반 = 뒤), 자판의 ◀ ▶ 로 한 칸씩, 빈 곳을 누르면 끝으로.
    자판(viKeypad)은 **커서 앞쪽 글만** 받아 다룬다 — 그래서 telex 성조·⌫ 가 커서 자리에서 되고, 커서 뒤 글은 그대로 남는다 */
 function viEdit(out, init, onChange) {
@@ -13384,7 +13288,7 @@ function viEdit(out, init, onChange) {
 }
 let VK_CLOSE = null;
 document.addEventListener('pointerdown', e => { if (VK_CLOSE) VK_CLOSE(e); }, true);
-function viKeypad(get, set, onGo, opt) {   // opt.move: ◀ ▶ 커서 단추 (viEdit) · opt.ret: ✓ 자리에 '↵'   // opt.ret: ✓ 자리에 '↵'(줄 바꿈) — 여러 문장 쓰기 (2026-10-11)
+function viKeypad(get, set, onGo, opt) {   // opt.move: ◀ ▶ 커서 단추 (viEdit) · opt.ret: ✓ 자리에 '↵'   // opt.ret: ✓ 자리에 '↵'(줄 바꿈) — 여러 문장 쓰기
   const kb = el('div', 'vkb ios');
   let shift = 0, layer = 'abc', shiftAt = 0;          // shift: 0 없음 · 1 다음 한 글자 · 2 고정(두 번 연달아)
   const key = (label, fn, cls) => {
@@ -13424,7 +13328,7 @@ function viKeypad(get, set, onGo, opt) {   // opt.move: ◀ ▶ 커서 단추 (v
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => k.addEventListener(ev, () => clearTimeout(t)));
     k.addEventListener('click', ev => { if (fired) { ev.stopImmediatePropagation(); fired = false; } }, true);   // 길게 눌렀으면 보통 입력은 안 한다
   };
-  VK_CLOSE = e => { if (pop && !e.target.closest('.vkpop')) closePop(); };   // 문서 듣기는 한 번만 달고(아래 VK_DOC) 지금 자판의 닫기만 바꿔 끼운다 — 전엔 자판을 띄울 때마다 하나씩 쌓였다 (2026-10-24 '오래 쓰면 느려짐')
+  VK_CLOSE = e => { if (pop && !e.target.closest('.vkpop')) closePop(); };   // 문서 듣기는 한 번만 달고(아래 VK_DOC) 지금 자판의 닫기만 바꿔 끼운다 — 전엔 자판을 띄울 때마다 하나씩 쌓였다
   const bottom = (lab, fn) => {
     const row = el('div', 'vkrow bottom');
     row.append(key(lab, fn, 'fn abc'));
@@ -13465,7 +13369,6 @@ function viKeypad(get, set, onGo, opt) {   // opt.move: ◀ ▶ 커서 단추 (v
     }
   };
   draw();
-  // 자판 밑 설명 글은 뺐다 (대표님 지시 2026-09-27) — 규칙은 타이핑 연습의 화면마다 위에 보인다
   return kb;
 }
 
@@ -13477,38 +13380,38 @@ function telexHint() {
   const tb = el('div', 'thintb');
   const rows = [['a f', 'à'], ['a s', 'á'], ['a r', 'ả'], ['a x', 'ã'], ['a j', 'ạ'], ['a a', 'â'], ['a w', 'ă'], ['e e', 'ê'], ['o o', 'ô'], ['o w', 'ơ'], ['u w', 'ư'], ['d d', 'đ']];
   rows.forEach(([k, v]) => { const r = el('span', 'thk'); r.innerHTML = '<kbd>' + k.split(' ').join('</kbd><kbd>') + '</kbd>→<b>' + v + '</b>'; tb.append(r); });
-  // 늘 펼쳐 둔다 (대표님 지시 2026-09-28: "상시로 표시") — 머리글은 이름표만
+  // 늘 펼쳐 둔다 — 머리글은 이름표만
   hd.textContent = tr('성조·모자 치는 법'); hd.disabled = true;
   w.append(hd, tb);
   return w;
 }
 function drawTypeQ(body, q) {
   const w = q.w;
-  /* write_ko = 뜻을 보고 베트남어로 쓰기 (매일 단어 시험, 2026-09-30) — 시험지처럼 소리를 먼저 들려주지 않는다. 답한 뒤에만 소리 */
+  /* write_ko = 뜻을 보고 베트남어로 쓰기 — 시험지처럼 소리를 먼저 들려주지 않는다. 답한 뒤에만 소리 */
   const silent = q.mode === 'write_ko';
   let txt = '', typed = false;
   const qm = el('button', 'qmain qtap', q.mode === 'dictation' ? '🔊' : esc(koShow(w.ko))); qm.type = 'button';   // 받아쓰기는 뜻 없이 듣고 친다 (주간 시험 A4)
-  qm.onclick = () => { if (!silent || typed) play(w.vi, false); }; body.append(qm);   // 듣기 단추는 뺐다 — 글자를 누르면 소리가 난다 (대표님 지시 2026-09-28)
+  qm.onclick = () => { if (!silent || typed) play(w.vi, false); }; body.append(qm);   // 듣기 단추는 뺐다 — 글자를 누르면 소리가 난다
   if (!silent) play(w.vi, false);
-  body.append(telexHint());          // 성조·모자 치는 법 (접힘) — 대표님 지시 2026-09-27 밤
+  body.append(telexHint());          // 성조·모자 치는 법 (접힘)
   const out = el('div', 'dictans'); body.append(out);
-  const ed = viEdit(out, '');                                    // 커서로 가운데를 고친다 (2026-10-11)
+  const ed = viEdit(out, '');                                    // 커서로 가운데를 고친다
   body.append(viKeypad(ed.get, v => { if (!typed) ed.set(v); }, () => {
     txt = ed.val();
     if (!txt.trim()) return;
-    if (typed) return; typed = true; ed.lock();   // 확인을 두 번 눌러도 한 번만 (대표님 지적 2026-09-27 밤)
-    const good = [w.vi, ...(w.alt || [])].some(a => ansCanon(txt) === ansCanon(a));   // 성조 자리(hoà/hòa)·i/y(lý/lí) 두 꼴 다 정답 (2026-09-29) · 시험지의 다른 정답(alt)도 정답
+    if (typed) return; typed = true; ed.lock();   // 확인을 두 번 눌러도 한 번만
+    const good = [w.vi, ...(w.alt || [])].some(a => ansCanon(txt) === ansCanon(a));   // 성조 자리(hoà/hòa)·i/y(lý/lí) 두 꼴 다 정답 · 시험지의 다른 정답(alt)도 정답
     markSpeed(good, 'type');
     fxTone(good); sound(w.vi);
     S.stats.spellAll = (S.stats.spellAll || 0) + 1;
     if (good) S.stats.spellOk = (S.stats.spellOk || 0) + 1;
-    /* 성조만 틀린 것은 **오답이되 따로 알려 준다** (대표님 지시 2026-08-31).
+    /* 성조만 틀린 것은 **오답이되 따로 알려 준다**.
        ma·mà·má·mả·mã·mạ 는 서로 다른 단어라 성조를 봐주면 안 된다.
        다만 '글자를 틀림' 과 한 덩어리로 묶으면 무엇을 고쳐야 할지 모른다. */
     const toneOnly = !good && bare(txt) === bare(w.vi);
     if (!good) bump('serr', toneOnly ? '성조만 틀림' : '글자를 틀림', false);
     if (!good) noteLetters(w.vi, txt, 'ltrw');
-    if (Q.blind) out.classList.add('chosen');                         // 시험이면 맞았나는 숨기고 '냈다'만 (2026-10-12)
+    if (Q.blind) out.classList.add('chosen');                         // 시험이면 맞았나는 숨기고 '냈다'만
     else {
       out.dataset.r = good ? 'ok' : (toneOnly ? 'tone' : 'no');
       if (!good) {
@@ -13518,7 +13421,7 @@ function drawTypeQ(body, q) {
           : tr('글자가 틀렸어요')));
       }
       const kr1 = w.sent ? '' : (krShow(w) || krOf(w.vi) || '');
-      if (kr1) out.append(el('span', 'oikr', ' [' + esc(kr1) + ']'));   // 발음은 답 줄 옆에 (2026-09-28 밤)
+      if (kr1) out.append(el('span', 'oikr', ' [' + esc(kr1) + ']'));   // 발음은 답 줄 옆에
     }
     if (!w.nograde) grade(w.vi, good, Q.early);                       // 시험 문장(nograde)은 낱말 창고에 안 넣는다
     if (good) Q.ok++; else requeue(q);
@@ -13552,16 +13455,16 @@ function sayOpts(target) {
 
 function answer(btn, correct, w) {
   const md = Q.list[Q.i].mode;
-  Q.list[Q.i]._pickT = btn.textContent.trim();          // 시험지에서 돌아왔을 때 전에 고른 보기 표시 (2026-10-09)
+  Q.list[Q.i]._pickT = btn.textContent.trim();          // 시험지에서 돌아왔을 때 전에 고른 보기 표시
   Q.list[Q.i]._ans = true; hideSkip();
-  if (Q.exam) Q.list[Q.i]._ok = !!correct;      // 맞았나를 답하는 자리에서 바로 적는다 — 전에는 다음 문제로 갈 때 '맞힌 수가 늘었나'로 셈해서, [‹ 이전]으로 돌아가 고친 뒤 넘어가면 맞힌 답도 틀림이 됐다 (오류 보고 2026-10-12)          // 문법 예문(nograde)도 답한 뒤에는 못 넘긴다
+  if (Q.exam) Q.list[Q.i]._ok = !!correct;      // 맞았나를 답하는 자리에서 바로 적는다 — 전에는 다음 문제로 갈 때 '맞힌 수가 늘었나'로 셈해서, [‹ 이전]으로 돌아가 고친 뒤 넘어가면 맞힌 답도 틀림이 됐다          // 문법 예문(nograde)도 답한 뒤에는 못 넘긴다
   markSpeed(correct, md);
   // 눈으로 푼 것은 읽기, 귀로 푼 것은 듣기로 센다 (전에는 둘 다 '암기'에만 쌓였다)
   const bx = (md === 'read' || md === 'read_ko') ? 'read' : (md === 'listen' || md === 'listen_ko' || md === 'tone') ? 'ear' : null;
   if (bx) { S.stats[bx + 'All'] = (S.stats[bx + 'All'] || 0) + 1;
             if (correct) S.stats[bx + 'Ok'] = (S.stats[bx + 'Ok'] || 0) + 1; }
   [...btn.parentNode.children].forEach(b => b.disabled = true);
-  if (Q.blind) {                                 // 시험 — 맞았는지는 숨기고 '이걸 골랐다'만 보인 뒤 넘어간다 (대표님 2026-10-12 "답이 선택됐고 다음 문제로 넘어가는 걸 알 수 있게")
+  if (Q.blind) {                                 // 시험 — 맞았는지는 숨기고 '이걸 골랐다'만 보인 뒤 넘어간다
     btn.classList.add('chosen'); btn.append(el('i', 'chosenmk', '✓'));
     if (correct) Q.ok++; else requeue(Q.list[Q.i]);
     if (!w.nograde) grade(w.vi, correct, Q.early);
@@ -13577,24 +13480,22 @@ function answer(btn, correct, w) {
   }
   if (correct) Q.ok++;
   else requeue(Q.list[Q.i]);        // 틀린 건 이번 판 끝에 한 번 더
-  if (!w.nograde) grade(w.vi, correct, Q.early);   // 문법 예문(주간 시험)은 단어 창고에 안 넣는다 (2026-09-28)
-  sound(w.vi);                      // 답이 열릴 때 소리 한 번 (대표님 지시 2026-09-27 밤) — 맞든 틀리든
-  /* 보기마다 발음과 뜻 (대표님 지시 2026-09-28 밤: "정답이든 오답이든 옆에(길면 아래) 발음과 뜻, 뜻은 흔히 쓰는 순서로 3개까지.
-     그러면 하단의 정답 단어·발음·뜻 상자는 없애도 된다"). 모든 보기가 낱말·문장 보기일 때만 — 그림·맞다틀리다 같은 문제는 옛 상자 그대로 */
+  if (!w.nograde) grade(w.vi, correct, Q.early);   // 문법 예문(주간 시험)은 단어 창고에 안 넣는다
+  sound(w.vi);                      // 답이 열릴 때 소리 한 번 — 맞든 틀리든
+  /* 보기마다 발음과 뜻. 모든 보기가 낱말·문장 보기일 때만 — 그림·맞다틀리다 같은 문제는 옛 상자 그대로 */
   const qq = Q.list[Q.i], obtn = [...btn.parentNode.children];
   const byVi = new Map((qq.opts || []).filter(o => o && o.vi).map(o => [o.vi, o]));
   if (obtn.length > 1 && obtn.every(b => byVi.has(b.dataset.vi))) {
     obtn.forEach(b => {
       const o = byVi.get(b.dataset.vi);
       b.classList.add('ann', 'answered'); b.append(optInfo(o, b.textContent.trim() === o.vi));
-      /* 답한 뒤에는 보기를 누르면 그 낱말의 헷갈리는 짝 (대표님 지시 2026-09-28 밤). 짝 창은 누를 때만 그리므로 가만히 있을 때는 비용이 없다 */
+      /* 답한 뒤에는 보기를 누르면 그 낱말의 헷갈리는 짝. 짝 창은 누를 때만 그리므로 가만히 있을 때는 비용이 없다 */
       if (!o.sent) { b.disabled = false; b.onclick = () => pairPopup(o.vi, { kr: krOf(o.vi) || o.kr_read, ko: o.ko }); }
     });
     nextBtn($('#quizBody'), () => { Q.i++; drawQuiz(); });
     return;
   }
-  /* 그 밖의 문제(성조 고르기·맞다/틀리다·빈칸·문형 고르기·그림 맞다/틀리다)도 **아래 따로 뜨던 정답 상자를 없앴다**
-     (대표님 재지시 2026-09-28 밤: "정답·오답 나올 때 아래에 따로 단어·뜻·발음 보여주지 말고 단어 옆에") — 문제 글자나 보기 옆에 붙인다 */
+  /* 그 밖의 문제(성조 고르기·맞다/틀리다·빈칸·문형 고르기·그림 맞다/틀리다)도 **아래 따로 뜨던 정답 상자를 없앴다** — 문제 글자나 보기 옆에 붙인다 */
   const qb = $('#quizBody'), qm = qb.querySelector('.qmain');
   let put = false;
   obtn.forEach(b => {                                            // 성조 고르기: 보기가 곧 낱말 — 맞는 낱말엔 발음·뜻, 다른 보기도 실제 낱말이면 그 뜻
@@ -13615,7 +13516,7 @@ function optInfo(o, showsVi) {
   const box = el('span', 'optinfo');
   const kr = o.sent ? '' : (krOf(o.vi) || o.kr_read || '');
   const ss = !o.sent && SENSES && SENSES[String(o.vi).toLowerCase().trim()];
-  const senses = (ss && ss.length ? ss : [o.ko]).filter(Boolean);                      // 가진 뜻 모두 (2026-09-28 밤)
+  const senses = (ss && ss.length ? ss : [o.ko]).filter(Boolean);                      // 가진 뜻 모두
   if (showsVi) {
     if (kr) box.append(el('span', 'oikr', '[' + esc(kr) + ']'));
     box.append(el('span', 'oiko', senses.map((s, i) => (senses.length > 1 ? '<i>' + (i + 1) + '</i>' : '') + esc(s)).join(' ')));
@@ -13632,10 +13533,10 @@ function optInfo(o, showsVi) {
 /* 얼마나 빨리 답했나 — 정답만 센다(틀린 건 고민 시간이 뒤섞인다).
    정답률이 같아도 느리면 아직 '자동'이 안 된 것이다. */
 function markSpeed(ok, mode) {
-  if (typeof Q !== 'undefined' && Q) Q._lastOk = !!ok;         // 문법 과 예문을 틀리면 nextBtn 이 그 과 단추를 띄운다 (2026-10-02)
+  if (typeof Q !== 'undefined' && Q) Q._lastOk = !!ok;         // 문법 과 예문을 틀리면 nextBtn 이 그 과 단추를 띄운다
   if (typeof Q !== 'undefined' && Q) Q._answered = true;       // 답이 났다 — 시험(blind)이면 이 뒤 효과음·소리·축하를 끈다
   bump('md', mode, ok);
-  { const qw = (typeof Q !== 'undefined' && Q && Q.list && Q.list[Q.i]) ? Q.list[Q.i].w : null;   // 문장 문제 (분석 v2 '문장' 영역, 2026-09-30)
+  { const qw = (typeof Q !== 'undefined' && Q && Q.list && Q.list[Q.i]) ? Q.list[Q.i].w : null;   // 문장 문제
     if (qw && qw.sent) {
       S.stats.sentAll = (S.stats.sentAll || 0) + 1; if (ok) S.stats.sentOk = (S.stats.sentOk || 0) + 1;
       bump('smd', mode, ok);
@@ -13644,13 +13545,13 @@ function markSpeed(ok, mode) {
   if (!Q.t0) return;
   const ms = Date.now() - Q.t0;
   S.stats.ansN = (S.stats.ansN || 0) + 1;                                 // 답한 문제 수 (찍기 비율의 분모)
-  if (!ok) { if (ms < 1000) S.stats.guessN = (S.stats.guessN || 0) + 1; return; }   // 1초 안에 답하고 틀림 = 찍었을 가능성 → 분석에서 '스킵하세요' (2026-09-30)
+  if (!ok) { if (ms < 1000) S.stats.guessN = (S.stats.guessN || 0) + 1; return; }   // 1초 안에 답하고 틀림 = 찍었을 가능성 → 분석에서 '스킵하세요'
   if (ms < 500 || ms > 20000) return;                  // 튀는 값은 버린다
   S.stats.ms = (S.stats.ms || 0) + ms;
   S.stats.msN = (S.stats.msN || 0) + 1;
 }
 
-/* ── 스킵 (대표님 지시 2026-09-30, 글자는 '스킵'으로 — 09-30 낮) ──
+/* ── 스킵 ──
    찍어서 틀리면 '틀림'으로 남아 실력 분석이 망가지고 의욕이 꺾인다. 그래서 풀지 않고 넘기는 길을 둔다.
    넘긴 문제는: 정답률(말하기·듣기·읽기·쓰기·암기) 어디에도 안 들어감 · 오답 노트에 안 들어감 · 창고 사다리 그대로(기한이 지난 채라
    다음 복습에 다시 나옴) · 이번 판 끝에 다시 안 물음. 대신 '넘긴 수'만 따로 센다(S.stats.skipN, 낱말별 S.stats.skipW) — 자꾸 넘기는 낱말은
@@ -13663,7 +13564,7 @@ function examGo(d) {
   Q.i = Math.max(0, Math.min(Q.list.length - 1, Q.i + d));
   drawQuiz();
 }
-function examSettle(q) {                                // 돌아온 문항을 안 고쳤으면 전 답으로 되돌린다 — 그 자리에서 시간이 끝나도 답이 사라지지 않게 (오류 보고 2026-10-12 "내 답이 표시 안 된다")
+function examSettle(q) {                                // 돌아온 문항을 안 고쳤으면 전 답으로 되돌린다 — 그 자리에서 시간이 끝나도 답이 사라지지 않게
   if (!q) return;
   if (!q._ans && q._prev) { const p = q._prev; q._ans = true; q._ok = p.ok; if (p.score !== undefined) q._score = p.score; q._pickT = p.pickT; if (p.ok) Q.ok++; }
   delete q._prev;
@@ -13673,7 +13574,7 @@ function examPrevMark(body, q) {
   const p = q._prev; if (!p || !p.pickT) return;
   body.querySelectorAll('.opts button, .picgrid button').forEach(b => { if (b.textContent.trim() === p.pickT) b.classList.add('picked'); });
 }
-/* 답 보기로 연 시험지 문항에 돌아오면 — 답·해설을 그대로 보이고 다시 못 고른다 (2026-10-11) */
+/* 답 보기로 연 시험지 문항에 돌아오면 — 답·해설을 그대로 보이고 다시 못 고른다 */
 function peekedLock(body, q) {
   if (!(Q.fixed && q._peek && q._ans)) return;
   body.querySelectorAll('.opts button, .picgrid button, .vkb button, .dungchip, .puzztiles button, .puzzans button, button.rec').forEach(b => { b.disabled = true; });
@@ -13693,7 +13594,7 @@ function skipQ() {
   Q.i++; drawQuiz();
 }
 function requeue(q) {
-  if (Q && Q.exam) return;                      // 주간 시험에서는 다시 안 낸다 — 점수를 매기는 시험이니까 (2026-09-28)
+  if (Q && Q.exam) return;                      // 주간 시험에서는 다시 안 낸다 — 점수를 매기는 시험이니까
   if (q.retry) return;                          // 두 번은 안 미룬다
   Q.list.push({ ...q, retry: true });
 }
@@ -13705,14 +13606,14 @@ function bump(box, key, ok) {
   const c = b[key] || (b[key] = { ok: 0, all: 0 });
   c.all++; if (ok) c.ok++;
 }
-/* ── 문제 유형 → 영역 (성조별·글자별을 영역마다 따로 세려고, 2026-09-30 밤) ── */
+/* ── 문제 유형 → 영역 ── */
 const MODE_SUBJ = { card: 'say', write_ko: 'spell', say: 'say', say_ko: 'say', shadow: 'say', say_pic: 'say', recall: 'say', sayself: 'say',
                     listen: 'ear', listen_ko: 'ear', tone: 'ear', pic_tf: 'ear', pic4: 'ear',
                     read: 'read', read_ko: 'read', match: 'read', cloze: 'read', tf: 'read', err: 'read', gpat: 'read', gcloze: 'read', puzzle: 'read', puzzle_ko: 'read', puzzle_vi: 'read',
                     type: 'spell', dictation: 'spell', hand: 'spell', dict: 'spell' };
 const subjOfMode = m => MODE_SUBJ[m] || null;
 /* 글자별 기록 — 목표와 내가 쓴(또는 폰이 알아들은) 것을 음절마다 견줘 **처음 어긋난 글자**를 센다 (쓰기 ltrw · 말하기 ltrs).
-   맞은 글자는 세지 않는다 — 비율이 아니라 '어느 글자에서 자주 어긋나나'만 본다 (2026-09-30 밤, 대표님: "알파벳별 기록도 필요하니?") */
+   맞은 글자는 세지 않는다 — 비율이 아니라 '어느 글자에서 자주 어긋나나'만 본다 */
 function noteLetters(want, got, box) {
   if (!want || !got) return;
   const a = String(want).trim().toLowerCase().normalize('NFC').split(/\s+/), b = String(got).trim().toLowerCase().normalize('NFC').split(/\s+/);
@@ -13723,12 +13624,12 @@ function noteLetters(want, got, box) {
     if (ch && /[a-zđăâêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/.test(ch)) bump(box, ch, false);
   });
 }
-/* ── 하루 단위 집계 (분석의 시간 축, 2026-09-30 밤) ──
+/* ── 하루 단위 집계 ──
    누적 계수기(다섯 영역 *All/*Ok · tn·md·lvt·serr·od·ltrw·ltrs·tn_영역 · skipN·guessN·ansN·ms·msN)가 **오늘 늘어난 만큼**을 S.stats.day[날짜]에 적는다.
    save() 한 곳에서만 잰다 — 계수기가 30군데 흩어져 있어 하나씩 손대면 빠뜨린다. 다른 기기 진도를 받아 합친 직후에는 늘어난 것이 내가 오늘 한 게 아니므로
    tallyReset() 으로 기준만 새로 잡는다. 그날의 외운 단어 수(memo)·배운 단어 수(learned)는 상태값이라 그대로 적는다.
    하루 30~60개 숫자(0.5~1KB) → 1년 300KB. 기기끼리는 날짜별 열쇠마다 큰 쪽을 취한다(mergeProg deep). */
-const TALLY_BOX = ['tn', 'md', 'lvt', 'serr', 'od', 'ltrw', 'ltrs', 'tn_say', 'tn_ear', 'tn_read', 'tn_spell', 'tn_memo', 'smd', 'gr', 'stone', 'stone_u', 'pj'];   // stone·stone_u·pj: 말하기 세부 (2026-10-02)
+const TALLY_BOX = ['tn', 'md', 'lvt', 'serr', 'od', 'ltrw', 'ltrs', 'tn_say', 'tn_ear', 'tn_read', 'tn_spell', 'tn_memo', 'smd', 'gr', 'stone', 'stone_u', 'pj'];   // stone·stone_u·pj: 말하기 세부
 function tallyCur() {
   const t = S.stats || {}, cur = {};
   SUBJ.forEach(x => { cur[x.ok] = t[x.ok] || 0; cur[x.all] = t[x.all] || 0; });
@@ -13749,7 +13650,7 @@ function dayTally() {
     if (dv > 0) { if (!b) { const day = t.day || (t.day = {}), d = ymd(); b = day[d] || (day[d] = {}); } b[k] = (b[k] || 0) + dv; }
   }
   t._last = cur;
-  if (b) { b.memo = Object.values(S.srs || {}).filter(v => v.lv >= 2).length; b.learned = Object.keys(S.srs || {}).length; b.memo2 = memoCount(); }   // memo2: 세 창고 다 (2026-10-02)
+  if (b) { b.memo = Object.values(S.srs || {}).filter(v => v.lv >= 2).length; b.learned = Object.keys(S.srs || {}).length; b.memo2 = memoCount(); }   // memo2: 세 창고 다
 }
 /* 채점은 잘게 나눌수록 분석이 깊어진다. 다만 한 문제에 조회는 한 번만 한다 —
    allWords()가 1000개짜리 배열을 훑기 때문에 문제마다 여러 번 부르면 폰이 느려진다. */
@@ -13757,7 +13658,7 @@ const HARDLTR = ['ư', 'ơ', 'ă', 'â', 'ê', 'ô', 'đ'];
 /* 성조 부호만 뗀 모양. "성조만 틀렸나 글자를 틀렸나"를 가르는 데 쓴다 */
 const bare = t => t.trim().toLowerCase().split(/\s+/).map(stripTone).join(' ');
 /* 창고가 섞인 판(테스트 탭 '배운 단어 전체')은 단어마다 제 창고에 적는다 — opt.boxOf(vi) 가 창고 이름을 준다.
-   그래야 GYBM 단어가 하루 5분 창고(S.srs)로 새어 들어가지 않는다 (복습은 섞이지 않게 — 대표님 지시). */
+   그래야 GYBM 단어가 하루 5분 창고(S.srs)로 새어 들어가지 않는다. */
 function grade(vi, ok, early) {
   if (typeof Q !== 'undefined' && Q && Q.list && Q.list[Q.i]) { Q.list[Q.i]._ans = true; hideSkip(); }   // 답이 통계에 들어갔다 — 이제 못 넘긴다
   const bx = (typeof Q !== 'undefined' && Q && Q.opt && Q.opt.boxOf) ? Q.opt.boxOf(vi) : null;
@@ -13767,14 +13668,14 @@ function grade(vi, ok, early) {
 }
 function grade0(vi, ok, early) {
   touchToday();
-  if (typeof Q !== 'undefined' && Q && Q.daily) { const r0 = srsBox()[vi]; early = !!(r0 && r0.due > now()); }   // 매일 단어 시험: 새 낱말은 창고로, 기한 전 낱말은 사다리 그대로 (2026-09-30)
+  if (typeof Q !== 'undefined' && Q && Q.daily) { const r0 = srsBox()[vi]; early = !!(r0 && r0.due > now()); }   // 매일 단어 시험: 새 낱말은 창고로, 기한 전 낱말은 사다리 그대로
   // 암기 점수용 계수기 — 인출 시도와 성공을 센다
   S.stats.qAll = (S.stats.qAll || 0) + 1;
   if (ok) S.stats.qOk = (S.stats.qOk || 0) + 1;
 
   const w = allWords().find(x => x.vi === vi);
   bump('tn', (w && (w.tones || [])[0] || {}).name || null, ok);          // 성조별
-  { const md = (typeof Q !== 'undefined' && Q && Q.list && Q.list[Q.i]) ? Q.list[Q.i].mode : null, sb = subjOfMode(md);   // 영역별 성조 (분석 v2, 2026-09-30 밤)
+  { const md = (typeof Q !== 'undefined' && Q && Q.list && Q.list[Q.i]) ? Q.list[Q.i].mode : null, sb = subjOfMode(md);   // 영역별 성조
     if (sb) bump('tn_' + sb, (w && (w.tones || [])[0] || {}).name || null, ok); }
   const syl = vi.trim().split(/\s+/).length;
   bump('syl', syl === 1 ? '1음절' : syl === 2 ? '2음절' : '3음절+', ok);   // 길이별
@@ -13785,7 +13686,7 @@ function grade0(vi, ok, early) {
     const od = r0.due ? now() - r0.due : -1;
     if (od >= 0) bump('od', od < DAY ? '제때' : od < 4 * DAY ? '1~3일 밀림'
                           : od < 8 * DAY ? '4~7일 밀림' : '8일 넘게 밀림', ok);
-    if (od >= 0 && od < DAY) bump('lvt', String(r0.lv || 0), ok);        // 제때 푼 것만 — 간격별 기억률 (복습 간격 보정의 근거, 2026-09-30)
+    if (od >= 0 && od < DAY) bump('lvt', String(r0.lv || 0), ok);        // 제때 푼 것만 — 간격별 기억률
   }
   if (!ok) {                                          // 자주 틀리는 단어
     const m = missBox();
@@ -13805,12 +13706,12 @@ function grade0(vi, ok, early) {
   r.lv = ok ? Math.min(r.lv + 1, STEPS.length - 1) : Math.max(0, r.lv - 2);
   r.due = now() + stepDays(r.lv) * DAY;                 // 고정 간격에 개인 보정을 조금 얹은 값 (stepDays)
   r.t = now();                          // 마지막으로 푼 때 — 두 기기 진도를 합칠 때 더 나중 것을 고른다 (mergeProg)
-  r.h = ((r.h || '') + (ok ? '1' : '0')).slice(-8);   // 낱말별 이력 — 마지막 8번 (1 맞음·0 틀림). 낱말마다 잘 잊는지 보는 재료 (2026-09-30)
+  r.h = ((r.h || '') + (ok ? '1' : '0')).slice(-8);   // 낱말별 이력 — 마지막 8번 (1 맞음·0 틀림). 낱말마다 잘 잊는지 보는 재료
   srsBox()[vi] = r;
   save();
 }
 
-/* ── 복습 간격의 개인 보정 (대표님 물음 2026-09-30: "복습 간격이 사람마다 다르니? 성적을 분석해서 조금 조절하되 고정에서 하루쯤만 벗어나게") ──
+/* ── 복습 간격의 개인 보정 ──
    근거는 S.stats.lvt — 그 단계의 간격을 **제때** 기다린 뒤 푼 문제의 정답률(밀린 뒤 푼 것은 간격 탓인지 밀린 탓인지 모르니 뺀다).
    10문제가 넘은 단계만 본다(NEED). 정답률 70% 미만이면 그 단계 간격을 줄이고, 95% 이상이면 늘린다. 벗어나는 폭은 STEP_BOUND —
    1·3·7·14일 단계는 하루, 30·60일 단계는 사흘. 최소 하루. 화면(실력 분석)에 '복습 간격 조정 — 3일 → 2일 (3일 뒤 정답률 62%, 14문제)'로 보인다. */
@@ -13867,7 +13768,7 @@ function finishQuiz() {
     r.append(el('p', 'note', '남은 복습 ' + left + '개'));
   }
   const hasDlg = Q.day && Q.day.dialog;
-  /* 복습·테스트 탭에서 온 문제(세트가 아닌 것)는 끝나면 **온 곳으로** (대표님 2026-10-18 "복습 다 하고 다음 화면에 왜 일상이 나오냐 — 종료 누르면 테스트-복습 탭으로").
+  /* 복습·테스트 탭에서 온 문제(세트가 아닌 것)는 끝나면 **온 곳으로**.
      전에는 '홈으로'가 dailyFlowEntry(일상 과정 목록)로 갔다. NAV 맨 위 = 들어온 목록(dive), 없으면 테스트 탭에서 왔을 때 테스트 첫 화면 */
   const backTo = !Q.day ? (NAV.length ? NAV[NAV.length - 1] : ACTIVE_TAB === 'test' ? testHubEntry : null) : null;
   const b = el('button', 'primary big', hasDlg ? '문장으로 써먹기 ›' : Q.day ? '오늘 완료' : backTo ? '종료' : '홈으로');
@@ -13875,10 +13776,10 @@ function finishQuiz() {
   b.onclick = () => {
     if (hasDlg) { startDialog(Q.day); return; }
     if (Q.day) { (Q.day.senior ? (S.sdone = S.sdone || {}) : Q.day.basic ? (S.bdone = S.bdone || {}) : S.done)[Q.day.day] = now();
-                 (Q.day.also || []).forEach(k => { (S.bdone = S.bdone || {})[k] = now(); });   // 합친 단어 시험 한 세트 — 예전 세 세트 열쇠 모두 끝냄 (2026-10-09)
-                 addSetSentences(Q.day.words);           // 그 과 예문 3개를 문장 문제로 (2026-09-28)
+                 (Q.day.also || []).forEach(k => { (S.bdone = S.bdone || {})[k] = now(); });   // 합친 단어 시험 한 세트 — 예전 세 세트 열쇠 모두 끝냄
+                 addSetSentences(Q.day.words);           // 그 과 예문 3개를 문장 문제로
                  touchToday(); save();
-                 r.textContent = ''; r.append(el('div', 'n', tr('세트 완료'))); afterSetBtns(r, Q.day); return; }   // 다음 세트 · 목록으로 (2026-09-27 밤)
+                 r.textContent = ''; r.append(el('div', 'n', tr('세트 완료'))); afterSetBtns(r, Q.day); return; }   // 다음 세트 · 목록으로
     if (backTo) { if (NAV.length && NAV[NAV.length - 1] === backTo) NAV.pop(); backTo(); return; }
     dailyFlowEntry();
   };
@@ -13889,7 +13790,7 @@ function finishQuiz() {
 
 
 /* ---------- 실전 단어 (GYBM 20기가 실제로 본 시험) ----------
-   왜 하루 5분 밑이 아니라 **따로**인가 (대표님 지시): 복습이 섞이면 안 된다.
+   왜 하루 5분 밑이 아니라 **따로**인가: 복습이 섞이면 안 된다.
    창고도 따로(S.ssrs), 진도도 따로(S.sdone)다 — 위 SBOX 주석을 보라.
    자료는 228KB 라 **누를 때 받는다.** 홈 화면을 늦추면 안 된다. */
 let SENIOR = null;
@@ -13902,7 +13803,7 @@ let T = null;
 /* 모음 구별 듣기 — 한국인이 가장 오래 헷갈리는 o/ô/ơ · u/ư · a/ă 를 귀로 가른다 */
 let VD = null;
 /* 귀로 구별하기 — 장마다(모음 P1·겹모음 P4·받침 P5·헷갈리는 소리 P6) 묶음 안의 비슷한 소리를 듣고 고른다.
-   2026-09-28: 모음 묶음(voweldrill)이 8월 24일 재조립 때 빈 목록이 되어 문제가 0개였다 → tools/build_basics.py 의 eardrill 로 되살리고 넓힘 */
+   모음 묶음(voweldrill)이 8월 24일 재조립 때 빈 목록이 되어 문제가 0개였다 → tools/build_basics.py 의 eardrill 로 되살리고 넓힘 */
 const EAR_INTRO = {
   P1: "글자는 아는데 소리가 다른 모음들입니다. o 입 크게 '오' · ô 오므린 '오' · ơ '어' · ư 입술 편 '으' — 귀에만 익히면 됩니다.",
   P4: "겹모음 — a 가 긴가 짧은가(ai·ay, ao·au)와 입술 모양(ua·ưa, oi·ôi·ơi)을 귀로 가릅니다.",
@@ -13937,7 +13838,7 @@ function drawVowel() {
     rb.onclick = () => startLearn(d0 || ALL.find(d => d.day === 'P1'));
     body.append(rb);
   }
-  body.append(el('div', 'q', `${VD.i + 1} / ${VD.list.length}`));   // 설명 글자 뺌 (대표님 2026-10-09 네 번째 지적 — 이름과 숫자만)
+  body.append(el('div', 'q', `${VD.i + 1} / ${VD.list.length}`));   // 설명 글자 뺌
   const wrap = el('div', 'qplay');
   wrap.append(listenGroup(spd => play(it.vi, false, null, spd))); body.append(wrap);
   play(it.vi, false);
@@ -13992,14 +13893,14 @@ function drawTone() {
   if (item.kind === 'mark') return drawToneMark(body, item.w);
   const { g, it } = item;
 
-  body.append(el('div', 'q', `${T.i + 1} / ${T.list.length}`));   // 설명 글자 뺌 (대표님 2026-10-09 네 번째 지적 — 이름과 숫자만)
+  body.append(el('div', 'q', `${T.i + 1} / ${T.list.length}`));   // 설명 글자 뺌
 
   const wrap = el('div', 'qplay');
   /* 성조 문제만은 **일부러 북부 소리로** 낸다 (고치지 마라).
      남부는 hỏi 와 ngã 를 한 소리로 합쳐 버린다. 그런데 이 훈련에는 둘 다 나온다
      (days.json tonedrill: ngang·huyền·sắc·hỏi·ngã·nặng). 남부로 내면 두 답이
      똑같이 들려 **문제 자체가 성립하지 않는다.** 남녀는 고른 대로 따라간다. */
-  wrap.append(listenGroup(spd => play(it.vi, false, S.voice, spd)));   // 카드와 같은 [▶ 듣기][▾] (2026-10-06)
+  wrap.append(listenGroup(spd => play(it.vi, false, S.voice, spd)));   // 카드와 같은 [▶ 듣기][▾]
   body.append(wrap);
   play(it.vi, false, S.voice);
 
@@ -14045,7 +13946,7 @@ function drawToneMark(body, w) {
   body.append(el('div', 'markbare', esc(bare)));
 
   const wrap = el('div', 'qplay');
-  wrap.append(listenGroup(spd => play(w.vi, false, null, spd)));   // 카드와 같은 [▶ 듣기][▾] (2026-10-06)
+  wrap.append(listenGroup(spd => play(w.vi, false, null, spd)));   // 카드와 같은 [▶ 듣기][▾]
   body.append(wrap);
 
   const opts = el('div', 'opts markopts');
@@ -14105,7 +14006,7 @@ function finishTone() {
 }
 
 
-/* ── 성조 테스트 (대표님 지시 2026-09-28: "성조 테스트만 따로 — 성조를 어려워함. 계속 들으면 차이가 조금 느껴지는 것 같다") ──
+/* ── 성조 테스트 ──
    근거: 성조가 없는 말을 쓰는 사람도 '듣고 고르기 → 곧바로 정답'을 짧게 되풀이하면 구별력이 오른다
    (Wang·Spence·Jongman·Sereno 1999, 중국어 성조 2주 훈련 — 여러 낱말·여러 목소리로 해야 처음 듣는 낱말에도 통한다).
    · 문제: 소리 하나를 듣고, 글자는 같고 성조만 다른 보기 중에서 고른다.
@@ -14116,7 +14017,7 @@ function finishTone() {
    · 단계: 보기 2개에서 시작. 최근 10문제 중 8개를 맞히면 보기를 하나 늘리고, 최근 6문제 중 2개 이하면 하나 줄인다.
      그만큼 큰 묶음이 20개 넘게 있을 때까지만 늘린다.
    · 자주 헷갈리는 성조 쌍(S.tt.cf)을 보기로 더 자주 붙이고, 자주 틀리는 성조(S.tt.tn)를 문제로 더 자주 낸다.
-   모음 모자 (대표님 지시 2026-09-29: "모음 모자도 성조처럼 헷갈림. 성조만 맞춰야 할 수도, 모자만, 둘 다 맞춰야 할 수도"):
+   모음 모자:
    · 갈래 셋 — t 성조만(위 그대로) · s 모자만(성조는 같고 a/ă/â·e/ê·o/ô/ơ·u/ư 만 다름, 예 thuốc/thước)
      · k 둘 다(chắc/chác/chặc…). 자료는 tonetest.json 의 f·s·k (짝 사전 t·s·k, 자음이 다른 d/đ 는 한 문제에 안 섞음).
    · 갈래마다 단계·틀린 기록을 따로 둔다(S.tt = 성조만, S.tt.s·S.tt.k). 한 낱말 = [글자, 성조, 뜻, 모음].
@@ -14128,7 +14029,7 @@ function ttLoad() {
     .then(j => (TTJ = j)).catch(() => { TTP = null; return null; });
   return TTP;
 }
-const TT_MODES = [['t', '성조만'], ['s', '모자만'], ['k', '둘 다'], ['c', '비슷한 소리']];   // c: 첫소리·받침만 다른 낱말 (대표님 2026-10-18 "d 도 gi 도 ㅈ 소리 — 비슷한 소리 테스트") — tools/build_tonetest.py c_fams
+const TT_MODES = [['t', '성조만'], ['s', '모자만'], ['k', '둘 다'], ['c', '비슷한 소리']];   // c: 첫소리·받침만 다른 낱말 — tools/build_tonetest.py c_fams
 const ttMode = () => (TT_MODES.some(m => m[0] === S.ttMode) ? S.ttMode : 't');
 const ttFams = () => (TTJ && TTJ[ttMode() === 't' ? 'f' : ttMode()]) || [];
 const ttS = () => {
@@ -14148,7 +14049,7 @@ function ttLabel(c) {                           // 표·안내에 쓰는 이름
 }
 /* '둘 다'는 보기가 셋부터다 — 정답과 **모자만** 다른 보기 하나, **성조만** 다른 보기 하나가 함께 있어야
    한쪽만 들어서는 못 맞힌다(보기 둘이면 어느 한쪽만 듣고도 가려진다). 그런 짝이 둘 다 있는 낱말만 정답으로 낸다. */
-const ttMinLv = () => ttMode() === 'c' ? 2 : 3;   // 비슷한 소리는 묶음이 거의 둘이라 보기 2개부터   // 난이도 올림 (대표님 2026-10-05 "성조와 모자 테스트 난이도 약간 더 높여도 된다") — 보기 둘(반반 찍기)은 없앴다
+const ttMinLv = () => ttMode() === 'c' ? 2 : 3;   // 비슷한 소리는 묶음이 거의 둘이라 보기 2개부터   // 난이도 올림 — 보기 둘(반반 찍기)은 없앴다
 const ttAnchor = (f, x) => ttMode() !== 'k'
   || (f.some(y => y[1] === x[1] && y[3] !== x[3]) && f.some(y => y[3] === x[3] && y[1] !== x[1]));
 function ttMaxLv() {
@@ -14161,7 +14062,7 @@ function startToneTest() {
   ttLoad().then(() => {
     if (!ttFams().length) { popup(tr('성조 문제를 불러오지 못했습니다')); return; }
     const st = ttS();
-    if (!st.v2) { st.v2 = 1; st.lv = Math.max(st.lv || 0, 4); st.r = []; }   // 2026-10-05: 처음엔 보기 4개부터 (전엔 2개). 한 번만 올려 둔다
+    if (!st.v2) { st.v2 = 1; st.lv = Math.max(st.lv || 0, 4); st.r = []; }   // 처음엔 보기 4개부터 (전엔 2개). 한 번만 올려 둔다
     st.lv = Math.max(ttMinLv(), Math.min(st.lv || 4, ttMaxLv()));
     TT = { i: 0, n: qN(), ok: 0, used: new Set(), log: [], tok: 0 };
     show('tone', '성조·모자 테스트', true);     // show 가 소리를 멈추므로 화면부터 연다 — 그다음 첫 소리
@@ -14209,9 +14110,9 @@ function drawToneTest() {
     });
     body.append(pick);
   }
-  body.append(el('div', 'q', `${TT.i + 1} / ${TT.n}`));   // 설명 글자 뺌 (대표님 2026-10-09 네 번째 지적 — 이름과 숫자만)
+  body.append(el('div', 'q', `${TT.i + 1} / ${TT.n}`));   // 설명 글자 뺌
   const wrap = el('div', 'qplay');
-  wrap.append(listenGroup(spd => play(q.ans[0], false, q.dir, spd)));   // 카드와 같은 [▶ 듣기][▾] — '느리게' 단추는 속도 칩으로 (2026-10-06)
+  wrap.append(listenGroup(spd => play(q.ans[0], false, q.dir, spd)));   // 카드와 같은 [▶ 듣기][▾] — '느리게' 단추는 속도 칩으로
   body.append(wrap);
   if (m === 'c') body.append(el('div', 'q mid', esc(q.ans[2])));   // 북부에서 d·gi·r, s·x, ch·tr 는 소리가 같다 — 뜻이 있어야 하나로 정해진다
   // 보기 소리도 미리 받아 둔다 — 틀렸을 때 이어 듣기가 끊기지 않게
@@ -14335,7 +14236,7 @@ const MARKS = [
   { m: '\u0323', name: 'nặng',  ko: '짧고 무겁게', ex: 'ạ' }
 ];
 
-/* 성조·모자 단추 (대표님 2026-10-05 "사전 검색에서 베트남어로 검색할 수 있게도 해 주라 — 성조와 모자") — 한국 키보드로는 à·ơ 를 못 친다.
+/* 성조·모자 단추 — 한국 키보드로는 à·ơ 를 못 친다.
    단추를 누르면 **지금 치고 있는 낱말(맨 끝 음절)**에 붙는다: 성조는 그 음절의 주모음(tonePos 규칙)에, 모자는 그 음절의 맨 뒤 a·e·o·u·d 에.
    같은 단추를 한 번 더 누르면 뗀다. 모자를 바꾸면 성조는 새 자리로 옮겨 다시 단다 */
 const VK_TONES = [['\u0300', 'à'], ['\u0301', 'á'], ['\u0309', 'ả'], ['\u0303', 'ã'], ['\u0323', 'ạ']];
@@ -14358,7 +14259,7 @@ function vkEdit(word, kind, key) {
 }
 function viKeys(inp, after) {
   const row = el('div', 'vkeys');
-  /* 2026-10-06 고침(대표님 "đ 검색도 할 수 있어야"): 빈칸이거나 끝에 공백이 있으면(새 낱말) 모자 단추는 그 글자를 **넣는다**(đ·â…),
+  /* 고침: 빈칸이거나 끝에 공백이 있으면(새 낱말) 모자 단추는 그 글자를 **넣는다**(đ·â…),
      치고 있는 낱말에 바꿀 글자가 없으면(ch + ê) 그 글자를 덧붙인다(chê). 전에는 셋 다 아무 일도 안 했다. 성조 단추는 모음이 있어야 찍힌다 */
   const hit = (kind, key) => {
     const v = inp.value, m = v.match(/(\S+)$/);
@@ -14369,9 +14270,9 @@ function viKeys(inp, after) {
   };
   VK_TONES.forEach(([mk, show]) => { const b = el('button', 'vk', show); b.type = 'button'; b.onmousedown = e => e.preventDefault(); b.onclick = () => hit('tone', mk); row.append(b); });
   row.append(el('span', 'vksep'));
-  /* 모자는 **모양이 같은 것끼리 단추 하나** (대표님 2026-10-13 "모자의 종류가 많잖아 — 하나로 합치면 안 되지. 똑같은 모양의 모자만 하나의 버튼으로"):
+  /* 모자는 **모양이 같은 것끼리 단추 하나**:
      ^ = â·ê·ô · ˘ = ă · 갈고리 = ơ·ư. 누르면 치고 있는 낱말에서 그 모자를 달아 **실제로 있는 음절**이 되는 모음에 단다(nguoi + 갈고리 → nguơi 가 아니라 người),
-     이미 그 모자면 뗀다. 성조는 새 자리로 옮겨 다시 단다. (10-12 의 단추 하나로 돌리기는 대표님 뜻과 달랐다) */
+     이미 그 모자면 뗀다. 성조는 새 자리로 옮겨 다시 단다. */
   [['c', 'âêô'], ['b', 'ă'], ['h', 'ơư']].forEach(([k, show]) => {
     const b = el('button', 'vk vkhat', show); b.type = 'button'; b.onmousedown = e => e.preventDefault();
     b.onclick = () => { const v = inp.value, m = v.match(/(\S+)$/); if (!m) { inp.focus(); return; } const r = hatApply(m[1], k); if (r) inp.value = v.slice(0, m.index) + r; inp.focus(); after(); };
@@ -14419,7 +14320,7 @@ function tonePos(syl) {
   const V = [];
   [...bare].forEach((ch, k) => { if (/[aăâeêioôơuưy]/i.test(ch)) V.push(k); });
   if (!V.length) return -1;
-  if (/^(qu|gi)/i.test(bare) && V.length > 1 && V[0] === 1) V.shift();   // qu·gi 의 u·i 는 주 모음이 아니다 — quas→quá, gias→giá (검증 보고 2026-10-07; 전에는 qúa·gía 로 찍혔다)
+  if (/^(qu|gi)/i.test(bare) && V.length > 1 && V[0] === 1) V.shift();   // qu·gi 의 u·i 는 주 모음이 아니다 — quas→quá, gias→giá
   for (const k of V) if (/[ơê]/i.test(bare[k])) return k;   // ơ·ê 가 있으면 무조건 거기
   if (V.length === 1) return V[0];
   const last = V[V.length - 1];
@@ -14497,8 +14398,7 @@ const RULES = [
     quiz: [{ q: '물건 두 개 — 알맞은 쪽은?', opts: ['hai cái', 'hai con'], a: 0, say: 'hai cái' },
            { q: '동물 세 마리는?', opts: ['ba con', 'ba cái'], a: 0, say: 'ba con' },
            { q: '기계 한 대는?', opts: ['một chiếc', 'một cái'], a: 0, say: 'một chiếc' }] },
-  /* R4('남부 소리' 비교 수업)는 삭제함 (대표님 지시 2026-09-09: 남부 목소리 어플에서 완전히
-     제거) — 북부/남부를 맞대 듣게 하는 게 이 수업의 전부였는데, 남부 음성 자체가 없어졌다. */
+  /* R4('남부 소리' 비교 수업)는 삭제함 — 북부/남부를 맞대 듣게 하는 게 이 수업의 전부였는데, 남부 음성 자체가 없어졌다. */
 
   /* 겹모음 — 학원 1강에서 다룬 것. 모음 두셋이 붙어 한 덩어리로 소리 난다.
      낱글자만 알면 mưa 를 '므+아'로 끊어 읽게 된다. */
@@ -14795,7 +14695,7 @@ function practiceWords(n) {
 /* 화면 속 베트남어 자판 — 다운로드 없이 브라우저 안에서 바로.
    실기기 자판(텔렉스 방식)의 전 단계 연습: 글자와 성조 부호의 짝을 손에 익힌다. */
 let TY = null;
-/* 타이핑 — Telex 익히기 (대표님 지시 2026-09-27: "안녕하세요 같은 걸 치게 하지 말고 à 를 치게").
+/* 타이핑 — Telex 익히기.
    부호 하나마다 **두 판**: ① 글자 만들기 — 위에 규칙(a + f → à)을 보여 주고 그 글자 하나를 친다
    ② 그 글자가 든 단어 — 단어·뜻·소리를 보고 그 단어를 친다. 성조 다섯(f s r x j) → 모자 일곱(aa aw ee oo ow uw dd) 차례.
    틀리면 규칙을 다시 보여 주고 그 자리에서 다시 친다(세 번 틀리면 넘어간다). 자판은 실제 Telex 와 같다. */
@@ -15121,8 +15021,7 @@ async function aiRead(target, cv, box, onGrade) {
    단, 왕초보에게는 자유대화보다 '배운 단어 안의 제한 대화'가 낫다 —
    그래서 지금까지 배운 단어 목록을 매번 같이 보낸다.
    대화 내용은 구글 서버로 간다. */
-/* AI 중계 서버 — 키를 서버가 숨겨 들고 있어서 누구나 키 없이 쓴다.
-   (2026-08-22 개통. 비우면 예전 방식(각자 키)으로 돌아간다) */
+/* AI 중계 서버 — 키를 서버가 숨겨 들고 있어서 누구나 키 없이 쓴다. */
 const PROXY = 'https://viet-ai.chaochao-app.workers.dev';
 /* 순위 서버 — 주소를 채우면 주간 순위가 켜진다 (비면 개인 성적표만) */
 const aiReady = () => !!(PROXY || S.gkey);
@@ -15198,10 +15097,10 @@ const viVoice = () => viVoices()[0] || null;
 
 /* 소리 한 군데로 — 녹음이 있으면 녹음, 없으면 기기 목소리.
    전에는 문제 화면이 play() 를 바로 불러서, 녹음 없는 단어는 **아무 소리도 안 났다**. */
-/* 소리 자동 재생 (대표님 2026-10-02: "단어카드를 넘기든, 단어 테스트를 넘기든 단어가 화면에 보이면 자동으로 소리 재생") —
+/* 소리 자동 재생 —
    단어 카드가 뜰 때 · 베트남어를 보여 주는 문제가 뜰 때. 한국어를 보고 베트남어를 맞히는 문제는 답을 들려주는 셈이라 안 튼다(답한 뒤에는 원래대로 소리가 난다).
    머리띠 스피커 단추로 끈다(수업 중·지하철). 기본은 켜짐 */
-const autoOn = () => true;   // 머리띠 스피커(켜기/끄기) 단추는 뺐다 (대표님 2026-10-02 "최상단 스피커 버튼 왜 있냐 없애") — 늘 켜짐. 예전에 끈 사람(S.autoSnd=false)도 다시 켜짐
+const autoOn = () => true;   // 머리띠 스피커(켜기/끄기) 단추는 뺐다 — 늘 켜짐. 예전에 끈 사람(S.autoSnd=false)도 다시 켜짐
 let AS_PEND = null;
 function autoSay(vi, spd) {
   if (!autoOn() || !vi) return;
@@ -15213,7 +15112,7 @@ function sound(t) {
   if (AIDX[t]) { play(t, false); return; }
   speakVi(t, false, 0, S.voice);
 }
-/* 목소리는 **대표님이 고른 것 하나**로 (대표님 지적, 2026-08-29).
+/* 목소리는 **대표님이 고른 것 하나**로.
    전에는 기본이 메신저 쌤 성별(S.tch)이었다. 그래서 같은 문장 안에서도
    녹음이 있는 단어는 고른 목소리로, 없는 단어는 쌤 목소리로 나서 남녀가 오갔다.
    메신저에서만 쌤 목소리를 쓰고(who='m'/'f' 를 넘긴다), 나머지는 고른 목소리다. */
@@ -15238,8 +15137,7 @@ function speakVi(t, retry, spd, who) {
   if (pick) u.voice = pick;
   else if (vs.length) { u.voice = vs[0]; u.pitch = male ? .65 : 1.15; }
   if (pick && vs.length === 1) u.pitch = male ? .65 : 1.15;
-  /* 기기 목소리(녹음이 없을 때 대신 쓰는 것)도 설정의 재생속도(기본 0.8배)를 그대로 따른다
-     (대표님 지시, 2026-09-09: "속도도 0.8배속 모두 다 적용했니?") — 예전엔 여기만
+  /* 기기 목소리(녹음이 없을 때 대신 쓰는 것)도 설정의 재생속도(기본 0.8배)를 그대로 따른다 — 예전엔 여기만
      따로 .85 로 못 박혀 있어서 설정을 바꿔도 기기 목소리는 안 느려졌었다. */
   u.lang = 'vi-VN'; u.rate = spd ? spd : rate();
   let started = false;
@@ -15349,9 +15247,9 @@ function telex(word, ch) {
 /* 뒤로가기 — 한 단계씩. 전에는 어디서 눌러도 홈으로 튀어서,
    복습 안에서 방식만 바꾸려 해도 처음부터 다시 들어가야 했다. */
 $('#back').onclick = () => { const f = NAV.pop(); (f || renderHome)(); };
-/* 머리띠의 내 정보 단추는 뺐다 (대표님 지시 2026-09-27 오후) — 내용은 홈 아래 '설정'으로 녹였다(homeSettings) */
+/* 머리띠의 내 정보 단추는 뺐다 — 내용은 홈 아래 '설정'으로 녹였다(homeSettings) */
 
-/* ── 오류 보고 (대표님 지시 2026-09-27 밤) ──────────────────────────────
+/* ── 오류 보고 ──────────────────────────────
    머리띠의 ⚑ 단추 — 어느 화면에서든(헷갈리는 짝 팝업이 떠 있어도) 지금 화면의 오류를 보낸다.
    화면 사진 대신 **그 화면을 다시 그릴 수 있는 것**을 보낸다: 화면 이름·탭·단어·소리 파일·그림 파일·목소리·
    팝업 단어·판번호·기기 + 지금 화면의 HTML(글자라 작다, 사진이 아니다 — 같은 CSS 로 그대로 다시 그려 볼 수 있다).
@@ -15394,9 +15292,9 @@ function bugReport(extra) {
   if (document.querySelector('.bugback')) return;
   const back = el('div', 'modalback bugback');
   const box = el('div', 'modalbox bugbox');
-  const where = !$('#crumb').hidden && $('#crumb').textContent ? $('#crumb').textContent : $('#title').textContent;   // 머리띠 줄(단어-교재-1 …)이 있으면 그것 (2026-09-28 밤)
+  const where = !$('#crumb').hidden && $('#crumb').textContent ? $('#crumb').textContent : $('#title').textContent;   // 머리띠 줄(단어-교재-1 …)이 있으면 그것
   box.append(el('div', 'bughd', '<b>⚑ ' + tr('이 화면 오류 보고') + '</b><span>' + esc(where) + '</span>'));
-  let kind = 'img';                                   // 처음 고른 것 = '그림이 이상해요' (대표님 지시 2026-09-28 밤)
+  let kind = 'img';                                   // 처음 고른 것 = '그림이 이상해요'
   const chips = el('div', 'chiprow bugchips');
   BUG_KINDS.forEach(([k, t]) => {
     const c = el('button', 'chip' + (k === kind ? ' on' : ''), tr(t)); c.type = 'button';
@@ -15411,7 +15309,6 @@ function bugReport(extra) {
   const cb = el('input'); cb.type = 'checkbox'; cb.checked = true;
   snapRow.append(cb, el('span', null, tr('화면 모습도 함께 보내기 (글자만, 사진이 아닙니다)')));
   box.append(snapRow);
-  // 안내 문장('지금 화면·단어·소리·그림 파일 이름이 자동으로 붙습니다…')은 뺐다 (대표님 지시 2026-09-27 저녁)
   const row = el('div', 'bugbtns');
   const cancel = el('button', 'ghost big', tr('취소')), send = el('button', 'primary big', tr('보내기'));
   cancel.onclick = () => back.remove();
@@ -15439,9 +15336,9 @@ async function bugFlush() {
 }
 $('#goBug').onclick = () => bugReport();
 addEventListener('load', () => setTimeout(bugFlush, 4000));
-$('#face').innerHTML = '<i data-f="card">' + tr('단어') + '</i><i data-f="pron">' + tr('발음') + '</i>';   // 남/여 단추와 같은 꼴 (대표님 2026-10-03 "디자인 통일")
+$('#face').innerHTML = '<i data-f="card">' + tr('단어') + '</i><i data-f="pron">' + tr('발음') + '</i>';   // 남/여 단추와 같은 꼴
 $('#face').onclick = () => { if (FACE && L) FACE(L.face === 'pron' ? 'card' : 'pron'); };
-/* 머리띠의 홈 단추는 뺐다 (대표님 지시 2026-09-27) — 홈은 아래 탭의 [홈]이 맡는다 (renderHome). */
+/* 머리띠의 홈 단추는 뺐다 — 홈은 아래 탭의 [홈]이 맡는다 (renderHome). */
 
 /* 날씨·시간 — 베트남 시각(실시간)과 하노이·호찌민 한 주 예보.
    무료 기상 서비스(Open-Meteo, 키·가입 불필요)라 운영비 0원 원칙에 맞다. */
@@ -15551,9 +15448,8 @@ function numBars(rows, unit) {
 }
 
 /* ---------- 7권 베트남 바로알기 ----------
-   메뉴가 knowEntry 를 부르는데 함수가 없었다 — 눌러도 아무 일이 없었다 (2026-08-30 검수).
-   강 열두 개를 고르면 그 강의 카드를 문화와 **같은 꼴**로 넘겨 본다 (대표님 지시:
-   "문화와 바로알기 ui 동일하게 해라"). 단어·문장은 없다 — 읽는 자리다. */
+   메뉴가 knowEntry 를 부르는데 함수가 없었다 — 눌러도 아무 일이 없었다.
+   강 열두 개를 고르면 그 강의 카드를 문화와 **같은 꼴**로 넘겨 본다. 단어·문장은 없다 — 읽는 자리다. */
 let KNOW = null;
 function knowEntry() {
   if (KNOW) return drawKnowList();
@@ -15621,13 +15517,13 @@ function showNewsLearn() {
     days.forEach(d => {
       if (d.ts !== last) { b.append(el('p', 'newsday', esc(d.ts.slice(5).replace('-', '월 ') + '일'))); last = d.ts; }
       const btn = el('button', 'bigmenu');
-      /* 갈래를 앞에 붙인다 (대표님 지시, 2026-08-30) — 무엇에 대한 기사인지 먼저 보인다.
+      /* 갈래를 앞에 붙인다 — 무엇에 대한 기사인지 먼저 보인다.
          색만으로 가르지 않는다: 글자 그대로 '경제'·'일자리'라 적는다(색각 배려). */
       const top = el('span', 'newstop');
       if (d.cat) top.append(el('i', 'newscat', esc(d.cat)));
       top.append(el('b', null, esc(d.theme)));
       btn.append(top, el('span', 'msub', esc(d.title)));
-      /* **제목을 누르면 바로 카드뉴스**가 뜬다 (대표님 지시 2026-09-02).
+      /* **제목을 누르면 바로 카드뉴스**가 뜬다.
          전에는 학습으로 갔고 카드뉴스는 아래 작은 단추였다 — 그러지 말라 하셨다.
          원문 보러 가기 단추는 **카드뉴스 화면 아래**에 있다(showCards). */
       btn.onclick = () => showCards(d);
@@ -15683,12 +15579,12 @@ const b64 = u8 => { let s = ''; u8.forEach(b => s += String.fromCharCode(b)); re
 /* 위 토글 두 개 — 두 값이 다 보이고 지금 켜진 쪽만 진하게 (현재 상태가 헷갈리지 않게) */
 function seg(a, b, first) {
   /* 좁은 폰에서는 '북부'의 뒷글자를 CSS 로 숨긴다 — 머리띠가 22px 넘쳐
-     제목이 사라지고 화면이 옆으로 밀렸다 (2026-08-30 검수) */
+     제목이 사라지고 화면이 옆으로 밀렸다 */
   const cut = s => s.length > 1 ? s[0] + '<span class="wo">' + s.slice(1) + '</span>' : s;
   return `<i${first ? ' class="on"' : ''}>${cut(a)}</i><i${first ? '' : ' class="on"'}>${cut(b)}</i>`;
 }
 function drawVoiceBtn() {
-  $('#voice').innerHTML = seg('남', '여', S.voice === 'm');   // 남·여 차례 (대표님 지시 2026-09-27)
+  $('#voice').innerHTML = seg('남', '여', S.voice === 'm');   // 남·여 차례
 }
 
 $('#voice').onclick = () => {
@@ -15697,7 +15593,7 @@ $('#voice').onclick = () => {
   if (!$('#learn').hidden && L) { L.keepFace = L.face; drawCard(); }
 };
 
-/* 남부(호찌민) 소리는 완전히 없앴다 (대표님 지시, 2026-09-09) — 버튼도 index.html에서
+/* 남부(호찌민) 소리는 완전히 없앴다 — 버튼도 index.html에서
    지웠고 코드에서도 자리를 뺐다. 이 함수 이름만 옛 흔적으로 남아 있다. */
 function drawRegion() {
   drawVoiceBtn();
@@ -15789,7 +15685,7 @@ function showAdmin() {
    동아리 기능은 빠졌지만 주소·이름은 그대로 둔다(다른 데서도 이 서버를 쓴다). */
 const CLUBURL = 'https://viet-club.chaochao-app.workers.dev';
 async function cCall(o) {
-  /* 네트워크가 한 번 미끄러지면 **바로 다시 한 번** 해 본다 (2026-08-31).
+  /* 네트워크가 한 번 미끄러지면 **바로 다시 한 번** 해 본다.
      서버는 멀쩡했다 — 폰이 잠깐 끊기거나 워커가 깨어나는 사이에 걸린 것이다.
      사람에게 '다시' 를 누르게 하지 말고 앱이 먼저 한 번 더 해 본다. */
   let r = null;
@@ -15869,13 +15765,12 @@ async function stopPush() {
 if ('serviceWorker' in navigator) {
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
 }
-/* 새 판 저절로 받기 (대표님 2026-10-11 "시킨 작업 적용 안 된 것 같다") — 홈 화면 앱은 끄지 않으면 옛 판이 몇 시간이고 그대로 돈다.
+/* 새 판 저절로 받기 — 홈 화면 앱은 끄지 않으면 옛 판이 몇 시간이고 그대로 돈다.
    앱으로 돌아올 때(그리고 10분마다) index.html 의 판번호를 서버에 물어, 다르면 새로 띄운다.
    시험·카드·녹음·자판 입력 중에는 끼어들지 않고 홈·메뉴 화면에 설 때 띄운다(시험은 푼 자리가 저장돼 있다) */
 const MY_VER = ((document.querySelector('script[src*="app.js?v="]') || {}).src || '').split('v=')[1] || '';
 let NEW_VER = '';
-/* 홈에 섰을 때만 새 판을 띄운다 (유저 피드백 2026-10-13 밤 "잠깐 나갔다 오면 다시 처음 창부터 열린다" — 전엔 시험 목록·메뉴 화면에서도 돌아오자마자 다시 띄워,
-   깊이 들어간 화면이 홈으로 튀었다. 홈은 어차피 첫 화면이라 다시 띄워도 잃는 것이 없다) */
+/* 홈에 섰을 때만 새 판을 띄운다 */
 function verSafe() { return !SHARE && CURV === 'home' && !(REC.mr && REC.mr.state === 'recording'); }
 function verCheck() {
   if (!MY_VER || location.protocol === 'file:') return;
@@ -15896,26 +15791,26 @@ Promise.all([
   ALL = [...(d.prep || []), ...d.days];
   DRILL = d.tonedrill || [];
   VDRILL = d.voweldrill || [];
-  EAR = d.eardrill || {};                 // 장마다 '귀로 구별하기' 묶음 (tools/build_basics.py, 2026-09-28)
+  EAR = d.eardrill || {};                 // 장마다 '귀로 구별하기' 묶음
   AIDX = a;
   /* 대문자 표제어('Giới')만 색인에 있으면 문장 가운데의 소문자 단어('giới')을 눌러도 우리 소리가 안 났다 —
-     기기 목소리로 넘어가 북부·고른 목소리가 아니었다(2026-09-26). 소문자 별칭을 달아 둔다. */
+     기기 목소리로 넘어가 북부·고른 목소리가 아니었다. 소문자 별칭을 달아 둔다. */
   for (const k of Object.keys(a)) { const l = k.toLowerCase(); if (l !== k && !(l in a)) a[l] = a[k]; }
   drawRegion();
-  try { if (starFromFolders()) cloudTouch(); } catch (e) { }   // 폴더 낱말은 별표 (2026-10-12)
-  try { tallyReset(); } catch (e) { }                   // 하루 집계의 기준을 켤 때 잡아 둔다 — 첫 문제부터 오늘 칸에 들어가게 (2026-09-30 밤)
+  try { if (starFromFolders()) cloudTouch(); } catch (e) { }   // 폴더 낱말은 별표
+  try { tallyReset(); } catch (e) { }                   // 하루 집계의 기준을 켤 때 잡아 둔다 — 첫 문제부터 오늘 칸에 들어가게
   // 메일 속 재설정 링크(?reset=토큰)로 들어온 경우 — 다른 무엇보다 먼저 처리한다.
   const resetTok = new URLSearchParams(location.search).get('reset');
   if (resetTok) { resetPwForm(resetTok); return; }
   // 로그인 관문 — 안 되어 있으면 어느 기기든 열자마자 계정 화면부터, 다른 데로 못 나간다
-  // (대표님 지시, 2026-09-12: '나중에 둘러보기' 없앰). 로그인된 기기는 로그아웃 전까지
+  //. 로그인된 기기는 로그아웃 전까지
   // 그대로 유지된다(S.acct 가 기기에 남는다).
-  if (SHARE) { shareEntry(); return; }                // 공유로 받은 화면 — 로그인 없이 그 묶음만 (대표님 2026-10-08)
+  if (SHARE) { shareEntry(); return; }                // 공유로 받은 화면 — 로그인 없이 그 묶음만
   if (!S.acct || !S.acct.tok) { acctForm(true, 'login'); return; }
   if (!S.nick) { askNick(); return; }                 // 최초 1회
   if (S.wk && S.wk.k !== weekKey()) { showWeek(weekReport(S.wk.base)); return; }
-  // 앱을 켜면 **홈**이 뜬다 — 앵무 '짜오'와 [오늘 학습][오늘 복습] 단추가 바로 보인다 (대표님 지시 2026-09-27, 09-09 지시를 뒤집음).
+  // 앱을 켜면 **홈**이 뜬다 — 앵무 '짜오'와 [오늘 학습][오늘 복습] 단추가 바로 보인다.
   ACTIVE_TAB = 'home';
-  if (reopenLast()) return;                            // 풀던 시험이 있으면 그 화면부터 (2026-10-13 밤)
+  if (reopenLast()) return;                            // 풀던 시험이 있으면 그 화면부터
   renderHome();
 }).catch(e => { $('#title').textContent = '불러오기 실패'; console.error(e); });

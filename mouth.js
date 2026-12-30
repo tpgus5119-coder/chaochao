@@ -1,12 +1,12 @@
 'use strict';
 /* 입모양(2D) — 옆 단면(혀·입천장·연구개·콧길·성대·입술)과 정면 입술을 한 그림에 그린다.
-   대표님 지시 2026-09-25 #6 "입모양 추가, 2d로 하자" · 2026-09-24 "소리·높낮이·입모양·그림을 넷 다 동시에".
+   대표님 지시 #6 "입모양 추가, 2d로 하자" · "소리·높낮이·입모양·그림을 넷 다 동시에".
 
    원리는 세션에서 만든 시안(widget.tpl.html)과 같다:
      낱말 → 소리(음소) 차례 → 소리마다 자세(턱·입술·혀 앞/가운데/뒤·연구개·성대) → 자세 사이를 부드럽게 잇기.
    **정직한 한계**: 베트남어 전용 MRI·초음파 자료가 없어 그림의 세부 좌표는 '모식도'다.
    근거가 있는 것은 범주(모음 높이·앞뒤·둥글기, 자음 닿는 곳·방식, o·u 뒤 -c/-ng 의 입술 닫힘 — Kirby 2011 JIPA 41(3),
-   Wikipedia Vietnamese phonology, 다낭대 음성학 교재)까지다. 화면에는 그 말을 적지 않는다(대표님 지시 2026-09-26) — 한계는 이 주석과 docs/기준.md 에 남긴다.
+   Wikipedia Vietnamese phonology, 다낭대 음성학 교재)까지다. 화면에는 그 말을 적지 않는다 — 한계는 이 주석과 docs/기준.md 에 남긴다.
    하노이 발음 기준(s=x, ch=tr, d=gi=r → [z]). */
 const MOUTH = (() => {
   const NS = 'http://www.w3.org/2000/svg';
@@ -14,7 +14,7 @@ const MOUTH = (() => {
   const lerp = (a, b, t) => a + (b - a) * t;
   const sm = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
   const f1 = v => Math.round(v * 10) / 10;
-  const PX = 312, PY = 152, JMAX = 17, WX = 314;   // 옆 단면 턱 벌림 11°→17° (대표님 2026-10-02 "옆모습에서도 입 과장되게 벌려줘")
+  const PX = 312, PY = 152, JMAX = 17, WX = 314;   // 옆 단면 턱 벌림 11°→17°
   const ROOF = [[96, 172], [104, 156], [122, 143], [150, 134], [182, 129], [214, 130], [244, 137], [270, 139], [298, 138]];
   const FLOOR = [[302, 270], [268, 266], [232, 260], [196, 250], [160, 238], [128, 224], [108, 214]];
   const TIPS = { low: [102, 207, 1], lowb: [110, 211, 1], dent: [99, 189, 0], alv: [106, 161, 0], alvf: [102, 172, 0], post: [124, 148, 0] };
@@ -88,7 +88,7 @@ const MOUTH = (() => {
     { id: 'kp', sp: 'o·u 뒤 -c', ipa: 'kp', g: 'f', o: { jaw: .16, lipR: -.8, lipC: 1, tip: 'lowb', gF: .5, gM: .36, gB: 0, gR: 24, pl: ['vel', 'lip'] }, tg: '혀 뒤쪽을 연구개에', pl: '연구개 + 두 입술이 함께 닫힘' },
     { id: 'ngm', sp: 'o·u 뒤 -ng', ipa: 'ŋm', g: 'f', o: { jaw: .16, lipR: -.8, lipC: 1, tip: 'lowb', gF: .5, gM: .36, gB: 0, gR: 24, vel: 1, pl: ['vel', 'lip'] }, tg: '혀 뒤쪽을 연구개에', pl: '연구개 + 두 입술이 함께 닫힘 · 코소리' },
   ];
-  const POSE = { rest: mkp({ jaw: 0, lipC: 1 }) }, SI = {};        // 시작·쉬는 자세는 입을 다문다 (대표님 지시 2026-09-27)
+  const POSE = { rest: mkp({ jaw: 0, lipC: 1 }) }, SI = {};        // 시작·쉬는 자세는 입을 다문다
   SND.forEach(s => { POSE[s.id] = mkp(s.o); SI[s.id] = s; });
 
   /* ── 글자 → 소리 차례 ── */
@@ -106,7 +106,7 @@ const MOUTH = (() => {
     'uyê': ['u', 'i', 'aa'], 'iêu': ['i', 'aa', 'u'], 'yêu': ['i', 'aa', 'u'], 'ươi': ['uw', 'ow', 'i'], 'ươu': ['uw', 'ow', 'u'],
     'uôi': ['u', 'aa', 'i'], 'oeo': ['u', 'e', 'u'], 'uyu': ['u', 'i', 'u'],
   };
-  /* 음절 하나 → [{id, w, n}] (w = 상대 길이, n = 그 소리를 적는 철자 수 — 철자 칠해 가기용, 2026-10-07).
+  /* 음절 하나 → [{id, w, n}].
      n 의 합은 성조 부호를 뗀 음절 글자 수와 같다(qu → q·u, gì 는 g·ì — gi 의 i 가 모음도 겸할 때). */
   function sylPhonemes(sy) {
     let s = baseOf(sy), out = [], m;
@@ -147,7 +147,7 @@ const MOUTH = (() => {
   }
   /* 낱말 → 키프레임 [[t, 자세], ...] (0~1) — 음절마다 같은 몫, 그 안에서는 소리 무게대로.
      segs 에는 소리마다 시작·끝(a·b, 0~1)과 철자 자리(li = 낱말 안 글자 번호, len = 글자 수, si = 음절 번호),
-     syl 에는 음절마다 a·b·li·len 을 같이 돌려준다 — 철자 칠해 가기(app.js singRow)가 읽는다 (2026-10-07). */
+     syl 에는 음절마다 a·b·li·len 을 같이 돌려준다 — 철자 칠해 가기(app.js singRow)가 읽는다. */
   function wordKeys(word) {
     const sy = String(word || '').trim().split(/\s+/).filter(Boolean);
     const segs = [], syl = [];
@@ -264,7 +264,7 @@ const MOUTH = (() => {
   function create(host, opt) {
     const p = 'mm' + (++UID) + '_';
     host.innerHTML = svgMarkup(p);
-    /* 보는 면: front 정면만(크게) · side 옆 단면만 · both 둘 다. 범례는 both 에서만 (2026-09-27 정면 기본, 옆 단면은 단추) */
+    /* 보는 면: front 정면만(크게) · side 옆 단면만 · both 둘 다. 범례는 both 에서만 */
     const sv = host.querySelector('svg');
     const VIEW = { front: '10 6 297 300', side: '318 0 350 318', both: '0 0 680 318' };
     const setView = v => {
@@ -291,15 +291,15 @@ const MOUTH = (() => {
       const fl = FLOOR.map(q => rot(q[0], q[1], pz.jaw));
       const stn = (sv, g) => { const r = roofAt(sv), yf = fy(fl, r.x), y = r.y + g * (yf - r.y); return [r.x, Math.min(y, yf - 24)]; };
       const top = [[pz.tx, pz.ty], stn(1.35, pz.gF * .85 + .04), stn(2.7, pz.gF), stn(4.2, pz.gM), stn(5.7, (pz.gM + pz.gB) / 2), stn(7.0, pz.gB)];
-      /* 혀 — 예전에는 혀 윗면에서 턱 바닥선까지 통째로 칠해서 입 안이 온통 혀였다(대표님: "혀가 너무 두꺼워 이상하고 이해가 어렵다").
+      /* 혀 — 예전에는 혀 윗면에서 턱 바닥선까지 통째로 칠해서 입 안이 온통 혀였다.
          이제는 **윗면을 따라 두께만큼만** 칠한다: 끝은 얇고 몸통은 두껍고 뿌리로 갈수록 다시 가늘다. 아래는 턱 바닥선 위에 뜬다. */
       const TH = [9, 24, 36, 42, 40, 34];
       /* 혀 뒤쪽 두 점의 아랫면은 턱 바닥 가까이까지 — 혀 뒤를 연구개에 붙이면(k·ng) 윗면만 올라가고 아랫면이 따라 올라가
-         혀뿌리가 얇은 갈고리처럼 보였다(2026-09-28). 혀뿌리는 늘 목 쪽으로 두껍게 내려온다. */
+         혀뿌리가 얇은 갈고리처럼 보였다. 혀뿌리는 늘 목 쪽으로 두껍게 내려온다. */
       const under = top.map((p, i) => [p[0], Math.min(Math.max(p[1] + TH[i], i >= 4 ? fy(fl, p[0]) - 40 : 0), fy(fl, p[0]) - 5)]);
       const back = [WX - pz.gR + 2, Math.min(228, fy(fl, WX - pz.gR) - 24)];
       /* 혀 뒤가 연구개에 닿는 소리(k·ng·kh·g)에서 윗면 끝→뿌리로 곧장 떨어지면 곡선이 갈고리처럼 꺾였다 —
-         가운데 점 하나를 둬 둥글게 넘어가게 한다 (대표님 지적 2026-09-28 "옆모습 더 잘 보이게") */
+         가운데 점 하나를 둬 둥글게 넘어가게 한다 */
       const t5 = top[top.length - 1], bend = [lerp(t5[0], back[0], .62) + 4, lerp(t5[1], back[1], .38)];
       const pts = top.concat([bend, back]).concat(under.slice(1).reverse()).concat([[pz.tx + 6, pz.ty + 8]]);
       set(els.tg, 'd', cr(pts, true));
@@ -320,7 +320,7 @@ const MOUTH = (() => {
       cap(els.ll1, els.ll2, l1[0] + sx - pr, l1[1] + sy, l2[0] + sx * .6 - pr * .6, l2[1] + sy * .6, tk);
       const M = { lip: [ux - 1, 184], lab: [88, 196], dent: [97, 187], alv: [105, 158], post: [124, 145], vel: [254, 139], glo: [308, 288 + pz.lar * 12] };
       /* 닿는 곳을 **점 + 구간 + 이름**으로 — 입천장·이·입술에서 닿는 구간을 빨갛게 칠하고, 위 이름표(잇몸·입천장·연구개·입술·성대)도
-         빨간 굵은 글씨로 바꾼다 (대표님 지시 2026-09-28 "혀의 닫는 위치 등 좀 더 눈에 잘 보이게") */
+         빨간 굵은 글씨로 바꾼다 */
       const gy = 288 + pz.lar * 12;
       const Z = { lip: `M${f1(ux - 1)} 174L${f1(ux - 1)} 194`, lab: 'M83 189L93 201', dent: 'M95 171L97 190',
         alv: 'M97 168Q100 158 110 150', post: 'M111 150Q121 142 146 135', vel: vd, glo: `M307 ${f1(gy - 9)}L307 ${f1(gy + 9)}` };
@@ -338,13 +338,13 @@ const MOUTH = (() => {
         const hit = t.dataset.p.split(' ').some(x => on.has(x));
         t.setAttribute('fill', hit ? '#E24B4A' : 'var(--dim)'); t.setAttribute('font-weight', hit ? '700' : '400');
       });
-      /* 정면 입 — 세 축을 따로 (대표님 2026-10-02 "위아래로 얼마나 벌리는지, 좌우로 얼마나 벌리는지, 얼마나 오므리는지가 표현되어야"):
+      /* 정면 입 — 세 축을 따로:
          ① 위아래 벌림 = 턱(jaw) × (입술 닫힘·윗니-아랫입술이면 줄어듦)  ② 좌우 벌림 = lipR(+)  ③ 오므림 = lipR(−)
          전에는 폭이 좌우 벌림·오므림으로만 정해져 a·ă 가 좁고 긴 세로 타원이 되고 틀 위아래가 잘렸다 — 실제 a 는 위아래·옆이 함께 크게 벌어진다.
          이제 턱을 벌리면 폭도 조금 넓어지고, 높이 배율을 110→46 으로 줄여 틀 안에 든다. 값의 차례(i>ê>e 옆 벌림, u>ô>o 오므림,
          i·ư·u < ê·ơ·ô < e·â·o < ă·a 위아래)는 하노이 모음의 높이·둥글기(Kirby 2011)를 따른 것이고 수치 자체는 그림용(모식도)이다 */
       const sp = Math.max(0, pz.lipR), rd = Math.max(0, -pz.lipR);
-      /* (2026-10-02 대표님 "입 좀 더 크게, 좀 더 과장") 위아래 46→62 · 옆 벌림 30→34 · 턱에 따른 폭 14→18 · 가장 오므린 입 11→9 */
+      /* 위아래 46→62 · 옆 벌림 30→34 · 턱에 따른 폭 14→18 · 가장 오므린 입 11→9 */
       const cy = 116, rw = rd > 0 ? lerp(42 + pz.jaw * 18, 9, clamp(rd, 0, 1)) : Math.min(76, 42 + sp * 34 + pz.jaw * 18);
       let oh = (pz.jaw * 62 + 1.2) * (1 - pz.lipC) * (1 - pz.lipD * .75);
       if (rd > .4) oh = Math.max(oh, rw * .85 * (1 - pz.lipC));
@@ -358,14 +358,14 @@ const MOUTH = (() => {
       set(els.tL, 'y', f1(cy + oh - tl)); set(els.tL, 'height', f1(tl));
       set(els.tU, 'opacity', oh > 3 ? 1 : 0);
       /* 윗니가 아랫입술을 누르는 소리(v·ph, lipD) — 정면에서 입은 거의 닫히지만 **윗니가 아랫입술 위에 얹혀** 보여야 한다. 안의 윗니(tU)는 입 구멍에
-         가려(clip) 안 보였다 → 구멍 밖에 따로 둔 윗니(tD)를 입술 위로 내려 그린다 (대표님 2026-10-14 "vậy 는 윗니로 아랫입술을 누르는데 정면에서는 안 보임") */
-      /* 살짝만 — 윗니 끝이 아랫입술에 가볍게 닿는 정도(대표님 2026-10-14 "이빨이 너무 과하다, 누가 말할 때 이빨을 그렇게 누르냐" — 전엔 입 폭 전체를 덮는 두꺼운 줄) */
+         가려(clip) 안 보였다 → 구멍 밖에 따로 둔 윗니(tD)를 입술 위로 내려 그린다 */
+      /* 살짝만 — 윗니 끝이 아랫입술에 가볍게 닿는 정도 */
       set(els.tD, 'x', f1(561 - rw * .55)); set(els.tD, 'width', f1(rw * 1.1)); set(els.tD, 'y', f1(cy - oh - 1)); set(els.tD, 'height', f1(oh + 1 + dn * 3.5));
       set(els.tD, 'opacity', dn > .2 ? f1(Math.min(1, dn * 1.3)) : 0);
       { const y0 = cy - oh - 1, y1 = y0 + oh + 1 + dn * 3.5, w8 = rw * .55; let d = '';   // 이 사이 금 — 네모 한 덩어리가 아니라 윗니 줄로 보이게
         for (let x = 561 - w8 + 7; x < 561 + w8 - 3; x += 7) d += 'M' + f1(x) + ' ' + f1(y0 + 1) + 'L' + f1(x) + ' ' + f1(y1 - .5);
         set(els.tDl, 'd', d); set(els.tDl, 'opacity', dn > .2 ? f1(Math.min(.6, dn * .8)) : 0); }
-      /* 정면에서 보이는 혀 (대표님 2026-10-02 "입모양에서 혀도 보여줄 수 있냐? 정면에서"):
+      /* 정면에서 보이는 혀:
          혀 앞 몸통(gF가 작을수록 높다) · 혀 뒤쪽(gB가 작을수록 높다 — 안쪽에 짙은 색) · 혀끝(혀끝이 윗니·잇몸에 닿는 t·th·đ·n·l·s·d…는 들어 올려져 보인다).
          투명 보기(xray)는 같은 혀를 입술 위에 점선으로 겹쳐, 입을 다문 소리에서도 혀 자리가 보인다 */
       const lv = clamp((.6 - pz.gF) / .6, 0, 1), bv = clamp((.6 - pz.gB) / .6, 0, 1), up = clamp((200 - pz.ty) / 40, 0, 1);
@@ -397,7 +397,7 @@ const MOUTH = (() => {
         if (!cur) return 'rest';
         const dk = domKey(cur.kf, clamp(t, 0, 1)), a = POSE[dk.a], b = POSE[dk.b], u = sm(dk.u);
         /* 같은 소리를 머무는 동안(a===b)은 닿는 곳 표시를 끝까지 켠다 — 예전 식(|u-.5|×2)은 **소리 한가운데서 0**이 되어
-           정작 그 소리를 내는 동안 표시가 거의 안 보였다 (2026-09-28 발견) */
+           정작 그 소리를 내는 동안 표시가 거의 안 보였다 */
         const pose = blend(a, b, u), key = dk.u > .5 ? dk.b : dk.a, src = POSE[key], alpha = dk.a === dk.b ? 1 : Math.abs(dk.u - .5) * 2;
         render(pose, { pl: src.pl, a: key === 'rest' ? 0 : clamp(alpha * 1.4, 0, 1) });
         return key;

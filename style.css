@@ -1,12 +1,12 @@
 /* 페이스북식 배색 — 회색 바탕에 흰 카드, 파란 강조 (사용자 지시).
    바탕과 카드를 뒤집은 것이 핵심이다: 예전엔 흰 바탕에 회색 카드였다. */
-/* 글꼴 Be Vietnam Pro — Stitch(구글 AI 디자인 도구)가 만든 디자인 시스템에서 가져옴(2026-09-08).
+/* 글꼴 Be Vietnam Pro — Stitch(구글 AI 디자인 도구)가 만든 디자인 시스템에서 가져옴.
    베트남어 성조 부호를 잘리지 않게 그리도록 만들어진 폰트라, 한글과 나란히 놓아도 어색하지 않다.
    구글 폰트 CDN에서 못 받아오면(오프라인 등) 시스템 기본 폰트로 조용히 대체된다. */
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
 :root{
   --bg:#f0f2f5; --fg:#050505; --dim:#65676b; --line:#dadde1;
-  --card:#ffffff; --accent:#1877f2; --accent-fg:#fff;   /* 스티치 화면이 실제로 쓰는 primary(#1877F2)로 맞춤 (2026-09-27 저녁, 전체 스티치 디자인 지시) */
+  --card:#ffffff; --accent:#1877f2; --accent-fg:#fff;   /* 스티치 화면이 실제로 쓰는 primary(#1877F2)로 맞춤 */
   --accent-soft:#d8e2ff;      /* Stitch primary-fixed — 연한 배지·아이콘 배경 */
   --tertiary:#9a4100;          /* Stitch tertiary — 스트릭/불꽃 등 보조 강조색(파랑 외 유일 허용색) */
   --tertiary-soft:#ffdbcb;
@@ -14,15 +14,15 @@
   --track:#e5e2e1;             /* Stitch surface-container-highest — 진행바 빈 부분(선 색과 다름) */
   --ok:#10b981; --bad:#e41e3f; --warn:#8a5a00;
   --radius:12px;
-  /* 스티치가 실제로 만든 화면(홈/로드맵 HTML 소스)을 직접 받아 확인해 보니(2026-09-09)
+  /* 스티치가 실제로 만든 화면(홈/로드맵 HTML 소스)을 직접 받아 확인해 보니
      rounded-xl = 0.75rem = 12px 이었다 — 색과 달리 이 값은 설명 글(design-md)이 아니라
      실제 카드에 12px가 그대로 쓰여 있었다. 그래서 14px가 아니라 12px로 맞춘다. */
   --radius-lg:12px;
   --shadow:0 1px 2px rgba(0,0,0,.1);
   --chip:#E4E6EB; --exbg:#F5F6F8; --warm-bg:#FFF1E8; --warm-fg:#B4520F; --okbg:#EDF8F1; --okfg:#1B6B3A; --okbg2:#e8f5e9; --okfg2:#2e7d32;
-  --badbg:#ffebee; --coinbg:#FFF4D6; --coinfg:#8A5A00; --switchoff:#C9CDD3;   /* 9-27 화면 통일 때 박아 둔 밝은 색을 변수로 — 야간 모드에서 흰 상자에 흰 글자가 되던 것(대표님 지적 2026-09-29) */
-  /* 위 색·반경 값은 Stitch(구글 AI 디자인 도구) 시안(stitch-home.html)의 실제 토큰을 그대로 옮긴 것 — 2026-09-08 */
-  --chart1:#1877f2; --chart2:#9a4100;   /* 성적 곡선: 실제 시험 · 앱 모의시험 (dataviz 색 검사 통과, 2026-09-29) */
+  --badbg:#ffebee; --coinbg:#FFF4D6; --coinfg:#8A5A00; --switchoff:#C9CDD3;   /* 9-27 화면 통일 때 박아 둔 밝은 색을 변수로 — 야간 모드에서 흰 상자에 흰 글자가 되던 것 */
+  /* 위 색·반경 값은 Stitch(구글 AI 디자인 도구) 시안(stitch-home.html)의 실제 토큰을 그대로 옮긴 것 — */
+  --chart1:#1877f2; --chart2:#9a4100;   /* 성적 곡선: 실제 시험 · 앱 모의시험 */
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme=light]){
@@ -55,7 +55,7 @@ body{
   font:16px/1.6 "Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   -webkit-text-size-adjust:100%;
 }
-/* 머리띠 — 스티치 실제 HTML(홈 화면 소스)을 그대로 받아 확인한 값(2026-09-09):
+/* 머리띠 — 스티치 실제 HTML(홈 화면 소스)을 그대로 받아 확인한 값:
    밑줄 테두리가 아니라 반투명 흰 배경 + 블러 + 아주 옅은 그림자였다. */
 header{
   position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:8px;
@@ -72,23 +72,22 @@ header h1{flex:1 1 0; min-width:0; margin:0; font-size:16px; font-weight:650; te
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 header > button{flex:0 0 auto; white-space:nowrap}
 /* #title(h1)가 display:none이라 더는 가운데 spacer 역할을 못 한다 — 내 정보를
-   우측 상단에 고정하려면 그 앞에 auto 여백을 줘야 한다 (대표님 지시, 2026-09-12). */
+   우측 상단에 고정하려면 그 앞에 auto 여백을 줘야 한다. */
 header > #goMe{margin-left:auto}
 /* 좁은 폰(375px)에서 머리띠 단추 여섯 개가 22px 넘쳤다 — 제목 칸이 0이 되어 사라졌다.
-   여백을 줄이고 '북부→북' 처럼 뒷글자를 숨긴다 (2026-08-30 검수) */
+   여백을 줄이고 '북부→북' 처럼 뒷글자를 숨긴다 */
 @media (max-width:420px){
   header{gap:4px; padding-left:8px; padding-right:8px}
   /* 손가락으로 누르는 자리는 40px 밑으로 내리지 않는다 — 36×35 는 눌리지 않는다 */
   header > button.ghost{min-width:40px; min-height:40px; padding:6px 8px}
   header .wo{display:none}
 }
-/* 아래 탭 막대를 이제 모든 화면에서 켠다(대표님 지시, 2026-09-09: "항상 화면 하단에는
-   버튼 4개가 표시되도록, 학습 중에도 언제든 이동할 수 있게") — 그래서 main 여백도
+/* 아래 탭 막대를 이제 모든 화면에서 켠다 — 그래서 main 여백도
    화면 구분 없이 늘 탭 막대 높이만큼 확보한다. */
 :root{ --tabbar-h: calc(64px + env(safe-area-inset-bottom)); }
 main{max-width:640px; margin:0 auto; padding:16px 14px calc(var(--tabbar-h) + 20px)}
 
-/* ── 아래 탭 막대 (2026-09-08) ──────────────────────────────────
+/* ── 아래 탭 막대 ──────────────────────────────────
    목록·복습 메뉴·순위처럼 훑어보는 화면에서만 켠다(JS 가 hidden 을 넣고 뺀다) —
    자판·녹음처럼 화면 아래에 이미 붙박이 것이 있는 학습 화면과는 겹치지 않는다. */
 .tabbar{
@@ -179,14 +178,14 @@ button:active{transform:scale(.98)}
 .pager{display:flex; align-items:center; gap:12px; margin-top:18px}
 .pager #pos{flex:1; text-align:center; color:var(--dim); font-size:14px; font-variant-numeric:tabular-nums}
 
-/* 퀴즈 — 진행바·선택지는 스티치 디자인 시스템 실제 수치를 그대로 옮김(2026-09-09):
+/* 퀴즈 — 진행바·선택지는 스티치 디자인 시스템 실제 수치를 그대로 옮김:
    진행바 8px/선 색/4px, 선택지 최소 52px에 상태별 2px 테두리 + 옅은 배경 틴트. */
 .bar{height:8px; background:var(--track); border-radius:4px; overflow:hidden; margin-bottom:20px}
 .bar div{height:100%; background:var(--accent); width:0; border-radius:4px; transition:.25s}
 .q{font-size:15px; color:var(--dim); margin-bottom:6px}
 .qmain{font-size:30px; font-weight:700; margin:6px 0 20px; text-align:center; word-break:keep-all}
 .opts{display:grid; gap:9px}
-/* 스티치 실제 화면(오답 복습 퀴즈 소스, 2026-09-09 확인) 은 58px — 52px 아니었다.
+/* 스티치 실제 화면 은 58px — 52px 아니었다.
    그림자도 있었다. 다만 정답/오답을 색만으로 안 가르는 이 앱 원칙(아래 굵기 다른 이유)은
    스티치보다 우선한다 — 테두리 굵기 구분은 그대로 둔다. */
 .opts button{
@@ -209,8 +208,7 @@ button:active{transform:scale(.98)}
   font-size:14px; font-weight:700; color:var(--accent)}
 
 /* 정답 세리머니 — fxTone() 옆 주석 참고. 화면 위쪽 가운데 살짝 떴다 사라지는
-   배지 하나뿐이다 — 화면을 덮는 컨페티는 안 쓴다(대표님 지시 "화려하기보다는
-   절제되지 않게": 있다/없다로 갈리는 두 극단 말고 그 중간을 고른 것). */
+   배지 하나뿐이다 — 화면을 덮는 컨페티는 안 쓴다. */
 .celebrate{
   position:fixed; left:50%; top:calc(env(safe-area-inset-top) + 78px);
   transform:translate(-50%, -10px) scale(.92); opacity:0;
@@ -451,9 +449,8 @@ button.song{
 
 /* 산길 지도 — 끝낸 과 · 지금 · 다음 과를 좌우로 구불거리며 위로 오르는 길 하나로 잇는다.
    완료(체크) · 지금(고리, 크게) · 다음(자물쇠, 흐리게)를 색뿐 아니라 표시·굵기로도 가른다.
-   배경은 아래(출발)에서 위(정상)로 갈수록 강조색이 옅게 스며 "오르고 있다"는 느낌을 준다
-   (대표님 지시, 2026-09-23). */
-/* 성과·분석 — 예전엔 '내 정보' 화면 안에서만 보였다. 홈으로 옮기며(2026-09-09)
+   배경은 아래(출발)에서 위(정상)로 갈수록 강조색이 옅게 스며 "오르고 있다"는 느낌을 준다. */
+/* 성과·분석 — 예전엔 '내 정보' 화면 안에서만 보였다. 홈으로 옮기며
    이웃한 .progress와 같은 카드 꼴로 맞춘다. */
 .achieve, .analysis{
   background:var(--card); border:1px solid var(--line); border-radius:var(--radius-lg);
@@ -461,7 +458,7 @@ button.song{
 }
 .achieve:empty, .analysis:empty{display:none; border:none; padding:0; margin:0}
 
-/* 챕터 단추 목록 — 길(로드맵) 그림을 없애고(대표님 지시 2026-09-27) 번호·제목·✓ 한 줄짜리 단추로 */
+/* 챕터 단추 목록 — 길(로드맵) 그림을 없애고 번호·제목·✓ 한 줄짜리 단추로 */
 .ulist{display:flex; flex-direction:column; gap:8px}
 .ulist:empty{display:none}
 .ulist .ubtn{display:flex; align-items:center; gap:12px; width:100%; min-height:56px; text-align:left;
@@ -597,7 +594,7 @@ svg.curve .mine{fill:none; stroke:var(--accent); stroke-width:3; stroke-linecap:
 .cb .cfix{font-size:13px; color:var(--warn); margin-top:4px}
 .cb .ghost.sm{margin-top:6px; padding:4px 10px; font-size:13px}
 .chatin{
-  /* 아래 탭 막대가 항상 떠 있어서(2026-09-09) 그 위에 붙인다 — 안 그러면 탭 막대가 가린다 */
+  /* 아래 탭 막대가 항상 떠 있어서 그 위에 붙인다 — 안 그러면 탭 막대가 가린다 */
   position:sticky; bottom:var(--tabbar-h); display:flex; gap:8px; align-items:flex-end;
   padding:10px 0; background:var(--bg);
 }
@@ -668,7 +665,7 @@ svg.curve .mine{fill:none; stroke:var(--accent); stroke-width:3; stroke-linecap:
   flex:1; max-width:42px; min-width:0; padding:11px 0; font-size:17px;
   background:var(--card); color:var(--fg); border-radius:8px; text-align:center;
   touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;
-  /* 유저 피드백 2026-10-13 밤 "타자가 아예 안 쳐진다·느리다": 글쇠에 이 넷이 없어 아이폰이 길게 누르면 글자 고르기·돋보기를 띄우고 그 뒤 누름을 삼켰고, 빨리 두 번 누르면 확대로 보고 한 박자 기다렸다. 성조 자판(.tk)엔 이미 있던 것 */
+  /* 유저 피드백 "타자가 아예 안 쳐진다·느리다": 글쇠에 이 넷이 없어 아이폰이 길게 누르면 글자 고르기·돋보기를 띄우고 그 뒤 누름을 삼켰고, 빨리 두 번 누르면 확대로 보고 한 박자 기다렸다. 성조 자판(.tk)엔 이미 있던 것 */
 }
 .vk.tonek{max-width:50px}
 .vk.tonek .tarr{width:17px; height:17px; vertical-align:-3px}
@@ -792,7 +789,7 @@ svg.curve .mine{fill:none; stroke:var(--accent); stroke-width:3; stroke-linecap:
 .wex .wexvi{font-weight:700; font-size:17px}
 .wex .wexkr{font-size:12px; color:var(--dim); margin-top:2px}
 .wex .wexko{font-size:13px; color:var(--dim); margin:2px 0 6px}
-/* 동그란 소리 단추 없애고 상자 전체를 누르면 재생되게 (대표님 지시, 2026-09-09) —
+/* 동그란 소리 단추 없애고 상자 전체를 누르면 재생되게 —
    눌러도 되는 상자라는 걸 커서·눌림 반응으로 알려준다. 안의 낱말 단추는 각자 따로 논다
    (tapw 자체 hover는 아래 낱말별 규칙이 이미 처리). */
 .wexplay{cursor:pointer}
@@ -853,7 +850,7 @@ svg.curve .mine{fill:none; stroke:var(--accent); stroke-width:3; stroke-linecap:
    글자 배열은 베트남 사람들이 실제로 쓰는 QWERTY 그대로. 한글은 두벌식. */
 /* 입력 막대 **아래**에 붙는다. 위에 있으면 화면 밖으로 밀려 아래 줄이 잘렸다. */
 .tonebar{
-  /* 아래 탭 막대가 항상 떠 있어서(2026-09-09) 그 위에 붙인다 — 안 그러면 겹쳐서 자판이 가린다 */
+  /* 아래 탭 막대가 항상 떠 있어서 그 위에 붙인다 — 안 그러면 겹쳐서 자판이 가린다 */
   position:sticky; bottom:var(--tabbar-h); z-index:40;
   padding:6px 0 6px; background:var(--bg);
   display:none; flex-direction:column; gap:5px;
@@ -892,7 +889,7 @@ svg.curve .mine{fill:none; stroke:var(--accent); stroke-width:3; stroke-linecap:
 .tk.tonek.hỏi{color:var(--bad)}
 
 /* 헤더 프로필 아이콘 */
-/* 머리띠 홈 단추는 뺐다 (2026-09-27) — 아래 탭의 홈이 맡는다 */
+/* 머리띠 홈 단추는 뺐다 — 아래 탭의 홈이 맡는다 */
 #goMe{padding:7px; line-height:0}
 #goMe svg{width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round}
 
@@ -908,7 +905,7 @@ svg.curve .mine{fill:none; stroke:var(--accent); stroke-width:3; stroke-linecap:
 
 /* 홈 일정판 2×2 */
 /* 홈 화면 — 대표님이 Stitch로 직접 만든 시안(이미지자료/디자인-소스/stitch-home.html)을
-   그대로 따른다 (대표님 지시, 2026-09-12: "스티치가 디자인해준 화면을 보여주라고").
+   그대로 따른다.
    색·반경 토큰은 이미 :root에 그 시안 값 그대로 있다 — 여기서는 그 시안의 짜임(인사말
    카드 → 주간 스트릭 카드 → 오늘 할 일 카드 2장 → 내일)만 새로 만든다. */
 .plan{display:flex; flex-direction:column; gap:14px; margin:10px 0 6px}
@@ -943,7 +940,7 @@ svg.curve .mine{fill:none; stroke:var(--accent); stroke-width:3; stroke-linecap:
   border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer}
 .actionbtn.primary{background:var(--accent); color:var(--accent-fg); border-color:var(--accent)}
 .actionbtn:disabled{opacity:.55; cursor:default}
-/* 입체 눌림 버튼(3D pressed button) — 듀오링고 대조 연구(2026-09-13)에서 검증한 촉각
+/* 입체 눌림 버튼(3D pressed button) — 듀오링고 대조 연구에서 검증한 촉각
    피드백을 절제된 형태로 들여온다. 아래 4px '두께'를 깔아 두고, 누르면 그만큼 눌려
    들어간다 — 화면인데 물성이 있는 것처럼 느끼게 하는 장치. 원하는 버튼에 .tactile만
    덧붙이면 된다(구조는 안 건드린다). 주요 CTA(.actionbtn.primary)에는 기본으로 켠다. */
@@ -1565,11 +1562,11 @@ button.wex{width:100%; background:transparent; color:var(--fg); font:inherit; cu
   font-size:17px; font-weight:700}
 .gexvi{font-size:15px; color:var(--dim); margin-top:6px}
 /* 스티치 실제 화면(플래시카드 소스)의 소리 단추 그대로: 44px 원, 옅은 파랑 배경,
-   테두리 없음 — 손가락 최소 크기(44px) 규정과도 맞아떨어진다(2026-09-09). */
+   테두리 없음 — 손가락 최소 크기(44px) 규정과도 맞아떨어진다. */
 .iconbtn{flex-shrink:0; width:44px; height:44px; border-radius:50%; border:none;
   background:var(--accent-soft); color:var(--accent); font-size:18px; cursor:pointer}
 
-/* ---------- 나만의 단어장 · 문장 눌러보기 (2026-08) ---------- */
+/* ---------- 나만의 단어장 · 문장 눌러보기 ---------- */
 .starb { background:none; border:0; font-size:22px; line-height:1; padding:2px 6px;
   color:var(--dim,#9aa0a6); cursor:pointer; }
 .starb.on { color:#f5a623; }
@@ -1782,7 +1779,7 @@ button.wex{width:100%; background:transparent; color:var(--fg); font:inherit; cu
 .danger{background:var(--bad); border-color:var(--bad); color:#fff}
 .danger.ghost{background:transparent; color:var(--bad); border:1.5px solid var(--bad)}
 
-/* 예문 — 통째 단추에서 낱말마다 누르는 줄로 (2026-08-30) */
+/* 예문 — 통째 단추에서 낱말마다 누르는 줄로 */
 .wex{margin-top:12px; padding:10px 12px; border-radius:12px;
   border:1px solid var(--line); background:var(--card)}
 .wex .wextop{display:flex; justify-content:flex-end; margin-bottom:2px}
@@ -1809,7 +1806,7 @@ button.wex{width:100%; background:transparent; color:var(--fg); font:inherit; cu
   border:1px solid var(--line); background:var(--card); cursor:pointer}
 .altrow .altkr{margin-left:.35em; font-size:.82em; color:var(--muted)}
 
-/* 헷갈리는 짝 — 낱말 카드·퀴즈 오답 화면에 붙는 접이식 패널 (2026-09-24) */
+/* 헷갈리는 짝 — 낱말 카드·퀴즈 오답 화면에 붙는 접이식 패널 */
 .pairbox{align-self:stretch; width:100%; margin-top:12px; text-align:left}
 .pairhead{display:flex; align-items:center; justify-content:space-between; width:100%;
   padding:9px 12px; border:1px solid var(--line); border-radius:var(--radius);
@@ -1927,7 +1924,7 @@ button.pchip.pick.on{background:var(--accent); border-color:var(--accent); color
 .cbrich .cbko{font-size:13.5px}
 .cb.me.cbrich .cbkr, .cb.me.cbrich .cbko{color:inherit; opacity:.8}
 
-/* 실력 분석 — 갈래 제목을 눈에 띄게 (대표님 지시, 2026-08-30) */
+/* 실력 분석 — 갈래 제목을 눈에 띄게 */
 .anasec{margin:22px 0 10px; font-size:17px; font-weight:800; color:var(--accent);
   border-left:4px solid var(--accent); padding-left:10px; line-height:1.35}
 .anasec span{display:block; font-size:12.5px; font-weight:500; color:var(--dim); margin-top:2px}
@@ -1938,7 +1935,7 @@ button.pchip.pick.on{background:var(--accent); border-color:var(--accent); color
 .barrow.thin .bn{color:var(--dim)}
 
 /* 예/아니오 창 — 두 단추를 나란히 */
-.modalbox .rolepick{display:flex; gap:10px; margin-top:14px; width:100%}   /* 아래 .rolepick 의 width:max-content 를 이기지 못해 '로그아웃'이 두 줄로 접혔다 (2026-09-30) */
+.modalbox .rolepick{display:flex; gap:10px; margin-top:14px; width:100%}   /* 아래 .rolepick 의 width:max-content 를 이기지 못해 '로그아웃'이 두 줄로 접혔다 */
 .modalbox .rolepick button{flex:1; padding:12px 10px; font-weight:650; white-space:nowrap}
 .modalbox .primary.danger{background:var(--bad,#c62828); border-color:transparent; color:#fff}
 
@@ -1960,8 +1957,7 @@ button.pchip.pick.on{background:var(--accent); border-color:var(--accent); color
 .dictrow .dex{grid-column:1/-1; font-size:12.5px; color:var(--dim); line-height:1.45; margin-top:2px}
 
 /* 기초단어(선배 단어시험) — 별은 몇 기수에 겹쳐 나왔는지, 빨간 밑줄은 그중
-   '주간' 시험에 나온 적이 있다는 뜻(대표님 지시, 2026-09-15: "별만 표시하면된다",
-   "주에 한번 보는 시험은 빨간 밑줄해주면된다"). */
+   '주간' 시험에 나온 적이 있다는 뜻. */
 .bwstar{color:#e0a500; font-weight:700; letter-spacing:1px}
 .bwvi.weekly{text-decoration:underline; text-decoration-color:var(--bad); text-decoration-thickness:2px;
   text-underline-offset:3px}
@@ -1977,7 +1973,7 @@ button.pchip.pick.on{background:var(--accent); border-color:var(--accent); color
 .newscardimg{display:block;width:100%;max-width:520px;margin:0 auto;
   border-radius:var(--radius);box-shadow:var(--shadow)}
 
-/* 학습 화면 좌우 붙박이 넘김 단추 (2026-08-31)
+/* 학습 화면 좌우 붙박이 넘김 단추
    화면 가운데 높이에 붙여 둔다. 엄지가 닿는 자리라 한 손으로 넘긴다. */
 .pagearrow{position:fixed; top:50%; transform:translateY(-50%); z-index:40;
   width:44px; height:64px; border:1px solid var(--line); border-radius:12px;
@@ -1987,11 +1983,11 @@ button.pchip.pick.on{background:var(--accent); border-color:var(--accent); color
 .pagearrow.left{left:6px}
 .pagearrow.right{right:6px}
 .pagearrow:disabled{opacity:.28; cursor:default}
-.pagearrow:active{transform:translateY(-50%) scale(.96)}   /* 2026-10-18 대표님 "마우스로 눌러도 잘 안 먹힘" — 공통 button:active{transform:scale(.98)} 이 가운데 맞춤(translateY(-50%))을 지워 누르는 순간 단추가 32px 내려가, 위쪽 절반을 누르면 떼는 자리가 단추 밖이라 클릭이 사라졌다 */
-#goNext.pagearrow.totest, #goNext.pagearrow.totest:hover{background:var(--accent); color:#fff; border-color:var(--accent); font-size:13px; font-weight:800; line-height:1.05; opacity:1; width:38px; height:76px; padding:0; writing-mode:vertical-rl; text-orientation:upright; letter-spacing:0}   /* 마지막 장 — 넘김 자리 그대로 TEST 세로 글자 (2026-10-17·18 대표님 "영어로 test, 세로로") */
+.pagearrow:active{transform:translateY(-50%) scale(.96)}   /* 대표님 "마우스로 눌러도 잘 안 먹힘" — 공통 button:active{transform:scale(.98)} 이 가운데 맞춤(translateY(-50%))을 지워 누르는 순간 단추가 32px 내려가, 위쪽 절반을 누르면 떼는 자리가 단추 밖이라 클릭이 사라졌다 */
+#goNext.pagearrow.totest, #goNext.pagearrow.totest:hover{background:var(--accent); color:#fff; border-color:var(--accent); font-size:13px; font-weight:800; line-height:1.05; opacity:1; width:38px; height:76px; padding:0; writing-mode:vertical-rl; text-orientation:upright; letter-spacing:0}   /* 마지막 장 — 넘김 자리 그대로 TEST 세로 글자 */
 @media (max-width:420px){ .pagearrow{width:38px; height:56px; font-size:23px} }
 
-/* 문장 소리 단추 — 잘 안 보인다고 하셔서 크고 뚜렷하게 (2026-08-31).
+/* 문장 소리 단추 — 잘 안 보인다고 하셔서 크고 뚜렷하게.
    '듣기' 글자를 살리고 테두리·바탕을 줘서 단추로 보이게 한다. 최소 44px. */
 .sound{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:10px 0}
 .sound > button{min-height:44px; padding:8px 18px; font-size:16px; font-weight:650;
@@ -2000,11 +1996,11 @@ button.pchip.pick.on{background:var(--accent); border-color:var(--accent); color
 .sound > button.ghost{background:var(--card); color:var(--accent)}
 .sound > button:active{transform:scale(.97)}
 
-/* 성조만 틀렸을 때 — 오답이지만 '거의 맞았다'는 것이 보이게 (2026-08-31) */
+/* 성조만 틀렸을 때 — 오답이지만 '거의 맞았다'는 것이 보이게 */
 .tonemiss{margin-top:8px; font-size:14px; font-weight:600; color:var(--warn)}
 [data-r=tone]{border-color:var(--warn) !important}
 
-/* ── 단어장 한 줄 — 낱말 · 발음 · 두 속도 단추 · 뜻 (2026-09-03) ── */
+/* ── 단어장 한 줄 — 낱말 · 발음 · 두 속도 단추 · 뜻 ── */
 .wbrow{background:var(--bg); border:1px solid var(--line,#e4e6eb); border-radius:12px;
        padding:10px 12px; margin-bottom:8px}
 .wbtop{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
@@ -2049,7 +2045,7 @@ button.pchip.pick.on{background:var(--accent); border-color:var(--accent); color
 /* ── 인사말 카드 (Stitch 시안 재현, 사진 대신 아이콘) ── */
 /* #plan 이 .plancell 넉 장을 2열 그리드로 놓느라 grid-template-columns:1fr 1fr 인데,
    인사말 카드도 같은 #plan 의 자식이라 그 좁은 한 칸에 낑겨 글자가 세로로 한 자씩
-   쪼개져 나오고 있었다(2026-09-09 스크린샷 검수에서 발견) — 두 칸을 다 쓰게 편다. */
+   쪼개져 나오고 있었다 — 두 칸을 다 쓰게 편다. */
 .kogreet{
   grid-column:1 / -1;
   display:flex; align-items:center; justify-content:space-between; gap:12px;
@@ -2066,7 +2062,7 @@ button.pchip.pick.on{background:var(--accent); border-color:var(--accent); color
   background:color-mix(in srgb, var(--accent) 12%, var(--card));
   display:grid; place-items:center; font-size:28px;
 }
-/* 보석 배지 — 하트보석 시스템(대표님 지시, 2026-09-15) 중 보석 쪽.
+/* 보석 배지 — 하트보석 시스템 중 보석 쪽.
    목숨(하트)은 실전 시험 준비 앱과 안 맞아 안 넣었다(틀렸다고 못 풀게 막으면
    공부가 아니라 훼방이 된다) — 보석은 순수 보상이라 안전해서 이것만 넣는다.
    화면 맨 위를 다 차지하는 상시 표시줄(듀오링고 그대로)은 안 쓰고, 인사말
@@ -2078,41 +2074,40 @@ button.pchip.pick.on{background:var(--accent); border-color:var(--accent); color
   white-space:nowrap;
 }
 
-/* ── 소셜 로그인 버튼(구글/페북, 2026-09-08) ── */
+/* ── 소셜 로그인 버튼 ── */
 .socialrow{display:flex; flex-direction:column; gap:8px; margin-top:10px}
 .social{display:flex; align-items:center; justify-content:center; gap:10px; width:100%}
 .socialmark{font-weight:800; font-size:18px}
 
-/* ── VLPT 능력시험 모의고사 (2026-09-08) ── */
+/* ── VLPT 능력시험 모의고사 ── */
 .vlptpassage{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px; margin:10px 0; font-size:15px; line-height:1.6}
 .vlptq{font-size:17px; font-weight:700; margin:10px 0}
 .vlptcard{border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px; margin-bottom:10px}
 .vlptcard.ok{border-left:4px solid var(--ok)}
 .vlptcard.no{border-left:4px solid var(--bad)}
 
-/* ── 최상단 헤더 정리(2026-09-08 대표님 지시) — 날씨·시각·어플이름 제거.
+/* ── 최상단 헤더 정리 — 날씨·시각·어플이름 제거.
    #title/#wxnow는 내부 로직(show() 등)이 계속 참조하므로 DOM에서 지우면
    앱이 깨진다 — 안 보이게만 한다(기능은 그대로 살아있고 화면에만 없음).
-   #goMe(내 정보)는 2026-09-12 지시로 다시 켰다 — 우측 상단 고정 자리다. */
+   #goMe(내 정보)는 지시로 다시 켰다 — 우측 상단 고정 자리다. */
 #title, #wxnow { display: none !important; }
 
-/* ── 레슨 학습방법 탭: 카드/강의/애니메이션/노래 (2026-09-08) ── */
+/* ── 레슨 학습방법 탭: 카드/강의/애니메이션/노래 ── */
 .lessontabs{display:flex; gap:6px; padding:8px 10px 0; overflow-x:auto}
 .lessontabs button{flex:0 0 auto; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--fg); font-size:14px; font-weight:600}
 .lessontabs button.on{background:var(--accent); color:var(--accent-fg); border-color:transparent}
 .lessonextra{padding:40px 20px; text-align:center; color:var(--dim)}
 
-/* 목차의 레슨 줄들을 길(로드맵)로 그린 자리 — .days li 가 flex 라 block 으로 되돌린다
-   (대표님 지시 2026-09-25 #14: 일상·직무·기본기+문법도 GYBM 과 같은 길 모양) */
+/* 목차의 레슨 줄들을 길(로드맵)로 그린 자리 — .days li 가 flex 라 block 으로 되돌린다 */
 .days li.roadli{display:block}
 
-/* 낱말장 낱말 '핵심' 표시 (대표님 지시 2026-09-25 #13) */
+/* 낱말장 낱말 '핵심' 표시 */
 .corepill{display:inline-block; margin-right:8px; padding:2px 8px; border-radius:999px;
   font-size:12px; font-weight:800; letter-spacing:.02em; vertical-align:middle;
   color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, var(--card));
   border:1px solid color-mix(in srgb, var(--accent) 35%, transparent)}
 
-/* 높낮이 그래프 위에서 낱말이 움직이는 자리 (2026-09-25 #7) */
+/* 높낮이 그래프 위에서 낱말이 움직이는 자리 */
 .pwstage{padding:6px 4px 2px}
 svg.curve.pw .played{fill:none; stroke:var(--accent); stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round}
 svg.curve.pw .pwpill{fill:var(--bg); stroke:var(--dim); stroke-width:1.2}
@@ -2121,13 +2116,13 @@ svg.curve.pw .pwtx{font-size:14px; font-weight:800; fill:var(--fg); pointer-even
 svg.curve.pw .pwword.on .pwtx{fill:var(--accent-fg)}
 svg.curve.pw .pwword{transition:none}
 
-/* 입모양 2D (2026-09-25 #6) */
+/* 입모양 2D */
 .mouthbox{margin-top:10px; padding:10px; border:1px solid var(--line); border-radius:14px; background:var(--card)}
 .mouthsvg svg{width:100%; height:auto; display:block}
 .mouthcap{font-size:13px; line-height:1.45; min-height:20px; margin-top:6px; color:var(--dim); text-align:center}
 .mouthcap b{color:var(--fg)}
 
-/* 낱말 카드의 두 면 — 단어 면 / 발음 면을 단추 하나로 넘긴다 (2026-09-26) */
+/* 낱말 카드의 두 면 — 단어 면 / 발음 면을 단추 하나로 넘긴다 */
 .facetg{display:flex; margin:0 auto 10px; padding:3px; border:1px solid var(--line); border-radius:999px;
   background:var(--bg); cursor:pointer; font:inherit; color:inherit}
 .facetg span{padding:6px 20px; border-radius:999px; font-size:14px; font-weight:700; color:var(--dim); pointer-events:none}
@@ -2136,7 +2131,7 @@ svg.curve.pw .pwword{transition:none}
 .wfpron .ko{text-align:center; margin-top:2px}
 .wfpron .qplay{margin:12px 0 4px}
 
-/* 낱말 밑 단추 줄 [보통][느리게][녹음] — 단어 면·발음 면 같은 자리 (2026-09-26) */
+/* 낱말 밑 단추 줄 [보통][느리게][녹음] — 단어 면·발음 면 같은 자리 */
 .wctl{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:8px 0 6px}
 .wctl button{padding:8px 14px; font-size:14px; font-weight:650; min-width:0}
 .wfcard .cmpbox, .wfpron .cmpbox{margin-top:2px}
@@ -2144,7 +2139,7 @@ svg.curve.pw .pwword{transition:none}
 .pbar{display:flex; align-items:center; gap:10px; margin-top:12px; padding:8px 12px 8px 8px; width:100%; box-sizing:border-box;
   border:1px solid var(--line); border-radius:14px; background:var(--card)}
 .prng{flex:1; min-width:0; height:28px; accent-color:var(--accent); cursor:pointer}
-/* 재생 막대 왼쪽 ▶/⏸ (2026-10-07) — 시간 표시(.ptm)는 뺐다 */
+/* 재생 막대 왼쪽 ▶/⏸ — 시간 표시(.ptm)는 뺐다 */
 .pbtn{flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:0; background:var(--accent); color:var(--accent-fg);
   display:inline-flex; align-items:center; justify-content:center; padding:0; cursor:pointer}
 .pbtn svg{width:24px; height:24px; fill:currentColor; stroke:none; display:block}
@@ -2159,12 +2154,12 @@ svg.curve.pw .pwword{transition:none}
 .pairpopbody .pnote{margin-top:0; font-size:14px}
 .pbar + .mouthbox{margin-top:14px}
 
-/* [▶ 듣기 0.8배] — 듣기 단추 + 속도 칩 (2026-09-27) */
+/* [▶ 듣기 0.8배] — 듣기 단추 + 속도 칩 */
 .lgrp{display:inline-flex; align-items:stretch; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card)}
 .lgrp .lbtn{border:0; border-radius:0; padding:8px 14px; font-size:14px; font-weight:650; background:transparent}
 .spdchip{border:0; border-left:1px solid var(--line); border-radius:0; padding:0 8px; min-width:46px; font-size:13px; font-weight:800;
   background:var(--surface-2); color:var(--accent); cursor:pointer; display:inline-flex; align-items:center; justify-content:center}
-/* ▾ 는 단추를 꽉 채울 만큼 크게 (대표님 지시 2026-09-27: "사이즈 더 키워줘. 버튼은 더 많이 채워야지") */
+/* ▾ 는 단추를 꽉 채울 만큼 크게 */
 .spdchip .spdcaret{font-style:normal; font-size:26px; line-height:1; opacity:.95}
 .spdchip.open{background:var(--accent); color:#fff}
 .spdmenu{position:fixed; z-index:9999; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px;
@@ -2181,7 +2176,7 @@ svg.curve.pw .pwword{transition:none}
 .pgwrap{margin-top:12px; width:100%}
 .pgraph{position:relative; padding:6px 4px 2px}
 .slowtap{cursor:pointer; -webkit-tap-highlight-color:transparent}
-/* 발음 면의 그래프(big) — 따라가는 입도 크게 (2026-10-07) */
+/* 발음 면의 그래프(big) — 따라가는 입도 크게 */
 .pgraph.big .pgmk.mouth{width:86px; height:74px}
 .pgsvg svg{display:block; width:100%; height:auto}
 .pgsvg svg.curve.pw .played{stroke:var(--fg); stroke-width:3.2}
@@ -2213,9 +2208,9 @@ svg.curve.pw .pwword{transition:none}
 .psec .prow{grid-template-columns:minmax(78px,auto) 1fr auto}
 
 
-/* ── 머리띠 [단어|발음] — 낱말 카드에서만 · 남/여 왼쪽 · 내 정보 오른쪽 (2026-09-27) ── */
+/* ── 머리띠 [단어|발음] — 낱말 카드에서만 · 남/여 왼쪽 · 내 정보 오른쪽 ── */
 /* 좁은 폰(375px)에서 겹치지 않게 절대 위치 대신 흐름 안에 둔다: [홈][‹][남|여] … [단어|발음] … [내 정보] */
-/* (2026-10-03) [단어|발음] 도 남/여 단추와 같은 꼴 — 글자 둘, 지금 면만 진하게 */
+/* [단어|발음] 도 남/여 단추와 같은 꼴 — 글자 둘, 지금 면만 진하게 */
 header > #face{margin:0 auto; flex:0 0 auto}
 #face i{font-style:normal; opacity:.38; padding:0 3px}
 #face[data-f="card"] i[data-f="card"], #face[data-f="pron"] i[data-f="pron"]{opacity:1; font-weight:700}
@@ -2227,11 +2222,11 @@ header > #face:not([hidden]) ~ #goMe{margin-left:0}
 .mouthsw button.on{background:var(--accent); color:var(--accent-fg); border-color:var(--accent)}
 .mouthsvg[data-v="front"] svg{max-width:360px; margin:0 auto}
 .mouthsvg[data-v="side"] svg{max-width:420px; margin:0 auto}
-/* 발음 면(big): 발음 면 자체를 카드 안쪽 여백까지 넓히고, 입모양·재생 막대·그래프가 그 폭을 꽉 채운다 (대표님 2026-10-07 "최대한 꽉 채워") */
+/* 발음 면(big): 발음 면 자체를 카드 안쪽 여백까지 넓히고, 입모양·재생 막대·그래프가 그 폭을 꽉 채운다 */
 .wfpron{width:calc(100% + 28px); margin-left:-14px; margin-right:-14px}
 .mouthbox.big{width:100%; box-sizing:border-box; padding:8px 6px 10px}
 .mouthbox.big .mouthsvg svg{max-width:none}
-/* 소리 따라 칠해지는 낱말·한글 발음 (singRow, 2026-10-07) — 같은 글 두 겹, 위 겹은 강조색이고 clip-path 로 왼쪽부터 보인다 */
+/* 소리 따라 칠해지는 낱말·한글 발음 — 같은 글 두 겹, 위 겹은 강조색이고 clip-path 로 왼쪽부터 보인다 */
 .sing{display:flex; flex-direction:column; align-items:center; gap:2px; margin:0 0 8px}
 .sing > div{position:relative; display:inline-block; line-height:1.2; white-space:nowrap}
 .sing .sbase{display:inline-block}
@@ -2240,7 +2235,7 @@ header > #face:not([hidden]) ~ #goMe{margin-left:0}
 .singkr{font-size:19px; font-weight:700; color:var(--dim)}
 .sing.on .singvi{color:color-mix(in srgb, var(--fg) 55%, var(--card))}
 
-/* ── 홈: 인사 · 앵무 '짜오' · 오늘 학습/복습 (2026-09-27) ── */
+/* ── 홈: 인사 · 앵무 '짜오' · 오늘 학습/복습 ── */
 .hgreet{padding:6px 2px 0}
 .hname{font-size:22px; font-weight:800; line-height:1.25; letter-spacing:0}
 .hstreak{display:flex; align-items:center; gap:8px; margin-top:6px; font-size:16px; color:var(--dim); line-height:1.5}
@@ -2283,20 +2278,20 @@ header > #face:not([hidden]) ~ #goMe{margin-left:0}
 .hbtn:disabled{opacity:.5}
 
 
-/* 속도 ▾ 만 (2026-09-27) · 계이름 눈금 */
+/* 속도 ▾ 만 · 계이름 눈금 */
 .spdchip{min-width:42px; padding:0 6px}
 .pgsvg svg .pgnl{stroke:var(--line); stroke-width:.6; stroke-dasharray:2 3}
 .pgsvg svg .pgnt{font-size:9px; fill:var(--dim); text-anchor:end; font-weight:700}
 .pgsvg svg .pgno{font-size:7px; font-weight:500}
 
-/* 학습·테스트 허브의 갈래 머리말 (2026-09-27 탭 재편) */
+/* 학습·테스트 허브의 갈래 머리말 */
 .hubsec{margin:22px 0 8px; font-size:13px; font-weight:800; color:var(--dim); letter-spacing:.02em}
 .hubsec:first-child, .lede + .hubsec{margin-top:4px}
 .hubsec small{font-weight:500; margin-left:6px}
 .bigmenu .exmeta{display:block; font-weight:400; font-size:13px; margin:3px 0 0; color:var(--dim); line-height:1.45}
 .bigmenu[disabled]{opacity:.5}
 
-/* 학습 허브 — 스티치 시안(2026-09-27 저녁): 큰 카드 셋 + 아코디언 갈래 */
+/* 학습 허브 — 스티치 시안: 큰 카드 셋 + 아코디언 갈래 */
 .hubcard{display:flex; align-items:center; gap:14px; width:100%; text-align:left; background:var(--card,#fff); border:1px solid var(--line,#dadde1); border-radius:14px; padding:16px; min-height:112px; margin-bottom:12px; cursor:pointer; font:inherit; color:inherit}
 .hubcard:active{border-color:var(--accent); background:color-mix(in srgb, var(--accent) 4%, var(--card,#fff))}
 .hubico{flex:0 0 44px; width:44px; height:44px; border-radius:12px; background:color-mix(in srgb, var(--accent) 10%, var(--card,#fff)); color:var(--accent); display:flex; align-items:center; justify-content:center}
@@ -2366,7 +2361,7 @@ header > #face:not([hidden]) ~ #goMe{margin-left:0}
 .medot{color:var(--dim)}
 .mever{text-align:center; font-size:12px; color:var(--dim); margin:2px 0 8px}
 
-/* 문법 카드 — 스티치 시안(2026-09-27 저녁): 문형 알약(연한 파랑) · 키워드 칩(베트남어 굵게 + 뜻 회색) · 설명 상자 · 팁 상자(연노랑) · 예문 소카드 + [▶ 듣기] */
+/* 문법 카드 — 스티치 시안: 문형 알약(연한 파랑) · 키워드 칩(베트남어 굵게 + 뜻 회색) · 설명 상자 · 팁 상자(연노랑) · 예문 소카드 + [▶ 듣기] */
 .card .gramt{font-size:22px; font-weight:800; text-align:left; line-height:1.35}
 .card .gramk{display:inline-block; background:color-mix(in srgb, var(--accent) 10%, var(--card)); color:var(--accent); font-weight:700; font-size:15px; padding:6px 12px; border-radius:10px; margin:8px 0 10px}
 .card .gramkw{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-start; margin:0 0 12px}
@@ -2384,7 +2379,7 @@ header > #face:not([hidden]) ~ #goMe{margin-left:0}
 .flarr{pointer-events:auto; width:48px; height:48px; border-radius:50%; background:var(--card); border:1px solid var(--line); font-size:26px; line-height:1; color:var(--fg); display:flex; align-items:center; justify-content:center; box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .flarr:disabled{opacity:.35}
 
-/* 오류 보고 — 머리띠 ⚑ 단추와 보고 창 (2026-09-27) */
+/* 오류 보고 — 머리띠 ⚑ 단추와 보고 창 */
 #goBug{margin-right:2px}
 #goBug svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
 .bugback{z-index:80}                                    /* 헷갈리는 짝 팝업(50) 위에 */
@@ -2403,7 +2398,7 @@ header > #face:not([hidden]) ~ #goMe{margin-left:0}
 .bugbtns button{flex:1}
 .bugsm{width:100%; margin-top:8px; color:var(--dim)}
 
-/* 타이핑 연습 맨 위 — 자판 치는 법(접히는 표) (2026-09-27) */
+/* 타이핑 연습 맨 위 — 자판 치는 법(접히는 표) */
 .keyguide{background:var(--card); border:1px solid var(--line); border-radius:12px; margin:0 0 14px; padding:0 14px}
 .keyguide summary{cursor:pointer; list-style:none; display:flex; align-items:center; gap:8px; min-height:48px; font-weight:800; font-size:15px}
 .keyguide summary::-webkit-details-marker{display:none}
@@ -2421,7 +2416,7 @@ header > #face:not([hidden]) ~ #goMe{margin-left:0}
 /* 테스트 허브의 숫자 알약은 화살 앞에 */
 .hubcard > .accpill{margin-left:auto}
 .hubcard.off > .accpill{opacity:.7}
-/* 헷갈리는 짝 — 제 속도 토글 (2026-09-27). 팝업 머리: [▶][1배 ▾], 카드 안: 한 줄 */
+/* 헷갈리는 짝 — 제 속도 토글. 팝업 머리: [▶][1배 ▾], 카드 안: 한 줄 */
 .pairpophd .pspd{margin-left:auto; display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card)}
 .pairpophd .pspd .ibtn{margin-left:0; border:0; border-radius:0}
 .spdchip.pair{gap:2px; min-width:58px; padding:0 8px}
@@ -2430,7 +2425,7 @@ header > #face:not([hidden]) ~ #goMe{margin-left:0}
 .pspdrow{display:flex; align-items:center; justify-content:flex-end; gap:8px; font-size:13px; color:var(--dim); margin:0 0 8px}
 .pspdrow .spdchip{border:1px solid var(--line); border-radius:10px; min-height:34px}
 
-/* 타이핑 — Telex 익히기 (2026-09-27): 규칙 줄(키 + 키 → 글자) · 목표 글자 · 피드백 */
+/* 타이핑 — Telex 익히기: 규칙 줄(키 + 키 → 글자) · 목표 글자 · 피드백 */
 .tkrule{display:flex; align-items:center; justify-content:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:4px 0 12px; flex-wrap:wrap}
 .tkey{display:inline-flex; align-items:center; justify-content:center; min-width:44px; height:44px; padding:0 12px; border-radius:10px; background:var(--bg); border:1px solid var(--line); box-shadow:0 2px 0 var(--line); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:22px; font-weight:800; color:var(--accent)}
 .tkplus,.tkarrow{font-size:22px; font-weight:800; color:var(--dim)}
@@ -2446,7 +2441,7 @@ header > #face:not([hidden]) ~ #goMe{margin-left:0}
 .tkfb .tkey{min-width:32px; height:32px; font-size:16px; padding:0 8px}
 .keyguide{display:none}
 
-/* ── 캔버스 시안대로 화면 통일 (2026-09-27 낮) ── */
+/* ── 캔버스 시안대로 화면 통일 ── */
 .hdate{font-size:13px; font-weight:700; color:var(--dim)}
 .hname{font-size:22px; font-weight:800; margin-top:2px}
 .hstreak{gap:8px; margin-top:8px}
@@ -2479,8 +2474,8 @@ header > #face:not([hidden]) ~ #goMe{margin-left:0}
 .flnav .fldots i.on{width:14px; border-radius:3px; background:var(--accent)}
 /* 테스트 */
 .qcount{display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--dim); margin:-4px 0 6px}
-/* 이번엔 넘기기 — 답 단추와 헷갈리지 않게 글자 단추로, 오른쪽 위 한구석 (2026-09-30) */
-/* [답 보기][스킵] — 머리띠의 남/여·단어/발음 단추(.ghost)와 같은 모양 그대로 (대표님 2026-10-09 "버튼 디자인 통일") */
+/* 이번엔 넘기기 — 답 단추와 헷갈리지 않게 글자 단추로, 오른쪽 위 한구석 */
+/* [답 보기][스킵] — 머리띠의 남/여·단어/발음 단추(.ghost)와 같은 모양 그대로 */
 .qtools{display:flex; gap:8px; align-items:center}
 .qcount .qtools .ghost{color:var(--fg); font-size:16px}   /* 머리띠 단추와 같은 16px */
 .qskip:active{opacity:.6}
@@ -2499,12 +2494,12 @@ header > #face:not([hidden]) ~ #goMe{margin-left:0}
 .barrow .bname{flex:0 0 60px; font-size:15px; font-weight:700; white-space:nowrap}
 .barrow .bpct{font-size:14px; font-weight:800}
 
-/* 한자 뿌리 알약 — 뜻 옆 (2026-09-27) */
+/* 한자 뿌리 알약 — 뜻 옆 */
 .ko .hanja{display:inline-flex; align-items:center; margin-left:8px; font-size:13px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--warm-bg); color:var(--warm-fg); vertical-align:middle; white-space:nowrap}
-/* 듣기 옆 ▾ 는 검은색 (대표님 2026-09-27 오후) */
+/* 듣기 옆 ▾ 는 검은색 */
 .spdchip, .spdchip .spdcaret{color:var(--fg)}
 .spdchip.pair .spdval{color:var(--accent)}
-/* 홈 아래 설정 덩이 (2026-09-27 오후: 내 정보를 홈에 녹임) */
+/* 홈 아래 설정 덩이 */
 .hset{margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden}
 .hsrow{display:flex; align-items:center; gap:10px; min-height:56px; padding:8px 16px; border-top:1px solid var(--line); width:100%; background:none; border-left:0; border-right:0; border-bottom:0; font:inherit; color:inherit; text-align:left}
 .hsrow:first-child{border-top:0}
@@ -2525,7 +2520,7 @@ header > #face:not([hidden]) ~ #goMe{margin-left:0}
 .petnm{border:0; background:none; font:inherit; font-size:15px; font-weight:800; color:var(--fg); padding:0; cursor:pointer; display:inline-flex; align-items:center; gap:4px}
 .petnm i{font-style:normal; font-size:12px; color:var(--dim)}
 .hset .mever{margin:8px 0 10px}
-/* 홈: 지금까지 · 실력 분석 · 분량 고르기 (2026-09-27 오후) */
+/* 홈: 지금까지 · 실력 분석 · 분량 고르기 */
 .hsttl{font-size:16px; font-weight:800; margin:0 0 8px; display:flex; align-items:center; justify-content:space-between}
 button.hsttl{width:100%; background:none; border:0; font:inherit; color:inherit; padding:0; cursor:pointer; font-size:16px; font-weight:800}
 .hprog{margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px 12px}
@@ -2539,10 +2534,10 @@ button.hsttl{width:100%; background:none; border:0; font:inherit; color:inherit;
 .hskill .bars{background:none; border:0; padding:0}
 .hsel{font:inherit; font-size:15px; font-weight:800; color:var(--accent); background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:8px 14px}
 
-/* ── 짜오 움직임 (2026-09-27 저녁) ── pet.js 가 그린 부위(class pt-*)를 돌린다.
+/* ── 짜오 움직임 ── pet.js 가 그린 부위(class pt-*)를 돌린다.
    transform-box:fill-box 라야 SVG 안 요소의 회전 축이 그 부위 자체의 상자 안에 잡힌다(안 그러면 그림 왼쪽 위가 축이 된다). */
 .petfig svg{animation:none}
-/* fill-box 는 CSS 로 움직이는 무리(g)에만. 속성 transform 이 있는 타원·네모에 주면 회전 축이 두 번 잡혀 자리가 밀린다 — 날개가 짝짝이였던 원인(2026-09-27) */
+/* fill-box 는 CSS 로 움직이는 무리(g)에만. 속성 transform 이 있는 타원·네모에 주면 회전 축이 두 번 잡혀 자리가 밀린다 — 날개가 짝짝이였던 원인 */
 .pt-body,.pt-head,.pt-lid,.pt-crest,.pt-tail,.pt-wing,.pt-beakb,.pt-egg,.pt-chick,.pt-eggtop,.pt-shellbot,.pt-food,.pt-zz{transform-box:fill-box}
 .pt-body{transform-origin:50% 100%; animation:ptbreath 2.8s ease-in-out infinite}
 .pt-head{transform-origin:50% 92%; animation:ptbob 2.8s ease-in-out infinite}
@@ -2607,7 +2602,7 @@ button.hsttl{width:100%; background:none; border:0; font:inherit; color:inherit;
 .petfig.grow svg{animation:ptgrow 1s cubic-bezier(.34,1.56,.64,1)}
 @keyframes ptgrow{0%{transform:scale(.6)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.petfig svg *{animation:none!important}}
-/* 짜오 살림 — 돈 알약 · 배부름 막대 · 먹이 창 (2026-09-27 저녁) */
+/* 짜오 살림 — 돈 알약 · 배부름 막대 · 먹이 창 */
 .petcoin{display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:800; padding:4px 10px; border-radius:999px; background:var(--coinbg); color:var(--coinfg)}
 .petcoin svg{width:15px; height:15px}
 .petrow{width:100%; display:flex; align-items:center; gap:10px; margin-top:8px}
@@ -2629,7 +2624,7 @@ button.hsttl{width:100%; background:none; border:0; font:inherit; color:inherit;
 .feedrow button.primary{min-height:36px; padding:6px 12px; white-space:nowrap}
 .feedrow button[disabled]{opacity:.45}
 .feedbox .pnote{font-size:13px; color:var(--dim); margin-bottom:10px}
-/* 둥지(가진 새들)·알 상점 (2026-09-27 저녁) */
+/* 둥지(가진 새들)·알 상점 */
 .nest{display:flex; align-items:center; gap:6px; flex:1; min-width:0; overflow-x:auto; padding:2px 0}
 .nestbtn{flex:none; width:44px; height:44px; border-radius:12px; border:2px solid var(--line); background:var(--surface-2); padding:2px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; color:var(--dim)}
 .nestbtn svg{width:38px; height:38px}
@@ -2649,11 +2644,11 @@ button.hsttl{width:100%; background:none; border:0; font:inherit; color:inherit;
 .feedrow .ficon.big svg{width:96px!important; height:96px!important; flex:none}
 .feedrow .fvi{white-space:nowrap}
 .feedrow button.primary{flex:none}
-/* 콤보 팝업 — 동 (2026-09-27 밤) */
+/* 콤보 팝업 — 동 */
 .celeb-gem svg{width:16px; height:16px; vertical-align:-3px; margin-right:2px}
 .celebrate.big .celeb-t{font-size:20px}
 .celebrate.big{box-shadow:0 6px 24px rgba(255,138,61,.35)}
-/* 목록의 '다음 할 것' 표시 · 타이핑 힌트 (2026-09-27 밤) */
+/* 목록의 '다음 할 것' 표시 · 타이핑 힌트 */
 .ubtn.next{border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent)}
 .thint{margin:6px 0 4px; text-align:center}
 .thinthd{border:0; background:none; color:var(--dim); font-size:13px; padding:4px 8px; cursor:pointer}
@@ -2663,7 +2658,7 @@ button.hsttl{width:100%; background:none; border:0; font:inherit; color:inherit;
 .thk b{color:var(--fg); font-size:15px; margin-left:3px}
 .roadli{list-style:none}
 .hanja .hun{display:block; font-size:11px; font-weight:500; opacity:.85; margin-top:1px; white-space:normal}
-/* 한자·외래어 뿌리 (검수된 data/_roots.json, 2026-09-28 밤) — 한자 알약은 세로로: 한자·음 / 훈음 / '옛 한자어 · 한자음 tuế'.
+/* 한자·외래어 뿌리 — 한자 알약은 세로로: 한자·음 / 훈음 / '옛 한자어 · 한자음 tuế'.
    색은 테마 값(tertiary)으로 — 어두운 화면에서도 읽히게. 외래어는 파랑(accent) 알약 */
 .roots{display:inline-flex; flex-wrap:wrap; gap:6px; vertical-align:middle}
 .roots:empty{display:none}
@@ -2674,17 +2669,17 @@ button.hsttl{width:100%; background:none; border:0; font:inherit; color:inherit;
 .hanja .rpart{font-size:11px; font-weight:600; opacity:.9}
 .hanja .rold{display:block; font-size:10.5px; font-weight:600; opacity:.8; margin-top:1px}
 .loanpill{display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:600; padding:3px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent); vertical-align:middle; white-space:nowrap}
-.partpill{display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:600; padding:3px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent); vertical-align:middle; white-space:nowrap}   /* 뿌리 밖 나머지 부분의 뜻 (2026-10-09) — 외래어 알약과 같은 모양 */
+.partpill{display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:600; padding:3px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent); vertical-align:middle; white-space:nowrap}   /* 뿌리 밖 나머지 부분의 뜻 — 외래어 알약과 같은 모양 */
 .loanpill b{font-weight:800}
 .senses{font-size:14px; color:var(--dim); margin-top:2px}
-/* 뜻 여러 개 — 자주 쓰는 차례, 이 과의 뜻은 굵게 (2026-09-28) */
+/* 뜻 여러 개 — 자주 쓰는 차례, 이 과의 뜻은 굵게 */
 .senselist{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; font-size:.86em; line-height:1.35; margin-top:2px}
 .senselist .sn{color:var(--dim); font-weight:500}
 .senselist .sn.cur{color:var(--fg); font-weight:800}
 .senselist .sn i{font-style:normal; display:inline-flex; align-items:center; justify-content:center; width:1.25em; height:1.25em; margin-right:4px; border-radius:50%; font-size:.72em; font-weight:700; background:var(--line); color:var(--fg); vertical-align:.12em}
 .senselist .sn.cur i{background:var(--accent); color:var(--accent-fg,#fff)}
 .thinthd:disabled{cursor:default; color:var(--dim)}
-/* 주간 시험 (2026-09-28) */
+/* 주간 시험 */
 .picgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
 .picopt{border:2px solid var(--line); border-radius:14px; background:var(--card); padding:6px; cursor:pointer}
 .picopt img{width:100%; aspect-ratio:1; object-fit:contain; border-radius:10px}
@@ -2694,7 +2689,7 @@ button.hsttl{width:100%; background:none; border:0; font:inherit; color:inherit;
 .errtok[data-r="ok"]{border-color:var(--good,#2e7d32); background:color-mix(in srgb, #2e7d32 12%, var(--card))} .errtok[data-r="no"]{border-color:var(--bad)}
 .exsec{margin:14px auto 0; max-width:320px; display:flex; flex-direction:column; gap:6px}
 .exsecrow{display:flex; justify-content:space-between; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card)}
-.petnm i{font-size:17px}   /* 짜오 이름의 연필을 조금 더 크게 (2026-09-28) */
+.petnm i{font-size:17px}   /* 짜오 이름의 연필을 조금 더 크게 */
 .wrow2{display:flex; gap:10px; align-items:flex-start; margin:8px 0}
 .wrow2 .pic.sm{width:84px; height:84px; flex:none}
 .wrow2 textarea{flex:1}
@@ -2702,7 +2697,7 @@ button.hsttl{width:100%; background:none; border:0; font:inherit; color:inherit;
 .wrow2 .pic img{width:84px; height:84px; object-fit:contain; display:block}
 .gramt b{display:block; font-size:15px}
 .gramt small{display:block; font-size:12px; color:var(--dim); margin-top:2px}
-/* 문제 수 10·20·30 (2026-09-28 밤) — 학습 마지막 장 '확인 문제' 옆과 테스트 첫 화면 */
+/* 문제 수 10·20·30 — 학습 마지막 장 '확인 문제' 옆과 테스트 첫 화면 */
 .qnpick{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
 .qnpick .qnlab{font-size:13px; color:var(--dim); margin-right:2px}
 .qnpick .qnchip{min-width:44px; padding:7px 10px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--fg); font:inherit; font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; cursor:pointer}
@@ -2710,9 +2705,9 @@ button.hsttl{width:100%; background:none; border:0; font:inherit; color:inherit;
 .qnpick .qnchip:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 #qnRow[hidden]{display:none}
 #examBody > .qnpick{margin:2px 0 12px}
-/* 사전·단어 목록 줄의 핵심 알약 — ★·빨간 밑줄을 대신 (2026-09-28 밤) */
+/* 사전·단어 목록 줄의 핵심 알약 — ★·빨간 밑줄을 대신 */
 .corepill.sm{font-size:10.5px; padding:1px 6px; margin:0 0 0 6px}
-/* 머리띠 '지금 공부하는 곳' 줄 (2026-09-28 밤) — 남은 너비를 다 쓰고, 넘치면 흐른다(app.js crumbFlow). 단어·발음 단추는 오른쪽으로 */
+/* 머리띠 '지금 공부하는 곳' 줄 — 남은 너비를 다 쓰고, 넘치면 흐른다(app.js crumbFlow). 단어·발음 단추는 오른쪽으로 */
 header > .crumb{flex:1 1 0; min-width:0; overflow:hidden; white-space:nowrap; font-size:14px; font-weight:700; color:var(--fg); text-align:left; line-height:1.3}
 header > .crumb[hidden]{display:none}
 header > .crumb > span{display:inline-block; white-space:nowrap; will-change:transform}
@@ -2723,29 +2718,29 @@ header > #goBug{margin-left:auto}
 /* 학습 마지막 장 — 문제 수 고르기는 단추 위 한 줄로 (한 줄에 끼면 단추 글이 두 줄로 눌린다) */
 .pager{flex-wrap:wrap}
 .pager #qnRow{flex:1 1 100%; order:-1; display:flex; justify-content:center}
-/* 답한 뒤 보기마다 발음·뜻 (2026-09-28 밤) — 한 줄에 들어가면 옆에, 길면 아래 줄로 */
+/* 답한 뒤 보기마다 발음·뜻 — 한 줄에 들어가면 옆에, 길면 아래 줄로 */
 .opts button.ann{display:flex; flex-wrap:wrap; align-items:baseline; column-gap:10px; row-gap:2px; text-align:left}
 .opts button .optinfo{display:inline-flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; font-size:13px; font-weight:500; color:var(--dim); line-height:1.35}
 .opts button .optinfo .oivi{color:var(--fg); font-weight:700}
 .opts button .optinfo i{font-style:normal; display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; margin-right:3px; border-radius:50%; background:var(--line); color:var(--fg); font-size:10px; font-weight:700}
 .opts button[data-r="ok"] .optinfo, .opts button[data-r="no"] .optinfo{color:inherit; opacity:.85}
-/* 손글씨 겹쳐 쓰기 (2026-09-28 밤) — 화면 전체 위 투명 캔버스. 평소엔 손가락을 통과시키고, ✍ 를 켜면 받는다 */
+/* 손글씨 겹쳐 쓰기 — 화면 전체 위 투명 캔버스. 평소엔 손가락을 통과시키고, ✍ 를 켜면 받는다 */
 #inkcv{position:fixed; inset:0; width:100vw; height:100vh; z-index:45; pointer-events:none; touch-action:none}
 body.inking #inkcv{pointer-events:auto; cursor:crosshair}
-#inkBtn{position:fixed; right:14px; bottom:calc(var(--tabbar-h) + 4px);   /* 10px 아래로 (대표님 2026-10-02 "필기 버튼 약간 아래로") */
-  z-index:46; width:60px; height:60px; border-radius:50%;   /* 46 → 60 (대표님 2026-10-08 밤 "펜 버튼 더 키워") */
+#inkBtn{position:fixed; right:14px; bottom:calc(var(--tabbar-h) + 4px);   /* 10px 아래로 */
+  z-index:46; width:60px; height:60px; border-radius:50%;   /* 46 → 60 */
   border:1px solid var(--line); background:var(--card); color:var(--fg); box-shadow:var(--shadow); display:grid; place-items:center; padding:0; cursor:pointer}
 #inkBtn[hidden]{display:none}
 #inkBtn svg{width:30px; height:30px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
 #inkBtn.on{background:var(--accent); border-color:var(--accent); color:var(--accent-fg)}
 #inkBtn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
-/* '들린 말' — 발음(글자)과 높낮이(성조 무리)를 합친 한 줄 (2026-09-28 밤). 채점 줄(.vrow)과 따로 둔다 — 점수 셈에 끼지 않게 */
+/* '들린 말' — 발음(글자)과 높낮이(성조 무리)를 합친 한 줄. 채점 줄(.vrow)과 따로 둔다 — 점수 셈에 끼지 않게 */
 .saidbox .heardrow{flex:1 1 100%; display:flex; align-items:baseline; justify-content:center; gap:10px; flex-wrap:wrap;
   padding:10px 12px; border:1px dashed var(--line); border-radius:12px; font-size:15px}
 .heardrow .hname{font-size:13px; font-weight:700; color:var(--dim)}
 .heardrow .hval b{font-size:18px}
 .heardrow .hval small{font-size:12px; color:var(--dim)}
-/* 정답을 문제 글자·그림 바로 옆(밑)에 — 아래 따로 뜨던 정답 상자 대신 (2026-09-28 밤) */
+/* 정답을 문제 글자·그림 바로 옆(밑)에 — 아래 따로 뜨던 정답 상자 대신 */
 #quizBody > .optinfo, .qcard > .optinfo, #quizBody .ansinl{display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; gap:2px 8px; margin:6px auto 10px; font-size:15px; color:var(--dim); line-height:1.4; text-align:center}
 #quizBody > .optinfo .oivi, .qcard > .optinfo .oivi, #quizBody .ansinl .oivi{color:var(--fg); font-weight:700; font-size:18px}
 #quizBody > .optinfo i, .qcard > .optinfo i{font-style:normal; display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; margin-right:3px; border-radius:50%; background:var(--line); color:var(--fg); font-size:10px; font-weight:700}
@@ -2753,12 +2748,12 @@ body.inking #inkcv{pointer-events:auto; cursor:crosshair}
 .qmain.filled{color:var(--ok, #1a7f37)}
 .puzzright{margin:6px 0 2px; font-size:15px; font-weight:600; color:var(--ok, #1a7f37)}
 .errtok s{opacity:.55; margin-right:2px}
-/* 동의어·반의어 뜻별 머리 (2026-09-28 밤) — 지금 보는 뜻은 굵게 */
+/* 동의어·반의어 뜻별 머리 — 지금 보는 뜻은 굵게 */
 .prelsense{margin:8px 0 2px; font-size:13px; color:var(--dim); display:flex; align-items:center; gap:4px}
 .prelsense i{font-style:normal; display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; border-radius:50%; background:var(--line); color:var(--fg); font-size:10px; font-weight:700}
 .prelsense.cur{color:var(--fg); font-weight:700}
 .prelsense.cur i{background:var(--accent); color:var(--accent-fg)}
-/* 성조 테스트 (2026-09-28) — 보기마다 성조 화살표·이름, 답한 뒤 뜻. 틀리면 두 소리 이어 듣기 */
+/* 성조 테스트 — 보기마다 성조 화살표·이름, 답한 뒤 뜻. 틀리면 두 소리 이어 듣기 */
 .ttopts button{align-items:center}
 .ttopts .tmark{min-width:118px; display:inline-flex; align-items:center; gap:4px; font-size:13px}
 .ttopts .tko{flex:1; text-align:right}
@@ -2772,7 +2767,7 @@ body.inking #inkcv{pointer-events:auto; cursor:crosshair}
 .ttname small{color:var(--dim); margin-left:4px}
 .ttsc{font-variant-numeric:tabular-nums; font-weight:700}
 
-/* 기본기 발음 면 — 알아 둘 것 · 헷갈리는 소리 짝 (2026-09-28) */
+/* 기본기 발음 면 — 알아 둘 것 · 헷갈리는 소리 짝 */
 .lrules{width:100%; margin:10px 0 4px; padding:10px 14px; border:1px solid var(--line); border-radius:12px; background:var(--bg); text-align:left}
 .lrulet{font-size:13px; font-weight:700; color:var(--accent); margin-bottom:4px}
 .lrules ul{margin:0; padding-left:18px}
@@ -2791,17 +2786,17 @@ body.inking #inkcv{pointer-events:auto; cursor:crosshair}
 .cmpseq{margin:10px auto 2px}
 .cmpmouth{width:100%; margin-top:6px}
 
-/* 팝업 뜻 고르개 (2026-09-28) — 골라진 뜻은 진하게, 이 수업의 기본 뜻에는 '기본' 표시 */
+/* 팝업 뜻 고르개 — 골라진 뜻은 진하게, 이 수업의 기본 뜻에는 '기본' 표시 */
 .senselist.pick{gap:6px}
 .senselist.pick .sn{background:none; border:1px solid var(--line); border-radius:999px; padding:4px 10px; font:inherit; color:var(--dim); cursor:pointer}
 .senselist.pick .sn.cur{border-color:var(--accent); color:var(--fg); font-weight:800; background:color-mix(in srgb, var(--accent) 10%, transparent)}
 .senselist.pick .sn.def::after{content:'기본'; margin-left:5px; font-size:.72em; font-weight:700; color:var(--accent)}
 .snhint{font-size:11px; color:var(--dim); margin-top:8px}
 
-/* 분류사 cái 안내 (2026-09-29) */
+/* 분류사 cái 안내 */
 .clfnote{font-size:12.5px; color:var(--dim); margin:6px 0 0; line-height:1.45}
 
-/* 내 시험 성적 · 성장 곡선 (2026-09-29) — 색은 --chart1(실제)·--chart2(모의, 점선) */
+/* 내 시험 성적 · 성장 곡선 — 색은 --chart1(실제)·--chart2(모의, 점선) */
 .scorecard{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px; margin:0 0 12px}
 .schead{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px}
 .sclegend{display:flex; gap:14px; font-size:12px; color:var(--dim); margin:2px 0 4px}
@@ -2822,9 +2817,9 @@ body.inking #inkcv{pointer-events:auto; cursor:crosshair}
 .scrow.schd{color:var(--dim); font-size:11.5px; border-top:none}
 .scrow .sct{font-weight:700}
 
-/* 관련 과 한 줄 (2026-09-29) */
+/* 관련 과 한 줄 */
 .utitle .urel{display:block; font-size:11.5px; font-weight:400; color:var(--dim); margin-top:2px; line-height:1.3}
-/* 기본기 P7 모음 12 × 성조 6 표 (2026-09-29) */
+/* 기본기 P7 모음 12 × 성조 6 표 */
 .rulenote:has(.tonetab){overflow-x:auto}
 .tonetab{border-collapse:collapse; margin:8px auto 10px; font-size:18px; line-height:1.3}
 .tonetab th, .tonetab td{border:1px solid var(--line); padding:4px 8px; text-align:center; color:var(--fg)}
@@ -2832,21 +2827,21 @@ body.inking #inkcv{pointer-events:auto; cursor:crosshair}
 .tonetab tr th:first-child{color:var(--dim)}
 
 
-/* 남부 딱지 — 남부 말에만 붙는다(북부 기준, 대표님 지시 2026-09-29). 카드 낱말 줄·사전 줄·짝 팝업 */
+/* 남부 딱지 — 남부 말에만 붙는다. 카드 낱말 줄·사전 줄·짝 팝업 */
 .southpill{display:inline-block; padding:1px 7px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:.02em; vertical-align:middle;
   color:var(--warn); border:1px solid color-mix(in srgb, var(--warn) 45%, transparent); background:color-mix(in srgb, var(--warn) 10%, var(--card))}
 .dictrow .dref.southtag{color:var(--warn); border-color:color-mix(in srgb, var(--warn) 45%, transparent)}
-.dictrow .dref.freqtag{color:var(--okfg); border-color:color-mix(in srgb, var(--ok) 45%, transparent); background:var(--okbg)}   /* 자주 쓰는 말 (2026-10-01) */
+.dictrow .dref.freqtag{color:var(--okfg); border-color:color-mix(in srgb, var(--ok) 45%, transparent); background:var(--okbg)}   /* 자주 쓰는 말 */
 .southline{display:flex; flex-wrap:wrap; align-items:center; gap:2px 4px; margin-top:8px}
 .southline .southlab small{font-weight:400; opacity:.85}
 .southline .southn{border:0; background:none; padding:0 2px; font-size:15px; color:inherit; cursor:pointer}
 .southline .southn b{font-weight:800}
 .southline .southspk{border:0; background:none; padding:0 4px; font-size:14px; cursor:pointer; color:inherit}
 
-/* 화면 자판 — 아이폰 베트남어 자판 배열 (2026-09-30). 글쇠 비율: 글자 1 · ⇧⌫ 1.4 · 123/ABC 1.3 · 띄어쓰기 4.4 · Xong 1.6, 둘째 줄은 반 칸 들여쓰기 */
+/* 화면 자판 — 아이폰 베트남어 자판 배열. 글쇠 비율: 글자 1 · ⇧⌫ 1.4 · 123/ABC 1.3 · 띄어쓰기 4.4 · Xong 1.6, 둘째 줄은 반 칸 들여쓰기 */
 .vkb.ios{gap:9px; padding:8px 4px 10px; border-radius:12px; background:color-mix(in srgb, var(--fg) 8%, var(--bg))}
 .vkb.ios .vkrow{gap:6px; position:relative}
-.vkpk, .vedit{-webkit-user-select:none; user-select:none; -webkit-touch-callout:none}   /* 길게 누른 글자 목록·답 칸도 글자 고르기가 안 뜨게 (2026-10-13 밤) */
+.vkpk, .vedit{-webkit-user-select:none; user-select:none; -webkit-touch-callout:none}   /* 길게 누른 글자 목록·답 칸도 글자 고르기가 안 뜨게 */
 .vkb.ios .vkrow.r2{padding:0 5%}
 .vkb.ios .vkrow.n3{padding:0 5%}
 .vkb.ios .vk{flex:1; max-width:none; padding:12px 0; font-size:20px; line-height:1; border-radius:6px; box-shadow:0 1px 0 rgba(0,0,0,.25); font-weight:400; position:relative; font-family:"Be Vietnam Pro", system-ui, sans-serif}
@@ -2859,12 +2854,12 @@ body.inking #inkcv{pointer-events:auto; cursor:crosshair}
 .vkpop{position:absolute; bottom:calc(100% + 6px); left:50%; transform:translateX(-50%); display:flex; gap:4px; padding:6px; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,.25); z-index:30; white-space:nowrap}
 .vkpk{min-width:36px; padding:8px 6px; font-size:20px; border:0; border-radius:6px; background:none; color:var(--fg)}
 .vkpk:active{background:var(--accent); color:var(--accent-fg)}
-/* 홈 인사말과 연속·누적을 한 줄에 (2026-09-30) — 좁으면 알약이 다음 줄로 내려간다 */
+/* 홈 인사말과 연속·누적을 한 줄에 — 좁으면 알약이 다음 줄로 내려간다 */
 .htop{display:flex; align-items:center; justify-content:space-between; gap:10px}
 .htop .hname{flex:1; min-width:0; font-size:20px}     /* 이름이 길면 이름만 두 줄로 — 알약은 늘 오른쪽 같은 줄 */
 .htop .hstreak{margin-top:0; flex:none; gap:6px}
 .htop .hpill{font-size:12px; padding:3px 8px}
-/* 실력 분석 v2 — 영역 줄(정답률·▲▼·작은 선)·세부·처방 단추 (2026-09-30 밤) */
+/* 실력 분석 v2 — 영역 줄(정답률·▲▼·작은 선)·세부·처방 단추 */
 .analist{display:flex; flex-direction:column; gap:8px; margin:6px 0 12px}
 .anarow{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; box-shadow:none; min-height:0; font-size:14px; color:var(--fg)}
 .anarow.open{border-color:var(--ok)}
@@ -2877,20 +2872,20 @@ body.inking #inkcv{pointer-events:auto; cursor:crosshair}
 .anadetail{padding:2px 6px 8px 10px; border-left:2px solid var(--line); margin:0 0 4px 10px}
 .anachips{display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 6px} .anachips span{background:var(--chip); border-radius:999px; padding:3px 9px; font-size:13px} .anachips b{margin-left:3px}
 .anabtns{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
-/* 매일 단어 시험 — 문장 카드·틀린 것 목록 (2026-09-30) */
+/* 매일 단어 시험 — 문장 카드·틀린 것 목록 */
 .flcard.flsent .vi{font-size:24px; line-height:1.35; word-break:keep-all}
 .dwrong{display:flex; flex-direction:column; gap:8px; margin:6px 0 4px; text-align:left}
 .dwrow{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px}
 .dwq{font-weight:800; font-size:16px} .dwq small{font-weight:600; color:var(--dim)}
 .dwa{color:var(--dim); font-size:14px; margin-top:2px}
 .dwgram{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
-/* 사전 말로 찾기 — 입력칸 오른쪽 [VI/한] [마이크] (2026-09-30) */
+/* 사전 말로 찾기 — 입력칸 오른쪽 [VI/한] [마이크] */
 .dictsearch .dictin{flex:1; min-width:0}
 .dictsearch.hasmic .dsclear{right:92px}
 .dslang,.dsmic{flex:none; width:40px; height:40px; margin-left:4px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--fg); font-weight:800; font-size:13px; padding:0; min-height:0; box-shadow:none; display:flex; align-items:center; justify-content:center}
 .dsmic svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round}
 .dsmic.on{background:var(--ok); color:#fff; border-color:var(--ok)}
-/* 사진에서 글자 찾기 (2026-09-30) */
+/* 사진에서 글자 찾기 */
 .dictsearch.hasmic .dsclear{right:92px}
 .photopan{margin:0 0 12px}
 .photohd{display:flex; gap:8px; justify-content:flex-end; margin-bottom:6px}
@@ -2899,15 +2894,15 @@ body.inking #inkcv{pointer-events:auto; cursor:crosshair}
 .photochip{position:absolute; transform:translateY(-100%); background:var(--ok); color:#fff; font-size:12px; font-weight:700; padding:2px 6px; border-radius:8px; border:0; min-height:0; box-shadow:0 1px 3px rgba(0,0,0,.3); white-space:nowrap}
 .photochip:active{opacity:.7}
 .anachips span{cursor:pointer}
-/* 홈 계정 줄 — 한 줄 (2026-09-30): 단추가 많아도 줄을 안 바꾸고 옆으로 민다 */
+/* 홈 계정 줄 — 한 줄: 단추가 많아도 줄을 안 바꾸고 옆으로 민다 */
 .hslinks{flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:84%; justify-content:flex-start}
 .hslinks .metext{white-space:nowrap; padding:6px 6px; font-size:12px}
 
-/* 짝 목록의 낱말은 누를 수 있다 → 그 낱말 카드 (2026-09-30) */
+/* 짝 목록의 낱말은 누를 수 있다 → 그 낱말 카드 */
 .prow .psyl.tapword{cursor:pointer}
 .prow .psyl.tapword:active{opacity:.6}
 
-/* 1차 시험지 그대로 (2026-09-30) */
+/* 1차 시험지 그대로 */
 .examclock{position:sticky; top:0; z-index:5; text-align:right; padding:4px 12px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--dim); background:var(--bg)}
 .examclock.low{color:var(--bad, #c0392b)}
 .fximg{display:block; max-width:min(100%, 360px); margin:8px auto; border-radius:12px}
@@ -2917,7 +2912,7 @@ body.inking #inkcv{pointer-events:auto; cursor:crosshair}
 .fxfree{width:100%; min-height:140px; padding:10px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--fg); font:inherit; line-height:1.6; margin:8px 0}
 .fxmodel{padding:10px 12px; margin:10px 0; border-radius:10px; background:var(--card); border:1px solid var(--line); line-height:1.7}
 
-/* 사전 한 벌 — 품사별 모든 뜻·유의어·반의어 (2026-10-01) */
+/* 사전 한 벌 — 품사별 모든 뜻·유의어·반의어 */
 .dfull{text-align:left; font-size:16px; line-height:1.55; margin-top:4px}
 .dfg{display:flex; gap:8px; align-items:flex-start; margin:4px 0}
 .dfpos{flex:none; font-size:12px; font-weight:800; padding:1px 7px; border-radius:6px; background:var(--card); border:1px solid var(--line); color:var(--dim); margin-top:3px}
@@ -2929,12 +2924,12 @@ body.inking #inkcv{pointer-events:auto; cursor:crosshair}
 .dfnote{font-size:12px; color:var(--dim); margin-top:6px}
 .dflinks{display:flex; gap:8px; justify-content:center; margin-top:10px}
 .dflink{font-size:13px; padding:4px 10px; border-radius:999px; border:1px solid var(--line); color:var(--dim); text-decoration:none; background:var(--card)}
-/* 사전 결과 칸 제목 — 뜻으로/발음으로, 베트남어/영어 뜻으로 (2026-10-01) */
+/* 사전 결과 칸 제목 — 뜻으로/발음으로, 베트남어/영어 뜻으로 */
 .dictout .dsec{margin:10px 2px 0;text-align:left;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.02em}
 .dictout .dsec:first-child{margin-top:4px}
 .dictout .dsec small{font-weight:500;margin-left:6px;opacity:.75}
 .dictout .dmore{display:block;margin:8px auto 4px}
-/* 사전 카드 — 앱 속 예문 (2026-10-01) */
+/* 사전 카드 — 앱 속 예문 */
 .appex{margin-top:12px;display:grid;gap:8px;text-align:left}
 .appexh{font-size:13px;font-weight:700;color:var(--muted)}
 .appexrow{position:relative;padding:10px 44px 10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
@@ -2942,13 +2937,13 @@ body.inking #inkcv{pointer-events:auto; cursor:crosshair}
 .appexko{margin-top:3px;font-size:13px;color:var(--muted)}
 .appexspk{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:var(--chip);color:var(--fg);display:grid;place-items:center;cursor:pointer}
 .appexspk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.dfull .dfsup{font-size:11px;font-weight:600;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:4px;vertical-align:1px}   /* 사전 [보충] 뜻 (2026-10-01) */
-/* 선배 메모 (2026-10-01) */
+.dfull .dfsup{font-size:11px;font-weight:600;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:4px;vertical-align:1px}   /* 사전 [보충] 뜻 */
+/* 선배 메모 */
 .snote{margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--chip);text-align:left;display:grid;gap:3px}
 .snoteh{font-size:12px;font-weight:700;color:var(--dim)}
 .snotel{font-size:13px;line-height:1.5;color:var(--fg)}
 
-/* 한자어 맞히기 (2026-10-01) */
+/* 한자어 맞히기 */
 .hanqtop{display:flex;gap:8px;align-items:center;margin-bottom:12px}
 .hanqpane{display:grid;gap:10px;text-align:left}
 .hanrh{margin-top:6px;font-size:13px;font-weight:700;color:var(--dim)}
@@ -2967,48 +2962,48 @@ body.inking #inkcv{pointer-events:auto; cursor:crosshair}
 .hanqmap{font-size:15px}.hanqko{margin-top:4px;font-size:14px;color:var(--dim)}
 .hanqend{font-size:32px;text-align:center;padding:16px}
 
-/* 베트남 기사 — 날짜별 카드뉴스 (2026-10-01) */
+/* 베트남 기사 — 날짜별 카드뉴스 */
 .newsart{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
 .newsart:last-child{border-bottom:0}
 .newsart .newslink{justify-self:start;font-size:14px;text-decoration:none}
 
-/* 카드뉴스 넘기기 — 단어 카드와 같은 틀 (2026-10-01) */
+/* 카드뉴스 넘기기 — 단어 카드와 같은 틀 */
 .newshead{margin:2px 0 10px}
 .card.newscard{padding:0;overflow:hidden;touch-action:pan-y;user-select:none}
 .card.newscard .cardimg{display:block;width:100%;height:auto;margin:0;border-radius:inherit;-webkit-user-drag:none}
 .newspos{text-align:center;font-size:13px;color:var(--dim);margin:10px 0 4px;font-variant-numeric:tabular-nums}
 #subBody .newslink{display:block;text-align:center;margin:6px auto 0;font-size:14px;text-decoration:none}
-.dfull .dfpos.pj{border-style:dashed;opacity:.8}   /* 판정한 품사 (2026-10-01) */
+.dfull .dfpos.pj{border-style:dashed;opacity:.8}   /* 판정한 품사 */
 .appexmore{display:grid;gap:8px}
 .appex .appexbtn{justify-self:start}
 .dictrow.sentrow{grid-template-columns:1fr auto}
 .dictrow.sentrow .dvi{grid-column:1;font-weight:600}
 .dictrow.sentrow .dko{grid-column:1}
 .dictrow.sentrow .dspk{grid-column:2;grid-row:1 / span 2}
-/* 손글씨를 켠 채로도 넘김 단추·머리띠 단추·'다음' 단추는 바로 눌린다 (대표님 지시 2026-10-02) — 글씨판(45)보다 위로 */
+/* 손글씨를 켠 채로도 넘김 단추·머리띠 단추·'다음' 단추는 바로 눌린다 — 글씨판(45)보다 위로 */
 body.inking header, body.inking .pagearrow{z-index:47}
 body.inking #learn .pager{position:relative; z-index:47}
 #autoSnd svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
 #autoSnd.off{color:var(--dim)}
-/* 사전 로마자 검색 — [베트남 단어] [영어 뜻] 단추 (2026-10-02) */
+/* 사전 로마자 검색 — [베트남 단어] [영어 뜻] 단추 */
 .dictout .dtabs{display:flex; gap:8px; margin:4px 0 6px}
 .dictout .dtab{flex:1; padding:9px 8px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--fg); font-weight:700; font-size:14px}
 .dictout .dtab small{font-weight:500; opacity:.7; margin-left:4px}
 .dictout .dtab.on{background:var(--accent); border-color:var(--accent); color:var(--accent-fg, #fff)}
-/* 입모양 세 축 막대 (2026-10-02) */
+/* 입모양 세 축 막대 */
 .mbars{display:grid; gap:5px; margin:6px 2px 4px}
 .mbar{display:grid; grid-template-columns:5.5em 1fr 2.2em; align-items:center; gap:8px; font-size:12.5px; color:var(--dim)}
 .mbar .mbt{display:block; height:8px; border-radius:4px; background:var(--line); overflow:hidden}
 .mbar .mbf{display:block; height:100%; width:0; border-radius:4px; background:#D4537E; transition:width .08s linear}
 .mbar .mbn{text-align:right; font-variant-numeric:tabular-nums}
-/* 관련 챕터 단추 (2026-10-02) */
-.rellinks{display:flex; flex-direction:column; gap:8px; margin:10px 2px 0}   /* 문법·단어·기본기 줄 (2026-10-24) */
+/* 관련 챕터 단추 */
+.rellinks{display:flex; flex-direction:column; gap:8px; margin:10px 2px 0}   /* 문법·단어·기본기 줄 */
 .rellinks .relrow{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
 .rellinks .relrow .rellab{min-width:42px}
 .rellinks[hidden]{display:none}
 .rellinks .rellab{font-size:12px; font-weight:700; color:var(--dim); margin-right:2px}
 .rellinks .relchip{padding:6px 11px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--fg); font-size:13px; line-height:1.3; text-align:left}
-/* 실력 분석 시안 A·B (2026-10-02) */
+/* 실력 분석 시안 A·B */
 .anasum{display:grid; gap:8px; padding:14px 14px 12px; margin:6px 0 12px; border:1px solid var(--line); border-radius:14px; background:var(--card)}
 .anasum .analab{font-size:12.5px; color:var(--dim)}
 .anasum .anabig{font-size:30px; font-weight:800; line-height:1.15; font-variant-numeric:tabular-nums}
@@ -3027,42 +3022,42 @@ body.inking #learn .pager{position:relative; z-index:47}
 .anaradar .analeg i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px}
 .anaradar .analeg i.cur{background:var(--ok, #2a9d5c)}
 .anaradar .analeg i.prev{border:1.5px dashed var(--dim)}
-/* 긴 낱말은 음절 단위로 줄을 바꾼다 (대표님 2026-10-03 "길이가 긴 단어는 2줄로") — 전에는 한 줄로 카드 밖까지 넘쳤다 */
+/* 긴 낱말은 음절 단위로 줄을 바꾼다 — 전에는 한 줄로 카드 밖까지 넘쳤다 */
 button.bigw{flex-wrap:wrap; justify-content:center; row-gap:6px; max-width:100%}
-/* 사전 성조·모자 단추 (2026-10-05) */
+/* 사전 성조·모자 단추 */
 .vkeys{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px; align-items:center}
 .vkeys .vk{min-width:36px; height:36px; padding:0 8px; border-radius:10px; border:1px solid var(--line, #ddd); background:var(--card, #fff); color:var(--fg); font-size:18px; line-height:1; cursor:pointer}
 .vkeys .vk:active{background:var(--accent); color:#fff}
 .vkeys .vksep{width:6px}
-/* 사전 줄의 별(나만의 단어장) — 스피커 왼쪽 (2026-10-05) */
+/* 사전 줄의 별(나만의 단어장) — 스피커 왼쪽 */
 .dictrow:has(.dstar){grid-template-columns:auto auto 1fr auto auto auto}
 .dictrow:has(.dstar) .dstar{grid-column:4; justify-self:end}
 .dictrow:has(.dstar) .dfold{grid-column:5}
 .dictrow:has(.dstar) .dspk{grid-column:6}
-/* 사전 줄의 폴더 (2026-10-09) — 별 오른쪽 */
+/* 사전 줄의 폴더 — 별 오른쪽 */
 .dfold{min-width:40px; height:40px; padding:0 4px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:17px; color:var(--dim); cursor:pointer; filter:grayscale(1); opacity:.6}
 .dfold.on{filter:none; opacity:1; color:var(--accent); font-size:14px; font-weight:700}
 .dstar{width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:22px; color:var(--dim); cursor:pointer}
 .dstar.on{color:#f5b400}
-/* 시험 듣기 문장 보기 (2026-10-06) */
-.sentpeek{width:100%; font-size:17px; line-height:1.5; margin-top:6px; white-space:pre-line}   /* 두 사람 대화는 줄마다 (2026-10-09) */
+/* 시험 듣기 문장 보기 */
+.sentpeek{width:100%; font-size:17px; line-height:1.5; margin-top:6px; white-space:pre-line}   /* 두 사람 대화는 줄마다 */
 
-/* 시험 이어 하기 — 들어가는 화면의 안내 줄 (2026-10-07) */
+/* 시험 이어 하기 — 들어가는 화면의 안내 줄 */
 .resumerow{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:-6px 0 12px; padding:0 4px; font-size:13px}
 .resumetag{color:var(--accent)}
 
-/* 시험지 말하기 — 모범 답안 줄 (2026-10-07) */
+/* 시험지 말하기 — 모범 답안 줄 */
 .fxmrow{display:flex; gap:8px; align-items:flex-start; margin:6px 0; text-align:left; line-height:1.4}
 .fxmrow > button{flex:0 0 auto}
 
-/* 낱말 카드 머리줄의 소묶음 칩 · 세트 목록의 소묶음 줄 (2026-10-07 재편) */
+/* 낱말 카드 머리줄의 소묶음 칩 · 세트 목록의 소묶음 줄 */
 .flgrp{font-size:12px; font-weight:700; padding:4px 9px; border-radius:999px; background:var(--chip); color:var(--dim)}
 
-/* 발음 면: 정면·옆 단면을 위아래로 (2026-10-08) */
+/* 발음 면: 정면·옆 단면을 위아래로 */
 .mouthsvg.stack{display:flex; flex-direction:column; gap:6px}
 .mouthsvg.stack .mouthsvg svg{max-width:none; width:100%}
 
-/* 내 단어장 폴더 (2026-10-08) */
+/* 내 단어장 폴더 */
 .hwb{font-size:13px; color:var(--dim); margin:-2px 0 4px}
 .hwb b{color:var(--fg)}
 .forowwrap{position:relative}
@@ -3083,35 +3078,35 @@ button.bigw{flex-wrap:wrap; justify-content:center; row-gap:6px; max-width:100%}
 .flauto.off{background:var(--chip); color:var(--dim)}
 
 .forowwrap:has(.fomore) .wbcard .accpill{margin-right:44px}   /* ⋯ 단추와 겹치지 않게 */
-/* 모의고사 [답 보기] — 답을 열고 해설을 보여 준다 (대표님 2026-10-08) */
+/* 모의고사 [답 보기] — 답을 열고 해설을 보여 준다 */
 .resumeline{margin:-8px 0 10px; text-align:center; font-size:14px}
 .fxexp{white-space:pre-line; background:color-mix(in srgb, var(--accent) 8%, var(--card)); border:1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); border-radius:12px; padding:10px 12px; margin:10px 0; font-size:14px; line-height:1.55}
-/* 공유로 받은 화면 (대표님 2026-10-08 "공유 받은 사람은 로그인 없이 딱 그 화면만") */
+/* 공유로 받은 화면 */
 .sharebox{display:flex; flex-direction:column; gap:10px; margin-top:8px}
 .sharebox .big{width:100%}
 .sharelink{word-break:break-all; font-size:12px; color:var(--dim); background:var(--chip); border-radius:10px; padding:8px 10px; margin-top:8px; user-select:all; -webkit-user-select:all}
-/* 내 단어장 여러 개 고르기 (대표님 2026-10-08 "한번에 다중 선택, 마우스로 주욱 선택하듯") */
+/* 내 단어장 여러 개 고르기 */
 .wbrow.selmode{cursor:pointer; padding-left:48px; position:relative; user-select:none; -webkit-user-select:none}
 .wbrow.selmode .wbchk{position:absolute; left:0; top:0; bottom:0; width:44px; display:flex; align-items:center; justify-content:center; font-size:20px; color:var(--dim); touch-action:none; border-right:1px dashed var(--line)}
 .wbrow.sel{border-color:var(--accent); background:color-mix(in srgb, var(--accent) 10%, var(--card))}
 .wbrow.sel .wbchk{color:var(--accent)}
-/* 막대는 머리띠 바로 밑에 붙어 따라온다 — 전엔 bottom:0 이라 폰에서 아래 탭 줄(fixed 64px)에 가려 '폴더에 담기'가 안 보였다 (대표님 2026-10-08 "한번에 폴더에 못 넣잖아") */
+/* 막대는 머리띠 바로 밑에 붙어 따라온다 — 전엔 bottom:0 이라 폰에서 아래 탭 줄(fixed 64px)에 가려 '폴더에 담기'가 안 보였다 */
 .wbselbar{position:sticky; top:calc(env(safe-area-inset-top) + 66px); z-index:5; display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:10px 12px; margin:0 0 10px; background:var(--card); border:1px solid var(--accent); border-radius:14px; box-shadow:0 4px 16px rgba(0,0,0,.10)}
 .wbselbar b{margin-right:auto; font-size:14px}
 .wbselbar button{padding:8px 12px; font-size:14px}
 .wbselhint{font-size:12px; color:var(--dim); margin:0 0 8px}
-/* 공유로 받은 화면 — 머리띠·탭 줄 없이 카드만 (2026-10-08) */
+/* 공유로 받은 화면 — 머리띠·탭 줄 없이 카드만 */
 body.sharemode .pagearrow{top:50%}
 .facebtn{border:1px solid var(--accent); color:var(--accent); background:var(--card); border-radius:999px; padding:4px 10px; font-size:13px; cursor:pointer; margin-left:auto}
 .facerow{display:flex; justify-content:flex-start; margin:0 0 8px}
 .facerow .facebtn{margin-left:0}
 body.sharemode #card{position:relative}   /* 공유 카드 단추 줄(.sharetools)의 기준 상자 */
-.sharetools{position:absolute; top:10px; right:10px; display:flex; gap:6px; z-index:5}   /* 단어 카드 상자 안 우측 맨 위 고정 (대표님 2026-10-13 밤 "단어카드 박스 안에서의 우측상단" — 전엔 화면 고정) */
+.sharetools{position:absolute; top:10px; right:10px; display:flex; gap:6px; z-index:5}   /* 단어 카드 상자 안 우측 맨 위 고정 */
 .sharetools .facebtn{margin-left:0}
-/* 내 단어장 줄 — 누르면 단어 카드 (2026-10-09) */
+/* 내 단어장 줄 — 누르면 단어 카드 */
 .wbrow.wbopen{cursor:pointer}
 .wbrow.wbopen:active{background:color-mix(in srgb, var(--accent) 6%, var(--bg))}
-/* 말하기 녹음 중 — 화면 전체 표시 대신 말하기 단추가 천천히 빨갛게 반짝 (대표님 2026-10-09) */
+/* 말하기 녹음 중 — 화면 전체 표시 대신 말하기 단추가 천천히 빨갛게 반짝 */
 button.rec.rec-on, .ibtn.rec-on{animation:recpulse 1.4s ease-in-out infinite}
 @keyframes recpulse{0%,100%{background:var(--bad); color:#fff; border-color:var(--bad)} 50%{background:color-mix(in srgb, var(--bad) 18%, var(--card)); color:var(--bad); border-color:var(--bad)}}
 @media (prefers-reduced-motion: reduce){button.rec.rec-on, .ibtn.rec-on{animation:none}}
@@ -3121,14 +3116,14 @@ button.rec.rec-on, .ibtn.rec-on{animation:recpulse 1.4s ease-in-out infinite}
 /* 결과의 틀린 문제 — 누르면 그 문제 화면 */
 .dwrow.dwopen{cursor:pointer}
 .dwrow.dwopen:active{background:color-mix(in srgb, var(--accent) 6%, var(--bg))}
-/* 쓰기 2 — [Đúng] 한 번에 넣기 (2026-10-11) */
+/* 쓰기 2 — [Đúng] 한 번에 넣기 */
 .dungchip{display:block; margin:8px auto 0; font-size:16px; padding:6px 18px}
-/* 쓰기 3 — 앱 자판으로 여러 줄 (2026-10-11) */
+/* 쓰기 3 — 앱 자판으로 여러 줄 */
 .dictans.fxfreeout{white-space:pre-line; text-align:left; min-height:6.5em; line-height:1.6}
 .fxmarks{margin:10px 0; line-height:1.8; font-size:16px}
 .fxmarks span[data-r="ok"]{color:var(--good,#2e7d32); font-weight:800}
 .fxmarks span[data-r="no"]{color:var(--bad); font-weight:800}
-/* 앱 자판 글 — 커서 (2026-10-11 "커서 이동해서 고칠 수 있게") */
+/* 앱 자판 글 — 커서 */
 .dictans.vedit{white-space:pre-wrap; word-break:break-word; cursor:text}
 .vedit .vch{cursor:text}
 .vedit .vph{color:var(--dim)}
@@ -3136,11 +3131,11 @@ button.rec.rec-on, .ibtn.rec-on{animation:recpulse 1.4s ease-in-out infinite}
 @keyframes vcblink{50%{opacity:0}}
 @media (prefers-reduced-motion: reduce){.vcaret{animation:none}}
 .vk.mv{flex:0 0 auto; min-width:40px}
-/* 녹음 중 — 화면 전체 큰 빨간 테두리가 천천히 반짝 (2026-10-11) */
+/* 녹음 중 — 화면 전체 큰 빨간 테두리가 천천히 반짝 */
 body.recording::after{content:''; position:fixed; inset:0; border:8px solid #e0384a; border-radius:14px; pointer-events:none; z-index:99999; animation:recglow 1.4s ease-in-out infinite}
 @keyframes recglow{0%,100%{opacity:1} 50%{opacity:.25}}
 @media (prefers-reduced-motion: reduce){body.recording::after{animation:none}}
-/* 틀린 것 다시 보기 — 내 답 · 정답 (2026-10-11) */
+/* 틀린 것 다시 보기 — 내 답 · 정답 */
 .myans{margin:8px 0 12px; border:1px solid var(--line); border-radius:12px; background:var(--card); overflow:hidden}
 .marow{display:flex; gap:10px; align-items:baseline; padding:9px 12px; font-size:16px; line-height:1.5}
 .marow + .marow{border-top:1px solid var(--line)}
@@ -3151,7 +3146,7 @@ body.recording::after{content:''; position:fixed; inset:0; border:8px solid #e03
 .marow i[data-r="ok"]{color:var(--ok); font-style:normal; font-weight:800}
 .marow i[data-r="no"]{color:var(--bad); font-style:normal; font-weight:800}
 .picgrid .picopt[data-r]{cursor:default}
-/* 챕터 단어 목록 카드 · 틀린 단어/문법 목록 (2026-10-11) */
+/* 챕터 단어 목록 카드 · 틀린 단어/문법 목록 */
 .wlist{display:flex; flex-direction:column; gap:6px; max-height:58vh; overflow:auto; margin:4px 0 10px; text-align:left; width:100%; align-self:stretch; box-sizing:border-box}
 .wwlist{max-height:none}
 .wlrow{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--fg); text-align:left; cursor:pointer; font-size:17px}
@@ -3170,15 +3165,15 @@ body.recording::after{content:''; position:fixed; inset:0; border:8px solid #e03
 .ppmark{font-weight:800}
 .ppitem.ok .ppmark{color:var(--ok)} .ppitem.no .ppmark{color:var(--bad)}
 .ppitem .fximg{max-height:180px}
-/* 오답 현황 — 두 번 이상 틀린 문항 (2026-10-11) */
+/* 오답 현황 — 두 번 이상 틀린 문항 */
 .dwrow.rep{position:relative; border-color:var(--bad); background:color-mix(in srgb, var(--bad) 12%, var(--card)); padding-right:52px}
 .dwrow .repcnt{position:absolute; right:12px; top:50%; transform:translateY(-50%); font-weight:800; color:var(--bad); font-size:16px}
 .whist .extools{margin:0 0 14px}
 
 
-/* 사전 성조·모자 줄 — 모자 단추 하나 (2026-10-12) */
+/* 사전 성조·모자 줄 — 모자 단추 하나 */
 .vkeys .vk.vkhat{white-space:nowrap; min-width:3.2em; padding-left:8px; padding-right:8px}
-/* 모자 단추가 모양별 셋이 되어(2026-10-13) 성조 다섯 + 모자 셋 + đ = 아홉 — 폰 폭에서도 한 줄에 */
+/* 모자 단추가 모양별 셋이 되어 성조 다섯 + 모자 셋 + đ = 아홉 — 폰 폭에서도 한 줄에 */
 @media (max-width: 560px){
   .vkeys{flex-wrap:nowrap; gap:4px}
   .vkeys .vk{flex:1 1 0; min-width:0; padding:0 2px; font-size:17px}
@@ -3195,7 +3190,7 @@ body.recording::after{content:''; position:fixed; inset:0; border:8px solid #e03
 .extools.exinl{flex-direction:row; margin:6px 0 10px} .extools.exinl button{flex:1}
 
 
-/* 시험에서 답한 뒤 — 고른 것을 잠깐 보이고 다음 문제로 밀어 넘긴다 (대표님 2026-10-12 "답이 선택됐고 다음 문제로 넘어가는 걸 알 수 있게"). 맞았는지는 안 보인다 */
+/* 시험에서 답한 뒤 — 고른 것을 잠깐 보이고 다음 문제로 밀어 넘긴다. 맞았는지는 안 보인다 */
 .opts button.chosen, .picgrid .picopt.chosen{border-width:2px; border-color:var(--accent); background:color-mix(in srgb, var(--accent) 16%, var(--card)); color:var(--fg); font-weight:700; opacity:1; position:relative}
 .chosenmk{position:absolute; top:50%; right:12px; transform:translateY(-50%); width:24px; height:24px; border-radius:50%; background:var(--accent); color:#fff; font-style:normal; font-weight:800; font-size:14px; line-height:24px; text-align:center; animation:chosenpop .22s ease-out}
 .picgrid .picopt.chosen .chosenmk{top:8px; right:8px; transform:none}
@@ -3209,7 +3204,7 @@ body.recording::after{content:''; position:fixed; inset:0; border:8px solid #e03
 @keyframes chosenpop{from{opacity:0}}
 @media (prefers-reduced-motion: reduce){#quizBody.qout, #quizBody.qin, .chosenmk{animation:none}}
 
-/* 정답 모두 (2026-10-12) — 쓰기 3 은 채점 틀 그대로: 통째 문장 · 주어 칸 + 술어 칸 · 앞뒤 말 · 잇는 말 */
+/* 정답 모두 — 쓰기 3 은 채점 틀 그대로: 통째 문장 · 주어 칸 + 술어 칸 · 앞뒤 말 · 잇는 말 */
 .marow.stack{flex-direction:column; align-items:stretch; gap:6px}
 .w3all{font-size:14px; line-height:1.55; color:var(--fg); font-weight:500}
 .w3say{padding-bottom:8px}
@@ -3223,13 +3218,13 @@ body.recording::after{content:''; position:fixed; inset:0; border:8px solid #e03
 .fxalts b{display:block; font-size:12px; color:var(--dim)}
 .w3exp{white-space:normal}
 .marow[data-r="ok"] .w3all span{color:var(--fg); font-weight:500}
-/* 테스트·시험의 필기 단추 — 문제 번호 줄 [✎][답 보기][스킵] (2026-10-12). 켜면 떠 있는 단추처럼 파랑 */
+/* 테스트·시험의 필기 단추 — 문제 번호 줄 [✎][답 보기][스킵]. 켜면 떠 있는 단추처럼 파랑 */
 .qcount .qtools .qpen{width:40px; height:36px; padding:0; display:grid; place-items:center; border-radius:10px}
 .qcount .qtools .qpen svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
 .qcount .qtools .qpen.on{background:var(--accent); border-color:var(--accent); color:var(--accent-fg)}
 body.inking #quiz .qcount{position:relative; z-index:47}
 
-/* 문법 카드 자세히 — 쓰임·자리·비교·주의 (2026-10-12 대표님 "어디에 놓는지, 비슷한 말과 비교까지 자세하게") */
+/* 문법 카드 자세히 — 쓰임·자리·비교·주의 */
 .gramd{margin:10px 0 8px; border:1px solid var(--line); border-radius:12px; background:var(--card); overflow:hidden; text-align:left}
 .gdrow{display:grid; grid-template-columns:44px minmax(0,1fr); gap:10px; padding:9px 12px; font-size:14.5px; line-height:1.6; color:var(--fg)}
 .gdrow + .gdrow{border-top:1px solid var(--line)}
@@ -3241,18 +3236,18 @@ body.inking #quiz .qcount{position:relative; z-index:47}
 .gdrow .gdw{font-style:normal; font-weight:700; color:var(--fg); background:color-mix(in srgb, var(--accent) 12%, transparent); border-radius:6px; padding:0 5px; margin-right:2px}
 .gdrow.gdwarn > b{color:var(--bad)}
 
-.reviewmine{margin:12px 0 8px; padding:9px 12px; border:2px solid var(--bad); border-radius:10px; color:var(--fg); font-size:16px}   /* 틀린 문제 다시 보기의 내 답 (2026-10-19) */
+.reviewmine{margin:12px 0 8px; padding:9px 12px; border:2px solid var(--bad); border-radius:10px; color:var(--fg); font-size:16px}   /* 틀린 문제 다시 보기의 내 답 */
 .reviewmine span{color:var(--bad); font-weight:700; margin-right:6px}
 
-/* 뜻별 예문 (2026-10-24) — 예문이 있는 뜻은 누를 수 있게, 연 뜻은 밑줄 */
+/* 뜻별 예문 — 예문이 있는 뜻은 누를 수 있게, 연 뜻은 밑줄 */
 .senselist .sn.hasex{cursor:pointer; text-decoration:underline dotted; text-underline-offset:3px}
-.senselist .sn.open{font-weight:700; color:var(--fg)}   /* 고른 뜻은 굵게만 (대표님 2026-10-24 "파란색으로 표시하지 마라") */
+.senselist .sn.open{font-weight:700; color:var(--fg)}   /* 고른 뜻은 굵게만 */
 .senseex{margin:8px 0 4px; padding:8px 10px; border:1px solid var(--line); border-radius:12px; background:var(--card); display:flex; flex-direction:column; gap:8px; text-align:left}
 .senseexrow{cursor:pointer}
 .senseexko{font-size:13px; color:var(--dim); margin-top:2px}
 
-.rellinks .relhead{font-size:13px; font-weight:800; color:var(--fg)}   /* '관련' 머리 (2026-10-24) */
-/* 문법 카드 — 설명을 맨 위에, 한 문장 한 줄 (대표님 2026-10-26 "가독성 좋게") */
+.rellinks .relhead{font-size:13px; font-weight:800; color:var(--fg)}   /* '관련' 머리 */
+/* 문법 카드 — 설명을 맨 위에, 한 문장 한 줄 */
 .card .gramt .gramtsub{display:block; font-size:15px; font-weight:600; color:var(--dim); margin-top:4px; line-height:1.45}
 .card .rulenote.gramexp{background:var(--surface-2,#f6f8fa); border:1px solid var(--line); border-radius:12px; padding:14px 16px; text-align:left; font-size:16px; line-height:1.7; color:var(--fg); margin:10px 0 12px}
 .card .gramexp p, .gdrow p{margin:0}
