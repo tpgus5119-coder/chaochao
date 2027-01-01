@@ -71,7 +71,7 @@
     ]
    },
    "card": 7,
-   "n": 106
+   "n": 110
   },
   {
    "ts": "2026-12-31",
@@ -144,7 +144,7 @@
     ]
    },
    "card": 5,
-   "n": 105
+   "n": 109
   },
   {
    "ts": "2026-12-31",
@@ -397,7 +397,7 @@
     ],
     "extra": []
    },
-   "n": 104
+   "n": 108
   },
   {
    "ts": "2026-12-31",
@@ -470,7 +470,7 @@
     ]
    },
    "card": 6,
-   "n": 103
+   "n": 107
   },
   {
    "ts": "2026-12-31",
@@ -543,7 +543,7 @@
     ]
    },
    "card": 11,
-   "n": 102
+   "n": 106
   },
   {
    "ts": "2026-12-31",
@@ -616,7 +616,249 @@
     ]
    },
    "card": 14,
-   "n": 101
+   "n": 105
+  },
+  {
+   "ts": "2026-12-31",
+   "day": "N055.html",
+   "track": "news",
+   "theme": "자원봉사",
+   "title": "High school students bring clean water to Vietnam's northern highlands",
+   "u": "https://e.vnexpress.net/news/life/high-school-students-bring-clean-water-to-vietnam-s-northern-highlands-5157055.html",
+   "cat": "사회",
+   "intro": "고등학생들이 북부 산간 지역 학교에 깨끗한 물과 시설을 지원했습니다. 자원봉사자들은 아이들에게 위생 교육과 다양한 활동을 함께 진행했습니다.",
+   "words": [
+    {
+     "vi": "nước",
+     "ko": "물",
+     "kr_read": "느억",
+     "emoji": "💧",
+     "en": "a glass of clean water",
+     "tones": [
+      {
+       "syl": "nước",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-nuoc.webp"
+    },
+    {
+     "vi": "trường",
+     "ko": "학교",
+     "kr_read": "쯔엉",
+     "emoji": "🏫",
+     "en": "a school building",
+     "tones": [
+      {
+       "syl": "trường",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-truong.webp"
+    },
+    {
+     "vi": "học sinh",
+     "ko": "학생",
+     "kr_read": "혹 씬",
+     "emoji": "🎒",
+     "en": "a student with a backpack",
+     "tones": [
+      {
+       "syl": "học",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "sinh",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-hoc-sinh.webp"
+    },
+    {
+     "vi": "trẻ em",
+     "ko": "어린이",
+     "kr_read": "째 앰",
+     "emoji": "👶",
+     "en": "smiling children playing",
+     "tones": [
+      {
+       "syl": "trẻ",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "em",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-tre-em.webp"
+    },
+    {
+     "vi": "nhà vệ sinh",
+     "ko": "화장실",
+     "kr_read": "냐 베 씬",
+     "emoji": "🚻",
+     "en": "a clean restroom door",
+     "tones": [
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "vệ",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "sinh",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-nha-ve-sinh.webp"
+    },
+    {
+     "vi": "xà phòng",
+     "ko": "비누",
+     "kr_read": "싸 퐁",
+     "emoji": "🧼",
+     "en": "a bar of soap",
+     "tones": [
+      {
+       "syl": "xà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "phòng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-xa-phong.webp"
+    }
+   ],
+   "dialog": {
+    "title": "자원봉사",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Ở đây có nước sạch không?",
+      "ko": "여기 깨끗한 물이 있나요?",
+      "kr_read": "어 더이 꼬 느억 싹 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "đây",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "nước",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "sạch",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Có, chúng ta có nước sạch rồi.",
+      "ko": "네, 우리에게 깨끗한 물이 있어요.",
+      "kr_read": "꼬 쭝 따 꼬 느억 싹 조이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Có,",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "chúng",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "ta",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "nước",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "sạch",
+        "name": "nặng",
+        "ko": "짧고 무겁게",
+        "shape": "↓"
+       },
+       {
+        "syl": "rồi.",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 104
   },
   {
    "ts": "2026-12-31",
@@ -858,7 +1100,509 @@
     ],
     "extra": []
    },
-   "n": 100
+   "n": 103
+  },
+  {
+   "ts": "2026-12-31",
+   "day": "Nno=44876",
+   "track": "news",
+   "theme": "유리 수출",
+   "title": "베트남, '유리' 수출 두 자릿수 증가세…11월까지 15억 달러 전년동기比 13.5%↑",
+   "u": "https://www.insidevina.com/news/articleView.html?idxno=44876",
+   "cat": "경제",
+   "intro": "올해 베트남 유리 수출액이 전년 대비 13.5% 증가했습니다. 포장 용기 등 범용 제품이 수출 성장을 이끌었습니다.",
+   "words": [
+    {
+     "vi": "thủy tinh",
+     "ko": "유리",
+     "kr_read": "투이 띤",
+     "emoji": "🥛",
+     "en": "a clear glass drinking cup",
+     "tones": [
+      {
+       "syl": "thủy",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "tinh",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-thuy-tinh.webp"
+    },
+    {
+     "vi": "sản phẩm",
+     "ko": "제품",
+     "kr_read": "싼 펌",
+     "emoji": "📦",
+     "en": "boxes of products stacked on a pallet",
+     "tones": [
+      {
+       "syl": "sản",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "phẩm",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-san-pham.webp"
+    },
+    {
+     "vi": "nhà máy",
+     "ko": "공장",
+     "kr_read": "냐 마이",
+     "emoji": "🏭",
+     "en": "a large factory building with chimneys",
+     "tones": [
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "máy",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-nha-may.webp"
+    },
+    {
+     "vi": "đơn hàng",
+     "ko": "주문",
+     "kr_read": "던 항",
+     "emoji": "📋",
+     "en": "a clipboard with an order paper",
+     "tones": [
+      {
+       "syl": "đơn",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "hàng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-don-hang.webp"
+    },
+    {
+     "vi": "bao bì",
+     "ko": "포장재",
+     "kr_read": "바오 비",
+     "emoji": "📦",
+     "en": "cardboard packaging boxes",
+     "tones": [
+      {
+       "syl": "bao",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "bì",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-bao-bi.webp"
+    },
+    {
+     "vi": "xuất khẩu",
+     "ko": "수출",
+     "kr_read": "쑤엇 커우",
+     "emoji": "🚢",
+     "en": "a cargo container ship at sea",
+     "tones": [
+      {
+       "syl": "xuất",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "khẩu",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-xuat-khau.webp"
+    }
+   ],
+   "dialog": {
+    "title": "유리 수출",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Đơn hàng này xuất khẩu đúng không?",
+      "ko": "이 주문건은 수출용인가요?",
+      "kr_read": "던 항 나이 쑤엇 커우 둥 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Đơn",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "hàng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "xuất",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "khẩu",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "đúng",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Đúng rồi, sản phẩm này xuất khẩu.",
+      "ko": "맞아요, 이 제품은 수출용이에요.",
+      "kr_read": "둥 조이 싼 펌 나이 쑤엇 커우",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Đúng",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "rồi,",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "sản",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "phẩm",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "xuất",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "khẩu.",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 102
+  },
+  {
+   "ts": "2026-12-31",
+   "day": "N150.html",
+   "track": "news",
+   "theme": "식당에서 식사",
+   "title": "Mediterra Saigon puts Vietnamese seafood at the heart of Mediterranean cuisine",
+   "u": "https://e.vnexpress.net/news/life/mediterra-saigon-puts-vietnamese-seafood-at-the-heart-of-mediterranean-cuisine-5162150.html",
+   "cat": "문화·생활",
+   "intro": "호치민에 베트남 해산물 지중해 식당이 열렸습니다. 신선한 현지 재료와 수입 식재료를 함께 씁니다.",
+   "words": [
+    {
+     "vi": "nhà hàng",
+     "ko": "식당",
+     "kr_read": "냐 항",
+     "emoji": "🍽️",
+     "en": "a cozy restaurant building",
+     "tones": [
+      {
+       "syl": "nhà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "hàng",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-nha-hang.webp"
+    },
+    {
+     "vi": "hải sản",
+     "ko": "해산물",
+     "kr_read": "하이 싼",
+     "emoji": "🦞",
+     "en": "fresh raw seafood on a plate",
+     "tones": [
+      {
+       "syl": "hải",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      },
+      {
+       "syl": "sản",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-hai-san.webp"
+    },
+    {
+     "vi": "tươi",
+     "ko": "신선하다",
+     "kr_read": "뜨어이",
+     "emoji": "🐟",
+     "en": "a fresh fish on ice",
+     "tones": [
+      {
+       "syl": "tươi",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-tuoi.webp"
+    },
+    {
+     "vi": "đầu bếp",
+     "ko": "요리사",
+     "kr_read": "더우 벱",
+     "emoji": "🧑‍🍳",
+     "en": "a chef wearing a white hat",
+     "tones": [
+      {
+       "syl": "đầu",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "bếp",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-dau-bep.webp"
+    },
+    {
+     "vi": "món ăn",
+     "ko": "음식",
+     "kr_read": "몬 안",
+     "emoji": "🍲",
+     "en": "a warm dish of food on a table",
+     "tones": [
+      {
+       "syl": "món",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "ăn",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-mon-an.webp"
+    },
+    {
+     "vi": "rượu vang",
+     "ko": "와인",
+     "kr_read": "즈어우 방",
+     "emoji": "🍷",
+     "en": "a glass of red wine",
+     "tones": [
+      {
+       "syl": "rượu",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      },
+      {
+       "syl": "vang",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-ruou-vang.webp"
+    }
+   ],
+   "dialog": {
+    "title": "식당에서 식사",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Ở đây có hải sản tươi không?",
+      "ko": "여기 신선한 해산물 있어요?",
+      "kr_read": "어 더이 꼬 하이 싼 뜨어이 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "đây",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "hải",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "sản",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "tươi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Có, hải sản ở đây rất ngon.",
+      "ko": "네, 여기 해산물이 아주 맛있어요.",
+      "kr_read": "꼬 하이 싼 어 더이 젓 응온",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Có,",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "hải",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "sản",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "đây",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "rất",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "ngon.",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 101
   },
   {
    "ts": "2026-12-31",
@@ -931,7 +1675,7 @@
     ]
    },
    "card": 12,
-   "n": 99
+   "n": 100
   },
   {
    "ts": "2026-12-31",
@@ -1147,7 +1891,7 @@
     ],
     "extra": []
    },
-   "n": 98
+   "n": 99
   },
   {
    "ts": "2026-12-31",
@@ -1220,7 +1964,7 @@
     ]
    },
    "card": 15,
-   "n": 97
+   "n": 98
   },
   {
    "ts": "2026-12-31",
@@ -1293,7 +2037,7 @@
     ]
    },
    "card": 2,
-   "n": 96
+   "n": 97
   },
   {
    "ts": "2026-12-31",
@@ -1366,7 +2110,7 @@
     ]
    },
    "card": 10,
-   "n": 95
+   "n": 96
   },
   {
    "ts": "2026-12-31",
@@ -1439,7 +2183,7 @@
     ]
    },
    "card": 13,
-   "n": 94
+   "n": 95
   },
   {
    "ts": "2026-12-31",
@@ -1681,7 +2425,7 @@
     ],
     "extra": []
    },
-   "n": 93
+   "n": 94
   },
   {
    "ts": "2026-12-31",
@@ -1754,7 +2498,7 @@
     ]
    },
    "card": 1,
-   "n": 92
+   "n": 93
   },
   {
    "ts": "2026-12-31",
@@ -1996,7 +2740,7 @@
     ],
     "extra": []
    },
-   "n": 91
+   "n": 92
   },
   {
    "ts": "2026-12-31",
@@ -2069,7 +2813,7 @@
     ]
    },
    "card": 9,
-   "n": 90
+   "n": 91
   },
   {
    "ts": "2026-12-31",
@@ -2298,6 +3042,229 @@
         "name": "sắc",
         "ko": "짧게 올라감",
         "shape": "／"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 90
+  },
+  {
+   "ts": "2026-12-31",
+   "day": "Nno=44867",
+   "track": "news",
+   "theme": "가격 인상",
+   "title": "베트남, 부가세 10% 복귀 앞두고 ‘선구매·가격 인상’ 저울질…뗏(설) 대목 앞 업계 부담",
+   "u": "https://www.insidevina.com/news/articleView.html?idxno=44867",
+   "cat": "경제",
+   "intro": "베트남 부가세율이 내년부터 10%로 환원됩니다. 뗏 대목을 앞두고 가격 인상과 선구매가 늘고 있습니다.",
+   "words": [
+    {
+     "vi": "thuế",
+     "ko": "세금",
+     "kr_read": "투에",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "thuế",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "giá",
+     "ko": "가격",
+     "kr_read": "자",
+     "emoji": "🏷️",
+     "en": "a price tag on an item",
+     "tones": [
+      {
+       "syl": "giá",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-gia.webp"
+    },
+    {
+     "vi": "tăng",
+     "ko": "오르다",
+     "kr_read": "땅",
+     "emoji": "📈",
+     "en": "a rising red arrow on a graph",
+     "tones": [
+      {
+       "syl": "tăng",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-tang.webp"
+    },
+    {
+     "vi": "hóa đơn",
+     "ko": "세금계산서, 영수증",
+     "kr_read": "호아 던",
+     "emoji": "🧾",
+     "en": "a printed paper receipt bill",
+     "tones": [
+      {
+       "syl": "hóa",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "đơn",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-hoa-don.webp"
+    },
+    {
+     "vi": "quà",
+     "ko": "선물",
+     "kr_read": "꽈",
+     "emoji": "🎁",
+     "en": "a gift box tied with a ribbon",
+     "tones": [
+      {
+       "syl": "quà",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-qua.webp"
+    },
+    {
+     "vi": "thông báo",
+     "ko": "공지, 알림",
+     "kr_read": "통 바오",
+     "emoji": "📢",
+     "en": "a paper notice pinned to a board",
+     "tones": [
+      {
+       "syl": "thông",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "báo",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-thong-bao.webp"
+    }
+   ],
+   "dialog": {
+    "title": "가격 인상",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Sang năm giá hàng này tăng à?",
+      "ko": "내년에 이 물건 가격 올라요?",
+      "kr_read": "쌍 남 자 항 나이 땅 아",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Sang",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "năm",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "giá",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "hàng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "tăng",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "à?",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Vâng, thuế tăng nên giá tăng.",
+      "ko": "네, 세금이 올라서 가격이 올라요.",
+      "kr_read": "벙 투에 땅 넨 자 땅",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Vâng,",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "thuế",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "tăng",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nên",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "giá",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "tăng.",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
        }
       ],
       "gloss": []
@@ -14937,5 +15904,5 @@
    "n": 1
   }
  ],
- "updated": "2027-01-01 03:23"
+ "updated": "2027-01-01 11:11"
 }
