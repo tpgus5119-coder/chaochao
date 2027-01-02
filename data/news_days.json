@@ -210,7 +210,7 @@
     ],
     "extra": []
    },
-   "n": 106
+   "n": 110
   },
   {
    "ts": "2027-01-01",
@@ -437,7 +437,7 @@
     ],
     "extra": []
    },
-   "n": 105
+   "n": 109
   },
   {
    "ts": "2026-12-31",
@@ -510,7 +510,7 @@
     ]
    },
    "card": 7,
-   "n": 104
+   "n": 108
   },
   {
    "ts": "2026-12-31",
@@ -583,7 +583,253 @@
     ]
    },
    "card": 5,
-   "n": 103
+   "n": 107
+  },
+  {
+   "ts": "2026-12-31",
+   "day": "Nno=44868",
+   "track": "news",
+   "theme": "직장의 워라밸",
+   "title": "\"승진하기 싫어요\" 베트남 젊은 직장인들, 고액 임금보다 ‘워라밸’ 우선",
+   "u": "https://www.insidevina.com/news/articleView.html?idxno=44868",
+   "cat": "일자리",
+   "intro": "베트남 청년층은 승진보다 워라밸을 우선시한다. 업무 압박이 크면 높은 임금도 거절하는 경향이다.",
+   "words": [
+    {
+     "vi": "thăng tiến",
+     "ko": "승진하다",
+     "kr_read": "탕 띠엔",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "thăng",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "tiến",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ]
+    },
+    {
+     "vi": "thời gian",
+     "ko": "시간",
+     "kr_read": "터이 잔",
+     "emoji": "⏰",
+     "en": "a round wall clock",
+     "tones": [
+      {
+       "syl": "thời",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "gian",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-thoi-gian.webp"
+    },
+    {
+     "vi": "an toàn",
+     "ko": "안정적이다, 안전하다",
+     "kr_read": "안 또안",
+     "emoji": "",
+     "en": "",
+     "tones": [
+      {
+       "syl": "an",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "toàn",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ]
+    },
+    {
+     "vi": "công việc",
+     "ko": "일, 업무",
+     "kr_read": "꽁 비엑",
+     "emoji": "💼",
+     "en": "a person working on a laptop at a desk",
+     "tones": [
+      {
+       "syl": "công",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "việc",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-cong-viec.webp"
+    },
+    {
+     "vi": "công ty",
+     "ko": "회사",
+     "kr_read": "꽁 띠",
+     "emoji": "🏢",
+     "en": "a modern office building exterior",
+     "tones": [
+      {
+       "syl": "công",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "ty",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-cong-ty.webp"
+    },
+    {
+     "vi": "lương",
+     "ko": "월급, 임금",
+     "kr_read": "르엉",
+     "emoji": "💰",
+     "en": "a stack of money bills",
+     "tones": [
+      {
+       "syl": "lương",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-luong.webp"
+    }
+   ],
+   "dialog": {
+    "title": "직장의 워라밸",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Hôm nay anh có làm thêm không?",
+      "ko": "오늘 야근해요?",
+      "kr_read": "홈 나이 아인 꼬 람 템 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Hôm",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "anh",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "làm",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "thêm",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Không, tôi muốn về nhà nghỉ ngơi.",
+      "ko": "아니요, 저는 집에 가서 쉬고 싶어요.",
+      "kr_read": "콩 또이 무온 베 냐 응이 응어이",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Không,",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "tôi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "muốn",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "về",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "nhà",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "nghỉ",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "ngơi.",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 106
   },
   {
    "ts": "2026-12-31",
@@ -836,7 +1082,7 @@
     ],
     "extra": []
    },
-   "n": 102
+   "n": 105
   },
   {
    "ts": "2026-12-31",
@@ -909,7 +1155,7 @@
     ]
    },
    "card": 6,
-   "n": 101
+   "n": 104
   },
   {
    "ts": "2026-12-31",
@@ -982,7 +1228,7 @@
     ]
    },
    "card": 11,
-   "n": 100
+   "n": 103
   },
   {
    "ts": "2026-12-31",
@@ -1055,7 +1301,7 @@
     ]
    },
    "card": 14,
-   "n": 99
+   "n": 102
   },
   {
    "ts": "2026-12-31",
@@ -1297,7 +1543,213 @@
     ],
     "extra": []
    },
-   "n": 98
+   "n": 101
+  },
+  {
+   "ts": "2026-12-31",
+   "day": "Nno=44870",
+   "track": "news",
+   "theme": "인공지능 지출",
+   "title": "베트남 소비자들, ‘생성형 AI’ 지출 급증세…올해 3,620만 달러 전년比 2배↑",
+   "u": "https://www.insidevina.com/news/articleView.html?idxno=44870",
+   "cat": "일자리",
+   "intro": "베트남에서 생성형 인공지능(AI) 앱 지출이 크게 늘었습니다. 특히 챗GPT의 인기가 높으며 유료 이용이 빠르게 증가하고 있습니다.",
+   "words": [
+    {
+     "vi": "tiền",
+     "ko": "돈",
+     "kr_read": "띠엔",
+     "emoji": "💵",
+     "en": "a stack of paper money",
+     "tones": [
+      {
+       "syl": "tiền",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-tien.webp"
+    },
+    {
+     "vi": "năm",
+     "ko": "해",
+     "kr_read": "남",
+     "emoji": "📅",
+     "en": "a wall calendar showing a year",
+     "tones": [
+      {
+       "syl": "năm",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-nam.webp"
+    },
+    {
+     "vi": "tăng",
+     "ko": "증가",
+     "kr_read": "땅",
+     "emoji": "📈",
+     "en": "an upward trending chart arrow",
+     "tones": [
+      {
+       "syl": "tăng",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-tang.webp"
+    },
+    {
+     "vi": "nhạc",
+     "ko": "음악",
+     "kr_read": "냑",
+     "emoji": "🎵",
+     "en": "a musical note symbol",
+     "tones": [
+      {
+       "syl": "nhạc",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-nhac.webp"
+    },
+    {
+     "vi": "mua",
+     "ko": "사다",
+     "kr_read": "무어",
+     "emoji": "🛒",
+     "en": "a shopping cart in a store",
+     "tones": [
+      {
+       "syl": "mua",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-mua.webp"
+    },
+    {
+     "vi": "nhanh",
+     "ko": "빠르다",
+     "kr_read": "나인",
+     "emoji": "⚡",
+     "en": "a yellow lightning bolt",
+     "tones": [
+      {
+       "syl": "nhanh",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-nhanh.webp"
+    }
+   ],
+   "dialog": {
+    "title": "인공지능 지출",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Anh mua bản AI mới không?",
+      "ko": "새로운 AI 버전을 살 겁니까?",
+      "kr_read": "아인 무어 반 아이 머이 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Anh",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "mua",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "bản",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "AI",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "mới",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Không, tôi dùng bản miễn phí.",
+      "ko": "아니요, 저는 무료 버전을 씁니다.",
+      "kr_read": "콩 또이 중 반 미엔 피",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Không,",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "tôi",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "dùng",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "bản",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "miễn",
+        "name": "ngã",
+        "ko": "끊었다 올림",
+        "shape": "∿"
+       },
+       {
+        "syl": "phí.",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 100
   },
   {
    "ts": "2026-12-31",
@@ -1539,7 +1991,7 @@
     ],
     "extra": []
    },
-   "n": 97
+   "n": 99
   },
   {
    "ts": "2026-12-31",
@@ -1793,7 +2245,7 @@
     ],
     "extra": []
    },
-   "n": 96
+   "n": 98
   },
   {
    "ts": "2026-12-31",
@@ -2041,7 +2493,7 @@
     ],
     "extra": []
    },
-   "n": 95
+   "n": 97
   },
   {
    "ts": "2026-12-31",
@@ -2114,7 +2566,7 @@
     ]
    },
    "card": 12,
-   "n": 94
+   "n": 96
   },
   {
    "ts": "2026-12-31",
@@ -2330,7 +2782,7 @@
     ],
     "extra": []
    },
-   "n": 93
+   "n": 95
   },
   {
    "ts": "2026-12-31",
@@ -2403,7 +2855,267 @@
     ]
    },
    "card": 15,
-   "n": 92
+   "n": 94
+  },
+  {
+   "ts": "2026-12-31",
+   "day": "N367.html",
+   "track": "news",
+   "theme": "새해 맞이",
+   "title": "Fireworks light up Vietnam as millions welcome 2027",
+   "u": "https://e.vnexpress.net/evolution/news/fireworks-light-up-vietnam-as-millions-welcome-2027-5162367.html",
+   "cat": "사회",
+   "intro": "베트남 전역에서 화려한 불꽃놀이와 함께 2027년 새해를 맞이했습니다. 하노이와 호치민 등 주요 도시에서 수많은 인파가 새해를 축하했습니다.",
+   "words": [
+    {
+     "vi": "năm mới",
+     "ko": "새해",
+     "kr_read": "남 머이",
+     "emoji": "🎆",
+     "en": "a calendar showing the new year with fireworks",
+     "tones": [
+      {
+       "syl": "năm",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      },
+      {
+       "syl": "mới",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-nam-moi.webp"
+    },
+    {
+     "vi": "bắn pháo hoa",
+     "ko": "불꽃놀이",
+     "kr_read": "반 파오 호아",
+     "emoji": "🎇",
+     "en": "colorful fireworks exploding in the night sky",
+     "tones": [
+      {
+       "syl": "bắn",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "pháo",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "hoa",
+       "name": "ngang",
+       "ko": "평평하게 그대로",
+       "shape": "—"
+      }
+     ],
+     "img": "n-ban-phao-hoa.webp"
+    },
+    {
+     "vi": "thành phố",
+     "ko": "도시",
+     "kr_read": "타인 포",
+     "emoji": "🏙️",
+     "en": "a modern city skyline with tall buildings",
+     "tones": [
+      {
+       "syl": "thành",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "phố",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-thanh-pho.webp"
+    },
+    {
+     "vi": "đường",
+     "ko": "거리",
+     "kr_read": "드엉",
+     "emoji": "🛣️",
+     "en": "a busy street filled with many people",
+     "tones": [
+      {
+       "syl": "đường",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-duong.webp"
+    },
+    {
+     "vi": "người",
+     "ko": "사람",
+     "kr_read": "응으어이",
+     "emoji": "🧑",
+     "en": "a person smiling",
+     "tones": [
+      {
+       "syl": "người",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-nguoi.webp"
+    },
+    {
+     "vi": "bầu trời",
+     "ko": "하늘",
+     "kr_read": "버우 쩌이",
+     "emoji": "🌌",
+     "en": "a clear night sky with stars",
+     "tones": [
+      {
+       "syl": "bầu",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      },
+      {
+       "syl": "trời",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-bau-troi.webp"
+    }
+   ],
+   "dialog": {
+    "title": "새해 맞이",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Hôm nay bắn pháo hoa ở đâu?",
+      "ko": "오늘 어디서 불꽃놀이를 해요?",
+      "kr_read": "홈 나이 반 파오 호아 어 더우",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Hôm",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "nay",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "bắn",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "pháo",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "hoa",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "đâu?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Ở trung tâm thành phố có bắn pháo hoa.",
+      "ko": "도심에서 불꽃놀이를 해요.",
+      "kr_read": "어 쭝 떰 타인 포 꼬 반 파오 호아",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "trung",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "tâm",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "thành",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "phố",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "bắn",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "pháo",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "hoa.",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 93
   },
   {
    "ts": "2026-12-31",
@@ -2620,6 +3332,224 @@
         "name": "huyền",
         "ko": "낮게 내려감",
         "shape": "＼"
+       }
+      ],
+      "gloss": []
+     }
+    ],
+    "extra": []
+   },
+   "n": 92
+  },
+  {
+   "ts": "2026-12-31",
+   "day": "N117.html",
+   "track": "news",
+   "theme": "베트남 음식",
+   "title": "4 Vietnamese cities named among world's best for food",
+   "u": "https://e.vnexpress.net/photo/food-recipes/4-vietnamese-cities-named-among-worlds-best-for-food-5160117.html",
+   "cat": "문화·생활",
+   "intro": "세계 최고의 음식 도시 100곳에 베트남 4개 도시가 선정되었다. 하노이, 호치민, 후에, 호이안의 다양한 대표 음식이 소개되었다.",
+   "words": [
+    {
+     "vi": "phở",
+     "ko": "쌀국수",
+     "kr_read": "퍼",
+     "emoji": "🍲",
+     "en": "a bowl of noodle soup with meat and herbs",
+     "tones": [
+      {
+       "syl": "phở",
+       "name": "hỏi",
+       "ko": "내렸다 올림",
+       "shape": "∨"
+      }
+     ],
+     "img": "n-pho.webp"
+    },
+    {
+     "vi": "thịt",
+     "ko": "고기",
+     "kr_read": "팃",
+     "emoji": "🥩",
+     "en": "a piece of raw meat on a wooden board",
+     "tones": [
+      {
+       "syl": "thịt",
+       "name": "nặng",
+       "ko": "짧고 무겁게",
+       "shape": "↓"
+      }
+     ],
+     "img": "n-thit.webp"
+    },
+    {
+     "vi": "cá",
+     "ko": "생선",
+     "kr_read": "까",
+     "emoji": "🐟",
+     "en": "a fresh fish swimming in water",
+     "tones": [
+      {
+       "syl": "cá",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-ca.webp"
+    },
+    {
+     "vi": "nước",
+     "ko": "물",
+     "kr_read": "느억",
+     "emoji": "💧",
+     "en": "a glass of clear water",
+     "tones": [
+      {
+       "syl": "nước",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-nuoc.webp"
+    },
+    {
+     "vi": "bánh mì",
+     "ko": "반미",
+     "kr_read": "바인 미",
+     "emoji": "🥖",
+     "en": "a crusty sandwich filled with vegetables and meat",
+     "tones": [
+      {
+       "syl": "bánh",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      },
+      {
+       "syl": "mì",
+       "name": "huyền",
+       "ko": "낮게 내려감",
+       "shape": "＼"
+      }
+     ],
+     "img": "n-banh-mi.webp"
+    },
+    {
+     "vi": "quán",
+     "ko": "식당",
+     "kr_read": "꽌",
+     "emoji": "🏪",
+     "en": "a small local food shop with tables outside",
+     "tones": [
+      {
+       "syl": "quán",
+       "name": "sắc",
+       "ko": "짧게 올라감",
+       "shape": "／"
+      }
+     ],
+     "img": "n-quan.webp"
+    }
+   ],
+   "dialog": {
+    "title": "베트남 음식",
+    "emoji": "📰",
+    "lines": [
+     {
+      "vi": "Quán này có phở ngon không?",
+      "ko": "이 식당은 맛있는 쌀국수가 있나요?",
+      "kr_read": "꽌 나이 꼬 퍼 응온 콩",
+      "who": "A",
+      "tones": [
+       {
+        "syl": "Quán",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "này",
+        "name": "huyền",
+        "ko": "낮게 내려감",
+        "shape": "＼"
+       },
+       {
+        "syl": "có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "phở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "ngon",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "không?",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       }
+      ],
+      "gloss": []
+     },
+     {
+      "vi": "Có chứ, phở ở đây rất ngon.",
+      "ko": "그럼요, 여기 쌀국수는 아주 맛있어요.",
+      "kr_read": "꼬 쯔 퍼 어 더이 젓 응온",
+      "who": "B",
+      "tones": [
+       {
+        "syl": "Có",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "chứ,",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "phở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "ở",
+        "name": "hỏi",
+        "ko": "내렸다 올림",
+        "shape": "∨"
+       },
+       {
+        "syl": "đây",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
+       },
+       {
+        "syl": "rất",
+        "name": "sắc",
+        "ko": "짧게 올라감",
+        "shape": "／"
+       },
+       {
+        "syl": "ngon.",
+        "name": "ngang",
+        "ko": "평평하게 그대로",
+        "shape": "—"
        }
       ],
       "gloss": []
@@ -15060,5 +15990,5 @@
    "n": 1
   }
  ],
- "updated": "2027-01-02 03:50"
+ "updated": "2027-01-02 11:22"
 }
