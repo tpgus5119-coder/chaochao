@@ -817,7 +817,13 @@ const voiceDir = () => S.voice;
    화면에서 사라지면(root.isConnected=false) 알아서 빠진다. */
 const PB = { views: new Set(), raf: 0, hold: null, spdSrc: null };
 const REC_VIEWS = new Set();
-function pbAdd(v) { for (const x of PB.views) if (!x.root.isConnected) PB.views.delete(x); PB.views.add(v); }   // 화면에서 사라진 보기는 달 때마다 치운다 (전엔 재생 중일 때만 치워 소리 안 튼 카드가 쌓였다)
+function pbAdd(v) {
+  /* 방금 등록했지만 아직 화면에 안 붙은 보기(입모양 → 그래프 순으로 만들어 한꺼번에 붙인다)를 지우면 입모양이 소리를 못 따라간다.
+     한 번이라도 화면에 붙었다가 떨어졌거나, 등록하고 10초가 지나도 안 붙은 것만 치운다 */
+  const now = Date.now(); v.t = now;
+  for (const x of PB.views) { if (x.root.isConnected) x.seen = true; else if (x.seen || now - x.t > 10000) PB.views.delete(x); }
+  PB.views.add(v);
+}   // 화면에서 사라진 보기는 달 때마다 치운다 (전엔 재생 중일 때만 치워 소리 안 튼 카드가 쌓였다)
 window.addEventListener('chao-rec', ev => { for (const v of REC_VIEWS) { if (!v.box.isConnected) { REC_VIEWS.delete(v); continue; } v.on(ev); } });
 /* 지금 audio 가 **이 단어의 고른 목소리 파일**인가 — 여·남은 같은 이름(해시)이라 폴더까지 봐야 한다(목소리를 바꾼 뒤 옛 목소리를 이어 트는 일이 없게) */
 const ownsAudio = h => !!h && !!audio.src && audio.src.includes('/' + voiceDir() + '/n/' + h + '.mp3');
@@ -826,7 +832,8 @@ const pbLive = (h, playing) => ownsAudio(h) && (playing || PB.hold === h);
 function pbTick() {
   const playing = !audio.paused && !audio.ended, mine = !myVoice.paused && !myVoice.ended;   // mine: 내 녹음을 듣는 중
   PB.views.forEach(v => {
-    if (!v.root.isConnected) { PB.views.delete(v); return; }
+    if (!v.root.isConnected) { if (v.seen || Date.now() - v.t > 10000) PB.views.delete(v); return; }
+    v.seen = true;
     try { v.update(playing, mine); } catch (e) { }
   });
   PB.raf = (playing || mine) ? requestAnimationFrame(pbTick) : 0;
